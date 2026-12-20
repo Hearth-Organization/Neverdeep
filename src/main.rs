@@ -1,6 +1,8 @@
 //! Neverdeep. For now the game starts where every run will: making your hero in the character creator (Hearth
 //! Engine's, the same one Hearth Forge uses). `neverdeep [--base character.vrm]`.
 
+mod monsters;
+
 use std::path::{Path, PathBuf};
 
 use hearth_game::{creator, Game, Settings};

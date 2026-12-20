@@ -8,6 +8,8 @@ publish = false
 [dependencies]
 # Hearth Engine's Rust parts, cloned beside this repo (../hearth-engine)
 hearth-game = { path = "../hearth-engine/hearth-rust/hearth-game" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
 [profile.release]
 opt-level = 3
