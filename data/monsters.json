@@ -1,5 +1,5 @@
 {
- "about": "Neverdeep: every monster you can start as (start: true) or evolve into. Sizes in feet. Levels are when an evolution opens; needs is an extra deed (empty: none). towns: how towns take it (accepted, hidden: passes if disguised, feared, hunted).",
+ "about": "Neverdeep: every monster you can start as (start: true) or evolve into, in five stages (levels 10, 25, 45, 70). Each evolution can go to any next-stage form of the family that shares a role; needs is an extra deed (empty: none). On every evolution the player also picks an Aspect. Sizes in feet. towns: accepted, hidden (passes if disguised), feared, hunted.",
  "families": [
   "ooze",
   "crawlers",
@@ -16,553 +16,1851 @@
   "oddities",
   "monster-folk"
  ],
+ "aspects": {
+  "fire": {
+   "gives": "flame skin, burns what it hits",
+   "weak_to": "frost"
+  },
+  "frost": {
+   "gives": "ice armor, slows what it hits",
+   "weak_to": "fire"
+  },
+  "storm": {
+   "gives": "lightning speed, chain shocks",
+   "weak_to": "earth"
+  },
+  "venom": {
+   "gives": "poison in every attack",
+   "weak_to": "holy"
+  },
+  "shadow": {
+   "gives": "stealth, strikes from darkness",
+   "weak_to": "holy"
+  },
+  "holy": {
+   "gives": "light, heals itself, hurts undead",
+   "weak_to": "shadow"
+  },
+  "blood": {
+   "gives": "drains life, grows with kills",
+   "weak_to": "holy"
+  },
+  "arcane": {
+   "gives": "spell power, mana shields",
+   "weak_to": "iron"
+  },
+  "nature": {
+   "gives": "regrowth, poison resistance, plant allies",
+   "weak_to": "fire"
+  }
+ },
  "forms": [
   {
    "id": "slime",
    "name": "Slime",
    "family": "ooze",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "blob",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "absorb",
     "squeeze through gaps",
     "split"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swift",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "bubble-slime",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "great-slime",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "swarm-slime",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "acid-slime",
    "name": "Acid Slime",
    "family": "ooze",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "blob",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "absorb",
     "acid touch",
     "melt armor"
    ],
-   "weak_to": "cold",
+   "roles": [
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "great-slime",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "sticky-slime",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "swarm-slime",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "metal-slime",
    "name": "Metal Slime",
    "family": "ooze",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "blob",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "absorb",
     "hard shell",
     "flee fast"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "tank",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "great-slime",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "bubble-slime",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "shadow-ooze",
    "name": "Shadow Ooze",
    "family": "ooze",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "blob",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "absorb",
     "hide in shadow",
     "drain"
    ],
-   "weak_to": "light",
+   "roles": [
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "great-slime",
-     "level": 15,
+     "to": "sticky-slime",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "mimic-slime",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "great-slime",
    "name": "Great Slime",
    "family": "ooze",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "blob",
-   "size_ft": 4,
+   "size_ft": 4.0,
    "skills": [
+    "engulf",
     "absorb",
-    "copy a skill",
-    "engulf"
+    "bounce"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "demon-slime",
-     "level": 35,
-     "needs": "absorb 20 kinds of monster"
+     "to": "iron-jelly",
+     "level": 25,
+     "needs": ""
     },
     {
-     "to": "slime-lord",
-     "level": 35,
-     "needs": "copy a human form"
+     "to": "king-slime",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "devouring-slime",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
-   "id": "demon-slime",
-   "name": "Demon Slime",
+   "id": "sticky-slime",
+   "name": "Sticky Slime",
    "family": "ooze",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "blob",
-   "size_ft": 9,
+   "size_ft": 3.0,
    "skills": [
-    "absorb",
-    "copy any skill",
-    "devour"
+    "web glue",
+    "trap",
+    "climb walls"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "stealth",
+    "swarm"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "king-slime",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "phantom-gel",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
-   "id": "slime-lord",
-   "name": "Slime Lord",
+   "id": "mimic-slime",
+   "name": "Mimic Slime",
    "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 2.0,
+   "skills": [
+    "copy a shape",
+    "disguise",
+    "absorb"
+   ],
+   "roles": [
+    "stealth",
+    "human"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "phantom-gel",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "iron-jelly",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "bubble-slime",
+   "name": "Bubble Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 2.0,
+   "skills": [
+    "float",
+    "burst",
+    "carry others"
+   ],
+   "roles": [
+    "swift",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "devouring-slime",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "phantom-gel",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "prism-slime",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "swarm-slime",
+   "name": "Swarm Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 1.0,
+   "skills": [
+    "split into many",
+    "rejoin",
+    "overwhelm"
+   ],
+   "roles": [
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "king-slime",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "iron-jelly",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "iron-jelly",
+   "name": "Iron Jelly",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 5.0,
+   "skills": [
+    "steel skin",
+    "reflect blows",
+    "heavy"
+   ],
+   "roles": [
+    "tank"
+   ],
+   "towns": "hunted",
    "stage": 3,
+   "evolves_to": [
+    {
+     "to": "slime-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "ooze-colossus",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "king-slime",
+   "name": "King Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 9.0,
+   "skills": [
+    "crown",
+    "command slimes",
+    "crush"
+   ],
+   "roles": [
+    "swarm",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ooze-colossus",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "hive-ooze",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "devouring-slime",
+   "name": "Devouring Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 8.0,
+   "skills": [
+    "devour",
+    "copy a skill",
+    "grow"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ooze-colossus",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "hive-ooze",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "void-slime",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "phantom-gel",
+   "name": "Phantom Gel",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 5.0,
+   "skills": [
+    "turn invisible",
+    "pass under doors",
+    "poison"
+   ],
+   "roles": [
+    "stealth",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "slime-maiden",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "void-slime",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "prism-slime",
+   "name": "Prism Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 4.0,
+   "skills": [
+    "refract light",
+    "beams",
+    "split colors"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "hive-ooze",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "void-slime",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "slime-knight",
+   "name": "Slime Knight",
+   "family": "ooze",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "jelly armor",
+    "reform",
+    "sword of goo"
+   ],
+   "roles": [
+    "human",
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "slime-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "primordial-ooze",
+     "level": 70,
+     "needs": "absorb 100 kinds of monster"
+    },
+    {
+     "to": "slime-sovereign",
+     "level": 70,
+     "needs": "rule a slime kingdom"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "slime-maiden",
+   "name": "Slime Maiden",
+   "family": "ooze",
    "start": false,
    "human_form": true,
    "body": "humanoid",
    "size_ft": 5.5,
    "skills": [
     "shape-shift",
-    "copy a skill",
+    "charm",
+    "copy a skill"
+   ],
+   "roles": [
+    "human",
+    "stealth"
+   ],
+   "towns": "hidden",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "slime-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "slime-sovereign",
+     "level": 70,
+     "needs": "rule a slime kingdom"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ooze-colossus",
+   "name": "Ooze Colossus",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 25.0,
+   "skills": [
+    "engulf a house",
+    "tidal body",
+    "regrow"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "demon-slime",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "primordial-ooze",
+     "level": 70,
+     "needs": "absorb 100 kinds of monster"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "hive-ooze",
+   "name": "Hive Ooze",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 10.0,
+   "skills": [
+    "bud children",
+    "share their eyes",
+    "swarm"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "slime-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "demon-slime",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "primordial-ooze",
+     "level": 70,
+     "needs": "absorb 100 kinds of monster"
+    },
+    {
+     "to": "slime-sovereign",
+     "level": 70,
+     "needs": "rule a slime kingdom"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "void-slime",
+   "name": "Void Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 8.0,
+   "skills": [
+    "swallow magic",
+    "drain mana",
+    "phase"
+   ],
+   "roles": [
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "slime-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "demon-slime",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "slime-sovereign",
+     "level": 70,
+     "needs": "rule a slime kingdom"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "slime-lord",
+   "name": "Slime Lord",
+   "family": "ooze",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "shape-shift",
+    "copy any skill",
     "absorb"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster",
+    "swarm"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "demon-slime",
+   "name": "Demon Slime",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 15.0,
+   "skills": [
+    "devour",
+    "demon magic",
+    "copy any skill"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "primordial-ooze",
+   "name": "Primordial Ooze",
+   "family": "ooze",
+   "start": false,
+   "human_form": false,
+   "body": "blob",
+   "size_ft": 60.0,
+   "skills": [
+    "first life",
+    "make slimes",
+    "unkillable"
+   ],
+   "roles": [
+    "swarm",
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "slime-sovereign",
+   "name": "Slime Sovereign",
+   "family": "ooze",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.5,
+   "skills": [
+    "any shape",
+    "rule slimes",
+    "copy any skill"
+   ],
+   "roles": [
+    "human",
+    "swarm",
+    "stealth"
+   ],
+   "towns": "hidden",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "spider",
    "name": "Spider",
    "family": "crawlers",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "webs",
     "poison bite",
     "climb walls"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "stealth",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "weaver-spider",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "jumping-spider",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "trapdoor-spider",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "sand-stalker",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "giant-centipede",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "scorpion",
    "name": "Scorpion",
    "family": "crawlers",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "stinger",
     "burrow",
     "hard plates"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "deathstalker",
-     "level": 15,
+     "to": "trapdoor-spider",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "sand-stalker",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "armored-scorpion",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "giant-centipede",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "centipede",
    "name": "Centipede",
    "family": "crawlers",
-   "stage": 1,
    "start": true,
    "human_form": false,
-   "body": "crawler",
-   "size_ft": 1,
+   "body": "serpent",
+   "size_ft": 2.0,
    "skills": [
     "many legs",
     "paralyze bite",
     "coil"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swift",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "jumping-spider",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "trapdoor-spider",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "armored-scorpion",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "giant-centipede",
-     "level": 15,
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "ant",
    "name": "Ant",
    "family": "crawlers",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "carry ten times its weight",
     "call the colony",
     "acid spray"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swarm",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "ant-soldier",
-     "level": 15,
+     "to": "sand-stalker",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "armored-scorpion",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "weaver-spider",
    "name": "Weaver Spider",
    "family": "crawlers",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 5,
+   "size_ft": 4.0,
    "skills": [
+    "threads that cut",
     "webs",
-    "poison",
-    "threads that cut"
+    "poison"
    ],
-   "weak_to": "",
+   "roles": [
+    "stealth",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "arachne",
-     "level": 35,
+     "to": "widow-matriarch",
+     "level": 25,
      "needs": ""
     },
     {
-     "to": "spider-queen",
-     "level": 60,
-     "needs": "lead a nest"
+     "to": "phase-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "deathstalker",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "ant-worker-swarm",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
-   "id": "deathstalker",
-   "name": "Deathstalker",
+   "id": "jumping-spider",
+   "name": "Jumping Spider",
    "family": "crawlers",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 6,
+   "size_ft": 2.0,
    "skills": [
-    "stinger",
-    "burrow",
-    "sand cloak"
+    "leap",
+    "pounce",
+    "keen eyes"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "scorpion-knight",
-     "level": 35,
+     "to": "phase-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "ant-soldier",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "ant-worker-swarm",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "trapdoor-spider",
+   "name": "Trapdoor Spider",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 3.0,
+   "skills": [
+    "burrow",
+    "ambush",
+    "snap"
+   ],
+   "roles": [
+    "stealth",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "phase-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "deathstalker",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "sand-stalker",
+   "name": "Sand Stalker",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 5.0,
+   "skills": [
+    "burrow",
+    "sand cloak",
+    "stinger"
+   ],
+   "roles": [
+    "stealth",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ant-soldier",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "phase-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "deathstalker",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "armored-scorpion",
+   "name": "Armored Scorpion",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 6.0,
+   "skills": [
+    "plates",
+    "crush claws",
+    "stinger"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ant-soldier",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "deathstalker",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "giant-centipede",
    "name": "Giant Centipede",
    "family": "crawlers",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "serpent",
-   "size_ft": 14,
+   "size_ft": 14.0,
    "skills": [
     "coil",
     "paralyze",
     "tunnel"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
+     "to": "phase-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "deathstalker",
+     "level": 25,
+     "needs": ""
+    },
+    {
      "to": "arachne",
-     "level": 35,
+     "level": 45,
      "needs": "eat a spider queen"
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "ant-soldier",
    "name": "Ant Soldier",
    "family": "crawlers",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 4,
+   "size_ft": 4.0,
    "skills": [
-    "call the colony",
+    "mandibles",
     "acid",
     "dig"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
+     "to": "bone-centipede",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "ant-general",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "scorpion-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
      "to": "ant-queen",
-     "level": 35,
-     "needs": "found a colony"
+     "level": 45,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ant-worker-swarm",
+   "name": "Ant Worker Swarm",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 1.0,
+   "skills": [
+    "build",
+    "swarm",
+    "carry"
+   ],
+   "roles": [
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ant-general",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "ant-queen",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "widow-matriarch",
+   "name": "Widow Matriarch",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 8.0,
+   "skills": [
+    "brood",
+    "venom",
+    "webs"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ant-general",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "arachne",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "ant-queen",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "phase-spider",
+   "name": "Phase Spider",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 5.0,
+   "skills": [
+    "blink",
+    "webs between worlds",
+    "poison"
+   ],
+   "roles": [
+    "stealth",
+    "caster",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "arachne",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "bone-centipede",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "deathstalker",
+   "name": "Deathstalker",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 8.0,
+   "skills": [
+    "stinger",
+    "burrow",
+    "death venom"
+   ],
+   "roles": [
+    "brute",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "bone-centipede",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "ant-general",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "arachne",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "scorpion-knight",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "bone-centipede",
+   "name": "Bone Centipede",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "serpent",
+   "size_ft": 18.0,
+   "skills": [
+    "bone armor",
+    "coil",
+    "tunnel"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-blade",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "earth-wyrm-centipede",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ant-general",
+   "name": "Ant General",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 7.0,
+   "skills": [
+    "command",
+    "acid",
+    "war cry"
+   ],
+   "roles": [
+    "swarm",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-blade",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "spider-queen",
+     "level": 70,
+     "needs": "lead a nest"
+    },
+    {
+     "to": "earth-wyrm-centipede",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "hive-sovereign",
+     "level": 70,
+     "needs": "found a colony of 1000"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "arachne",
    "name": "Arachne",
    "family": "crawlers",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "half-spider",
-   "size_ft": 8,
+   "size_ft": 8.0,
    "skills": [
     "webs",
     "poison",
     "thread magic"
    ],
-   "weak_to": "",
-   "towns": "feared",
-   "evolves_to": []
-  },
-  {
-   "id": "spider-queen",
-   "name": "Spider Queen",
-   "family": "crawlers",
-   "stage": 4,
-   "start": false,
-   "human_form": false,
-   "body": "crawler",
-   "size_ft": 20,
-   "skills": [
-    "brood",
-    "webs",
-    "mind threads"
+   "roles": [
+    "human",
+    "caster",
+    "stealth"
    ],
-   "weak_to": "",
-   "towns": "hunted",
-   "evolves_to": []
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "spider-queen",
+     "level": 70,
+     "needs": "lead a nest"
+    },
+    {
+     "to": "silk-empress",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "hive-sovereign",
+     "level": 70,
+     "needs": "found a colony of 1000"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "scorpion-knight",
    "name": "Scorpion Knight",
    "family": "crawlers",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "half-scorpion",
-   "size_ft": 8,
+   "size_ft": 8.0,
    "skills": [
     "stinger lance",
-    "armor plates",
+    "plate armor",
     "burrow"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "tank",
+    "brute"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-blade",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "silk-empress",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "earth-wyrm-centipede",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "hive-sovereign",
+     "level": 70,
+     "needs": "found a colony of 1000"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "ant-queen",
    "name": "Ant Queen",
    "family": "crawlers",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "command the colony",
     "build",
     "acid"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "swarm"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "spider-queen",
+     "level": 70,
+     "needs": "lead a nest"
+    },
+    {
+     "to": "silk-empress",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "hive-sovereign",
+     "level": 70,
+     "needs": "found a colony of 1000"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "mantis-blade",
+   "name": "Mantis Blade",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 7.0,
+   "skills": [
+    "scythe arms",
+    "lightning cuts",
+    "hide"
+   ],
+   "roles": [
+    "swift",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "spider-queen",
+   "name": "Spider Queen",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 20.0,
+   "skills": [
+    "brood",
+    "webs",
+    "mind threads"
+   ],
+   "roles": [
+    "swarm",
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "silk-empress",
+   "name": "Silk Empress",
+   "family": "crawlers",
+   "start": false,
+   "human_form": true,
+   "body": "half-spider",
+   "size_ft": 9.0,
+   "skills": [
+    "thread magic",
+    "puppet foes",
+    "webs"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "earth-wyrm-centipede",
+   "name": "Earth Wyrm Centipede",
+   "family": "crawlers",
+   "start": false,
+   "human_form": false,
+   "body": "serpent",
+   "size_ft": 60.0,
+   "skills": [
+    "swallow",
+    "tunnel mountains",
+    "poison"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "hive-sovereign",
+   "name": "Hive Sovereign",
+   "family": "crawlers",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "one mind with the colony",
+    "build cities",
+    "acid"
+   ],
+   "roles": [
+    "human",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "skeleton",
    "name": "Skeleton",
    "family": "undead",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "skeleton",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "wear any armor",
     "rebuild from bones",
     "no breath"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "skeleton-knight",
-     "level": 15,
+     "to": "plague-zombie",
+     "level": 10,
      "needs": ""
     },
     {
-     "to": "ghoul-lord",
-     "level": 15,
-     "needs": "eat 50 foes"
+     "to": "skeleton-archer",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "skeleton-mage",
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "zombie",
    "name": "Zombie",
    "family": "undead",
-   "stage": 1,
    "start": true,
    "human_form": false,
-   "body": "skeleton",
-   "size_ft": 6,
+   "body": "humanoid",
+   "size_ft": 6.0,
    "skills": [
     "hard to kill",
     "infecting bite",
     "strength"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "brute",
+    "swarm"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "skeleton-knight",
-     "level": 15,
+     "to": "plague-zombie",
+     "level": 10,
      "needs": ""
     },
     {
-     "to": "ghoul-lord",
-     "level": 15,
-     "needs": "eat 50 foes"
+     "to": "bone-hound",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "skeleton-mage",
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "ghoul",
    "name": "Ghoul",
    "family": "undead",
-   "stage": 1,
    "start": true,
    "human_form": false,
-   "body": "skeleton",
-   "size_ft": 6,
+   "body": "humanoid",
+   "size_ft": 5.5,
    "skills": [
     "eat to heal",
     "paralyze claws",
     "see in the dark"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "swift",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "skeleton-knight",
-     "level": 15,
+     "to": "skeleton-archer",
+     "level": 10,
      "needs": ""
     },
     {
-     "to": "ghoul-lord",
-     "level": 15,
-     "needs": "eat 50 foes"
+     "to": "plague-zombie",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "ghoul-stalker",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "bone-hound",
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "bone-rat",
    "name": "Bone Rat",
    "family": "undead",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-beast",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "tiny",
     "gnaw",
     "swarm"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "swarm",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "skeleton-knight",
-     "level": 15,
-     "needs": "gather a full skeleton"
+     "to": "plague-zombie",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "ghoul-stalker",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "bone-hound",
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "vampire-spawn",
    "name": "Vampire Spawn",
    "family": "undead",
-   "stage": 1,
    "start": true,
    "human_form": true,
    "body": "humanoid",
@@ -572,21 +1870,247 @@
     "mist step",
     "charm"
    ],
-   "weak_to": "sunlight",
+   "roles": [
+    "stealth",
+    "human"
+   ],
    "towns": "hidden",
+   "stage": 1,
+   "evolves_to": [
+    {
+     "to": "ghoul-stalker",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "skeleton-archer",
+     "level": 10,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "skeleton-archer",
+   "name": "Skeleton Archer",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "skeleton",
+   "size_ft": 6.0,
+   "skills": [
+    "bone arrows",
+    "keen aim",
+    "no breath"
+   ],
+   "roles": [
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
      "to": "vampire",
-     "level": 15,
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "skeleton-knight",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "skeleton-mage",
+   "name": "Skeleton Mage",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "skeleton",
+   "size_ft": 6.0,
+   "skills": [
+    "dark bolt",
+    "bone shield",
+    "raise bones"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "vampire",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "lich",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "plague-zombie",
+   "name": "Plague Zombie",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "plague cloud",
+    "burst",
+    "infect"
+   ],
+   "roles": [
+    "swarm",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "skeleton-knight",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "ghoul-lord",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "flesh-golem",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ghoul-stalker",
+   "name": "Ghoul Stalker",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 5.5,
+   "skills": [
+    "stalk",
+    "leap",
+    "paralyze"
+   ],
+   "roles": [
+    "stealth",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "vampire",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "skeleton-knight",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "bone-hound",
+   "name": "Bone Hound",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 4.0,
+   "skills": [
+    "bone fangs",
+    "pack",
+    "track"
+   ],
+   "roles": [
+    "swift",
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ghoul-lord",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "vampire",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "vampire",
+   "name": "Vampire",
+   "family": "undead",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "blood magic",
+    "bats",
+    "charm"
+   ],
+   "roles": [
+    "human",
+    "stealth",
+    "caster"
+   ],
+   "towns": "hidden",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "bone-dragon-hatchling",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "banshee-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "vampire-countess",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "elder-lich",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "vampire-bat-lord",
+     "level": 70,
+     "needs": "drink from a bat lord"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "skeleton-knight",
    "name": "Skeleton Knight",
    "family": "undead",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "skeleton",
@@ -596,50 +2120,30 @@
     "death charge",
     "raise bones"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
-     "to": "lich",
-     "level": 35,
-     "needs": "learn dark magic"
+     "to": "bone-dragon-hatchling",
+     "level": 45,
+     "needs": ""
     },
     {
      "to": "death-knight",
-     "level": 35,
-     "needs": "win 100 duels"
+     "level": 45,
+     "needs": ""
     }
-   ]
-  },
-  {
-   "id": "ghoul-lord",
-   "name": "Ghoul Lord",
-   "family": "undead",
-   "stage": 2,
-   "start": false,
-   "human_form": false,
-   "body": "humanoid",
-   "size_ft": 7,
-   "skills": [
-    "devour",
-    "pack of ghouls",
-    "rot"
    ],
-   "weak_to": "holy",
-   "towns": "hunted",
-   "evolves_to": [
-    {
-     "to": "lich",
-     "level": 35,
-     "needs": "learn dark magic"
-    }
-   ]
+   "weak_to": ""
   },
   {
    "id": "lich",
    "name": "Lich",
    "family": "undead",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "skeleton",
@@ -649,39 +2153,245 @@
     "phylactery",
     "raise the dead"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
+     "to": "bone-dragon-hatchling",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "banshee-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "vampire-countess",
+     "level": 45,
+     "needs": ""
+    },
+    {
      "to": "elder-lich",
-     "level": 60,
+     "level": 45,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
-   "id": "elder-lich",
-   "name": "Elder Lich",
+   "id": "ghoul-lord",
+   "name": "Ghoul Lord",
    "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "devour",
+    "pack of ghouls",
+    "rot"
+   ],
+   "roles": [
+    "swarm",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "bone-dragon-hatchling",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "death-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "elder-lich",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "flesh-golem",
+   "name": "Flesh Golem",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 10.0,
+   "skills": [
+    "stitched strength",
+    "slam",
+    "unfeeling"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "bone-dragon-hatchling",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "death-knight",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "bone-dragon-hatchling",
+   "name": "Bone Dragon Hatchling",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "dragon",
+   "size_ft": 12.0,
+   "skills": [
+    "bone breath",
+    "flight",
+    "fear"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
    "stage": 4,
+   "evolves_to": [
+    {
+     "to": "plague-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "bone-dragon",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "true-ancestor",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "death-emperor",
+     "level": 70,
+     "needs": "keep a kingdom of the dead"
+    },
+    {
+     "to": "dread-wyrm",
+     "level": 70,
+     "needs": "slay a living dragon"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "banshee-knight",
+   "name": "Banshee Knight",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "skeleton",
+   "size_ft": 6.5,
+   "skills": [
+    "death wail",
+    "ghost steed",
+    "lance"
+   ],
+   "roles": [
+    "swift",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "plague-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "true-ancestor",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "death-emperor",
+     "level": 70,
+     "needs": "keep a kingdom of the dead"
+    },
+    {
+     "to": "dread-wyrm",
+     "level": 70,
+     "needs": "slay a living dragon"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "vampire-countess",
+   "name": "Vampire Countess",
+   "family": "undead",
    "start": false,
    "human_form": true,
-   "body": "skeleton",
-   "size_ft": 7,
+   "body": "humanoid",
+   "size_ft": 6.0,
    "skills": [
-    "the highest magic",
-    "aura of death",
-    "command undead"
+    "blood magic",
+    "charm",
+    "mist"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster",
+    "stealth"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "plague-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "true-ancestor",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "death-emperor",
+     "level": 70,
+     "needs": "keep a kingdom of the dead"
+    },
+    {
+     "to": "dread-wyrm",
+     "level": 70,
+     "needs": "slay a living dragon"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "death-knight",
    "name": "Death Knight",
    "family": "undead",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "skeleton",
@@ -691,357 +2401,1395 @@
     "undead steed",
     "fear"
    ],
-   "weak_to": "holy",
-   "towns": "hunted",
-   "evolves_to": []
-  },
-  {
-   "id": "vampire",
-   "name": "Vampire",
-   "family": "undead",
-   "stage": 2,
-   "start": false,
-   "human_form": true,
-   "body": "humanoid",
-   "size_ft": 6,
-   "skills": [
-    "blood magic",
-    "bats",
-    "charm"
+   "roles": [
+    "tank",
+    "brute"
    ],
-   "weak_to": "sunlight",
-   "towns": "hidden",
+   "towns": "hunted",
+   "stage": 4,
    "evolves_to": [
     {
-     "to": "true-ancestor",
-     "level": 35,
+     "to": "bone-dragon",
+     "level": 70,
      "needs": ""
+    },
+    {
+     "to": "dread-wyrm",
+     "level": 70,
+     "needs": "slay a living dragon"
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "elder-lich",
+   "name": "Elder Lich",
+   "family": "undead",
+   "start": false,
+   "human_form": true,
+   "body": "skeleton",
+   "size_ft": 7.0,
+   "skills": [
+    "the highest magic",
+    "aura of death",
+    "command undead"
+   ],
+   "roles": [
+    "caster",
+    "swarm"
+   ],
+   "towns": "hidden",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "plague-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "true-ancestor",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "death-emperor",
+     "level": 70,
+     "needs": "keep a kingdom of the dead"
+    },
+    {
+     "to": "dread-wyrm",
+     "level": 70,
+     "needs": "slay a living dragon"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "plague-lord",
+   "name": "Plague Lord",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 8.0,
+   "skills": [
+    "plague",
+    "command zombies",
+    "rot"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "bone-dragon",
+   "name": "Bone Dragon",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "dragon",
+   "size_ft": 50.0,
+   "skills": [
+    "bone breath",
+    "flight",
+    "fear"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "true-ancestor",
    "name": "True Ancestor",
    "family": "undead",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "blood magic",
     "walk in sunlight",
     "command vampires"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "death-emperor",
+   "name": "Death Emperor",
+   "family": "undead",
+   "start": false,
+   "human_form": true,
+   "body": "skeleton",
+   "size_ft": 8.0,
+   "skills": [
+    "rule the dead",
+    "death magic",
+    "time stop"
+   ],
+   "roles": [
+    "caster",
+    "swarm"
+   ],
+   "towns": "hidden",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "dread-wyrm",
+   "name": "Dread Wyrm",
+   "family": "undead",
+   "start": false,
+   "human_form": false,
+   "body": "dragon",
+   "size_ft": 90.0,
+   "skills": [
+    "death breath",
+    "shadow flight",
+    "raise armies"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "wisp",
    "name": "Wisp",
    "family": "spirits",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "spirit",
-   "size_ft": 3,
+   "size_ft": 1.0,
    "skills": [
     "light",
     "float",
     "lure"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "caster",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "wraith",
-     "level": 15,
+     "to": "lantern-spirit",
+     "level": 10,
      "needs": ""
     },
     {
      "to": "banshee",
-     "level": 15,
-     "needs": "scream 100 times"
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "will-o-pack",
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "ghost",
    "name": "Ghost",
    "family": "spirits",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "spirit",
-   "size_ft": 3,
+   "size_ft": 5.0,
    "skills": [
     "pass through walls",
     "possess",
     "chill touch"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "wraith",
-     "level": 15,
+     "level": 10,
      "needs": ""
     },
     {
-     "to": "banshee",
-     "level": 15,
-     "needs": "scream 100 times"
+     "to": "shade",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "shade",
+     "level": 10,
+     "needs": "lose your light"
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "poltergeist",
    "name": "Poltergeist",
    "family": "spirits",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "spirit",
-   "size_ft": 3,
+   "size_ft": 3.0,
    "skills": [
     "throw things",
     "invisible",
     "scare"
    ],
-   "weak_to": "holy",
+   "roles": [
+    "caster",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "lantern-spirit",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "wraith",
-     "level": 15,
+     "level": 10,
      "needs": ""
     },
     {
      "to": "banshee",
-     "level": 15,
-     "needs": "scream 100 times"
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "lantern-spirit",
+   "name": "Lantern Spirit",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 2.0,
+   "skills": [
+    "bright light",
+    "guide",
+    "burn"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "spirit-fox",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "specter",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "storm-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "grave-warden",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "wraith",
    "name": "Wraith",
    "family": "spirits",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "spirit",
-   "size_ft": 7,
+   "size_ft": 7.0,
    "skills": [
     "drain life",
     "shadow step",
     "possess"
    ],
-   "weak_to": "",
+   "roles": [
+    "stealth",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "fallen-angel",
-     "level": 35,
-     "needs": "forgive or betray a god"
+     "to": "phantom-knight",
+     "level": 25,
+     "needs": ""
     },
     {
-     "to": "demon",
-     "level": 35,
-     "needs": "make a pact"
+     "to": "specter",
+     "level": 25,
+     "needs": ""
     },
     {
-     "to": "spirit-lord",
-     "level": 35,
-     "needs": "bind 10 spirits"
+     "to": "grave-warden",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "banshee",
    "name": "Banshee",
    "family": "spirits",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "spirit",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "death wail",
     "float",
     "foresee death"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "spirit-lord",
-     "level": 35,
-     "needs": "bind 10 spirits"
+     "to": "spirit-fox",
+     "level": 25,
+     "needs": ""
     },
     {
-     "to": "demon",
-     "level": 35,
-     "needs": "make a pact"
+     "to": "specter",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "storm-spirit",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "shade",
+   "name": "Shade",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 6.0,
+   "skills": [
+    "hide in shadow",
+    "drain",
+    "copy shapes"
+   ],
+   "roles": [
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "specter",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "phantom-knight",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "will-o-pack",
+   "name": "Will-o-Pack",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 1.0,
+   "skills": [
+    "many lights",
+    "lure",
+    "swarm"
+   ],
+   "roles": [
+    "swarm",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "spirit-fox",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "storm-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "phantom-knight",
+   "name": "Phantom Knight",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 7.0,
+   "skills": [
+    "ghost blade",
+    "pass through",
+    "charge"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "demon",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "haunt-lord",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "spirit-fox",
+   "name": "Spirit Fox",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 4.0,
+   "skills": [
+    "illusions",
+    "fox fire",
+    "float"
+   ],
+   "roles": [
+    "swift",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "haunt-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "fallen-angel",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "spirit-lord",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "specter",
+   "name": "Specter",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 8.0,
+   "skills": [
+    "fear",
+    "possess",
+    "drain"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "haunt-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "fallen-angel",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "spirit-lord",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "grave-warden",
+   "name": "Grave Warden",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 9.0,
+   "skills": [
+    "guard the dead",
+    "chains",
+    "heal"
+   ],
+   "roles": [
+    "tank",
+    "holy"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "haunt-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "fallen-angel",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "storm-spirit",
+   "name": "Storm Spirit",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 7.0,
+   "skills": [
+    "lightning",
+    "fly",
+    "scream"
+   ],
+   "roles": [
+    "caster",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "haunt-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "fallen-angel",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "spirit-lord",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "haunt-lord",
+   "name": "Haunt Lord",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 8.0,
+   "skills": [
+    "haunt a house",
+    "many ghosts",
+    "fear"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "angel",
+     "level": 70,
+     "needs": "save a town"
+    },
+    {
+     "to": "nightmare",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "seraph",
+     "level": 70,
+     "needs": "be forgiven by a god"
+    },
+    {
+     "to": "demon-king",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "ghost-emperor",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "fallen-angel",
    "name": "Fallen Angel",
    "family": "spirits",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "black feathered wings",
     "dark light",
     "flight"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "angel",
+     "level": 70,
+     "needs": "save a town"
+    },
+    {
+     "to": "nightmare",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "seraph",
+     "level": 70,
+     "needs": "be forgiven by a god"
+    },
+    {
+     "to": "demon-king",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "ghost-emperor",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "angel",
+   "name": "Angel",
+   "family": "spirits",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "white feathered wings",
+    "holy light",
+    "flight"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "tank"
+   ],
+   "towns": "accepted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "demon",
    "name": "Demon",
    "family": "spirits",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
-   "size_ft": 7,
+   "size_ft": 7.0,
    "skills": [
     "horns and wings",
     "hellfire",
     "contracts"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "brute"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "angel",
+     "level": 70,
+     "needs": "save a town"
+    },
+    {
+     "to": "seraph",
+     "level": 70,
+     "needs": "be forgiven by a god"
+    },
+    {
+     "to": "demon-king",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "spirit-lord",
    "name": "Spirit Lord",
    "family": "spirits",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "command spirits",
     "possess",
     "float"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "swarm",
+    "caster"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "angel",
+     "level": 70,
+     "needs": "save a town"
+    },
+    {
+     "to": "nightmare",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "seraph",
+     "level": 70,
+     "needs": "be forgiven by a god"
+    },
+    {
+     "to": "demon-king",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "ghost-emperor",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "nightmare",
+   "name": "Nightmare",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 10.0,
+   "skills": [
+    "walk in dreams",
+    "fear",
+    "feed on terror"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "seraph",
+   "name": "Seraph",
+   "family": "spirits",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "six wings",
+    "judgment",
+    "holy fire"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "accepted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "demon-king",
+   "name": "Demon King",
+   "family": "spirits",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 8.0,
+   "skills": [
+    "hellfire",
+    "command demons",
+    "contracts"
+   ],
+   "roles": [
+    "human",
+    "brute",
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "ghost-emperor",
+   "name": "Ghost Emperor",
+   "family": "spirits",
+   "start": false,
+   "human_form": false,
+   "body": "spirit",
+   "size_ft": 12.0,
+   "skills": [
+    "command every ghost",
+    "possess an army",
+    "fear"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "goblin",
    "name": "Goblin",
    "family": "goblin-kin",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
-   "size_ft": 3,
+   "size_ft": 3.0,
    "skills": [
     "tribe",
     "traps",
     "scavenge"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "hobgoblin",
-     "level": 15,
+     "to": "kobold-trapper",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "goblin-rider",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "kobold",
    "name": "Kobold",
    "family": "goblin-kin",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
-   "size_ft": 3,
+   "size_ft": 3.0,
    "skills": [
     "dig",
     "traps",
     "sense gold"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "kobold-chief",
-     "level": 15,
+     "to": "hobgoblin",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "goblin-rider",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "imp",
    "name": "Imp",
    "family": "goblin-kin",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
-   "size_ft": 3,
+   "size_ft": 2.0,
    "skills": [
     "small fire",
     "fly",
     "mischief"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
+   "evolves_to": [
+    {
+     "to": "goblin-rider",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "goblin-shaman",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "kobold-dragon-priest",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "fallen-angel",
+     "level": 45,
+     "needs": "repent"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "goblin-rider",
+   "name": "Goblin Rider",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "small-humanoid",
+   "size_ft": 3.0,
+   "skills": [
+    "ride a wolf",
+    "spear",
+    "raid"
+   ],
+   "roles": [
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "goblin-assassin",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "lesser-demon",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "goblin-shaman",
+   "name": "Goblin Shaman",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "small-humanoid",
+   "size_ft": 3.0,
+   "skills": [
+    "curses",
+    "heal",
+    "totems"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
      "to": "lesser-demon",
-     "level": 15,
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "goblin-assassin",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "hobgoblin",
    "name": "Hobgoblin",
    "family": "goblin-kin",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
-    "tribe",
     "weapons",
-    "war cry"
+    "war cry",
+    "drill"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
+     "to": "lesser-demon",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "bugbear",
+     "level": 25,
+     "needs": ""
+    },
+    {
      "to": "goblin-lord",
-     "level": 35,
-     "needs": "lead 20 goblins"
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "kobold-chief",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "kobold-trapper",
+   "name": "Kobold Trapper",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "small-humanoid",
+   "size_ft": 3.0,
+   "skills": [
+    "traps",
+    "mines",
+    "tunnels"
+   ],
+   "roles": [
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "goblin-assassin",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "bugbear",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "kobold-dragon-priest",
+   "name": "Kobold Dragon-Priest",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "small-humanoid",
+   "size_ft": 3.5,
+   "skills": [
+    "fire prayers",
+    "dragon talk",
+    "heal"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "lesser-demon",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "goblin-assassin",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "lesser-demon",
+   "name": "Lesser Demon",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "winged-humanoid",
+   "size_ft": 5.0,
+   "skills": [
+    "fire",
+    "fly",
+    "contracts"
+   ],
+   "roles": [
+    "caster",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "hobgoblin-warlord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "goblin-sage",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "hellhound-rider",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "oni",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "archdemon",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "goblin-assassin",
+   "name": "Goblin Assassin",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "small-humanoid",
+   "size_ft": 3.5,
+   "skills": [
+    "poison blades",
+    "vanish",
+    "climb"
+   ],
+   "roles": [
+    "stealth",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "hellhound-rider",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "hobgoblin-warlord",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "bugbear",
+   "name": "Bugbear",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "ambush",
+    "great club",
+    "strength"
+   ],
+   "roles": [
+    "brute",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "hobgoblin-warlord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "hellhound-rider",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "oni",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "goblin-lord",
+   "name": "Goblin Lord",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "command",
+    "build a village",
+    "war"
+   ],
+   "roles": [
+    "swarm",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "hobgoblin-warlord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "hellhound-rider",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "oni",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "archdemon",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "kobold-chief",
    "name": "Kobold Chief",
    "family": "goblin-kin",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "humanoid",
@@ -1051,74 +3799,149 @@
     "traps",
     "tribe"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
-     "to": "goblin-lord",
-     "level": 35,
-     "needs": "lead 20 kobolds"
+     "to": "hobgoblin-warlord",
+     "level": 45,
+     "needs": ""
     },
     {
-     "to": "dragonewt",
-     "level": 35,
-     "needs": "serve a dragon"
-    }
-   ]
-  },
-  {
-   "id": "lesser-demon",
-   "name": "Lesser Demon",
-   "family": "goblin-kin",
-   "stage": 2,
-   "start": false,
-   "human_form": false,
-   "body": "winged-humanoid",
-   "size_ft": 5,
-   "skills": [
-    "fire",
-    "fly",
-    "contracts"
-   ],
-   "weak_to": "",
-   "towns": "hunted",
-   "evolves_to": [
-    {
      "to": "archdemon",
-     "level": 35,
-     "needs": "collect 10 contracts"
+     "level": 45,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
-   "id": "goblin-lord",
-   "name": "Goblin Lord",
+   "id": "hobgoblin-warlord",
+   "name": "Hobgoblin Warlord",
    "family": "goblin-kin",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "humanoid",
-   "size_ft": 7,
+   "size_ft": 7.5,
    "skills": [
-    "command",
-    "build a village",
-    "war"
+    "drill troops",
+    "siege",
+    "war cry"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "swarm"
+   ],
    "towns": "hunted",
+   "stage": 4,
    "evolves_to": [
     {
-     "to": "oni",
-     "level": 60,
+     "to": "goblin-king",
+     "level": 70,
+     "needs": "unite three tribes"
+    },
+    {
+     "to": "oni-lord",
+     "level": 70,
      "needs": ""
+    },
+    {
+     "to": "demon-lord",
+     "level": 70,
+     "needs": "take a throne"
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "goblin-sage",
+   "name": "Goblin Sage",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "great curses",
+    "foresight",
+    "potions"
+   ],
+   "roles": [
+    "caster",
+    "human"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "goblin-king",
+     "level": 70,
+     "needs": "unite three tribes"
+    },
+    {
+     "to": "shadow-oni",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "oni-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "demon-lord",
+     "level": 70,
+     "needs": "take a throne"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "hellhound-rider",
+   "name": "Hellhound Rider",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "ride a hellhound",
+    "fire lance",
+    "charge"
+   ],
+   "roles": [
+    "swift",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "shadow-oni",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "oni-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "demon-lord",
+     "level": 70,
+     "needs": "take a throne"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "oni",
    "name": "Oni",
    "family": "goblin-kin",
-   "stage": 4,
    "start": false,
    "human_form": true,
    "body": "humanoid",
@@ -1128,33 +3951,175 @@
     "great strength",
     "thunder"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "brute"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "goblin-king",
+     "level": 70,
+     "needs": "unite three tribes"
+    },
+    {
+     "to": "shadow-oni",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "oni-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "demon-lord",
+     "level": 70,
+     "needs": "take a throne"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "archdemon",
    "name": "Archdemon",
    "family": "goblin-kin",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
-   "size_ft": 8,
+   "size_ft": 8.0,
    "skills": [
     "hellfire",
     "command demons",
     "contracts"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster",
+    "swarm"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "goblin-king",
+     "level": 70,
+     "needs": "unite three tribes"
+    },
+    {
+     "to": "shadow-oni",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "oni-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "demon-lord",
+     "level": 70,
+     "needs": "take a throne"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "goblin-king",
+   "name": "Goblin King",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "rule goblin nations",
+    "diplomacy",
+    "war"
+   ],
+   "roles": [
+    "human",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "shadow-oni",
+   "name": "Shadow Oni",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.5,
+   "skills": [
+    "horns",
+    "shadow step",
+    "blades"
+   ],
+   "roles": [
+    "human",
+    "stealth",
+    "swift"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "oni-lord",
+   "name": "Oni Lord",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 9.0,
+   "skills": [
+    "thunder",
+    "great strength",
+    "rule oni"
+   ],
+   "roles": [
+    "human",
+    "brute",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "demon-lord",
+   "name": "Demon Lord",
+   "family": "goblin-kin",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 9.0,
+   "skills": [
+    "hellfire",
+    "armies of demons",
+    "contracts"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "wolf-pup",
    "name": "Wolf Pup",
    "family": "beasts",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-beast",
@@ -1164,21 +4129,40 @@
     "smell",
     "pack"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "dire-wolf",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "shadow-wolf",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "al-miraj",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "giant-bat",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "fox-kit",
    "name": "Fox Kit",
    "family": "beasts",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-beast",
@@ -1188,21 +4172,35 @@
     "fox fire",
     "quick"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "kitsune",
-     "level": 15,
+     "to": "shadow-wolf",
+     "level": 10,
      "needs": ""
+    },
+    {
+     "to": "kitsune",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "spirit-fox",
+     "level": 25,
+     "needs": "die and rise"
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "horned-rabbit",
    "name": "Horned Rabbit",
    "family": "beasts",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-beast",
@@ -1212,212 +4210,561 @@
     "jump",
     "hide"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "dire-wolf",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "shadow-wolf",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "al-miraj",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "giant-bat",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "bat",
    "name": "Bat",
    "family": "beasts",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-beast",
-   "size_ft": 1.5,
+   "size_ft": 1.0,
    "skills": [
     "fly",
     "echo sense",
     "drink blood"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "shadow-wolf",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "al-miraj",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "giant-bat",
-     "level": 15,
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "rat",
    "name": "Rat",
    "family": "beasts",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-beast",
-   "size_ft": 1.5,
+   "size_ft": 1.0,
    "skills": [
     "swarm",
     "plague bite",
     "gnaw"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "rat-king",
-     "level": 15,
+     "to": "dire-wolf",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "shadow-wolf",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "dire-wolf",
    "name": "Dire Wolf",
    "family": "beasts",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "beast",
-   "size_ft": 5,
+   "size_ft": 5.0,
    "skills": [
     "pack",
     "howl",
     "fast"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "fenrir",
-     "level": 35,
+     "to": "rat-king",
+     "level": 25,
      "needs": ""
     },
     {
-     "to": "wolfkin",
-     "level": 35,
-     "needs": "befriend a human"
+     "to": "thunder-wolf",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "plague-rat-swarm",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "shadow-wolf",
+   "name": "Shadow Wolf",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 5.0,
+   "skills": [
+    "shadow step",
+    "howl",
+    "ambush"
+   ],
+   "roles": [
+    "stealth",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "snow-hare",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "thunder-wolf",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "moon-fox",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "kitsune",
    "name": "Kitsune",
    "family": "beasts",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "beast",
-   "size_ft": 4,
+   "size_ft": 4.0,
    "skills": [
     "illusions",
     "fox fire",
     "gains tails"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "nine-tails",
-     "level": 35,
-     "needs": "grow nine tails"
+     "to": "moon-fox",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "rat-king",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "al-miraj",
    "name": "Al-miraj",
    "family": "beasts",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "beast",
-   "size_ft": 3,
+   "size_ft": 3.0,
    "skills": [
     "horn charge",
     "leap",
     "luck"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "wolfkin",
-     "level": 35,
-     "needs": "befriend a human"
+     "to": "snow-hare",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "thunder-wolf",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "giant-bat",
    "name": "Giant Bat",
    "family": "beasts",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "flyer",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "fly",
     "echo sense",
     "blood"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "vampire-bat-lord",
-     "level": 35,
+     "to": "snow-hare",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "thunder-wolf",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "rat-king",
    "name": "Rat King",
    "family": "beasts",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "beast",
-   "size_ft": 3,
+   "size_ft": 3.0,
    "skills": [
     "command rats",
     "plague",
     "gnaw"
    ],
-   "weak_to": "",
+   "roles": [
+    "swarm"
+   ],
    "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "night-bat-swarm",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "horned-beast",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "snow-hare",
+   "name": "Snow Hare",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 3.0,
+   "skills": [
+    "blizzard dash",
+    "camouflage",
+    "kick"
+   ],
+   "roles": [
+    "swift",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "night-bat-swarm",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "fenrir",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "thunder-wolf",
+   "name": "Thunder Wolf",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 7.0,
+   "skills": [
+    "lightning run",
+    "howl",
+    "bite"
+   ],
+   "roles": [
+    "swift",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "horned-beast",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "fenrir",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "moon-fox",
+   "name": "Moon Fox",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 5.0,
+   "skills": [
+    "moonlight magic",
+    "illusions",
+    "tails"
+   ],
+   "roles": [
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "night-bat-swarm",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "nine-tails",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "plague-rat-swarm",
+   "name": "Plague Rat Swarm",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 1.0,
+   "skills": [
+    "a thousand rats",
+    "plague",
+    "climb"
+   ],
+   "roles": [
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "night-bat-swarm",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "horned-beast",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "night-bat-swarm",
+   "name": "Night Bat Swarm",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "flyer",
+   "size_ft": 1.0,
+   "skills": [
+    "cloud of bats",
+    "blind",
+    "drain"
+   ],
+   "roles": [
+    "swarm",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 4,
    "evolves_to": [
     {
      "to": "wolfkin",
-     "level": 35,
+     "level": 70,
      "needs": "befriend a human"
+    },
+    {
+     "to": "vampire-bat-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "beast-king",
+     "level": 70,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "horned-beast",
+   "name": "Horned Beast",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 8.0,
+   "skills": [
+    "great horn",
+    "charge",
+    "trample"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "moon-wolf",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "beast-king",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "fenrir",
    "name": "Fenrir",
    "family": "beasts",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "beast",
-   "size_ft": 14,
+   "size_ft": 14.0,
    "skills": [
     "devour",
     "frost howl",
     "storm run"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "swift"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "wolfkin",
+     "level": 70,
+     "needs": "befriend a human"
+    },
+    {
+     "to": "bunnykin",
+     "level": 70,
+     "needs": "befriend a human"
+    },
+    {
+     "to": "moon-wolf",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "beast-king",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "nine-tails",
    "name": "Nine-Tails",
    "family": "beasts",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
@@ -1427,295 +4774,907 @@
     "illusions",
     "fox fire"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "wolfkin",
+     "level": 70,
+     "needs": "befriend a human"
+    },
+    {
+     "to": "vampire-bat-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "bunnykin",
+     "level": 70,
+     "needs": "befriend a human"
+    },
+    {
+     "to": "moon-wolf",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "celestial-fox",
+     "level": 70,
+     "needs": "grow ten tails"
+    },
+    {
+     "to": "beast-king",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "wolfkin",
    "name": "Wolfkin",
    "family": "beasts",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "ears and tail",
     "smell",
     "pack"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "swift",
+    "swarm"
+   ],
    "towns": "accepted",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "vampire-bat-lord",
    "name": "Vampire Bat Lord",
    "family": "beasts",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "bat wings",
     "blood",
     "swarm of bats"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "swarm",
+    "stealth"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "bunnykin",
+   "name": "Bunnykin",
+   "family": "beasts",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 5.5,
+   "skills": [
+    "long ears",
+    "kicks",
+    "luck"
+   ],
+   "roles": [
+    "human",
+    "swift"
+   ],
+   "towns": "accepted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "moon-wolf",
+   "name": "Moon Wolf",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 20.0,
+   "skills": [
+    "moon magic",
+    "storm run",
+    "pack of spirits"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "celestial-fox",
+   "name": "Celestial Fox",
+   "family": "beasts",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 10.0,
+   "skills": [
+    "star fire",
+    "ten tails",
+    "foresight"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "beast-king",
+   "name": "Beast King",
+   "family": "beasts",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "rule beasts",
+    "roar",
+    "transform"
+   ],
+   "roles": [
+    "human",
+    "brute",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "lizard",
    "name": "Lizard",
    "family": "reptiles",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "reptile",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "climb",
     "tail drop",
     "scales"
    ],
-   "weak_to": "cold",
+   "roles": [
+    "tank",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "drake",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "gecko-climber",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "lamia",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "basilisk",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "wyrmling",
    "name": "Wyrmling",
    "family": "reptiles",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "reptile",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "tiny breath",
     "scales",
     "hoard sense"
    ],
-   "weak_to": "cold",
+   "roles": [
+    "brute",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "drake",
-     "level": 15,
+     "level": 10,
      "needs": ""
+    },
+    {
+     "to": "basilisk",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "bone-dragon-hatchling",
+     "level": 45,
+     "needs": "die and rise"
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "snake",
    "name": "Snake",
    "family": "reptiles",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "serpent",
-   "size_ft": 2,
+   "size_ft": 3.0,
    "skills": [
     "venom",
     "coil",
     "heat sight"
    ],
-   "weak_to": "cold",
+   "roles": [
+    "stealth",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "lamia",
-     "level": 15,
+     "to": "gecko-climber",
+     "level": 10,
      "needs": ""
     },
     {
-     "to": "basilisk",
-     "level": 15,
-     "needs": "look a foe in the eye"
+     "to": "frill-lizard",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "lamia",
+     "level": 10,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "salamander",
    "name": "Salamander",
    "family": "reptiles",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "reptile",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "fire skin",
     "swim",
     "regrow"
    ],
-   "weak_to": "cold",
+   "roles": [
+    "caster",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "fire-salamander",
-     "level": 15,
+     "to": "drake",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "basilisk",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "drake",
    "name": "Drake",
    "family": "reptiles",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "reptile",
-   "size_ft": 10,
+   "size_ft": 10.0,
    "skills": [
     "breath",
     "scales",
     "charge"
    ],
-   "weak_to": "cold",
+   "roles": [
+    "brute",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
+     "to": "sea-drake",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "armored-drake",
+     "level": 25,
+     "needs": ""
+    },
+    {
      "to": "wyvern",
-     "level": 35,
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "gecko-climber",
+   "name": "Gecko Climber",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "reptile",
+   "size_ft": 3.0,
+   "skills": [
+    "stick to walls",
+    "camouflage",
+    "quick"
+   ],
+   "roles": [
+    "stealth",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "sea-drake",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "viper-lord",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "wyvern",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "frill-lizard",
+   "name": "Frill Lizard",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "reptile",
+   "size_ft": 4.0,
+   "skills": [
+    "scare frill",
+    "spit",
+    "run"
+   ],
+   "roles": [
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "sea-drake",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "wyvern",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "lamia",
    "name": "Lamia",
    "family": "reptiles",
-   "stage": 2,
    "start": false,
    "human_form": true,
    "body": "half-serpent",
-   "size_ft": 12,
+   "size_ft": 12.0,
    "skills": [
     "coil",
     "charm",
     "venom"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "stealth"
+   ],
    "towns": "feared",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "naga",
-     "level": 35,
+     "to": "viper-lord",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "fire-salamander",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "basilisk",
    "name": "Basilisk",
    "family": "reptiles",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "reptile",
-   "size_ft": 12,
+   "size_ft": 12.0,
    "skills": [
     "stone gaze",
     "venom",
     "scales"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "naga",
-     "level": 35,
+     "to": "fire-salamander",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "armored-drake",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "viper-lord",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "fire-salamander",
    "name": "Fire Salamander",
    "family": "reptiles",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "reptile",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "fire",
     "lava swim",
     "regrow"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
-     "to": "wyvern",
-     "level": 35,
-     "needs": "grow wings in a volcano"
+     "to": "magma-drake",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "naga",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "gorgon",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dragon",
+     "level": 45,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "sea-drake",
+   "name": "Sea Drake",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "reptile",
+   "size_ft": 12.0,
+   "skills": [
+    "swim",
+    "water breath",
+    "scales"
+   ],
+   "roles": [
+    "swift",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "magma-drake",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dragon",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "armored-drake",
+   "name": "Armored Drake",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "reptile",
+   "size_ft": 12.0,
+   "skills": [
+    "plate scales",
+    "charge",
+    "tail club"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "lizardman-chief",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "magma-drake",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dragon",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "viper-lord",
+   "name": "Viper Lord",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "serpent",
+   "size_ft": 20.0,
+   "skills": [
+    "great venom",
+    "coil",
+    "hypnosis"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "magma-drake",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "naga",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "gorgon",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dragon",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "wyvern",
    "name": "Wyvern",
    "family": "reptiles",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "dragon",
-   "size_ft": 25,
+   "size_ft": 25.0,
    "skills": [
     "flight",
     "poison tail",
     "breath"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
-     "to": "dragon",
-     "level": 60,
+     "to": "magma-drake",
+     "level": 45,
      "needs": ""
     },
     {
-     "to": "dragonkin",
-     "level": 60,
-     "needs": "take a human form"
+     "to": "dragon",
+     "level": 45,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "lizardman-chief",
+   "name": "Lizardman Chief",
+   "family": "reptiles",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "spear",
+    "swim",
+    "tribe"
+   ],
+   "roles": [
+    "human",
+    "swarm",
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "dragonkin",
+     "level": 70,
+     "needs": "take a human form"
+    },
+    {
+     "to": "hydra",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "dragon-sovereign",
+     "level": 70,
+     "needs": "defeat an elder dragon"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "magma-drake",
+   "name": "Magma Drake",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "reptile",
+   "size_ft": 18.0,
+   "skills": [
+    "lava breath",
+    "magma skin",
+    "dig"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "dragonkin",
+     "level": 70,
+     "needs": "take a human form"
+    },
+    {
+     "to": "hydra",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "elder-dragon",
+     "level": 70,
+     "needs": "live 1000 years"
+    },
+    {
+     "to": "dragon-sovereign",
+     "level": 70,
+     "needs": "defeat an elder dragon"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "naga",
+   "name": "Naga",
+   "family": "reptiles",
+   "start": false,
+   "human_form": true,
+   "body": "half-serpent",
+   "size_ft": 15.0,
+   "skills": [
+    "water magic",
+    "coil",
+    "venom"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "dragonkin",
+     "level": 70,
+     "needs": "take a human form"
+    },
+    {
+     "to": "elder-dragon",
+     "level": 70,
+     "needs": "live 1000 years"
+    },
+    {
+     "to": "dragon-sovereign",
+     "level": 70,
+     "needs": "defeat an elder dragon"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "gorgon",
+   "name": "Gorgon",
+   "family": "reptiles",
+   "start": false,
+   "human_form": true,
+   "body": "half-serpent",
+   "size_ft": 8.0,
+   "skills": [
+    "stone gaze",
+    "snake hair",
+    "venom"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "dragonkin",
+     "level": 70,
+     "needs": "take a human form"
+    },
+    {
+     "to": "elder-dragon",
+     "level": 70,
+     "needs": "live 1000 years"
+    },
+    {
+     "to": "dragon-sovereign",
+     "level": 70,
+     "needs": "defeat an elder dragon"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "dragon",
    "name": "Dragon",
    "family": "reptiles",
-   "stage": 4,
    "start": false,
    "human_form": false,
    "body": "dragon",
-   "size_ft": 60,
+   "size_ft": 60.0,
    "skills": [
     "great breath",
     "flight",
     "dragon magic"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "caster",
+    "tank"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "dragonkin",
+     "level": 70,
+     "needs": "take a human form"
+    },
+    {
+     "to": "hydra",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "elder-dragon",
+     "level": 70,
+     "needs": "live 1000 years"
+    },
+    {
+     "to": "dragon-sovereign",
+     "level": 70,
+     "needs": "defeat an elder dragon"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "dragonkin",
    "name": "Dragonkin",
    "family": "reptiles",
-   "stage": 4,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
@@ -1725,206 +5684,515 @@
     "breath",
     "scales"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "brute"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
-   "id": "naga",
-   "name": "Naga",
+   "id": "hydra",
+   "name": "Hydra",
    "family": "reptiles",
-   "stage": 3,
    "start": false,
-   "human_form": true,
-   "body": "half-serpent",
-   "size_ft": 15,
+   "human_form": false,
+   "body": "serpent",
+   "size_ft": 40.0,
    "skills": [
-    "water magic",
-    "coil",
+    "many heads",
+    "regrow",
     "venom"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "elder-dragon",
+   "name": "Elder Dragon",
+   "family": "reptiles",
+   "start": false,
+   "human_form": false,
+   "body": "dragon",
+   "size_ft": 120.0,
+   "skills": [
+    "ancient magic",
+    "breath that melts stone",
+    "rule the sky"
+   ],
+   "roles": [
+    "caster",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "dragon-sovereign",
+   "name": "Dragon Sovereign",
+   "family": "reptiles",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "dragon magic",
+    "command dragons",
+    "breath"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "sapling",
    "name": "Sapling",
    "family": "plants",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "plant",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "root",
     "photosynthesis",
     "bark skin"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "tank",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "treant",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "alraune",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "fungal-lord",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "mandrake",
    "name": "Mandrake",
    "family": "plants",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "plant",
-   "size_ft": 2,
+   "size_ft": 1.0,
    "skills": [
     "scream",
     "potion root",
     "hide in soil"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "caster",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "alraune",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "fungal-lord",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "mushroom-folk",
    "name": "Mushroom Folk",
    "family": "plants",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "plant",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "spores",
     "sleep cloud",
     "grow back"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swarm",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "alraune",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "fungal-lord",
-     "level": 15,
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "thorn-vine",
    "name": "Thorn Vine",
    "family": "plants",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "plant",
-   "size_ft": 2,
+   "size_ft": 3.0,
    "skills": [
     "thorns",
     "grab",
     "climb"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "brute",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "alraune",
-     "level": 15,
+     "to": "treant",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "briar-beast",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "treant",
    "name": "Treant",
    "family": "plants",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "plant",
-   "size_ft": 15,
+   "size_ft": 15.0,
    "skills": [
     "great strength",
     "roots",
     "forest talk"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "elder-treant",
-     "level": 35,
+     "to": "cactus-guard",
+     "level": 25,
      "needs": ""
     },
     {
-     "to": "dryad",
-     "level": 35,
-     "needs": "tend a sacred tree"
+     "to": "strangler-fig",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "briar-beast",
+   "name": "Briar Beast",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 6.0,
+   "skills": [
+    "thorn armor",
+    "charge",
+    "grab"
+   ],
+   "roles": [
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "strangler-fig",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "bloom-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "alraune",
    "name": "Alraune",
    "family": "plants",
-   "stage": 2,
    "start": false,
    "human_form": true,
    "body": "flower-humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "charm scent",
     "vines",
     "poison pollen"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "feared",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "dryad",
-     "level": 35,
+     "to": "bloom-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "cactus-guard",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "fungal-lord",
    "name": "Fungal Lord",
    "family": "plants",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "plant",
-   "size_ft": 8,
+   "size_ft": 8.0,
    "skills": [
     "spore army",
     "mind spores",
     "rot"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swarm",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "bloom-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "glowcap-colony",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "bloom-spirit",
+   "name": "Bloom Spirit",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 3.0,
+   "skills": [
+    "healing pollen",
+    "float",
+    "charm"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "dryad",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "mycelium-mind",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "cactus-guard",
+   "name": "Cactus Guard",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 6.0,
+   "skills": [
+    "spines",
+    "water store",
+    "stand firm"
+   ],
+   "roles": [
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "rotwood-horror",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "venus-trap",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "strangler-fig",
+   "name": "Strangler Fig",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 12.0,
+   "skills": [
+    "wrap",
+    "crush",
+    "climb towers"
+   ],
+   "roles": [
+    "brute",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "venus-trap",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "rotwood-horror",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "glowcap-colony",
+   "name": "Glowcap Colony",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 1.0,
+   "skills": [
+    "many glowing mushrooms",
+    "spores",
+    "light"
+   ],
+   "roles": [
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "mycelium-mind",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "venus-trap",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "venus-trap",
+   "name": "Venus Trap",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 8.0,
+   "skills": [
+    "snap jaws",
+    "lure",
+    "digest"
+   ],
+   "roles": [
+    "brute",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 4,
    "evolves_to": [
     {
      "to": "elder-treant",
-     "level": 35,
-     "needs": "take a forest"
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "thorn-knight",
+     "level": 70,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "dryad",
    "name": "Dryad",
    "family": "plants",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
@@ -1934,219 +6202,689 @@
     "tree step",
     "heal"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "accepted",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "world-flower",
+     "level": 70,
+     "needs": "heal a dying forest"
+    },
+    {
+     "to": "forest-queen",
+     "level": 70,
+     "needs": "tend a sacred tree"
+    },
+    {
+     "to": "thorn-knight",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "rotwood-horror",
+   "name": "Rotwood Horror",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 14.0,
+   "skills": [
+    "rot",
+    "roots",
+    "drain"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "elder-treant",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "thorn-knight",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "mycelium-mind",
+   "name": "Mycelium Mind",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 30.0,
+   "skills": [
+    "a mind under the forest",
+    "spores",
+    "control"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "world-flower",
+     "level": 70,
+     "needs": "heal a dying forest"
+    },
+    {
+     "to": "forest-queen",
+     "level": 70,
+     "needs": "tend a sacred tree"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "world-flower",
+   "name": "World Flower",
+   "family": "plants",
+   "start": false,
+   "human_form": false,
+   "body": "plant",
+   "size_ft": 20.0,
+   "skills": [
+    "bloom magic",
+    "heal a land",
+    "charm"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "elder-treant",
    "name": "Elder Treant",
    "family": "plants",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "plant",
-   "size_ft": 40,
+   "size_ft": 40.0,
    "skills": [
     "forest command",
     "earthquake roots",
     "ancient"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "forest-queen",
+   "name": "Forest Queen",
+   "family": "plants",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "command the forest",
+    "nature magic",
+    "heal"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "swarm"
+   ],
+   "towns": "accepted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "thorn-knight",
+   "name": "Thorn Knight",
+   "family": "plants",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "thorn armor",
+    "vine whip",
+    "regrow"
+   ],
+   "roles": [
+    "human",
+    "tank",
+    "brute"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "mimic",
    "name": "Mimic",
    "family": "constructs",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "construct",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "disguise as a chest",
     "ambush",
     "eat loot"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "stealth",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "greater-mimic",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "door-mimic",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "animated-sword",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "dullahan",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "stone-golem",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "living-armor",
    "name": "Living Armor",
    "family": "constructs",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "construct",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "armor body",
     "no breath",
     "parry"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "greater-mimic",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "door-mimic",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "animated-sword",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "dullahan",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "stone-golem",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "clay-golem",
    "name": "Clay Golem",
    "family": "constructs",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "construct",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "reshape",
     "heavy",
     "mend with clay"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "iron-golem",
-     "level": 15,
+     "to": "door-mimic",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "stone-golem",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "doll",
    "name": "Doll",
    "family": "constructs",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "construct",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "strings",
     "tiny",
     "mimic voices"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "stealth",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "automaton",
-     "level": 15,
+     "to": "greater-mimic",
+     "level": 10,
      "needs": ""
+    },
+    {
+     "to": "door-mimic",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "puppet",
+     "level": 25,
+     "needs": "steal a voice"
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "greater-mimic",
    "name": "Greater Mimic",
    "family": "constructs",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "construct",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "disguise as anything",
     "swallow",
     "loot magic"
    ],
-   "weak_to": "",
+   "roles": [
+    "stealth",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "treasure-lord",
-     "level": 35,
-     "needs": "eat 1000 items"
+     "to": "puppet",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "clockwork-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "arcane-doll",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
-   "id": "treasure-lord",
-   "name": "Treasure Lord",
+   "id": "door-mimic",
+   "name": "Door Mimic",
    "family": "constructs",
-   "stage": 3,
    "start": false,
-   "human_form": true,
-   "body": "humanoid",
-   "size_ft": 6,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 7.0,
    "skills": [
-    "wear its hoard",
-    "gold magic",
-    "disguise"
+    "be a door",
+    "swallow",
+    "trap a room"
    ],
-   "weak_to": "",
-   "towns": "hidden",
-   "evolves_to": []
+   "roles": [
+    "stealth",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "puppet",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "clockwork-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "arcane-doll",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "animated-sword",
+   "name": "Animated Sword",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 4.0,
+   "skills": [
+    "fly",
+    "cut",
+    "dance"
+   ],
+   "roles": [
+    "swift",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "clockwork-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "puppet",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "dullahan",
    "name": "Dullahan",
    "family": "constructs",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "humanoid",
-   "size_ft": 7,
+   "size_ft": 7.0,
    "skills": [
     "headless",
     "death steed",
     "cursed blade"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "swift"
+   ],
    "towns": "feared",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "automaton",
-     "level": 35,
-     "needs": "find a heart"
+     "to": "clockwork-spider",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "puppet",
+     "level": 25,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "stone-golem",
+   "name": "Stone Golem",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 10.0,
+   "skills": [
+    "stone body",
+    "smash",
+    "endure"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "puppet",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "clockwork-spider",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "puppet",
+   "name": "Puppet",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 3.0,
+   "skills": [
+    "strings",
+    "mimic people",
+    "hide"
+   ],
+   "roles": [
+    "stealth",
+    "human"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "puppet-master",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "iron-golem",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "clockwork-spider",
+   "name": "Clockwork Spider",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 3.0,
+   "skills": [
+    "gears",
+    "climb",
+    "repair"
+   ],
+   "roles": [
+    "swift",
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "puppet-master",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "sword-legion",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "arcane-doll",
+   "name": "Arcane Doll",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 3.0,
+   "skills": [
+    "spell strings",
+    "float",
+    "curse"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "puppet-master",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "iron-golem",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "treasure-lord",
+   "name": "Treasure Lord",
+   "family": "constructs",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "wear its hoard",
+    "gold magic",
+    "disguise"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "hidden",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "iron-golem",
    "name": "Iron Golem",
    "family": "constructs",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "construct",
-   "size_ft": 12,
+   "size_ft": 12.0,
    "skills": [
     "iron body",
     "smash",
     "immune to magic"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 4,
    "evolves_to": [
     {
      "to": "automaton",
-     "level": 35,
+     "level": 70,
      "needs": "find a heart"
+    },
+    {
+     "to": "rune-golem",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "mithril-colossus",
+     "level": 70,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "automaton",
    "name": "Automaton",
    "family": "constructs",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
@@ -2156,698 +6894,2018 @@
     "tools in its arms",
     "never tires"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "tank",
+    "swift"
+   ],
    "towns": "accepted",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "puppet-master",
+   "name": "Puppet Master",
+   "family": "constructs",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "command puppets",
+    "strings",
+    "mimic people"
+   ],
+   "roles": [
+    "human",
+    "swarm",
+    "caster"
+   ],
+   "towns": "hidden",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "treasure-lord",
+     "level": 70,
+     "needs": "eat 1000 items"
+    },
+    {
+     "to": "automaton",
+     "level": 70,
+     "needs": "find a heart"
+    },
+    {
+     "to": "rune-golem",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "dungeon-heart",
+     "level": 70,
+     "needs": "eat a dungeon core"
+    },
+    {
+     "to": "machine-god",
+     "level": 70,
+     "needs": "build a city of machines"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "sword-legion",
+   "name": "Sword Legion",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 1.0,
+   "skills": [
+    "a hundred flying blades",
+    "cut",
+    "guard"
+   ],
+   "roles": [
+    "swarm",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "automaton",
+     "level": 70,
+     "needs": "find a heart"
+    },
+    {
+     "to": "dungeon-heart",
+     "level": 70,
+     "needs": "eat a dungeon core"
+    },
+    {
+     "to": "machine-god",
+     "level": 70,
+     "needs": "build a city of machines"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "rune-golem",
+   "name": "Rune Golem",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 14.0,
+   "skills": [
+    "rune beams",
+    "shield",
+    "repair"
+   ],
+   "roles": [
+    "caster",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "mithril-colossus",
+   "name": "Mithril Colossus",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 40.0,
+   "skills": [
+    "unbreakable",
+    "smash",
+    "shield allies"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "dungeon-heart",
+   "name": "Dungeon Heart",
+   "family": "constructs",
+   "start": false,
+   "human_form": false,
+   "body": "construct",
+   "size_ft": 20.0,
+   "skills": [
+    "be a whole dungeon",
+    "traps",
+    "spawn monsters"
+   ],
+   "roles": [
+    "swarm",
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "machine-god",
+   "name": "Machine God",
+   "family": "constructs",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "command machines",
+    "forge",
+    "clockwork magic"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "ember",
    "name": "Ember",
    "family": "elementals",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "elemental",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "fire body",
     "fire bolt",
     "merge with fire"
    ],
-   "weak_to": "water",
+   "roles": [
+    "caster",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "fire-elemental",
-     "level": 15,
+     "level": 10,
      "needs": ""
-    }
-   ]
-  },
-  {
-   "id": "fire-elemental",
-   "name": "Fire Elemental",
-   "family": "elementals",
-   "stage": 2,
-   "start": false,
-   "human_form": false,
-   "body": "elemental",
-   "size_ft": 8,
-   "skills": [
-    "fire body",
-    "fire storm",
-    "reform"
-   ],
-   "weak_to": "water",
-   "towns": "hunted",
-   "evolves_to": [
+    },
     {
-     "to": "ifrit",
-     "level": 35,
+     "to": "water-elemental",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "earth-elemental",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "wind-elemental",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "magma-spirit",
+     "level": 10,
      "needs": ""
     }
-   ]
-  },
-  {
-   "id": "ifrit",
-   "name": "Ifrit",
-   "family": "elementals",
-   "stage": 3,
-   "start": false,
-   "human_form": true,
-   "body": "humanoid",
-   "size_ft": 6,
-   "skills": [
-    "fire mastery",
-    "grant wishes",
-    "fire armor"
    ],
-   "weak_to": "water",
-   "towns": "feared",
-   "evolves_to": []
+   "weak_to": ""
   },
   {
    "id": "droplet",
    "name": "Droplet",
    "family": "elementals",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "elemental",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "water body",
     "water bolt",
     "merge with water"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "caster",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
+    {
+     "to": "fire-elemental",
+     "level": 10,
+     "needs": ""
+    },
     {
      "to": "water-elemental",
-     "level": 15,
+     "level": 10,
      "needs": ""
-    }
-   ]
-  },
-  {
-   "id": "water-elemental",
-   "name": "Water Elemental",
-   "family": "elementals",
-   "stage": 2,
-   "start": false,
-   "human_form": false,
-   "body": "elemental",
-   "size_ft": 8,
-   "skills": [
-    "water body",
-    "water storm",
-    "reform"
-   ],
-   "weak_to": "lightning",
-   "towns": "hunted",
-   "evolves_to": [
+    },
     {
-     "to": "undine",
-     "level": 35,
+     "to": "wind-elemental",
+     "level": 10,
      "needs": ""
     }
-   ]
-  },
-  {
-   "id": "undine",
-   "name": "Undine",
-   "family": "elementals",
-   "stage": 3,
-   "start": false,
-   "human_form": true,
-   "body": "humanoid",
-   "size_ft": 6,
-   "skills": [
-    "water mastery",
-    "water form",
-    "water armor"
    ],
-   "weak_to": "lightning",
-   "towns": "feared",
-   "evolves_to": []
+   "weak_to": ""
   },
   {
    "id": "pebble",
    "name": "Pebble",
    "family": "elementals",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "elemental",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
-    "earth body",
-    "earth bolt",
-    "merge with earth"
+    "stone body",
+    "rock throw",
+    "merge with stone"
    ],
-   "weak_to": "wind",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
+    {
+     "to": "fire-elemental",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "water-elemental",
+     "level": 10,
+     "needs": ""
+    },
     {
      "to": "earth-elemental",
-     "level": 15,
+     "level": 10,
      "needs": ""
-    }
-   ]
-  },
-  {
-   "id": "earth-elemental",
-   "name": "Earth Elemental",
-   "family": "elementals",
-   "stage": 2,
-   "start": false,
-   "human_form": false,
-   "body": "elemental",
-   "size_ft": 8,
-   "skills": [
-    "earth body",
-    "earth storm",
-    "reform"
-   ],
-   "weak_to": "wind",
-   "towns": "hunted",
-   "evolves_to": [
+    },
     {
-     "to": "titan",
-     "level": 35,
+     "to": "magma-spirit",
+     "level": 10,
      "needs": ""
     }
-   ]
-  },
-  {
-   "id": "titan",
-   "name": "Titan",
-   "family": "elementals",
-   "stage": 3,
-   "start": false,
-   "human_form": false,
-   "body": "giant",
-   "size_ft": 30,
-   "skills": [
-    "earth mastery",
-    "earth form",
-    "earth armor"
    ],
-   "weak_to": "wind",
-   "towns": "feared",
-   "evolves_to": []
+   "weak_to": ""
   },
   {
    "id": "gust",
    "name": "Gust",
    "family": "elementals",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "elemental",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "wind body",
-    "wind bolt",
+    "wind blade",
     "merge with wind"
    ],
-   "weak_to": "earth",
+   "roles": [
+    "swift",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "fire-elemental",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "water-elemental",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "wind-elemental",
-     "level": 15,
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "fire-elemental",
+   "name": "Fire Elemental",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 8.0,
+   "skills": [
+    "fire storm",
+    "reform",
+    "burn"
+   ],
+   "roles": [
+    "caster",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ice-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "crystal-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "steam-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "water-elemental",
+   "name": "Water Elemental",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 8.0,
+   "skills": [
+    "tidal wave",
+    "reform",
+    "drown"
+   ],
+   "roles": [
+    "caster",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ice-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "crystal-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "steam-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "earth-elemental",
+   "name": "Earth Elemental",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 8.0,
+   "skills": [
+    "quake",
+    "stone armor",
+    "reform"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ice-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "crystal-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "wind-elemental",
    "name": "Wind Elemental",
    "family": "elementals",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "elemental",
-   "size_ft": 8,
+   "size_ft": 8.0,
    "skills": [
-    "wind body",
-    "wind storm",
-    "reform"
+    "tornado",
+    "reform",
+    "fly"
    ],
-   "weak_to": "earth",
+   "roles": [
+    "swift",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ice-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "thunder-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "crystal-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "magma-spirit",
+   "name": "Magma Spirit",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 7.0,
+   "skills": [
+    "lava",
+    "melt",
+    "burn"
+   ],
+   "roles": [
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ice-spirit",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "thunder-spirit",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ice-spirit",
+   "name": "Ice Spirit",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 6.0,
+   "skills": [
+    "freeze",
+    "ice armor",
+    "slow"
+   ],
+   "roles": [
+    "tank",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ifrit",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "undine",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "titan",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "thunder-spirit",
+   "name": "Thunder Spirit",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 6.0,
+   "skills": [
+    "lightning",
+    "speed",
+    "shock"
+   ],
+   "roles": [
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
      "to": "sylph",
-     "level": 35,
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "ifrit",
+     "level": 45,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "steam-spirit",
+   "name": "Steam Spirit",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 6.0,
+   "skills": [
+    "scald",
+    "fog",
+    "vanish"
+   ],
+   "roles": [
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ifrit",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "undine",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "crystal-spirit",
+   "name": "Crystal Spirit",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 6.0,
+   "skills": [
+    "refract",
+    "shards",
+    "shield"
+   ],
+   "roles": [
+    "caster",
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "ifrit",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "undine",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "titan",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ifrit",
+   "name": "Ifrit",
+   "family": "elementals",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "fire mastery",
+    "grant wishes",
+    "fire armor"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "brute"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "storm-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "glacier-queen",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "volcano-heart",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "primal-avatar",
+     "level": 70,
+     "needs": "master all four elements"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "undine",
+   "name": "Undine",
+   "family": "elementals",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "water mastery",
+    "heal",
+    "drown"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "hidden",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "storm-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "glacier-queen",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "volcano-heart",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "primal-avatar",
+     "level": 70,
+     "needs": "master all four elements"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "titan",
+   "name": "Titan",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "giant",
+   "size_ft": 30.0,
+   "skills": [
+    "earth mastery",
+    "quake",
+    "stone body"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "volcano-heart",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "primal-avatar",
+     "level": 70,
+     "needs": "master all four elements"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "sylph",
    "name": "Sylph",
    "family": "elementals",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 5.5,
    "skills": [
     "wind mastery",
-    "wind form",
-    "wind armor"
+    "fly",
+    "blades of air"
    ],
-   "weak_to": "earth",
+   "roles": [
+    "human",
+    "swift"
+   ],
+   "towns": "hidden",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "storm-lord",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "glacier-queen",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "storm-lord",
+   "name": "Storm Lord",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 20.0,
+   "skills": [
+    "storms",
+    "lightning",
+    "fly"
+   ],
+   "roles": [
+    "caster",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "glacier-queen",
+   "name": "Glacier Queen",
+   "family": "elementals",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "ice mastery",
+    "blizzard",
+    "frozen armies"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "volcano-heart",
+   "name": "Volcano Heart",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "elemental",
+   "size_ft": 50.0,
+   "skills": [
+    "eruption",
+    "lava rivers",
+    "rebirth"
+   ],
+   "roles": [
+    "brute",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "primal-avatar",
+   "name": "Primal Avatar",
+   "family": "elementals",
+   "start": false,
+   "human_form": false,
+   "body": "giant",
+   "size_ft": 60.0,
+   "skills": [
+    "all four elements",
+    "reshape land",
+    "storms"
+   ],
+   "roles": [
+    "caster",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "tadpole",
    "name": "Tadpole",
    "family": "sea",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "aquatic",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "swim",
     "grow fast",
     "slime skin"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "swift",
+    "swarm"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "frogman",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "storm-eel",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "crab",
    "name": "Crab",
    "family": "sea",
-   "stage": 1,
    "start": true,
    "human_form": false,
-   "body": "aquatic",
-   "size_ft": 1,
+   "body": "crawler",
+   "size_ft": 1.0,
    "skills": [
     "pincers",
     "shell",
     "sideways dash"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "giant-frog",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "giant-crab",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "hermit-crab",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "eel",
    "name": "Eel",
    "family": "sea",
-   "stage": 1,
    "start": true,
    "human_form": false,
-   "body": "aquatic",
-   "size_ft": 1,
+   "body": "serpent",
+   "size_ft": 3.0,
    "skills": [
     "shock",
     "swim",
     "slip free"
    ],
-   "weak_to": "earth",
+   "roles": [
+    "swift",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "sea-serpent",
-     "level": 15,
+     "to": "frogman",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "storm-eel",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "jellyfish",
    "name": "Jellyfish",
    "family": "sea",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "aquatic",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "sting",
     "glow",
     "float"
    ],
-   "weak_to": "lightning",
+   "roles": [
+    "caster",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "kraken-spawn",
-     "level": 15,
+     "to": "hermit-crab",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "storm-eel",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "frogman",
    "name": "Frogman",
    "family": "sea",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "humanoid",
-   "size_ft": 5,
+   "size_ft": 5.0,
    "skills": [
     "leap",
     "tongue",
     "swim"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "swift"
+   ],
    "towns": "feared",
+   "stage": 2,
    "evolves_to": [
     {
+     "to": "sea-serpent",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "kraken-spawn",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "reef-swarm",
+     "level": 25,
+     "needs": ""
+    },
+    {
      "to": "mermaid",
-     "level": 35,
+     "level": 45,
      "needs": "find the sea"
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "giant-frog",
+   "name": "Giant Frog",
+   "family": "sea",
+   "start": false,
+   "human_form": false,
+   "body": "beast",
+   "size_ft": 5.0,
+   "skills": [
+    "swallow",
+    "leap",
+    "poison skin"
+   ],
+   "roles": [
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "sea-serpent",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "kraken-spawn",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "reef-swarm",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "giant-crab",
    "name": "Giant Crab",
    "family": "sea",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "crawler",
-   "size_ft": 10,
+   "size_ft": 10.0,
    "skills": [
     "crush",
     "shell",
     "bubble shield"
    ],
-   "weak_to": "",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "leviathan",
-     "level": 60,
+     "to": "sea-serpent",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "kraken-spawn",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "hermit-crab",
+   "name": "Hermit Crab",
+   "family": "sea",
+   "start": false,
+   "human_form": false,
+   "body": "crawler",
+   "size_ft": 4.0,
+   "skills": [
+    "any shell",
+    "hide",
+    "pinch"
+   ],
+   "roles": [
+    "tank",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "kraken-spawn",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "man-o-war",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "storm-eel",
+   "name": "Storm Eel",
+   "family": "sea",
+   "start": false,
+   "human_form": false,
+   "body": "serpent",
+   "size_ft": 10.0,
+   "skills": [
+    "chain lightning",
+    "swim",
+    "coil"
+   ],
+   "roles": [
+    "caster",
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "sea-serpent",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "man-o-war",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "sea-serpent",
    "name": "Sea Serpent",
    "family": "sea",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "serpent",
-   "size_ft": 40,
+   "size_ft": 40.0,
    "skills": [
     "storm",
     "coil ships",
     "shock"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
-     "to": "leviathan",
-     "level": 35,
+     "to": "mermaid",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "frog-sage",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "crab-knight",
+     "level": 45,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "kraken-spawn",
    "name": "Kraken Spawn",
    "family": "sea",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "aquatic",
-   "size_ft": 12,
+   "size_ft": 12.0,
    "skills": [
     "tentacles",
     "ink",
     "pull under"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
-     "to": "kraken",
-     "level": 35,
+     "to": "siren",
+     "level": 45,
      "needs": ""
     },
     {
      "to": "mermaid",
-     "level": 35,
-     "needs": "save a sailor"
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "crab-knight",
+     "level": 45,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "man-o-war",
+   "name": "Man o' War",
+   "family": "sea",
+   "start": false,
+   "human_form": false,
+   "body": "aquatic",
+   "size_ft": 8.0,
+   "skills": [
+    "long stingers",
+    "drift",
+    "paralyze"
+   ],
+   "roles": [
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "mermaid",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "frog-sage",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "siren",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "reef-swarm",
+   "name": "Reef Swarm",
+   "family": "sea",
+   "start": false,
+   "human_form": false,
+   "body": "aquatic",
+   "size_ft": 1.0,
+   "skills": [
+    "a school of biters",
+    "swarm",
+    "hide in reefs"
+   ],
+   "roles": [
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "mermaid",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "frog-sage",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "mermaid",
    "name": "Mermaid",
    "family": "sea",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "half-fish",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "song",
     "water magic",
     "legs on land"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "abyss-lord",
+     "level": 70,
+     "needs": "reach the bottom of the sea"
+    },
+    {
+     "to": "sea-queen",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "kraken",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "frog-sage",
+   "name": "Frog Sage",
+   "family": "sea",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 5.0,
+   "skills": [
+    "water magic",
+    "tongue",
+    "heal"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "abyss-lord",
+     "level": 70,
+     "needs": "reach the bottom of the sea"
+    },
+    {
+     "to": "sea-queen",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "kraken",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "crab-knight",
+   "name": "Crab Knight",
+   "family": "sea",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "shell armor",
+    "claw blade",
+    "swim"
+   ],
+   "roles": [
+    "human",
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "leviathan",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "sea-queen",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "siren",
+   "name": "Siren",
+   "family": "sea",
+   "start": false,
+   "human_form": true,
+   "body": "half-fish",
+   "size_ft": 6.0,
+   "skills": [
+    "deadly song",
+    "storms",
+    "charm"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "stealth"
+   ],
+   "towns": "hidden",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "abyss-lord",
+     "level": 70,
+     "needs": "reach the bottom of the sea"
+    },
+    {
+     "to": "sea-queen",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "kraken",
    "name": "Kraken",
    "family": "sea",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "aquatic",
-   "size_ft": 100,
+   "size_ft": 100.0,
    "skills": [
     "sink ships",
     "tentacles",
     "deep call"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "leviathan",
    "name": "Leviathan",
    "family": "sea",
-   "stage": 4,
    "start": false,
    "human_form": false,
    "body": "serpent",
-   "size_ft": 300,
+   "size_ft": 300.0,
    "skills": [
     "tidal wave",
     "swallow",
     "sea lord"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "tank"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "abyss-lord",
+   "name": "Abyss Lord",
+   "family": "sea",
+   "start": false,
+   "human_form": false,
+   "body": "aquatic",
+   "size_ft": 30.0,
+   "skills": [
+    "deep magic",
+    "darkness",
+    "command the sea"
+   ],
+   "roles": [
+    "caster",
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "sea-queen",
+   "name": "Sea Queen",
+   "family": "sea",
+   "start": false,
+   "human_form": true,
+   "body": "half-fish",
+   "size_ft": 6.5,
+   "skills": [
+    "command the sea",
+    "song",
+    "storms"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "larva",
    "name": "Larva",
    "family": "insects",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "insect",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "eat leaves",
     "silk",
     "cocoon"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "tank",
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "giant-moth",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "silk-worm",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "rhino-beetle",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "firefly-swarm",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "moth",
    "name": "Moth",
    "family": "insects",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "insect",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "fly",
     "dust scales",
     "night sight"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "caster",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "giant-moth",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "firefly-swarm",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "beetle",
    "name": "Beetle",
    "family": "insects",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "insect",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "hard shell",
     "push",
     "dig"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "tank",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "silk-worm",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "rhino-beetle",
-     "level": 15,
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "bee",
    "name": "Bee",
    "family": "insects",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "insect",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "sting",
     "fly",
     "hive call"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swarm",
+    "swift"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "hornet",
-     "level": 15,
+     "to": "firefly-swarm",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "giant-moth",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "giant-moth",
    "name": "Giant Moth",
    "family": "insects",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "flyer",
-   "size_ft": 8,
+   "size_ft": 8.0,
    "skills": [
     "sleep dust",
     "fly",
     "light lure"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "mothkin",
-     "level": 35,
+     "to": "hornet",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "dragonfly",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "silk-worm",
+   "name": "Silk Worm",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "insect",
+   "size_ft": 4.0,
+   "skills": [
+    "silk armor",
+    "bind",
+    "cocoon"
+   ],
+   "roles": [
+    "tank"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "hornet",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "dragonfly",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "rhino-beetle",
    "name": "Rhino Beetle",
    "family": "insects",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "insect",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "horn charge",
     "shell",
     "lift"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "brute",
+    "tank"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "beetle-knight",
-     "level": 35,
+     "to": "hornet",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "stag-beetle",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "firefly-swarm",
+   "name": "Firefly Swarm",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "insect",
+   "size_ft": 1.0,
+   "skills": [
+    "blinding lights",
+    "fly",
+    "swarm"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "locust-swarm",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "hornet",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "hornet",
    "name": "Hornet",
    "family": "insects",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "flyer",
-   "size_ft": 4,
+   "size_ft": 4.0,
    "skills": [
     "stinger",
     "swarm",
     "fly"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "swift",
+    "brute"
+   ],
    "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "beetle-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dragonfly-knight",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "dragonfly",
+   "name": "Dragonfly",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "flyer",
+   "size_ft": 4.0,
+   "skills": [
+    "fast flight",
+    "snatch",
+    "keen eyes"
+   ],
+   "roles": [
+    "swift"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "dragonfly-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "mothkin",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "stag-beetle",
+   "name": "Stag Beetle",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "insect",
+   "size_ft": 6.0,
+   "skills": [
+    "pincer horns",
+    "shell",
+    "wrestle"
+   ],
+   "roles": [
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "beetle-knight",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "mothkin",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "locust-swarm",
+   "name": "Locust Swarm",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "insect",
+   "size_ft": 1.0,
+   "skills": [
+    "strip a field",
+    "swarm",
+    "fly"
+   ],
+   "roles": [
+    "swarm"
+   ],
+   "towns": "hunted",
+   "stage": 3,
    "evolves_to": [
     {
      "to": "hive-queen",
-     "level": 35,
-     "needs": "found a hive"
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "mothkin",
+     "level": 45,
+     "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "mothkin",
    "name": "Mothkin",
    "family": "insects",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
@@ -2857,249 +8915,929 @@
     "dust magic",
     "antennae"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-duelist",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "emperor-moth",
+     "level": 70,
+     "needs": "fly to the moon tower"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "beetle-knight",
    "name": "Beetle Knight",
    "family": "insects",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 7,
+   "size_ft": 7.0,
    "skills": [
     "shell armor",
     "horn lance",
     "lift"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "tank",
+    "brute"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-duelist",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "plague-locust-king",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "emperor-moth",
+     "level": 70,
+     "needs": "fly to the moon tower"
+    },
+    {
+     "to": "titan-beetle",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "hive-queen",
    "name": "Hive Queen",
    "family": "insects",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "command the hive",
     "royal jelly",
     "sting"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "swarm"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-duelist",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "plague-locust-king",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "emperor-moth",
+     "level": 70,
+     "needs": "fly to the moon tower"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "dragonfly-knight",
+   "name": "Dragonfly Knight",
+   "family": "insects",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "wings",
+    "spear",
+    "fast flight"
+   ],
+   "roles": [
+    "human",
+    "swift"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "mantis-duelist",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "emperor-moth",
+     "level": 70,
+     "needs": "fly to the moon tower"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "mantis-duelist",
+   "name": "Mantis Duelist",
+   "family": "insects",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.5,
+   "skills": [
+    "scythe arms",
+    "parry",
+    "strike first"
+   ],
+   "roles": [
+    "human",
+    "swift",
+    "brute"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "plague-locust-king",
+   "name": "Plague Locust King",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "insect",
+   "size_ft": 10.0,
+   "skills": [
+    "command locusts",
+    "famine",
+    "fly"
+   ],
+   "roles": [
+    "swarm",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "emperor-moth",
+   "name": "Emperor Moth",
+   "family": "insects",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "dream dust",
+    "moonlight",
+    "flight"
+   ],
+   "roles": [
+    "human",
+    "caster"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "titan-beetle",
+   "name": "Titan Beetle",
+   "family": "insects",
+   "start": false,
+   "human_form": false,
+   "body": "insect",
+   "size_ft": 30.0,
+   "skills": [
+    "shell like a fortress",
+    "charge",
+    "carry towns"
+   ],
+   "roles": [
+    "tank",
+    "brute"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "floating-eyeball",
    "name": "Floating Eyeball",
    "family": "oddities",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "oddity",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "gaze",
     "float",
     "see far"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
      "to": "evil-eye",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "grimoire",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "watcher",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "scroll-swarm",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "living-book",
    "name": "Living Book",
    "family": "oddities",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "oddity",
-   "size_ft": 1,
+   "size_ft": 1.0,
    "skills": [
     "spells",
     "paper cuts",
     "read minds"
    ],
-   "weak_to": "fire",
+   "roles": [
+    "caster",
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
+     "to": "evil-eye",
+     "level": 10,
+     "needs": ""
+    },
+    {
      "to": "grimoire",
-     "level": 15,
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "watcher",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "scroll-swarm",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "shadow",
    "name": "Shadow",
    "family": "oddities",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "oddity",
-   "size_ft": 1,
+   "size_ft": 5.0,
    "skills": [
     "hide",
     "stretch",
     "steal shadows"
    ],
-   "weak_to": "light",
+   "roles": [
+    "stealth"
+   ],
    "towns": "hunted",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "shade",
-     "level": 15,
+     "to": "watcher",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "evil-eye",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "shadow-wolf",
+     "level": 10,
+     "needs": "run with wolves"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "mirror-shard",
+   "name": "Mirror Shard",
+   "family": "oddities",
+   "start": true,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 1.0,
+   "skills": [
+    "reflect",
+    "copy faces",
+    "cut"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 1,
+   "evolves_to": [
+    {
+     "to": "evil-eye",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "grimoire",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "watcher",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "scroll-swarm",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "evil-eye",
    "name": "Evil Eye",
    "family": "oddities",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "oddity",
-   "size_ft": 4,
+   "size_ft": 4.0,
    "skills": [
     "curse gaze",
     "float",
     "many eyes"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster"
+   ],
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "all-seeing-eye",
-     "level": 35,
+     "to": "ink-stalker",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "living-painting",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "puzzle-box",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "grimoire",
    "name": "Grimoire",
    "family": "oddities",
-   "stage": 2,
    "start": false,
    "human_form": false,
    "body": "oddity",
-   "size_ft": 2,
+   "size_ft": 2.0,
    "skills": [
     "many spells",
     "summon",
     "bind"
    ],
-   "weak_to": "",
-   "towns": "hunted",
-   "evolves_to": [
-    {
-     "to": "archive-lord",
-     "level": 35,
-     "needs": "read 100 books"
-    }
-   ]
-  },
-  {
-   "id": "shade",
-   "name": "Shade",
-   "family": "oddities",
-   "stage": 2,
-   "start": false,
-   "human_form": false,
-   "body": "spirit",
-   "size_ft": 6,
-   "skills": [
-    "shadow step",
-    "drain",
-    "copy shapes"
+   "roles": [
+    "caster"
    ],
-   "weak_to": "light",
    "towns": "hunted",
+   "stage": 2,
    "evolves_to": [
     {
-     "to": "shadow-sovereign",
-     "level": 35,
+     "to": "ink-stalker",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "living-painting",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "puzzle-box",
+     "level": 25,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
-   "id": "all-seeing-eye",
-   "name": "All-Seeing Eye",
+   "id": "watcher",
+   "name": "Watcher",
    "family": "oddities",
-   "stage": 3,
    "start": false,
    "human_form": false,
    "body": "oddity",
-   "size_ft": 8,
+   "size_ft": 3.0,
+   "skills": [
+    "see through walls",
+    "alarm",
+    "float"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ink-stalker",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "living-painting",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "puzzle-box",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "mirror-twin",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "scroll-swarm",
+   "name": "Scroll Swarm",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 1.0,
+   "skills": [
+    "a flock of spells",
+    "paper storm",
+    "swarm"
+   ],
+   "roles": [
+    "swarm",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ink-stalker",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "living-painting",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "puzzle-box",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ink-stalker",
+   "name": "Ink Stalker",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 5.0,
+   "skills": [
+    "ink body",
+    "write curses",
+    "slip through cracks"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "dream-eater",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "gazer-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "archive-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "shadow-sovereign",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "living-painting",
+   "name": "Living Painting",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 4.0,
+   "skills": [
+    "pull foes into its frame",
+    "change scenes",
+    "hide"
+   ],
+   "roles": [
+    "stealth",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "dream-eater",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "gazer-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "archive-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "shadow-sovereign",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "puzzle-box",
+   "name": "Puzzle Box",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 2.0,
+   "skills": [
+    "riddles",
+    "trap inside",
+    "unfold"
+   ],
+   "roles": [
+    "tank",
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "dream-eater",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "gazer-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "archive-lord",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "mirror-twin",
+   "name": "Mirror Twin",
+   "family": "oddities",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "copy anyone",
+    "reflect spells",
+    "trade places"
+   ],
+   "roles": [
+    "human",
+    "stealth"
+   ],
+   "towns": "hidden",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "dream-eater",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "archive-lord",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "shadow-sovereign",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "dream-eater",
+   "name": "Dream Eater",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 7.0,
+   "skills": [
+    "eat dreams",
+    "sleep spell",
+    "float"
+   ],
+   "roles": [
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "nightmare-eye",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "all-seeing-eye",
+     "level": 70,
+     "needs": "see every corner of the world"
+    },
+    {
+     "to": "the-unwritten",
+     "level": 70,
+     "needs": "finish the last book"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "gazer-lord",
+   "name": "Gazer Lord",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 8.0,
    "skills": [
     "ten eye beams",
     "anti-magic gaze",
     "float"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster",
+    "tank"
+   ],
    "towns": "hunted",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "nightmare-eye",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "all-seeing-eye",
+     "level": 70,
+     "needs": "see every corner of the world"
+    },
+    {
+     "to": "the-unwritten",
+     "level": 70,
+     "needs": "finish the last book"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "archive-lord",
    "name": "Archive Lord",
    "family": "oddities",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "all known spells",
     "paper wings",
     "bind"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "nightmare-eye",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "all-seeing-eye",
+     "level": 70,
+     "needs": "see every corner of the world"
+    },
+    {
+     "to": "the-unwritten",
+     "level": 70,
+     "needs": "finish the last book"
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "shadow-sovereign",
    "name": "Shadow Sovereign",
    "family": "oddities",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
-   "size_ft": 6,
+   "size_ft": 6.0,
    "skills": [
     "shadow army",
     "shadow step",
     "eclipse"
    ],
-   "weak_to": "light",
+   "roles": [
+    "human",
+    "stealth",
+    "swarm"
+   ],
    "towns": "hidden",
-   "evolves_to": []
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "nightmare-eye",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "the-unwritten",
+     "level": 70,
+     "needs": "finish the last book"
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "nightmare-eye",
+   "name": "Nightmare Eye",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 10.0,
+   "skills": [
+    "dream gaze",
+    "madness",
+    "float"
+   ],
+   "roles": [
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "all-seeing-eye",
+   "name": "All-Seeing Eye",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 8.0,
+   "skills": [
+    "see everything",
+    "foresight",
+    "beams"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "the-unwritten",
+   "name": "The Unwritten",
+   "family": "oddities",
+   "start": false,
+   "human_form": false,
+   "body": "oddity",
+   "size_ft": 6.0,
+   "skills": [
+    "rewrite what is",
+    "erase",
+    "ink magic"
+   ],
+   "roles": [
+    "caster",
+    "stealth"
+   ],
+   "towns": "hunted",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   },
   {
    "id": "orc-whelp",
    "name": "Orc Whelp",
    "family": "monster-folk",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
@@ -3109,21 +9847,30 @@
     "rage",
     "tough"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute",
+    "tank"
+   ],
    "towns": "feared",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "orc-warlord",
-     "level": 15,
+     "to": "orc-warrior",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "lizardman-warrior",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "lizardman-hatchling",
    "name": "Lizardman Hatchling",
    "family": "monster-folk",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
@@ -3133,21 +9880,30 @@
     "scales",
     "spear"
    ],
-   "weak_to": "",
+   "roles": [
+    "tank",
+    "swift"
+   ],
    "towns": "feared",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "dragonewt",
-     "level": 15,
+     "to": "lizardman-warrior",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "harpy",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "harpy-chick",
    "name": "Harpy Chick",
    "family": "monster-folk",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
@@ -3157,21 +9913,30 @@
     "talons",
     "song"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift",
+    "caster"
+   ],
    "towns": "feared",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "harpy-queen",
-     "level": 15,
+     "to": "orc-shaman",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "harpy",
+     "level": 10,
      "needs": ""
     }
-   ]
+   ],
+   "weak_to": ""
   },
   {
    "id": "dark-elf-changeling",
    "name": "Dark Elf Changeling",
    "family": "monster-folk",
-   "stage": 1,
    "start": true,
    "human_form": false,
    "body": "small-humanoid",
@@ -3181,75 +9946,158 @@
     "night sight",
     "stealth"
    ],
-   "weak_to": "",
+   "roles": [
+    "caster",
+    "stealth"
+   ],
    "towns": "feared",
+   "stage": 1,
    "evolves_to": [
     {
-     "to": "dark-elf",
-     "level": 15,
+     "to": "orc-shaman",
+     "level": 10,
+     "needs": ""
+    },
+    {
+     "to": "orc-warrior",
+     "level": 10,
      "needs": ""
     }
-   ]
-  },
-  {
-   "id": "orc-warlord",
-   "name": "Orc Warlord",
-   "family": "monster-folk",
-   "stage": 2,
-   "start": false,
-   "human_form": true,
-   "body": "humanoid",
-   "size_ft": 7,
-   "skills": [
-    "warband",
-    "rage",
-    "great axe"
    ],
-   "weak_to": "",
-   "towns": "feared",
-   "evolves_to": []
+   "weak_to": ""
   },
   {
-   "id": "dragonewt",
-   "name": "Dragonewt",
+   "id": "orc-warrior",
+   "name": "Orc Warrior",
    "family": "monster-folk",
-   "stage": 3,
    "start": false,
    "human_form": true,
    "body": "humanoid",
    "size_ft": 6.5,
    "skills": [
-    "scales",
-    "small wings",
-    "breath"
+    "great axe",
+    "rage",
+    "war cry"
    ],
-   "weak_to": "",
+   "roles": [
+    "brute"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ogre",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "orc-warlord",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
-   "id": "harpy-queen",
-   "name": "Harpy Queen",
+   "id": "orc-shaman",
+   "name": "Orc Shaman",
    "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "blood magic",
+    "totems",
+    "heal"
+   ],
+   "roles": [
+    "caster"
+   ],
+   "towns": "feared",
    "stage": 2,
+   "evolves_to": [
+    {
+     "to": "dark-elf",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "dragonewt",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "lizardman-warrior",
+   "name": "Lizardman Warrior",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.5,
+   "skills": [
+    "spear",
+    "shield",
+    "swim"
+   ],
+   "roles": [
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "ogre",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "dragonewt",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "harpy",
+   "name": "Harpy",
+   "family": "monster-folk",
    "start": false,
    "human_form": true,
    "body": "winged-humanoid",
    "size_ft": 5.5,
    "skills": [
     "feathered arms",
-    "song",
-    "dive"
+    "dive",
+    "song"
    ],
-   "weak_to": "",
+   "roles": [
+    "swift"
+   ],
    "towns": "feared",
-   "evolves_to": []
+   "stage": 2,
+   "evolves_to": [
+    {
+     "to": "dark-elf",
+     "level": 25,
+     "needs": ""
+    },
+    {
+     "to": "ogre",
+     "level": 25,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
   },
   {
    "id": "dark-elf",
    "name": "Dark Elf",
    "family": "monster-folk",
-   "stage": 2,
    "start": false,
    "human_form": true,
    "body": "humanoid",
@@ -3259,9 +10107,339 @@
     "stealth",
     "long life"
    ],
-   "weak_to": "",
+   "roles": [
+    "human",
+    "caster",
+    "stealth"
+   ],
    "towns": "accepted",
-   "evolves_to": []
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "harpy-queen",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dark-elf-blademaster",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "ogre",
+   "name": "Ogre",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 10.0,
+   "skills": [
+    "club",
+    "strength",
+    "eat anything"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "troll",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "harpy-queen",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "orc-warlord",
+   "name": "Orc Warlord",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.0,
+   "skills": [
+    "warband",
+    "rage",
+    "great axe"
+   ],
+   "roles": [
+    "human",
+    "brute",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "harpy-queen",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dark-elf-blademaster",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "troll",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "dragonewt",
+   "name": "Dragonewt",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.5,
+   "skills": [
+    "scales",
+    "small wings",
+    "breath"
+   ],
+   "roles": [
+    "human",
+    "tank",
+    "caster"
+   ],
+   "towns": "feared",
+   "stage": 3,
+   "evolves_to": [
+    {
+     "to": "harpy-queen",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "dark-elf-blademaster",
+     "level": 45,
+     "needs": ""
+    },
+    {
+     "to": "troll",
+     "level": 45,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "harpy-queen",
+   "name": "Harpy Queen",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 5.5,
+   "skills": [
+    "feathered arms",
+    "song",
+    "dive"
+   ],
+   "roles": [
+    "human",
+    "swarm",
+    "swift"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "orc-king",
+     "level": 70,
+     "needs": "unite the clans"
+    },
+    {
+     "to": "matriarch-of-the-dark",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "storm-harpy",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "dark-elf-blademaster",
+   "name": "Dark Elf Blademaster",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "twin blades",
+    "shadow step",
+    "poison"
+   ],
+   "roles": [
+    "human",
+    "stealth",
+    "swift"
+   ],
+   "towns": "accepted",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "orc-king",
+     "level": 70,
+     "needs": "unite the clans"
+    },
+    {
+     "to": "matriarch-of-the-dark",
+     "level": 70,
+     "needs": ""
+    },
+    {
+     "to": "storm-harpy",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "troll",
+   "name": "Troll",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": false,
+   "body": "humanoid",
+   "size_ft": 11.0,
+   "skills": [
+    "regrow",
+    "strength",
+    "stone at sunrise"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 4,
+   "evolves_to": [
+    {
+     "to": "orc-king",
+     "level": 70,
+     "needs": "unite the clans"
+    },
+    {
+     "to": "giant",
+     "level": 70,
+     "needs": ""
+    }
+   ],
+   "weak_to": ""
+  },
+  {
+   "id": "orc-king",
+   "name": "Orc King",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 7.5,
+   "skills": [
+    "rule the orc nation",
+    "rage",
+    "war"
+   ],
+   "roles": [
+    "human",
+    "swarm",
+    "brute"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "matriarch-of-the-dark",
+   "name": "Matriarch of the Dark",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "dark magic",
+    "rule the underdark",
+    "spiders"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "swarm"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "storm-harpy",
+   "name": "Storm Harpy",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": true,
+   "body": "winged-humanoid",
+   "size_ft": 6.0,
+   "skills": [
+    "thunder wings",
+    "storms",
+    "dive"
+   ],
+   "roles": [
+    "human",
+    "caster",
+    "swift"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
+  },
+  {
+   "id": "giant",
+   "name": "Giant",
+   "family": "monster-folk",
+   "start": false,
+   "human_form": false,
+   "body": "giant",
+   "size_ft": 25.0,
+   "skills": [
+    "boulders",
+    "strength",
+    "stomp"
+   ],
+   "roles": [
+    "brute",
+    "tank"
+   ],
+   "towns": "feared",
+   "stage": 5,
+   "evolves_to": [],
+   "weak_to": ""
   }
  ]
 }
