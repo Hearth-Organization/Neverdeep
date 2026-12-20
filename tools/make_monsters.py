@@ -27,6 +27,7 @@ def level_of(stage):
 FAMILIES = {}
 FAMILIES['ooze'] = """
 depth 20
+links Jelly>Sticky Swarm, Acid>Shadow Swarm, Metal>Sticky Acid, Shadow>Acid Sticky, Swarm>Jelly Acid, Sticky>Jelly Metal
 track Jelly|swift caster|S
  Slime|blob|1|absorb; squeeze through gaps; split|
  Bubble Slime|blob|2|float; burst; carry others|
@@ -61,6 +62,7 @@ track Sticky|stealth tank|
 """
 FAMILIES['crawlers'] = """
 depth 16
+links Weaver>Hunter, Stinger>Coil Hunter, Coil>Stinger, Colony>Stinger, Hunter>Weaver Stinger
 track Weaver|stealth caster|S
  Spider|crawler|1|webs; poison bite; climb walls|
  Weaver Spider|crawler|4|threads that cut; webs; poison|
@@ -92,12 +94,13 @@ track Hunter|swift stealth|
 """
 FAMILIES['undead'] = """
 depth 18
+links Bone>Gravemage Vermin, Gravemage>Bone Blood, Rot>Hunger, Hunger>Rot Blood, Vermin>Bone, Blood>Hunger Gravemage
 track Bone|tank brute|S
  Skeleton|skeleton|6|wear any armor; rebuild from bones; no breath|
  Skeleton Knight|skeleton|6.5|armor; death charge; raise bones|
  Death Knight|skeleton|7.5|death blade; undead steed; fear|
  Dread Champion|skeleton|8|cursed greatsword; fear; unbreakable|
-track Grave Mage|caster|
+track Gravemage|caster|
  Skeleton Mage|skeleton|6|dark bolt; bone shield; raise bones|
  Lich|skeleton|6.5|dark magic; phylactery; raise the dead|
  Elder Lich|skeleton|7|the highest magic; aura of death; command undead|H h
@@ -126,6 +129,7 @@ track Blood|stealth human caster|S
 """
 FAMILIES['spirits'] = """
 depth 15
+links Light>Pack Fallen, Haunt>Noise Fallen, Noise>Haunt Pact, Fallen>Haunt Pact, Pact>Noise Fallen, Pack>Light
 track Light|caster swift|S
  Wisp|spirit|1|light; float; lure|
  Lantern Spirit|spirit|2|bright light; guide; burn|
@@ -158,6 +162,7 @@ track Pack|swarm swift|
 """
 FAMILIES['goblin-kin'] = """
 depth 14
+links Tribe>Hob Knife Hex, Hob>Tribe, Tunnels>Tribe Hex, Hex>Tribe Infernal, Infernal>Hex, Knife>Tribe Hob
 track Tribe|swarm stealth|S
  Goblin|small-humanoid|3|tribe; traps; scavenge|
  Goblin Rider|small-humanoid|3|ride a wolf; spear; raid|
@@ -190,41 +195,68 @@ track Knife|stealth swift|
 """
 FAMILIES['beasts'] = """
 depth 16
+links Pack>Kin, Kin>Pack, Tails>Shrine, Shrine>Tails, Horn>Moonhop, Moonhop>Horn, Wing>Night, Night>Wing, Plague>Ratkin, Ratkin>Plague
 track Pack|swarm swift|S
  Wolf Pup|small-beast|1.5|bite; smell; pack|
  Dire Wolf|beast|5|pack; howl; fast|
  Thunder Wolf|beast|7|lightning run; howl; bite|
  Fenrir|beast|14|devour; frost howl; storm run|
  Moon Wolf|beast|20|moon magic; storm run; pack of spirits|
+names Wolf Pup, Young Wolf, Grey Wolf, Hunting Wolf, Pack Wolf, Dire Wolf, Howler, Alpha Wolf, Thunder Wolf, Storm Fang, Gale Runner, Sky Howler, Fenrir Whelp, Fenrir, Moon Devourer, Moon Wolf
 track Kin|human swift|
  Shadow Wolf|beast|5|shadow step; howl; ambush|
  Wolfkin|humanoid|6|ears and tail; smell; pack|H a !befriend a human
  Beast King|humanoid|7|rule beasts; roar; transform|H f
+names Shadow Pup, Shadow Wolf, Dusk Stalker, Night Fang, Wolf-Blooded^, Wolfkin^, Wolfkin Hunter^, Wolfkin Ranger^, Moon-Sworn^, Pack Chieftain^, Wolf Warlord^, Lycan Knight^, Moonlight Lord^, Beast Lord^, Beast King^
 track Tails|caster stealth|S
  Fox Kit|small-beast|1.5|illusions; fox fire; quick|
  Kitsune|beast|4|illusions; fox fire; gains tails|
  Moon Fox|beast|5|moonlight magic; illusions; tails|
  Nine-Tails|humanoid|5.5|nine tails; illusions; fox fire|H h
  Celestial Fox|beast|10|star fire; ten tails; foresight| !grow ten tails
+names Fox Kit, Fox Cub, Red Fox, Two-Tail, Fox Fire Kit, Three-Tail, Kitsune, Four-Tail, Moon Fox, Five-Tail, Six-Tail, Seven-Tail, Eight-Tail, Nine-Tails^, Nine-Tails Sage^, Celestial Fox
+track Shrine|caster human|
+ Spirit Fox|spirit|4|fox fire; float; bless|
+ Fox Priestess|humanoid|5.5|shrine magic; blessings; fox fire|H a
+ Fox of the Heavens|spirit|12|sun fire; blessings; foresight|
+names Shrine Kit, Shrine Fox, Ember Fox, Lantern Fox, Bell Fox, Spirit Fox, Fox Priestess^, Shrine Keeper^, Oracle Fox^, Fox Sage^, Dream Fox, Comet Fox, Sun Fox, Dawn Fox, Fox of the Heavens
 track Horn|swift brute|S
  Horned Rabbit|small-beast|1.5|charge; jump; hide|
  Al-miraj|beast|3|horn charge; leap; luck|
- Snow Hare|beast|3|blizzard dash; camouflage; kick|
  Horned Beast|beast|8|great horn; charge; trample|
+ Behemoth|beast|30|earth-shaking charge; great horns; trample|
+names Horned Rabbit, Spike Hare, Jackalope, Al-miraj, Snow Hare, Frost Hare, Ram Hare, Horned Charger, Horned Beast, Crag Horn, Thunder Horn, Behemoth Calf, Behemoth, Mountain Horn, Sky-Piercer, World Horn
+track Moonhop|swift human|
+ Moon Rabbit|beast|2|moon leap; luck; kicks|
  Bunnykin|humanoid|5.5|long ears; kicks; luck|H a !befriend a human
+ Moon Sovereign|humanoid|6|moon magic; rule the hares; kicks|H a
+names Moon Hare, Lucky Hare, Silver Hare, Moon Rabbit, Star Hopper, Bunnykin^, Bunnykin Scout^, Bunnykin Duelist^, Moon Dancer^, Lunar Knight^, Moon Sage^, Moon Oracle^, Lunar Lord^, Moon Sovereign^, Moon Empress^
 track Wing|swift stealth|S
  Bat|small-beast|1|fly; echo sense; drink blood|
  Giant Bat|flyer|6|fly; echo sense; blood|
+ Storm Bat|flyer|10|thunder shriek; fly; dive|
+ Eclipse Wing|flyer|30|blot out the sun; shriek; fly|
+names Bat, Cave Bat, Shriek Bat, Fang Bat, Echo Bat, Giant Bat, Dusk Wing, Storm Bat, Thunder Wing, Night Glider, Great Glider, Sky Shrieker, Bat Colossus, Cloud Eater, Eclipse Wing, Eclipse Lord
+track Night|stealth human swarm|
  Night Bat Swarm|flyer|1|cloud of bats; blind; drain|
  Vampire Bat Lord|winged-humanoid|6|bat wings; blood; swarm of bats|H f
+ Lord of the Night|winged-humanoid|6.5|blood magic; bat armies; night flight|H f
+names Blood Bat, Vampire Bat, Night Bat Swarm, Blood Swarm, Crimson Wing, Bat Familiar, Batkin^, Night Courtier^, Blood Baron^, Vampire Bat Lord^, Night Count^, Crimson Duke^, Night Prince^, Blood Monarch^, Lord of the Night^
 track Plague|swarm stealth|S
  Rat|small-beast|1|swarm; plague bite; gnaw|
  Rat King|beast|3|command rats; plague; gnaw|
  Plague Rat Swarm|beast|1|a thousand rats; plague; climb|
+ Plague Colossus|beast|20|plague cloud; crush; a body of rats|
+names Rat, Sewer Rat, Plague Rat, Giant Rat, Rat Pack, Rat King, Swarm Mother, Plague Rat Swarm, Blight Rat, Rot Rat, Pestilence Rat, Gnawer of Walls, Ruin Rat, Plague Colossus, Famine Rat, The Thousand Mouths
+track Ratkin|human stealth caster|
+ Ratling|small-humanoid|3|steal; climb; poison darts|
  Ratkin Lord|humanoid|5.5|plague magic; rat armies; tunnels|H f
+ Rat Emperor|humanoid|6|rule the undercity; plague magic; rat armies|H f
+names Rat Scout, Ratling, Ratkin^, Ratkin Thief^, Ratkin Alchemist^, Ratkin Plaguebearer^, Ratkin Warlock^, Ratkin Chief^, Ratkin Lord^, Undercity Boss^, Undercity Sage^, Plague Prophet^, Plague Saint^, Rat Emperor^, King Under the Streets^
 """
 FAMILIES['reptiles'] = """
 depth 20
+links Scale>Flame Tide, Wyrm>Dragonblood Flame, Dragonblood>Wyrm, Serpent>Coil, Coil>Serpent, Flame>Wyrm Scale, Tide>Wyrm Scale
 track Scale|tank stealth|S
  Lizard|reptile|2|climb; tail drop; scales|
  Gecko Climber|reptile|3|stick to walls; camouflage; quick|
@@ -260,6 +292,7 @@ track Tide|swift brute|
 """
 FAMILIES['plants'] = """
 depth 14
+links Wood>Grove Maw, Bloom>Grove Spore, Spore>Bloom Maw, Thorn>Maw Wood, Grove>Wood Bloom, Maw>Thorn Spore
 track Wood|tank caster|S
  Sapling|plant|2|root; photosynthesis; bark skin|
  Treant|plant|15|great strength; roots; forest talk|
@@ -289,6 +322,7 @@ track Maw|brute tank|
 """
 FAMILIES['constructs'] = """
 depth 15
+links Hoard>Strings, Steel>Golem Blade, Golem>Steel Gears, Strings>Hoard Gears, Gears>Golem Strings, Blade>Steel
 track Hoard|stealth brute|S
  Mimic|construct|2|disguise as a chest; ambush; eat loot|
  Greater Mimic|construct|6|disguise as anything; swallow; loot magic|
@@ -320,6 +354,7 @@ track Blade|swift brute swarm|
 """
 FAMILIES['elementals'] = """
 depth 16
+links Fire>Earth Air, Water>Ice Air, Earth>Fire Ice, Air>Water Fire, Ice>Water Earth
 track Fire|caster brute|S
  Ember|elemental|1|fire body; fire bolt; merge with fire|
  Fire Elemental|elemental|8|fire storm; reform; burn|
@@ -349,6 +384,7 @@ track Ice|tank caster human|
 """
 FAMILIES['sea'] = """
 depth 18
+links Swamp>Song Reef, Shell>Reef, Current>Drift, Drift>Current Song, Song>Swamp Drift, Reef>Shell Swamp
 track Swamp|swift swarm|S
  Tadpole|aquatic|1|swim; grow fast; slime skin|
  Giant Frog|beast|5|swallow; leap; poison skin|
@@ -381,6 +417,7 @@ track Reef|swarm stealth|
 """
 FAMILIES['insects'] = """
 depth 14
+links Silk>Dust, Dust>Silk Swarm, Horn>Blade, Hive>Swarm Blade, Swarm>Hive Dust, Blade>Horn Hive
 track Silk|tank caster|S
  Larva|insect|1|eat leaves; silk; cocoon|
  Silk Worm|insect|4|silk armor; bind; cocoon|
@@ -410,6 +447,7 @@ track Blade|swift brute human|
 """
 FAMILIES['oddities'] = """
 depth 12
+links Gaze>Dream Page, Page>Gaze Dream, Dark>Glass, Glass>Dark Dream, Dream>Gaze Page
 track Gaze|caster|S
  Floating Eyeball|oddity|1|gaze; float; see far|
  Evil Eye|oddity|4|curse gaze; float; many eyes|
@@ -436,12 +474,13 @@ track Dream|caster tank swarm|
 """
 FAMILIES['monster-folk'] = """
 depth 12
+links Orc>Bloodrite Giantkin, Bloodrite>Orc Underdark, Lizard>Sky, Sky>Lizard, Underdark>Bloodrite, Giantkin>Orc
 track Orc|brute tank|S
  Orc Whelp|small-humanoid|3.5|strength; rage; tough|f
  Orc Warrior|humanoid|6.5|great axe; rage; war cry|H f
  Orc Warlord|humanoid|7|warband; rage; great axe|H f
  Orc King|humanoid|7.5|rule the orc nation; rage; war|H f !unite the clans
-track Blood Rite|caster|
+track Bloodrite|caster|
  Orc Shaman|humanoid|6|blood magic; totems; heal|H f
  Matriarch of the Dark|humanoid|6|dark magic; rule the underdark; spiders|H f
 track Lizard|tank swift|S
@@ -467,10 +506,16 @@ def slug(n):
     return re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 
 def parse(text):
-    depth, tracks = 0, []
+    depth, tracks, links = 0, [], {}
     for line in text.strip().splitlines():
         if line.startswith('depth'):
             depth = int(line.split()[1])
+        elif line.startswith('links '):
+            for part in line[6:].split(','):
+                a, b = part.split('>')
+                links.setdefault(a.strip(), []).extend(b.split())
+        elif line.startswith('names '):
+            tracks[-1]['names'] = [n.strip() for n in line[6:].split(',')]
         elif line.startswith('track '):
             name, roles, flags = (line[6:].split('|') + [''])[:3]
             tracks.append(dict(name=name, roles=roles.split(), start='S' in flags, rungs=[]))
@@ -481,11 +526,14 @@ def parse(text):
             towns = {'a': 'accepted', 'h': 'hidden', 'f': 'feared', 'x': 'hunted'}
             tracks[-1]['rungs'].append(dict(name=name, body=body, size=float(size), skills=[s.strip() for s in skills.split(';')],
                                             human='H' in fl, towns=next((towns[c] for c in fl if c in towns), 'hunted'), needs=need))
-    return depth, tracks
+    return depth, tracks, links
 
+LINKS = {}
 forms, grid = [], {}  # grid[(family, track index, stage)] = form
 for fam, text in FAMILIES.items():
-    depth, tracks = parse(text)
+    depth, tracks, links = parse(text)
+    tid = {t['name']: i for i, t in enumerate(tracks)}
+    LINKS[fam] = links
     for ti, tr in enumerate(tracks):
         rungs = tr['rungs']
         first = 1 if tr['start'] else 2          # tracks you can't start on begin at stage 2
@@ -499,7 +547,13 @@ for fam, text in FAMILIES.items():
             start_k = next(j for j in range(span) if min(len(rungs) - 1, int(j * len(rungs) / span)) == ri)
             tier = k - start_k
             name = (TIERS[min(tier, len(TIERS) - 1)] + ' ' + r['name']).strip() if tier else r['name']
-            if tier >= len(TIERS):
+            human = r['human']
+            if tr.get('names'):
+                assert len(tr['names']) == span, '%s %s: %d names for %d stages' % (fam, tr['name'], len(tr['names']), span)
+                name = tr['names'][k]
+                human = name.endswith('^')
+                name = name.rstrip('^')
+            if tier >= len(TIERS) and not tr.get('names'):
                 name = '%s %s %s' % (TIERS[-1], r['name'], 'I' * (tier - len(TIERS) + 2))
             nxt = rungs[ri + 1] if ri + 1 < len(rungs) else r
             # size grows from this rung's toward the next one's
@@ -509,7 +563,7 @@ for fam, text in FAMILIES.items():
                      'a legend\'s ' + r['skills'][0], 'a myth\'s ' + r['skills'][1], 'the first ' + r['skills'][2]][min(tier, 6)]
             f = dict(id=slug('%s %s' % (name, fam)) if any(slug(name) == g['id'].rsplit('-' + fam, 1)[0] for g in forms) else slug(name),
                      name=name, family=fam, track=tr['name'], stage=stage, start=tr['start'] and stage == 1,
-                     human_form=r['human'], body=r['body'], size_ft=size, roles=tr['roles'],
+                     human_form=human, body=(r['body'] if (not human or 'human' in r['body'] or r['body'].startswith('half')) else 'humanoid'), size_ft=size, roles=tr['roles'],
                      skills=r['skills'] + ([boost] if boost else []), towns=r['towns'],
                      needs=r['needs'] if (tier == 0 and r['needs']) else '', evolves_to=[])
             forms.append(f)
@@ -524,8 +578,9 @@ for fam, text in FAMILIES.items():
             opts = []
             if (fam, ti, stage + 1) in grid:
                 opts.append(grid[(fam, ti, stage + 1)])
-            others = sorted((tj for tj in range(len(tracks)) if tj != ti and (fam, tj, stage + 1) in grid),
-                            key=lambda tj: (-len(set(tracks[tj]['roles']) & set(tr['roles'])), (tj - ti) % len(tracks)))
+            allowed = [tid[n] for n in links.get(tr['name'], [])]
+            assert allowed, '%s %s crosses nowhere' % (fam, tr['name'])
+            others = [tj for tj in allowed if (fam, tj, stage + 1) in grid]
             # vary which neighbours are offered by stage, so the same track crosses to different tracks as it grows
             if others:
                 shift = stage % len(others)
@@ -542,8 +597,8 @@ for fam, text in FAMILIES.items():
 for f in forms:
     if f['start'] or any(e['to'] == f['id'] for g in forms for e in g['evolves_to']):
         continue
-    prev = [g for g in forms if g['family'] == f['family'] and g['stage'] == f['stage'] - 1]
-    prev.sort(key=lambda g: -len(set(g['roles']) & set(f['roles'])))
+    prev = [g for g in forms if g['family'] == f['family'] and g['stage'] == f['stage'] - 1
+            and (g['track'] == f['track'] or f['track'] in LINKS[f['family']].get(g['track'], []))]
     for g in prev[:2]:
         e = dict(to=f['id'], level=level_of(f['stage']), needs=f['needs'])
         if len(g['evolves_to']) < 3:
