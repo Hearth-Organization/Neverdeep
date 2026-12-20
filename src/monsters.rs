@@ -1,6 +1,6 @@
 //! Every monster you can start as or evolve into (data/monsters.json, written by tools/make_monsters.py): 14
-//! families, each a wide tree of five stages (levels 10, 25, 45, 70), where every form can go several ways (to any
-//! next-stage form that shares one of its roles, some needing a deed, a few crossing into another family), and every
+//! families, each 12 to 20 stages deep (a new stage every 5 levels) and made of lineages (tracks); every evolution is
+//! a choice of 2 or 3 (keep to your lineage or cross to another that shares a role; some need a deed), and every
 //! evolution also picks an Aspect (fire, frost, ...). The human-like forms open the character creator for their look.
 //! Wings, horns and tails come from evolving, not from the creator.
 
@@ -34,8 +34,10 @@ pub struct Form {
     pub id: String,
     pub name: String,
     pub family: String,
-    /// 1: a start; up to 5 (legends, most needing a deed).
+    /// 1: a start; up to the family's depth (12 to 20).
     pub stage: u32,
+    /// Its lineage in the family (Jelly, Acid, Metal, ...).
+    pub track: String,
     /// What it's good at (brute, swift, caster, tank, swarm, stealth, human): evolutions follow shared roles.
     pub roles: Vec<String>,
     /// Can be picked at the start of a new game.
@@ -110,32 +112,30 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_family_is_a_wide_tree() {
+    fn every_family_is_10_to_20_stages_deep() {
         let m = Monsters::built_in();
         assert_eq!(m.families.len(), 14);
-        assert!(m.forms.len() >= 280, "only {} forms", m.forms.len());
+        assert!(m.forms.len() >= 1000, "only {} forms", m.forms.len());
         for fam in &m.families {
             assert!(m.starts(fam).len() >= 3, "{fam} has few starts");
-            assert!(m.forms.iter().filter(|f| &f.family == fam).count() >= 16, "{fam} is a thin tree");
-            for stage in 1..=5 {
-                assert!(m.forms.iter().any(|f| &f.family == fam && f.stage == stage), "{fam} has no stage {stage}");
-            }
+            let deepest = m.forms.iter().filter(|f| &f.family == fam).map(|f| f.stage).max().unwrap_or(0);
+            assert!((10..=20).contains(&deepest), "{fam} is {deepest} stages deep");
         }
         assert!(m.aspects.len() >= 9);
     }
 
     #[test]
-    fn every_step_is_a_real_choice() {
+    fn every_evolution_is_a_choice_of_2_or_3() {
         let m = Monsters::built_in();
         for f in &m.forms {
             assert!(m.families.contains(&f.family), "{} in no family", f.id);
             if !f.evolves_to.is_empty() {
-                assert!(f.evolves_to.len() >= 2, "{} has only one way to go", f.id);
+                assert!((2..=3).contains(&f.evolves_to.len()), "{} has {} choices", f.id, f.evolves_to.len());
             }
             for e in &f.evolves_to {
                 let to = m.get(&e.to).unwrap_or_else(|| panic!("{} evolves into missing {}", f.id, e.to));
-                assert!(to.stage > f.stage, "{} → {} doesn't go up", f.id, e.to);
-                assert!(e.level > 0);
+                assert_eq!(to.stage, f.stage + 1, "{} → {} skips a stage", f.id, e.to);
+                assert_eq!(e.level, 5 * (to.stage - 1));
             }
             assert!(f.size_ft > 0.0);
             assert!(!f.roles.is_empty(), "{} has no roles", f.id);
@@ -146,22 +146,35 @@ mod tests {
     }
 
     #[test]
-    fn every_start_has_many_endings_and_most_can_look_human() {
+    fn every_start_goes_10_or_more_evolutions_deep_and_most_can_look_human() {
         let m = Monsters::built_in();
         let starts: Vec<&Form> = m.forms.iter().filter(|f| f.start).collect();
         for s in &starts {
-            assert!(m.endings(&s.id).len() >= 2, "{} has few endings", s.id);
+            let deepest = m.endings(&s.id).iter().map(|f| f.stage).max().unwrap_or(0);
+            assert!(deepest >= 11, "{} only reaches stage {deepest}", s.id);
         }
-        let human = starts.iter().filter(|s| m.endings(&s.id).iter().any(|e| e.human_form)).count();
-        assert!(human * 10 >= starts.len() * 8, "only {human} of {} starts can reach a human form", starts.len());
+        let human = starts.iter().filter(|s| {
+            let mut seen = std::collections::HashSet::new();
+            let mut todo = vec![s.id.as_str()];
+            let mut any = false;
+            while let Some(i) = todo.pop() {
+                if !seen.insert(i) {
+                    continue;
+                }
+                let f = m.get(i).unwrap();
+                any |= f.human_form;
+                todo.extend(f.evolves_to.iter().map(|e| e.to.as_str()));
+            }
+            any
+        });
+        assert!(human.count() * 10 >= starts.len() * 8);
     }
 
     #[test]
-    fn a_slime_opens_its_first_evolutions_at_10() {
+    fn a_slime_opens_its_first_evolutions_at_5_and_goes_20_deep() {
         let m = Monsters::built_in();
-        assert!(m.open_at("slime", 9).is_empty());
-        assert!(m.open_at("slime", 10).len() >= 2);
-        let ends: Vec<&str> = m.endings("slime").iter().map(|f| f.id.as_str()).collect();
-        assert!(ends.contains(&"slime-sovereign") || ends.contains(&"primordial-ooze"), "{ends:?}");
+        assert!(m.open_at("slime", 4).is_empty());
+        assert!(m.open_at("slime", 5).len() >= 2);
+        assert!(m.endings("slime").iter().any(|f| f.stage == 20));
     }
 }
