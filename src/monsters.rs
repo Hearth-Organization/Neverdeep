@@ -171,6 +171,22 @@ mod tests {
     }
 
     #[test]
+    fn every_form_has_its_own_name() {
+        let m = Monsters::built_in();
+        let mut seen = std::collections::HashSet::new();
+        for f in &m.forms {
+            assert!(seen.insert(f.name.as_str()), "{} is used twice", f.name);
+        }
+        // a wolf never turns into a bat (the owner, Dec 19 2026)
+        for f in m.forms.iter().filter(|f| f.family == "beasts" && (f.track == "Pack" || f.track == "Kin")) {
+            for e in &f.evolves_to {
+                let to = m.get(&e.to).unwrap();
+                assert!(to.track == "Pack" || to.track == "Kin", "{} → {}", f.name, to.name);
+            }
+        }
+    }
+
+    #[test]
     fn a_slime_opens_its_first_evolutions_at_5_and_goes_20_deep() {
         let m = Monsters::built_in();
         assert!(m.open_at("slime", 4).is_empty());

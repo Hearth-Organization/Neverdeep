@@ -34,31 +34,37 @@ track Jelly|swift caster|S
  Prism Slime|blob|4|refract light; beams; split colors|
  Slime Maiden|humanoid|5.5|shape-shift; charm; copy a skill|H h
  Slime Sovereign|humanoid|6.5|any shape; rule slimes; copy any skill|H h !rule a slime kingdom
+names Slime, Soft Slime, Bubble Slime, Float Slime, Glow Slime, Prism Slime, Rainbow Jelly, Light Gel, Mirror Gel, Gel Sprite, Slime Maiden^, Slime Dancer^, Slime Sorceress^, Gel Enchantress^, Glass Maiden^, Slime Princess^, Slime Queen^, Slime Empress^, Prism Sovereign^, Slime Sovereign^
 track Acid|brute|S
  Acid Slime|blob|1|absorb; acid touch; melt armor|
  Great Slime|blob|4|engulf; absorb; bounce|
  Devouring Slime|blob|8|devour; copy a skill; grow|
  Demon Slime|blob|15|devour; demon magic; copy any skill|
  Primordial Ooze|blob|60|first life; make slimes; unkillable| !absorb 100 kinds of monster
+names Acid Slime, Sour Slime, Bile Slime, Corrosive Slime, Great Slime, Gulping Slime, Big Mouth Slime, Glutton Slime, Devouring Slime, Ravenous Ooze, Swallower, Melt Ooze, Demon Slime, Hell Ooze, Abyssal Glutton, World Eater Slime, Calamity Ooze, Plague Sea, Ooze of Endings, Primordial Ooze
 track Metal|tank swift|S
  Metal Slime|blob|1|absorb; hard shell; flee fast|
  Iron Jelly|blob|5|steel skin; reflect blows; heavy|
  Slime Knight|humanoid|6|jelly armor; reform; sword of goo|H f
  Ooze Colossus|blob|25|engulf a house; tidal body; regrow|
+names Metal Slime, Tin Slime, Copper Slime, Bronze Slime, Iron Slime, Iron Jelly, Steel Jelly, Silver Slime, Gold Slime, Mithril Gel, Slime Squire^, Slime Knight^, Gel Paladin^, Quicksilver Knight^, Liquid Champion^, Ooze Golem, Ooze Giant, Ooze Titan, Ooze Colossus, Ocean of Steel
 track Shadow|stealth|S
  Shadow Ooze|blob|1|absorb; hide in shadow; drain|
  Phantom Gel|blob|5|turn invisible; pass under doors; poison|
  Void Slime|blob|8|swallow magic; drain mana; phase|
  Abyss Ooze|blob|20|swallow light; drain souls; phase|
+names Shadow Ooze, Dark Drop, Gloom Slime, Night Gel, Phantom Gel, Ghost Slime, Mist Ooze, Hollow Slime, Void Slime, Null Ooze, Mana Eater, Spell Drinker, Star Swallower, Eclipse Ooze, Dark Sea, Abyss Ooze, Abyss Tide, Night Ocean, Void Sea, The Endless Dark
 track Swarm|swarm caster|
  Swarm Slime|blob|1|split into many; rejoin; overwhelm|
  Hive Ooze|blob|10|bud children; share their eyes; swarm|
  King Slime|blob|9|crown; command slimes; crush|
  Slime Lord|humanoid|6|shape-shift; copy any skill; absorb|H h
+names Twin Slime, Swarm Slime, Slime Brood, Bud Mother, Hive Ooze, Slime Colony, Slime Captain, King Slime, Crowned Slime, Slime Regent, Slime Lord^, Slime Warlord^, Slime Duke^, Slime Grand Duke^, Slime Archduke^, Slime High King^, Slime Emperor^, Many-in-One^, Mother of All Slimes
 track Sticky|stealth tank|
  Sticky Slime|blob|3|web glue; trap; climb walls|
  Mimic Slime|blob|2|copy a shape; disguise; absorb|
  Gel Weaver|blob|6|glue webs; snare armies; climb|
+names Sticky Slime, Glue Slime, Tar Slime, Web Gel, Trap Ooze, Mimic Slime, Copy Gel, Shape Thief, Gel Weaver, Snare Ooze, Amber Slime, Amber Tomb, Fossil Ooze, Time Amber, Stasis Gel, Glue Tide, Binding Sea, Eternal Amber, The Still Ooze
 """
 FAMILIES['crawlers'] = """
 depth 16
@@ -69,28 +75,33 @@ track Weaver|stealth caster|S
  Phase Spider|crawler|5|blink; webs between worlds; poison|
  Arachne|half-spider|8|webs; poison; thread magic|H f
  Silk Empress|half-spider|9|thread magic; puppet foes; webs|H f
+names Spider, Web Spinner, Silk Spider, Orb Weaver, Weaver Spider, Thread Cutter, Phase Spider, Blink Weaver, Dream Weaver, Half-Spider^, Arachne^, Arachne Sorceress^, Thread Witch^, Fate Spinner^, Silk Queen^, Silk Empress^
 track Stinger|tank brute|S
  Scorpion|crawler|1|stinger; burrow; hard plates|
  Armored Scorpion|crawler|6|plates; crush claws; stinger|
  Deathstalker|crawler|8|stinger; burrow; death venom|
  Scorpion Knight|half-scorpion|8|stinger lance; plate armor; burrow|H f
+names Scorpion, Sand Scorpion, Rock Scorpion, Iron Scorpion, Armored Scorpion, Siege Scorpion, Deathstalker, Dune Terror, Venom Crown, Scorpion Squire^, Scorpion Knight^, Desert Champion^, Sand Warlord^, Scorpion General^, Dune Sovereign^, Scorpion Emperor^
 track Coil|swift brute|S
  Centipede|serpent|2|many legs; paralyze bite; coil|
  Giant Centipede|serpent|14|coil; paralyze; tunnel|
  Bone Centipede|serpent|18|bone armor; coil; tunnel|
  Earth Wyrm Centipede|serpent|60|swallow; tunnel mountains; poison|
+names Centipede, Long Centipede, Red Centipede, Iron Centipede, Giant Centipede, Tunnel Centipede, Cave Crawler, Bone Centipede, Ossuary Crawler, Deep Crawler, Stone Eater, Earth Wyrm Centipede, Mountain Coil, Abyss Centipede, Continent Coil, World Root Centipede
 track Colony|swarm tank|S
  Ant|crawler|1|carry ten times its weight; call the colony; acid spray|
  Ant Soldier|crawler|4|mandibles; acid; dig|
  Ant General|crawler|7|command; acid; war cry|
  Ant Queen|humanoid|6|command the colony; build; acid|H f
  Hive Sovereign|humanoid|7|one mind with the colony; build cities; acid|H f !found a colony of 1000
+names Ant, Worker Ant, Fire Ant, Ant Soldier, Bulldog Ant, Ant Sergeant, Ant Captain, Ant General, Ant Marshal, Ant Princess^, Ant Queen^, Brood Queen^, Colony Matriarch^, Empire Queen^, Hive Mind^, Hive Sovereign^
 track Hunter|swift stealth|
  Jumping Spider|crawler|2|leap; pounce; keen eyes|
  Trapdoor Spider|crawler|3|burrow; ambush; snap|
  Mantis Blade|crawler|7|scythe arms; lightning cuts; hide|
  Widow Matriarch|crawler|8|brood; venom; webs|
  Spider Queen|crawler|20|brood; webs; mind threads| !lead a nest
+names Jumping Spider, Wolf Spider, Trapdoor Spider, Ambush Spider, Young Mantis, Mantis, Mantis Blade, Blade Dancer Mantis, Widow Spider, Black Widow, Widow Matriarch, Brood Mother, Nest Queen, Spider Queen, Queen of the Deep Nest
 """
 FAMILIES['undead'] = """
 depth 18
@@ -100,32 +111,38 @@ track Bone|tank brute|S
  Skeleton Knight|skeleton|6.5|armor; death charge; raise bones|
  Death Knight|skeleton|7.5|death blade; undead steed; fear|
  Dread Champion|skeleton|8|cursed greatsword; fear; unbreakable|
+names Skeleton, Rattling Bones, Skeleton Soldier, Skeleton Guard, Skeleton Warrior, Bone Knight, Skeleton Knight, Grave Knight, Black Bone Knight, Death Knight, Doom Knight, Hell Knight, Dread Champion, Dread Marshal, Bone Warlord, Death General, Lord of Graves, Death's Blade
 track Gravemage|caster|
  Skeleton Mage|skeleton|6|dark bolt; bone shield; raise bones|
  Lich|skeleton|6.5|dark magic; phylactery; raise the dead|
  Elder Lich|skeleton|7|the highest magic; aura of death; command undead|H h
  Death Emperor|skeleton|8|rule the dead; death magic; time stop|H h !keep a kingdom of the dead
+names Skeleton Mage, Bone Caller, Grave Speaker, Necro Adept, Bone Necromancer, Lich Apprentice, Lich, Frost Lich, Bone Archmage, Elder Lich^, Lich Lord^, Death Sage^, Arch-Lich^, Lich Sovereign^, Death Emperor^, Undying Emperor^, King of the Last Night^
 track Rot|brute swarm|S
  Zombie|humanoid|6|hard to kill; infecting bite; strength|
  Plague Zombie|humanoid|6|plague cloud; burst; infect|
  Flesh Golem|humanoid|10|stitched strength; slam; unfeeling|
  Plague Lord|humanoid|8|plague; command zombies; rot|
+names Zombie, Shambler, Rotting Corpse, Bloated Zombie, Plague Zombie, Plague Carrier, Corpse Brute, Stitched Brute, Flesh Golem, Abomination, Corpse Hill, Plague Bringer, Plague Lord, Rot King, Pestilence Lord, Death Tide, Necropolis Walker, The Rotting Mountain
 track Hunger|swift brute|S
  Ghoul|humanoid|5.5|eat to heal; paralyze claws; see in the dark|
  Ghoul Stalker|humanoid|5.5|stalk; leap; paralyze|
  Ghoul Lord|humanoid|7|devour; pack of ghouls; rot|
  Corpse Eater King|humanoid|8|devour to grow; command ghouls; rot aura|
+names Ghoul, Grave Robber Ghoul, Ghast, Crypt Ghoul, Ghoul Stalker, Ghoul Hunter, Feaster, Ghoul Alpha, Ghoul Lord, Corpse Eater, Corpse Eater King, Wendigo, Frost Wendigo, Great Wendigo, Hunger Lord, Famine Lord, Devourer of Cities, Endless Hunger
 track Vermin|swarm stealth|S
  Bone Rat|small-beast|1|tiny; gnaw; swarm|
  Bone Hound|beast|4|bone fangs; pack; track|
  Bone Dragon Hatchling|dragon|12|bone breath; flight; fear|
  Bone Dragon|dragon|50|bone breath; flight; fear|
  Dread Wyrm|dragon|90|death breath; shadow flight; raise armies| !slay a living dragon
+names Bone Rat, Bone Pup, Bone Hound, Grave Hound, Bone Wolf, Bone Raptor, Bone Drake, Bone Dragon Hatchling, Bone Wyvern, Bone Dragon, Grave Dragon, Death Drake, Ossuary Wyrm, Ruin Dragon, Dread Wyrm, Doom Wyrm, Black Sun Dragon, Dragon of the Last Day
 track Blood|stealth human caster|S
  Vampire Spawn|humanoid|5.5|drink blood; mist step; charm|H h
  Vampire|humanoid|6|blood magic; bats; charm|H h
  Vampire Countess|humanoid|6|blood magic; charm; mist|H h
  True Ancestor|humanoid|6|blood magic; walk in sunlight; command vampires|H h
+names Vampire Spawn^, Fledgling Vampire^, Night Walker^, Blood Drinker^, Vampire^, Vampire Knight^, Vampire Noble^, Vampire Baron^, Vampire Count^, Vampire Duke^, Vampire Prince^, Elder Vampire^, Blood Lord^, Ancient Vampire^, Vampire Progenitor^, True Ancestor^, Sunwalker^, Night Sovereign^
 """
 FAMILIES['spirits'] = """
 depth 15
@@ -136,29 +153,35 @@ track Light|caster swift|S
  Grave Warden|spirit|9|guard the dead; chains; heal|
  Angel|winged-humanoid|6|white feathered wings; holy light; flight|H a !save a town
  Seraph|winged-humanoid|7|six wings; judgment; holy fire|H a !be forgiven by a god
+names Wisp, Glow Wisp, Lantern Spirit, Candle Spirit, Guiding Light, Dawn Spirit, Sun Mote, Grave Warden, Light Warden, Halo Spirit, Angel^, Archangel^, Throne Angel^, Seraph^, Seraph of Dawn^
 track Haunt|stealth|S
  Ghost|spirit|5|pass through walls; possess; chill touch|
  Wraith|spirit|7|drain life; shadow step; possess|
  Specter|spirit|8|fear; possess; drain|
  Nightmare|spirit|10|walk in dreams; fear; feed on terror|
+names Ghost, Lost Soul, Wandering Ghost, Cold Ghost, Wraith, Grave Wraith, Specter, Dread Specter, Soul Reaper, Nightmare, Night Terror, Dream Haunter, Nightmare Lord, Terror Incarnate, The Fear
 track Noise|caster brute|S
  Poltergeist|spirit|3|throw things; invisible; scare|
  Banshee|spirit|6|death wail; float; foresee death|
  Storm Spirit|spirit|7|lightning; fly; scream|
  Haunt Lord|spirit|8|haunt a house; many ghosts; fear|
  Ghost Emperor|spirit|12|command every ghost; possess an army; fear|
+names Poltergeist, Rattler, Shrieker, Wailing Spirit, Banshee, Grave Banshee, Storm Spirit, Thunder Wail, Haunt Lord, Haunted Hall, Ghost Choir, Ghost Legion, Ghost King, Ghost Emperor, Voice of the Dead
 track Fallen|human caster|
  Shade|spirit|6|hide in shadow; drain; copy shapes|
  Fallen Angel|winged-humanoid|6|black feathered wings; dark light; flight|H f
  Spirit Lord|humanoid|6|command spirits; possess; float|H h
+names Shade, Dim Shade, Shadow Soul, Shade Walker, Shade Lord^, Fallen^, Fallen Angel^, Dark Herald^, Black Wing^, Fallen Seraph^, Spirit Lord^, Lord of Shades^, Eclipse Angel^, Last Star^
 track Pact|human brute|
  Phantom Knight|spirit|7|ghost blade; pass through; charge|
  Demon|winged-humanoid|7|horns and wings; hellfire; contracts|H x
  Demon King|winged-humanoid|8|hellfire; command demons; contracts|H x
+names Phantom Knight, Phantom Lancer, Bound Spirit, Pact Spirit, Imp Soul, Lesser Fiend, Fiend^, Demon^, Demon Knight^, Greater Demon^, Demon Duke^, Demon Prince^, Demon King^, Lord of Contracts^
 track Pack|swarm swift|
  Will-o-Pack|spirit|1|many lights; lure; swarm|
  Spirit Fox|spirit|4|illusions; fox fire; float|
  Sky Choir|spirit|6|a hundred voices; song magic; float|
+names Will-o-Pack, Spirit Lights, Fox Spirit, Ghost Fox, Moon Spirit, Spirit Pack, Song Spirit, Sky Choir, Star Choir, Heaven's Choir, Aurora Spirit, Aurora Host, Sky Host, Host of the Heavens
 """
 FAMILIES['goblin-kin'] = """
 depth 14
@@ -168,30 +191,36 @@ track Tribe|swarm stealth|S
  Goblin Rider|small-humanoid|3|ride a wolf; spear; raid|
  Goblin Lord|humanoid|7|command; build a village; war|
  Goblin King|humanoid|7|rule goblin nations; diplomacy; war|H f !unite three tribes
+names Goblin, Goblin Scrapper, Goblin Raider, Goblin Rider, Wolf Rider, Goblin Boss, Goblin Chief, Goblin Lord, Goblin Warchief, Goblin High Lord^, Goblin King^, Goblin Emperor^, Hundred-Tribe King^, King of the Green Sea^
 track Hob|brute tank|
  Hobgoblin|humanoid|6|weapons; war cry; drill|
  Bugbear|humanoid|7|ambush; great club; strength|
  Hobgoblin Warlord|humanoid|7.5|drill troops; siege; war cry|
  Oni|humanoid|7.5|horns; great strength; thunder|H f
  Oni Lord|humanoid|9|thunder; great strength; rule oni|H f
+names Hobgoblin, Hob Soldier, Hob Veteran, Bugbear, Bugbear Brute, Hob Captain, Hobgoblin Warlord, Hob General, Ogre-Blooded^, Oni^, Red Oni^, Thunder Oni^, Oni Lord^
 track Tunnels|swarm tank|S
  Kobold|small-humanoid|3|dig; traps; sense gold|
  Kobold Trapper|small-humanoid|3|traps; mines; tunnels|
  Kobold Chief|humanoid|4.5|mines; traps; tribe|
  Kobold Dragon-Priest|small-humanoid|3.5|fire prayers; dragon talk; heal|
+names Kobold, Kobold Digger, Kobold Miner, Kobold Trapper, Mine Warden, Kobold Sapper, Kobold Chief, Kobold Elder, Kobold Dragon-Priest, Dragon Speaker^, Dragon Herald^, Kobold High Priest^, Dragon's Voice^, Dragonbound Lord^
 track Hex|caster|
  Goblin Shaman|small-humanoid|3|curses; heal; totems|
  Goblin Sage|humanoid|6|great curses; foresight; potions|H f
  Hex Witch|humanoid|6|hexes; familiars; brew|H f
+names Goblin Shaman, Goblin Hexer, Totem Keeper, Bone Shaman, Goblin Sage^, Goblin Seer^, Hex Witch^, Curse Weaver^, Hex Mother^, Grand Witch^, Coven Queen^, Witch of the Bog^, Mother of Curses^
 track Infernal|caster brute|S
  Imp|small-humanoid|2|small fire; fly; mischief|
  Lesser Demon|winged-humanoid|5|fire; fly; contracts|
  Hellhound Rider|humanoid|6|ride a hellhound; fire lance; charge|
  Archdemon|winged-humanoid|8|hellfire; command demons; contracts|H x
  Demon Lord|winged-humanoid|9|hellfire; armies of demons; contracts|H x !take a throne
+names Imp, Fire Imp, Pit Imp, Flame Imp, Lesser Demon, Hell Scout, Hellhound Rider, Brimstone Knight, Fire Fiend, Archdemon^, Pit Lord^, Infernal Duke^, Demon Lord^, Lord of the Burning Throne^
 track Knife|stealth swift|
  Goblin Assassin|small-humanoid|3.5|poison blades; vanish; climb|
  Shadow Oni|humanoid|7.5|horns; shadow step; blades|H f
+names Goblin Sneak, Goblin Cutthroat, Goblin Assassin, Night Knife, Shadow Goblin, Silent Blade^, Shadow Oni^, Ghost Blade Oni^, Mist Oni^, Oni Assassin^, Night Oni^, Blade Master Oni^, Thousand-Cut Oni^
 """
 FAMILIES['beasts'] = """
 depth 16
@@ -262,33 +291,40 @@ track Scale|tank stealth|S
  Gecko Climber|reptile|3|stick to walls; camouflage; quick|
  Armored Drake|reptile|12|plate scales; charge; tail club|
  Lizardman Chief|humanoid|7|spear; swim; tribe|H f
+names Lizard, Rock Lizard, Gecko, Gecko Climber, Wall Runner, Chameleon, Spined Lizard, Monitor Lizard, Armored Lizard, Shell Lizard, Armored Drake, Bastion Drake, Scaled Scout^, Scaled Warrior^, Lizardman Chief^, Scale Warden^, Scale Marshal^, Scale King^, Dragon-Scaled Lord^, Lord of Scales^
 track Wyrm|brute caster|S
  Wyrmling|reptile|2|tiny breath; scales; hoard sense|
  Drake|reptile|10|breath; scales; charge|
  Wyvern|dragon|25|flight; poison tail; breath|
  Dragon|dragon|60|great breath; flight; dragon magic|
  Elder Dragon|dragon|120|ancient magic; breath that melts stone; rule the sky| !live 1000 years
+names Wyrmling, Little Drake, Young Drake, Drake, Fire Drake, Great Drake, Young Wyvern, Wyvern, Sky Wyvern, Young Dragon, Dragon, Adult Dragon, Great Dragon, Elder Dragon, Ancient Dragon, Sky Tyrant, Dragon Emperor, Primal Dragon, Star Dragon, Dragon of Beginnings
 track Dragonblood|human brute|
  Frill Lizard|reptile|4|scare frill; spit; run|
  Dragonkin|winged-humanoid|6.5|wings and horns; breath; scales|H f !take a human form
  Dragon Sovereign|winged-humanoid|7|dragon magic; command dragons; breath|H f !defeat an elder dragon
+names Frill Lizard, Fire Frill, Dragon-Touched, Ember Scale, Half-Dragon^, Dragonkin^, Dragonkin Knight^, Dragonkin Mage^, Dragon Rider^, Wyrm Knight^, Dragon Knight^, Dragonkin Lord^, Dragon Sage^, Dragon Prince^, Dragon Duke^, Dragon King^, Dragon Monarch^, Dragon Sovereign^, Lord of All Dragons^
 track Serpent|stealth swift|S
  Snake|serpent|3|venom; coil; heat sight|
  Viper Lord|serpent|20|great venom; coil; hypnosis|
  Hydra|serpent|40|many heads; regrow; venom|
  World Serpent|serpent|500|circle the land; venom seas; shed the world| !swallow a hydra
+names Snake, Grass Snake, Viper, Pit Viper, Cobra, King Cobra, Great Serpent, Viper Lord, Venom Wyrm, Twin-Headed Serpent, Three-Headed Serpent, Hydra, Great Hydra, Elder Hydra, Hydra Lord, Land Serpent, Sky Serpent, Ocean Coil, World Serpent, The Coil Around the World
 track Coil|human caster|
  Lamia|half-serpent|12|coil; charm; venom|H f
  Naga|half-serpent|15|water magic; coil; venom|H f
  Gorgon|half-serpent|8|stone gaze; snake hair; venom|H x
+names Serpent Spirit, Snake Familiar, Hooded Serpent, Lamia^, Lamia Dancer^, Lamia Sorceress^, Naga^, Naga Warrior^, Naga Priestess^, Naga Queen^, Gorgon^, Gorgon Sister^, Stone-Eyed Queen^, Serpent Matriarch^, Coil Empress^, Serpent Sage^, Mother of Serpents^, Serpent Goddess^, Coil of Eternity^
 track Flame|caster tank|S
  Salamander|reptile|2|fire skin; swim; regrow|
  Fire Salamander|reptile|6|fire; lava swim; regrow|
  Basilisk|reptile|12|stone gaze; venom; scales|
  Magma Drake|reptile|18|lava breath; magma skin; dig|
+names Salamander, Ember Newt, Fire Newt, Fire Salamander, Lava Newt, Magma Salamander, Basilisk, Stone-Gaze Basilisk, Fire Basilisk, Cockatrice, Magma Drake, Lava Drake, Volcano Drake, Ash Wyrm, Cinder Wyrm, Inferno Wyrm, Caldera Lord, Molten King, Living Volcano, Heart of the Mountain
 track Tide|swift brute|
  Sea Drake|reptile|12|swim; water breath; scales|
  Storm Drake|dragon|30|thunder breath; flight; storms|
+names River Drake, Sea Drake, Reef Drake, Wave Drake, Tide Drake, Storm Drake, Thunder Drake, Squall Wyrm, Tempest Wyrm, Storm Dragon, Hurricane Dragon, Sky Sea Dragon, Monsoon Dragon, Tide Dragon, Abyss Dragon, Deep Sea Dragon, Ocean Dragon, Storm Sovereign Dragon, Dragon of the Endless Storm
 """
 FAMILIES['plants'] = """
 depth 14
@@ -297,28 +333,34 @@ track Wood|tank caster|S
  Sapling|plant|2|root; photosynthesis; bark skin|
  Treant|plant|15|great strength; roots; forest talk|
  Elder Treant|plant|40|forest command; earthquake roots; ancient|
+names Sapling, Twig Walker, Young Tree, Oak Sprout, Bark Guard, Treant, Oak Treant, Iron Bark, Forest Warden, Old Treant, Elder Treant, Ancient Oak, World Root, Tree of Ages
 track Bloom|caster stealth|S
  Mandrake|plant|1|scream; potion root; hide in soil|
  Bloom Spirit|plant|3|healing pollen; float; charm|
  Alraune|flower-humanoid|6|charm scent; vines; poison pollen|H f
  World Flower|plant|20|bloom magic; heal a land; charm| !heal a dying forest
+names Mandrake, Sprout, Bud, Blossom Sprite, Bloom Spirit, Petal Dancer, Alraune^, Rose Alraune^, Lily Maiden^, Flower Witch^, Garden Queen^, Bloom Empress^, Spring Herald^, World Flower
 track Spore|swarm caster|S
  Mushroom Folk|plant|2|spores; sleep cloud; grow back|
  Glowcap Colony|plant|1|many glowing mushrooms; spores; light|
  Fungal Lord|plant|8|spore army; mind spores; rot|
  Mycelium Mind|plant|30|a mind under the forest; spores; control|
+names Mushroom Folk, Puffball, Spore Walker, Glowcap, Glowcap Colony, Mold Crawler, Fungal Knight, Fungal Lord, Spore King, Mycelium Web, Mycelium Mind, Fungal Forest, Spore Cloud, The Hidden Network
 track Thorn|brute stealth|S
  Thorn Vine|plant|3|thorns; grab; climb|
  Briar Beast|plant|6|thorn armor; charge; grab|
  Strangler Fig|plant|12|wrap; crush; climb towers|
  Thorn Knight|humanoid|7|thorn armor; vine whip; regrow|H f
+names Thorn Vine, Briar, Bramble Crawler, Briar Beast, Thorn Wolf, Strangler Vine, Strangler Fig, Tower Vine, Thorn Warden^, Thorn Knight^, Briar Lord^, Rose Knight^, Thorn Champion^, King of Thorns^
 track Grove|human caster|
  Dryad|humanoid|5.5|nature magic; tree step; heal|H a
  Forest Queen|humanoid|6|command the forest; nature magic; heal|H a !tend a sacred tree
+names Leaf Sprite, Grove Spirit, Dryad^, Dryad Healer^, Grove Keeper^, Forest Druid^, Oak Sage^, Grove Mother^, Forest Lady^, Forest Queen^, Green Oracle^, Mother of the Wood^, Heart of the Forest^
 track Maw|brute tank|
  Venus Trap|plant|8|snap jaws; lure; digest|
  Cactus Guard|plant|6|spines; water store; stand firm|
  Rotwood Horror|plant|14|rot; roots; drain|
+names Snapper Plant, Venus Trap, Pitcher Maw, Cactus Guard, Spine Cactus, Desert Bastion, Rotwood, Rotwood Horror, Blight Tree, Gallows Tree, Devouring Grove, Bog Maw, The Hungry Forest
 """
 FAMILIES['constructs'] = """
 depth 15
@@ -329,28 +371,34 @@ track Hoard|stealth brute|S
  Door Mimic|construct|7|be a door; swallow; trap a room|
  Treasure Lord|humanoid|6|wear its hoard; gold magic; disguise|H h !eat 1000 items
  Dungeon Heart|construct|20|be a whole dungeon; traps; spawn monsters| !eat a dungeon core
+names Mimic, Chest Mimic, Coffer Mimic, Greater Mimic, Barrel Mimic, Door Mimic, Room Mimic, Vault Mimic, Treasure Hoarder, Gold Eater, Treasure Lord^, Hoard King^, Vault Sovereign^, Dungeon Heart, Living Dungeon
 track Steel|tank brute|S
  Living Armor|construct|6|armor body; no breath; parry|
  Dullahan|humanoid|7|headless; death steed; cursed blade|f
  Black Knight Shell|construct|8|cursed plate; charge; unbreakable|
+names Living Armor, Empty Helm, Rusted Armor, Haunted Armor, Iron Sentinel, Dullahan, Headless Rider, Black Knight Shell, Cursed Armor, Armor of the Fallen, Doom Armor, Infernal Plate, Warden Armor, Armor of Ages, The Last Armor
 track Golem|tank|S
  Clay Golem|construct|6|reshape; heavy; mend with clay|
  Stone Golem|construct|10|stone body; smash; endure|
  Iron Golem|construct|12|iron body; smash; immune to magic|
  Rune Golem|construct|14|rune beams; shield; repair|
  Mithril Colossus|construct|40|unbreakable; smash; shield allies|
+names Clay Golem, Mud Golem, Brick Golem, Stone Golem, Granite Golem, Iron Golem, Steel Golem, Rune Golem, Arcane Golem, Mithril Golem, Adamant Golem, Siege Golem, Mithril Colossus, Fortress Colossus, Titan Engine
 track Strings|stealth caster|S
  Doll|construct|2|strings; tiny; mimic voices|
  Puppet|construct|3|strings; mimic people; hide|
  Arcane Doll|construct|3|spell strings; float; curse|
  Puppet Master|humanoid|6|command puppets; strings; mimic people|H h
+names Doll, Rag Doll, Porcelain Doll, Puppet, Marionette, Arcane Doll, Hex Doll, Living Doll^, Puppeteer^, Puppet Master^, String Lord^, Theater Lord^, Grand Puppeteer^, Master of Strings^, Fate's Puppeteer^
 track Gears|human swift swarm|
  Clockwork Spider|construct|3|gears; climb; repair|
  Automaton|humanoid|5.5|clockwork; tools in its arms; never tires|H a !find a heart
  Machine God|humanoid|7|command machines; forge; clockwork magic|H f !build a city of machines
+names Clockwork Mouse, Clockwork Spider, Gear Crawler, Brass Hound, Clockwork Knight, Automaton^, Brass Maiden^, Steam Knight^, Gear Sage^, Clockwork Lord^, Machine Herald^, Forge Lord^, Machine King^, Machine God^
 track Blade|swift brute swarm|
  Animated Sword|construct|4|fly; cut; dance|
  Sword Legion|construct|1|a hundred flying blades; cut; guard|
+names Animated Dagger, Animated Sword, Dancing Blade, Twin Blades, Blade Swarm, Sword Ring, Spear Storm, Sword Legion, Blade Storm, Hundred Swords, Thousand Swords, Sword Rain, Blade Sky, The Endless Arsenal
 """
 FAMILIES['elementals'] = """
 depth 16
@@ -361,26 +409,31 @@ track Fire|caster brute|S
  Magma Spirit|elemental|7|lava; melt; burn|
  Ifrit|humanoid|7|fire mastery; grant wishes; fire armor|H f
  Volcano Heart|elemental|50|eruption; lava rivers; rebirth|
+names Ember, Spark, Flicker, Flame Sprite, Fire Elemental, Blaze, Inferno, Magma Spirit, Lava Elemental, Fire Djinn^, Ifrit^, Flame Sultan^, Sun Ifrit^, Phoenix Flame, Volcano Heart, The First Fire
 track Water|caster swift|S
  Droplet|elemental|1|water body; water bolt; merge with water|
  Water Elemental|elemental|8|tidal wave; reform; drown|
  Steam Spirit|elemental|6|scald; fog; vanish|
  Undine|humanoid|6|water mastery; heal; drown|H h
+names Droplet, Puddle, Stream Sprite, Rain Spirit, Water Elemental, Wave, Steam Spirit, Mist Walker, Tide Spirit, Undine^, Water Maiden^, Lake Lady^, River Queen^, Tide Empress^, Ocean Spirit, The Endless Tide
 track Earth|tank brute|S
  Pebble|elemental|1|stone body; rock throw; merge with stone|
  Earth Elemental|elemental|8|quake; stone armor; reform|
  Crystal Spirit|elemental|6|refract; shards; shield|
  Titan|giant|30|earth mastery; quake; stone body|
  Primal Avatar|giant|60|all four elements; reshape land; storms| !master all four elements
+names Pebble, Stone, Rock Sprite, Boulder, Earth Elemental, Crystal Spirit, Gem Elemental, Mountain Spirit, Quake Spirit, Young Titan, Titan, Mountain Titan, Continent Titan, Primal Avatar, World Shaper, The Living Land
 track Air|swift caster|S
  Gust|elemental|1|wind body; wind blade; merge with wind|
  Wind Elemental|elemental|8|tornado; reform; fly|
  Thunder Spirit|elemental|6|lightning; speed; shock|
  Sylph|humanoid|5.5|wind mastery; fly; blades of air|H h
  Storm Lord|elemental|20|storms; lightning; fly|
+names Gust, Breeze, Wind Sprite, Whirlwind, Wind Elemental, Thunder Spirit, Storm Sprite, Tempest, Sylph^, Wind Dancer^, Storm Sylph^, Sky Maiden^, Storm Lord, Hurricane, Storm Emperor, The Endless Sky
 track Ice|tank caster human|
  Ice Spirit|elemental|6|freeze; ice armor; slow|
  Glacier Queen|humanoid|7|ice mastery; blizzard; frozen armies|H f
+names Frost Mote, Snowflake Spirit, Ice Spirit, Frost Elemental, Blizzard Spirit, Glacier Spirit, Snow Maiden^, Ice Witch^, Frost Queen^, Glacier Queen^, Winter Empress^, Frost Sovereign^, Lady of Endless Winter^, Heart of Winter, The White Silence
 """
 FAMILIES['sea'] = """
 depth 18
@@ -390,30 +443,36 @@ track Swamp|swift swarm|S
  Giant Frog|beast|5|swallow; leap; poison skin|
  Frogman|humanoid|5|leap; tongue; swim|f
  Frog Sage|humanoid|5|water magic; tongue; heal|H f
+names Tadpole, Polliwog, Froglet, Swamp Frog, Giant Frog, Bullfrog, Poison Frog, Bog Leaper, Frogman, Frog Warrior^, Frog Ranger^, Frog Sage^, Bog Shaman^, Swamp Elder^, Toad King^, Bog Lord^, Marsh Sovereign^, Great Frog of the Rain
 track Shell|tank brute|S
  Crab|crawler|1|pincers; shell; sideways dash|
  Hermit Crab|crawler|4|any shell; hide; pinch|
  Giant Crab|crawler|10|crush; shell; bubble shield|
  Crab Knight|humanoid|7|shell armor; claw blade; swim|H f
  Fortress Crab|crawler|80|carry a castle; crush ships; shell| !carry a town on your back
+names Crab, Shore Crab, Rock Crab, Hermit Crab, Spider Crab, Iron Crab, Giant Crab, Boulder Crab, Crab Squire^, Crab Knight^, Shell Paladin^, Tide Warden^, Coral Knight^, Crab Lord^, Reef King^, Fortress Crab, Island Crab, The Walking Isle
 track Current|swift caster|S
  Eel|serpent|3|shock; swim; slip free|
  Storm Eel|serpent|10|chain lightning; swim; coil|
  Sea Serpent|serpent|40|storm; coil ships; shock|
  Leviathan|serpent|300|tidal wave; swallow; sea lord|
+names Eel, River Eel, Spark Eel, Electric Eel, Storm Eel, Thunder Eel, Sea Snake, Sea Serpent, Great Sea Serpent, Storm Serpent, Tide Serpent, Deep Serpent, Ship Breaker, Ocean Wyrm, Abyss Serpent, Young Leviathan, Leviathan, The Deep King
 track Drift|caster stealth|S
  Jellyfish|aquatic|1|sting; glow; float|
  Man o' War|aquatic|8|long stingers; drift; paralyze|
  Kraken Spawn|aquatic|12|tentacles; ink; pull under|
  Kraken|aquatic|100|sink ships; tentacles; deep call|
  Abyss Lord|aquatic|30|deep magic; darkness; command the sea| !reach the bottom of the sea
+names Jellyfish, Moon Jelly, Glow Jelly, Sting Jelly, Man o' War, Box Jelly, Siphon Drifter, Kraken Spawn, Giant Octopus, Ink Lord, Kraken, Elder Kraken, Abyss Kraken, Deep Lord, Abyss Lord, Trench King, Dreamer in the Deep, The Drowned Sky
 track Song|human caster|
  Mermaid|half-fish|6|song; water magic; legs on land|H h
  Siren|half-fish|6|deadly song; storms; charm|H h
  Sea Queen|half-fish|6.5|command the sea; song; storms|H f
+names Sea Sprite, Pearl Spirit, Mermaid^, Mermaid Singer^, Sea Maiden^, Siren^, Storm Siren^, Tide Singer^, Pearl Princess^, Sea Witch^, Coral Queen^, Sea Queen^, Ocean Empress^, Voice of the Sea^, Mother of Tides^, Song of the Deep^, Queen of All Waters^
 track Reef|swarm stealth|
  Reef Swarm|aquatic|1|a school of biters; swarm; hide in reefs|
  Coral Guardian|aquatic|12|living reef; heal the sea; armor|
+names Reef Fish, Reef Swarm, Barracuda School, Young Shark, Reef Shark, Hunter Shark, Great Shark, Shark Pack, Coral Polyp, Coral Guardian, Living Reef, Reef Colossus, Coral Titan, Coral Kingdom, Great Reef Spirit, Reef Mother, The Living Sea
 """
 FAMILIES['insects'] = """
 depth 14
@@ -422,28 +481,34 @@ track Silk|tank caster|S
  Larva|insect|1|eat leaves; silk; cocoon|
  Silk Worm|insect|4|silk armor; bind; cocoon|
  Emperor Moth|winged-humanoid|6|dream dust; moonlight; flight|H f !fly to the moon tower
+names Larva, Grub, Silk Worm, Spinner Worm, Cocoon, Silk Moth, Silk Guardian, Silk Sage, Moonsilk Moth, Moth Herald^, Dream Moth^, Moon Moth Lord^, Emperor Moth^, Moth of the Silver Moon^
 track Dust|caster stealth|S
  Moth|insect|1|fly; dust scales; night sight|
  Giant Moth|flyer|8|sleep dust; fly; light lure|
  Mothkin|winged-humanoid|5.5|moth wings; dust magic; antennae|H f
+names Moth, Night Moth, Dust Moth, Lamp Moth, Giant Moth, Sleep Moth, Ghost Moth, Moon Moth, Mothkin^, Mothkin Mystic^, Dust Witch^, Lantern Lord^, Moth Queen^, Queen of Night Wings^
 track Horn|tank brute|S
  Beetle|insect|1|hard shell; push; dig|
  Rhino Beetle|insect|6|horn charge; shell; lift|
  Stag Beetle|insect|6|pincer horns; shell; wrestle|
  Beetle Knight|humanoid|7|shell armor; horn lance; lift|H f
  Titan Beetle|insect|30|shell like a fortress; charge; carry towns|
+names Beetle, Dung Beetle, Rhino Beetle, Stag Beetle, Iron Beetle, Goliath Beetle, Beetle Squire^, Beetle Knight^, Carapace Knight^, Beetle Champion^, Beetle General^, Titan Beetle, Fortress Beetle, Atlas Beetle
 track Hive|swarm swift|S
  Bee|insect|1|sting; fly; hive call|
  Hornet|flyer|4|stinger; swarm; fly|
  Hive Queen|winged-humanoid|6|command the hive; royal jelly; sting|H f
+names Bee, Worker Bee, Honey Bee, Bumblebee, Hornet, Giant Hornet, War Hornet, Hornet Captain, Hive Guard, Hive Princess^, Hive Queen^, Honey Empress^, Hive Mother^, Swarm Empress^
 track Swarm|swarm caster|
  Firefly Swarm|insect|1|blinding lights; fly; swarm|
  Locust Swarm|insect|1|strip a field; swarm; fly|
  Plague Locust King|insect|10|command locusts; famine; fly|
+names Firefly, Firefly Swarm, Gnat Cloud, Locust, Locust Swarm, Plague Locust, Locust Horde, Dust Storm Swarm, Plague Locust King, Famine Swarm, Sky Plague, Black Cloud, The Locust Sky
 track Blade|swift brute human|
  Dragonfly|flyer|4|fast flight; snatch; keen eyes|
  Dragonfly Knight|humanoid|6|wings; spear; fast flight|H f
  Mantis Duelist|humanoid|6.5|scythe arms; parry; strike first|H f
+names Dragonfly, Darter, Needle Wing, Blade Bug, Dragonfly Knight^, Wing Lancer^, Mantis Duelist^, Mantis Swordmaster^, Sky Lancer^, Blade Dancer^, Wind Blade^, Hundred-Strike Mantis^, Sky Sword Saint^
 """
 FAMILIES['oddities'] = """
 depth 12
@@ -453,24 +518,29 @@ track Gaze|caster|S
  Evil Eye|oddity|4|curse gaze; float; many eyes|
  Gazer Lord|oddity|8|ten eye beams; anti-magic gaze; float|
  All-Seeing Eye|oddity|8|see everything; foresight; beams| !see every corner of the world
+names Floating Eyeball, Peeper, Watcher Eye, Evil Eye, Curse Eye, Many-Eyed Orb, Gazer, Gazer Lord, Eye Sovereign, Hundred-Eyed One, All-Seeing Eye, The Eye Beyond
 track Page|caster stealth|S
  Living Book|oddity|1|spells; paper cuts; read minds|
  Grimoire|oddity|2|many spells; summon; bind|
  Archive Lord|humanoid|6|all known spells; paper wings; bind|H h
  The Unwritten|oddity|6|rewrite what is; erase; ink magic| !finish the last book
+names Living Book, Spellbook, Hungry Tome, Grimoire, Forbidden Grimoire, Scroll Lord, Book Golem, Archive Keeper^, Archive Lord^, Library Sovereign^, Keeper of All Words^, The Unwritten
 track Dark|stealth|S
  Shadow|oddity|5|hide; stretch; steal shadows|
  Ink Stalker|oddity|5|ink body; write curses; slip through cracks|
  Shadow Sovereign|humanoid|6|shadow army; shadow step; eclipse|H h
+names Shadow, Long Shadow, Shadow Stalker, Ink Blot, Ink Stalker, Night Shape, Shadow Knight^, Shadow Lord^, Shadow Sovereign^, Lord of Eclipse^, Shadow Emperor^, The Unlit^
 track Glass|stealth caster human|S
  Mirror Shard|oddity|1|reflect; copy faces; cut|
  Living Painting|oddity|4|pull foes into its frame; change scenes; hide|
  Mirror Twin|humanoid|6|copy anyone; reflect spells; trade places|H h
+names Mirror Shard, Hand Mirror, Mirror Imp, Living Painting, Portrait Ghost, Gallery Keeper, Mirror Twin^, Mirror Knight^, Glass Witch^, Reflection Lord^, Mirror Sovereign^, The One Behind the Glass^
 track Dream|caster tank swarm|
  Puzzle Box|oddity|2|riddles; trap inside; unfold|
  Scroll Swarm|oddity|1|a flock of spells; paper storm; swarm|
  Dream Eater|oddity|7|eat dreams; sleep spell; float|
  Nightmare Eye|oddity|10|dream gaze; madness; float|
+names Puzzle Box, Riddle Cube, Scroll Swarm, Dream Bubble, Dream Eater, Sleep Weaver, Nightmare Eye, Lord of Dreams, Sleep King, Dream Sovereign, The Long Sleep
 """
 FAMILIES['monster-folk'] = """
 depth 12
@@ -480,26 +550,32 @@ track Orc|brute tank|S
  Orc Warrior|humanoid|6.5|great axe; rage; war cry|H f
  Orc Warlord|humanoid|7|warband; rage; great axe|H f
  Orc King|humanoid|7.5|rule the orc nation; rage; war|H f !unite the clans
+names Orc Whelp, Orc Brawler, Orc Raider^, Orc Warrior^, Orc Berserker^, Orc Champion^, Orc Captain^, Orc Warlord^, Orc High Warlord^, Orc King^, Orc Emperor^, King of the Red Plains^
 track Bloodrite|caster|
  Orc Shaman|humanoid|6|blood magic; totems; heal|H f
  Matriarch of the Dark|humanoid|6|dark magic; rule the underdark; spiders|H f
+names Orc Shaman^, Blood Shaman^, Totem Speaker^, Spirit Caller^, Blood Witch^, Underdark Priestess^, Spider Priestess^, Matriarch of the Dark^, High Matriarch^, Blood Oracle^, Voice of the Old Gods^
 track Lizard|tank swift|S
  Lizardman Hatchling|small-humanoid|3.5|swim; scales; spear|f
  Lizardman Warrior|humanoid|6.5|spear; shield; swim|H f
  Dragonewt|humanoid|6.5|scales; small wings; breath|H f
+names Lizardman Hatchling, Lizardman Hunter^, Lizardman Warrior^, Lizardman Spearmaster^, Swamp Champion^, Dragonewt^, Dragonewt Knight^, Dragonewt Sage^, Dragonewt Chief^, Dragonewt Lord^, Dragonewt King^, Heir of the Dragon^
 track Sky|swift caster|S
  Harpy Chick|small-humanoid|3.5|fly; talons; song|f
  Harpy|winged-humanoid|5.5|feathered arms; dive; song|H f
  Harpy Queen|winged-humanoid|5.5|feathered arms; song; dive|H f
  Storm Harpy|winged-humanoid|6|thunder wings; storms; dive|H f
+names Harpy Chick, Harpy Fledgling, Harpy^, Harpy Hunter^, Harpy Dancer^, Wind Harpy^, Harpy Queen^, Storm Harpy^, Thunder Harpy^, Sky Matriarch^, Queen of Winds^, Storm Empress^
 track Underdark|caster stealth|S
  Dark Elf Changeling|small-humanoid|3.5|magic; night sight; stealth|f
  Dark Elf|humanoid|5.5|dark magic; stealth; long life|H a
  Dark Elf Blademaster|humanoid|6|twin blades; shadow step; poison|H a
+names Dark Elf Changeling, Dark Elf Initiate^, Dark Elf^, Dark Elf Scout^, Dark Elf Mage^, Dark Elf Blademaster^, Shadow Dancer^, Spider Knight^, Night Captain^, Underdark Lord^, Dark Elf Archmage^, Sovereign of the Underdark^
 track Giantkin|brute tank|
  Ogre|humanoid|10|club; strength; eat anything|f
  Troll|humanoid|11|regrow; strength; stone at sunrise|f
  Giant|giant|25|boulders; strength; stomp|f
+names Ogre, Ogre Brute, Ogre Chief, Troll, Cave Troll, Stone Troll, Hill Giant, Giant, Frost Giant, Storm Giant, Elder Giant
 """
 
 def slug(n):
