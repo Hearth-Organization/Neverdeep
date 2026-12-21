@@ -17,7 +17,7 @@ python3 floor1.py [neverdeep repo dir]
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labyrinth import Floor, maze, scatter  # noqa: E402
+from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, connect  # noqa: E402
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-1-threshold-halls.json"))
@@ -252,6 +252,145 @@ for a, b in zip(back, back[1:]):
 F.d.setdefault("door_stones", []).append({"at": [LANDING_NORTH[0] + 10, LANDING_NORTH[1] + 8, LANDING_NORTH[2] + 1.5], "facing": [0.7, 0.7], "radius": 3.0})
 F.places.append((LANDING_NORTH[0] + 10, LANDING_NORTH[1] + 8, LANDING_NORTH[2], 3, "the rolling stone door: the shrine's back way home (opens from the shrine side)", "Threshold"))
 
+# ================= the outer floor (a mile across): drawn from a second stream, so the middle stays as it was ======
+import random  # noqa: E402
+r2 = random.Random(1011)
+FIRE = [1.0, 0.58, 0.28]
+
+# ---------------- the Old Mine (far west): tunnels on two levels, shafts between them ----------------
+MX0, MY0, MS = -880, -120, 34
+M1 = carved_grid(F, r2, MX0, MY0, 13, 21, MS, -40.0, "a mine tunnel", "Old Mine", width=3.0, height=3.6, room=0.12,
+                 skip=lambda x, y: math.dist((x, y), (-660, 220)) < 30)
+M2 = carved_grid(F, r2, MX0 + MS / 2, MY0 + MS / 2, 12, 20, MS, -58.0, "a lower mine tunnel", "Old Mine", width=3.0, height=3.6,
+                 room=0.12, skip=lambda x, y: math.dist((x, y), (-660, 220)) < 30)
+for k, p in enumerate(r2.sample(M1, 12)):   # ladder shafts between the levels
+    q = nearest(M2, p)
+    F.add("blocks", {"what": "a mine shaft between the levels", "min": [q[0] - 2, q[1] - 2, -58.0], "max": [q[0] + 2, q[1] + 2, -40.0 + 3.6]})
+    F.corridor(p, (q[0], q[1], -40.0), 3.0, 3.6, "a mine tunnel to a shaft")
+    F.d["ladders"].append({"top": [q[0] - 1.6, q[1], -40.0], "depth": 18, "toward": [1, 0]})
+MT = []   # torches the miners left, at about half the crossings
+for p in M1 + M2:
+    if r2.random() < 0.45:
+        F.d["torches"].append([p[0] + 1.4, p[1] + 1.4, p[2] + 2.4])
+        MT.append(p)
+for p in r2.sample(M1, 10) + r2.sample(M2, 10):
+    F.d["remains"].append([p[0] + r2.uniform(-1, 1), p[1] + r2.uniform(-1, 1), p[2]])
+# the Headframe Shaft: a great square shaft through both levels, timber landings and ladders down it
+hs = (-660, 220)
+F.add("blocks", {"what": "the Headframe Shaft", "min": [hs[0] - 12, hs[1] - 12, -95], "max": [hs[0] + 12, hs[1] + 12, -6], "rough": 0.6})
+for z in (-40.0, -58.0, -76.0):
+    F.add("blocks", {"what": "a landing in the Headframe Shaft", "min": [hs[0] - 12, hs[1] - 12, z - 1.2], "max": [hs[0] + 12, hs[1] - 5, z], "fill": True})
+    F.d["ladders"].append({"top": [hs[0] + 6, hs[1] - 5.6, z], "depth": 18, "toward": [0, -1]})
+    F.d["braziers"].append([hs[0] - 9, hs[1] - 8, z, *FIRE]); F.d["braziers"].append([hs[0] + 9, hs[1] - 8, z, *FIRE])
+for z in (-40.0, -58.0):
+    q = nearest(M1 if z == -40.0 else M2, (hs[0], hs[1] - 40))
+    F.corridor((hs[0], hs[1] - 12, z), (hs[0], q[1], z), 3.4, 3.8, "a mine tunnel to the Headframe Shaft")
+    F.corridor((hs[0], q[1], z), (q[0], q[1], z), 3.4, 3.8, "a mine tunnel to the Headframe Shaft")
+F.d["glows"].append([hs[0], hs[1], -8, 0.55, 0.65, 0.8, 600, 110])   # grey light from far up the shaft
+F.d["mist"].append({"what": "dust in the Headframe Shaft", "center": [hs[0], hs[1], -50], "half": [11, 11, 42], "density": 0.012, "color": [0.7, 0.72, 0.8]})
+F.places.append((hs[0], hs[1], -40.0, 12, "the Headframe Shaft", "Old Mine"))
+F.places.append((MX0 + 6 * MS, MY0 + 10 * MS, -40.0, 200, "the Old Mine", "Old Mine"))
+connect(F, max(W, key=lambda p: -p[0] + p[1] * 0.3), nearest(M1, (-430, 80)), carved=False)
+
+# ---------------- the Stone Forest (far north-west): a vast cavern grown thick with rock columns ----------------
+SFB = (-880, 640, -140, 1340)
+sfz = -46.0
+cav = []
+for x, y in scatter(r2, SFB, 16, 150):
+    w, l, h = r2.uniform(130, 220), r2.uniform(110, 200), r2.uniform(28, 44)
+    F.add("blocks", {"what": "the Stone Forest", "min": [x - w / 2, y - l / 2, sfz - 2], "max": [x + w / 2, y + l / 2, sfz + h], "rough": 1.6})
+    F.add("blocks", {"what": "the Stone Forest's floor", "min": [x - w / 2 + 3, y - l / 2 + 3, sfz - 4], "max": [x + w / 2 - 3, y + l / 2 - 3, sfz], "fill": True})
+    cav.append((x, y, sfz, h))
+for x, y, z, h in cav:
+    for px, py in scatter(r2, (x - 60, y - 55, x + 60, y + 55), 26, 9):
+        tall = r2.random() < 0.3
+        F.d["spires"].append({"at": [px, py, sfz], "height": r2.uniform(14, h + 4) if tall else r2.uniform(3, 9), "radius": r2.uniform(1.5, 3.4) if tall else r2.uniform(0.6, 1.4)})
+        if tall or r2.random() < 0.4:
+            F.d["spires"].append({"at": [px + r2.uniform(-1, 1), py + r2.uniform(-1, 1), sfz + h - 1], "height": r2.uniform(6, h * 0.6), "radius": r2.uniform(1.0, 2.6), "down": True})
+    for _ in range(4):   # pale moss glowing on the stone
+        F.d["crystals"].append({"at": [x + r2.uniform(-45, 45), y + r2.uniform(-40, 40), sfz], "count": 5, "size": 1.1, "color": [0.4, 0.8, 0.5]})
+    F.d["glows"].append([x, y, sfz + h + 1, 0.5, 0.8, 0.6, 900, 150])
+gcol = max(cav, key=lambda c: c[3])
+F.d["spires"].append({"what": "the Great Column", "at": [gcol[0], gcol[1], sfz], "height": gcol[3] * 0.62, "radius": 11})
+F.d["spires"].append({"what": "the Great Column", "at": [gcol[0], gcol[1], sfz + gcol[3] + 2], "height": gcol[3] * 0.5, "radius": 10, "down": True})
+for a in range(0, 360, 30):
+    F.d["braziers"].append([gcol[0] + math.cos(math.radians(a)) * 16, gcol[1] + math.sin(math.radians(a)) * 16, sfz, *FIRE])
+F.places.append((gcol[0], gcol[1], sfz, 12, "the Great Column", "Stone Forest"))
+F.places.append(((SFB[0] + SFB[2]) / 2, (SFB[1] + SFB[3]) / 2, sfz, 300, "the Stone Forest", "Stone Forest"))
+connect(F, (GX0 + 2 * S, GY0 + (NY - 1) * S, cz), nearest(cav, (-300, 700)), carved=False, radius=3.2)
+connect(F, nearest(M1, (-700, 560)), nearest(cav, (-700, 700)), carved=True)
+
+# ---------------- the Delvers' Camp (far north-east): the last camp of an expedition that went down before ----------------
+cpx, cpy, cpz = 250, 1050, -36.0
+F.cave(cpx, cpy, cpz, 70, "the Delvers' Camp, a great cavern", "Delvers' Camp", rough=0.2, height=30)
+F.d["braziers"] += [[cpx + dx, cpy + dy, cpz, 1.0, 0.55, 0.25] for dx, dy in ((0, 0), (2, 1), (-1.6, 1.6), (0.6, -2))]
+F.d["glows"].append([cpx, cpy, cpz + 4, 1.0, 0.6, 0.3, 1200, 90])
+for k in range(12):   # a fire at every shelter and lamps at the Ring of Names
+    a = (k + 0.5) * 2 * math.pi / 12
+    F.d["braziers"].append([cpx + math.cos(a) * 30, cpy + math.sin(a) * 30, cpz, 1.0, 0.55, 0.25])
+    F.d["braziers"].append([cpx + math.cos(a) * 44, cpy + math.sin(a) * 44, cpz, 1.0, 0.55, 0.25])
+AW = [[0.55, 0.42, 0.3], [0.4, 0.45, 0.3], [0.5, 0.3, 0.25]]
+for k in range(10):   # the delvers' shelters, round the fire
+    a = k * 2 * math.pi / 10
+    F.d["stalls"] = F.d.get("stalls", [])
+    F.d["stalls"].append({"at": [cpx + math.cos(a) * 24, cpy + math.sin(a) * 24, cpz + 1], "facing": [-math.cos(a), -math.sin(a)], "width": 3.0, "color": AW[k % 3]})
+    F.d["rocks"].append([cpx + math.cos(a + 0.3) * 18, cpy + math.sin(a + 0.3) * 18, cpz, 0.9])
+for k in range(6):
+    a = r2.uniform(0, 6.283)
+    F.d["remains"].append([cpx + math.cos(a) * r2.uniform(28, 50), cpy + math.sin(a) * r2.uniform(28, 50), cpz])
+for k in range(12):   # the Ring of Names: columns where the delvers carved the names of their dead
+    a = k * 2 * math.pi / 12
+    F.d["pillars"].append({"at": [cpx + math.cos(a) * 48, cpy + math.sin(a) * 48, cpz + 1], "radius": 1.5, "height": 9})
+F.places.append((cpx, cpy, cpz, 30, "the Delvers' Camp", "Delvers' Camp"))
+F.places.append((cpx, cpy + 48, cpz, 6, "the Ring of Names", "Delvers' Camp"))
+# the Long Gallery: a straight carved hall a quarter mile long, arches all the way, north from the Crystal Vault
+lg0, lg1 = (cv[0] + 30, cv[1] + 40), (cpx - 60, cpy - 40)
+F.tunnel((cv[0] + 30, cv[1] + 40, cv[2]), (cv[0] + 30, 640, -36.0), radius=3.0, carved=True, wander=4)
+F.corridor((cv[0] + 30, 640, -36.0), (cv[0] + 30, 980, -36.0), 8.0, 9.0, "the Long Gallery")
+for y in range(650, 980, 22):
+    F.d["arches"].append({"what": "an arch of the Long Gallery", "at": [cv[0] + 30, y, -36.0], "facing": [0, 1], "width": 7.4, "height": 8.4})
+    if (y // 22) % 2 == 0:
+        F.d["torches"].append([cv[0] + 30 - 3.6, y + 11, -33.4]); F.d["torches"].append([cv[0] + 30 + 3.6, y + 11, -33.4])
+F.corridor((cv[0] + 30, 980, -36.0), (cpx - 60, 980, -36.0), 5.0, 6.0, "the end of the Long Gallery")
+F.places.append((cv[0] + 30, 810, -36.0, 8, "the Long Gallery", "Delvers' Camp"))
+# the camp's outskirts: caves where the delvers dug for water and ore
+DC = cave_maze(F, r2, (-80, 760, 640, 1340), -36.0, 20, 60, 7, 13, "a cave by the delvers' camp", "Delvers' Camp", zvar=3)
+connect(F, (cpx, cpy, cpz), nearest(DC, (cpx + 80, cpy)), carved=False)
+connect(F, (cpx, cpy, cpz), nearest(DC, (cpx - 80, cpy + 40)), carved=False)
+connect(F, nearest(DC, (-140, 900)), nearest(cav, (-140, 900)), carved=False)
+connect(F, (sx + 10, sy + 60, sz), nearest(DC, (sx + 40, sy + 300)), carved=True)
+
+# ---------------- the Wells (far east): a cavern floor pocked with round shafts ----------------
+WB = (430, -140, 690, 640)
+WS = []
+for x, y in scatter(r2, WB, 9, 90):
+    w, l, h = r2.uniform(80, 130), r2.uniform(80, 130), r2.uniform(18, 30)
+    F.add("blocks", {"what": "the cavern of the Wells", "min": [x - w / 2, y - l / 2, top - 2], "max": [x + w / 2, y + l / 2, top + h], "rough": 1.3})
+    F.add("blocks", {"what": "the Wells' floor", "min": [x - w / 2 + 3, y - l / 2 + 3, top - 4], "max": [x + w / 2 - 3, y + l / 2 - 3, top], "fill": True})
+    WS.append((x, y, top))
+    F.d["glows"].append([x, y, top + h + 1, 0.6, 0.7, 0.9, 700, 120])   # grey light from cracks in the roof
+wells = []
+for x, y in scatter(r2, (WB[0] + 20, WB[1] + 20, WB[2] - 20, WB[3] - 20), 60, 22):
+    if not any(abs(x - c[0]) < 50 and abs(y - c[1]) < 50 for c in WS):
+        continue
+    r = r2.uniform(3, 8)
+    F.add("blocks", {"what": "a well, a round shaft in the floor", "min": [x - r, y - r, top - 40], "max": [x + r, y + r, top + 0.5], "rough": 1.0})
+    wells.append((x, y, r))
+bw = max(WS, key=lambda c: c[1])
+F.add("blocks", {"what": "the Bottomless Well", "min": [bw[0] - 16, bw[1] - 16, top - 160], "max": [bw[0] + 16, bw[1] + 16, top + 0.5], "rough": 1.6})
+F.d["glows"].append([bw[0], bw[1], top - 150, 0.5, 0.6, 0.9, 500, 60])   # something pale, far down
+F.d["mist"].append({"what": "cold air rising from the Bottomless Well", "center": [bw[0], bw[1], top - 30], "half": [14, 14, 34], "density": 0.02, "color": [0.6, 0.68, 0.85]})
+for a in range(0, 360, 45):
+    F.d["braziers"].append([bw[0] + math.cos(math.radians(a)) * 21, bw[1] + math.sin(math.radians(a)) * 21, top, *FIRE])
+for x, y, r in wells[::3]:
+    F.d["braziers"].append([x + r + 2, y, top, *FIRE])
+for i, j in maze(r2, WS, extra=0.3, max_len=200):
+    F.burrow(WS[i], WS[j], radius=3.2, wander=6)
+F.places.append((bw[0], bw[1], top, 16, "the Bottomless Well", "Wells"))
+F.places.append(((WB[0] + WB[2]) / 2, (WB[1] + WB[3]) / 2, top, 150, "the Wells", "Wells"))
+connect(F, (QX1 + 30, 60, top), nearest(WS, (QX1 + 80, 60)), carved=True)
+connect(F, nearest(WS, (600, 640)), nearest(DC, (600, 760)), carved=False)
+
 # ---------------- views for pictures ----------------
 F.d["views"].update({
     "warrens": {"eye": [W[3][0] + 3, W[3][1] + 3, W[3][2] + 2], "look": [W[3][0] - 10, W[3][1] - 8, W[3][2] + 1], "carry": "torch"},
@@ -264,6 +403,15 @@ F.d["views"].update({
     "vault": {"eye": [cv[0] - 30, cv[1] - 18, cv[2] + 2], "look": [cv[0] + 15, cv[1] + 12, cv[2] + 12]},
     "shrine": {"eye": [sx, sy - 44, sz + 2], "look": [sx, sy + 40, sz + 4]},
     "great-stair": {"eye": [sx, sy + 46, sz + 3.5], "look": [sx, sy + 100, sz - 25]},
+})
+mt = nearest([p for p in MT if p[2] == -40.0 and (p[0], p[1] + MS, p[2]) in MT], (-700, 40))
+F.d["views"].update({
+    "mine": {"eye": [mt[0], mt[1] - 2, -40.0 + 1.7], "look": [mt[0], mt[1] + 30, -40.0 + 1.6]},
+    "headframe": {"eye": [hs[0] - 3, hs[1] - 6.5, -40.0 + 1.7], "look": [hs[0] + 3, hs[1] + 12, -50]},
+    "stone-forest": {"eye": [gcol[0] - 55, gcol[1] - 30, sfz + 1.7], "look": [gcol[0], gcol[1], sfz + 12]},
+    "camp": {"eye": [cpx - 38, cpy - 18, cpz + 1.7], "look": [cpx, cpy, cpz + 3]},
+    "gallery": {"eye": [cv[0] + 30, 655, -36.0 + 1.7], "look": [cv[0] + 30, 800, -36.0 + 3]},
+    "wells": {"eye": [bw[0] - 26, bw[1] - 10, top + 1.7], "look": [bw[0], bw[1], top - 6]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-1.json"
 F.save(out)

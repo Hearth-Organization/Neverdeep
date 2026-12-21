@@ -151,3 +151,44 @@ def scatter(rng, box, count, spacing):
         if all(math.dist(p, q) >= spacing for q in pts):
             pts.append(p)
     return pts
+
+
+# ---- whole districts (each takes the floor, its own random stream and a box: x0, y0, x1, y1) ----
+def cave_maze(F, rng, box, z, count, spacing, rmin, rmax, what, district, rough=0.25, zvar=2.0, tunnel=2.8, extra=0.25,
+              max_len=90, height=1.15):
+    """Natural caves scattered over the box, joined by winding burrows into a maze. Returns the caves (x, y, z, r)."""
+    caves = []
+    for x, y in scatter(rng, box, count, spacing):
+        cz = z + rng.uniform(-zvar, zvar)
+        r = rng.uniform(rmin, rmax)
+        F.cave(x, y, cz, r, what, district, rough=rough, height=r * height)
+        caves.append((x, y, cz, r))
+    for i, j in maze(rng, caves, extra=extra, max_len=max_len):
+        F.burrow(caves[i][:3], caves[j][:3], radius=tunnel, rough=rough, wander=5)
+    return caves
+
+
+def carved_grid(F, rng, x0, y0, nx, ny, step, z, what, district, width=3.0, height=4.0, room=0.2, extra=0.12, skip=None):
+    """Carved passages on a grid, joined as a maze, some crossings widened into small rooms. Returns the crossings."""
+    nodes = [(x0 + i * step, y0 + j * step, z) for i in range(nx) for j in range(ny)
+             if not (skip and skip(x0 + i * step, y0 + j * step))]
+    for a, b in maze(rng, nodes, extra=extra, max_len=step * 1.05):
+        F.corridor(nodes[a], nodes[b], width, height, what)
+    for p in nodes:
+        if rng.random() < room:
+            s = rng.uniform(4, 7)
+            F.add("blocks", {"what": f"{what}: a room", "min": [p[0] - s, p[1] - s, z], "max": [p[0] + s, p[1] + s, z + height + 1]})
+    return nodes
+
+
+def nearest(nodes, p):
+    return min(nodes, key=lambda q: math.dist(q[:2], p[:2]))
+
+
+def connect(F, a, b, carved=False, radius=2.8, wander=6):
+    """A long way between two places (x, y, floor z): a carved tunnel or a natural burrow."""
+    a, b = tuple(a[:3]), tuple(b[:3])
+    if carved:
+        F.tunnel(a, b, radius=radius, carved=True, wander=wander)
+    else:
+        F.burrow(a, b, radius=radius, wander=wander)
