@@ -78,11 +78,19 @@ class Floor:
             # wider than tall: a cluster of balls (a cave is dug as balls; one this wide would reach the sky)
             step = b * 0.9
             k = int((r - b * 0.5) / step) + 1
+            def h(u, v, s):   # a fixed pseudo-random number in 0..1 from a place (no draw from the seed)
+                t = math.sin(u * 12.9898 + v * 78.233 + s * 37.719) * 43758.5453
+                return t - math.floor(t)
             for i in range(-k, k + 1):
                 for j in range(-k, k + 1):
                     px, py = x + i * step + (j % 2) * step / 2, y + j * step * 0.87
-                    if math.dist((px, py), (x, y)) <= r - b * 0.45:
-                        self.add("rooms", {"what": what, "at": [px, py, z + hgt * 0.45], "radius": b, "rough": rough})
+                    # jostled out of the grid and of different sizes, the edge ragged, so the cave isn't a neat hexagon
+                    edge = r - b * 0.45 + (h(px, py, 3) - 0.5) * b * 1.2
+                    if math.dist((px, py), (x, y)) > edge:
+                        continue
+                    qx, qy = px + (h(px, py, 1) - 0.5) * step * 0.9, py + (h(px, py, 2) - 0.5) * step * 0.9
+                    rb = b * (0.8 + 0.35 * h(px, py, 4))
+                    self.add("rooms", {"what": what, "at": [qx, qy, z + hgt * 0.45 - (b - rb) * 0.6], "radius": rb, "rough": rough})
         if level:
             # rock put back under the floor, as deep as the bowl the balls dug (no deeper: a passage may run below)
             deep = max(2.0, (max(r, b) if r <= b * 1.2 else b) - hgt * 0.45 + 1.0)

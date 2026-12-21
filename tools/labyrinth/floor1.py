@@ -310,6 +310,8 @@ for x, y, z, h, rr in cav:
     for _ in range(4):   # pale moss glowing on the stone
         F.d["crystals"].append({"at": [x + r2.uniform(-rr, rr) * 0.6, y + r2.uniform(-rr, rr) * 0.6, sfz], "count": 5, "size": 1.1, "color": [0.4, 0.8, 0.5]})
     F.d["glows"].append([x, y, sfz + h + 1, 0.5, 0.8, 0.6, 900, 150])
+for i, j in maze(r2, [c[:3] for c in cav], extra=0.35, max_len=260):   # the Stone Forest's caverns run into each other
+    F.burrow(cav[i][:3], cav[j][:3], radius=4.5, rough=0.3, wander=10)
 gcol = max(cav, key=lambda c: c[3] + c[4] * 0.2)
 F.d["spires"].append({"what": "the Great Column", "at": [gcol[0], gcol[1], sfz], "height": gcol[3] * 0.62, "radius": 11})
 F.d["spires"].append({"what": "the Great Column", "at": [gcol[0], gcol[1], sfz + gcol[3] + 2], "height": gcol[3] * 0.5, "radius": 10, "down": True})
