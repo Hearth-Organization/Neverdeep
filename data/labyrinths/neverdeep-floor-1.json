@@ -1,0 +1,317 @@
+{
+  "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor.",
+  "name": "The Neverdeep, floor 1: the Threshold",
+  "cell": 0.6,
+  "halls": [
+    {
+      "what": "the way in, down from the surface",
+      "from": [
+        0,
+        -125,
+        3
+      ],
+      "to": [
+        0,
+        -62,
+        -16
+      ],
+      "radius": 3.2,
+      "floor": 2.6
+    },
+    {
+      "what": "the great hall",
+      "from": [
+        0,
+        -42,
+        -14
+      ],
+      "to": [
+        0,
+        42,
+        -14
+      ],
+      "radius": 9.5,
+      "floor": 6.5
+    },
+    {
+      "what": "the east passage",
+      "from": [
+        8,
+        4,
+        -18
+      ],
+      "to": [
+        66,
+        4,
+        -18
+      ],
+      "radius": 2.8,
+      "floor": 2.3
+    },
+    {
+      "what": "the west passage",
+      "from": [
+        -8,
+        18,
+        -18
+      ],
+      "to": [
+        -58,
+        34,
+        -18
+      ],
+      "radius": 2.8,
+      "floor": 2.3
+    },
+    {
+      "what": "the north passage",
+      "from": [
+        0,
+        40,
+        -18
+      ],
+      "to": [
+        0,
+        92,
+        -18
+      ],
+      "radius": 3.0,
+      "floor": 2.4
+    },
+    {
+      "what": "the stair down",
+      "from": [
+        0,
+        92,
+        -18
+      ],
+      "to": [
+        0,
+        138,
+        -36
+      ],
+      "radius": 3.0,
+      "floor": 2.4
+    }
+  ],
+  "rooms": [
+    {
+      "what": "the antechamber",
+      "at": [
+        0,
+        -54,
+        -15
+      ],
+      "radius": 10
+    },
+    {
+      "what": "the guard room",
+      "at": [
+        78,
+        4,
+        -16
+      ],
+      "radius": 12
+    },
+    {
+      "what": "the flooded crypt",
+      "at": [
+        -68,
+        38,
+        -16
+      ],
+      "radius": 10
+    },
+    {
+      "what": "the landing, the way to floor 2",
+      "at": [
+        0,
+        148,
+        -34
+      ],
+      "radius": 9
+    }
+  ],
+  "torches": [
+    [
+      -2.4,
+      -110,
+      0
+    ],
+    [
+      2.4,
+      -95,
+      -4
+    ],
+    [
+      -2.4,
+      -80,
+      -8
+    ],
+    [
+      2.4,
+      -70,
+      -11
+    ],
+    [
+      -8,
+      -54,
+      -12
+    ],
+    [
+      8,
+      -54,
+      -12
+    ],
+    [
+      -8.5,
+      -30,
+      -12
+    ],
+    [
+      8.5,
+      -30,
+      -12
+    ],
+    [
+      -8.5,
+      -10,
+      -12
+    ],
+    [
+      8.5,
+      -10,
+      -12
+    ],
+    [
+      -8.5,
+      10,
+      -12
+    ],
+    [
+      8.5,
+      10,
+      -12
+    ],
+    [
+      -8.5,
+      30,
+      -12
+    ],
+    [
+      8.5,
+      30,
+      -12
+    ],
+    [
+      30,
+      6.4,
+      -16
+    ],
+    [
+      55,
+      1.6,
+      -16
+    ],
+    [
+      78,
+      14,
+      -12
+    ],
+    [
+      78,
+      -6,
+      -12
+    ],
+    [
+      -30,
+      28,
+      -16
+    ],
+    [
+      -55,
+      35,
+      -16
+    ],
+    [
+      -68,
+      46,
+      -12
+    ],
+    [
+      2.4,
+      60,
+      -16
+    ],
+    [
+      -2.4,
+      80,
+      -16
+    ],
+    [
+      2.4,
+      105,
+      -20
+    ],
+    [
+      -2.4,
+      125,
+      -28
+    ],
+    [
+      0,
+      148,
+      -30
+    ]
+  ],
+  "views": {
+    "way-in": {
+      "eye": [
+        1.2,
+        -98,
+        -5
+      ],
+      "look": [
+        0,
+        -50,
+        -17
+      ]
+    },
+    "hall": {
+      "eye": [
+        2.5,
+        -46,
+        -12
+      ],
+      "look": [
+        0,
+        30,
+        -12
+      ]
+    },
+    "guard-room": {
+      "eye": [
+        50,
+        4,
+        -18
+      ],
+      "look": [
+        80,
+        4,
+        -16
+      ]
+    },
+    "stair": {
+      "eye": [
+        0.8,
+        72,
+        -18
+      ],
+      "look": [
+        0,
+        140,
+        -34
+      ]
+    }
+  }
+}
