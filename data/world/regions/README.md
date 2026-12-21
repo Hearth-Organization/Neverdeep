@@ -19,7 +19,7 @@ over the whole region). `SIZE=1920x1080` sets the picture size.
 
 `look` picks the continent's palette and ways (valdmere, mordessa, sahrun, elunwyr, kaelthos, hrimgard, aurelan). A few things only some regions use:
 `lava` on a river or lake (molten rock in a black gorge), `dunes` (sand seas: height, spacing and the wind's angle),
-`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood`, `palm`, `giant` or `jungle`, `islands` beside the `coast` (each with a `reef` shelf, and `shore` for steep fjord sides), and things of kind `boat`, `pier`, `lighthouse` and `iceberg`, and `floating` stones (sky islands: where, size and height in feet, a `shrine` on top, a `seed` for their shape). An area, dune sea or
+`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood`, `palm`, `giant` or `jungle`, `islands` beside the `coast` (each with a `reef` shelf, and `shore` for steep fjord sides), and things of kind `boat`, `pier`, `lighthouse` and `iceberg`, and `floating` stones (sky islands: where, size and height in feet, a `shrine` on top, a `seed` for their shape). A region can also set `houses` ("stilt": huts on posts for its towns) and `wild_trees` (how many lone trees stand on open ground, over the look's own). An area, dune sea or
 ridge can carry `label` ([x, y] in feet, or "none") to say where its name goes on the labelled map.
 
 | File | Continent | Region |
@@ -32,3 +32,4 @@ ridge can carry `label` ([x, y] in feet, or "none") to say where its name goes o
 | hrimgard-skarnheim.json | Hrimgard | Skarnheim (the northern capital) at the head of the Hrimfjord between the Frostwall and the Ironbacks, the Jarl's Hall, pine woods, two villages, icebergs at the fjord's mouth, 6 by 6 miles |
 | aurelan-ruhnkar.json | Aurelan | Ruhn Kar (the steppe capital, a ring of tents round its walls) on the river Khal, the Khan's Court, the Stone Ring, the Mirror of Heaven lake, the Silver Copse, the Khagan Hills and the floating Sky Stones (the Anvil, the Hanging Isles, the Watcher), 6 by 6 miles |
 | valdmere-port-meridia.json | Valdmere | Port Meridia (the chief of the Free Cities of the South) on the Bay of Lanterns: the walled port on its harbour, the Sea Keep on Signal Hill, the Lantern of Gull Head, the Isle of Gulls, the river Meridian, the Olive Hills, terraces and wheat, three villages, at evening, 6 by 6 miles |
+| mordessa-cinderhold.json | Mordessa | Cinderhold, the fortress city inside the Furnace Caldera: a crater wall broken to the south, the Furnace lava lake, the Slag Run flowing out through the gap, the Ember Throne on the Keep Rock, the Pyre Temple, ash woods and blood-red fields outside, 6 by 6 miles |
