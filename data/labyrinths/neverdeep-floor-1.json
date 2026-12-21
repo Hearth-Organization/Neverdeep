@@ -1,5 +1,5 @@
 {
- "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point; blocks are carved boxes (or rock put back with fill) after them, in order. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor. Glows are lights without a flame (x, y, z, colour): fire deep in the chasm, crystals in the Hollow's roof. Rocks (x, y, z, radius) are boulders; spires are stalagmites and stalactites; bridges are rope bridges; crystals glow; pools are still water; mist is lit haze. The west passage and the flooded crypt are unlit: only the player's own light (a view's carry: torch or magic) shows them.",
+ "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point; blocks are carved boxes (or rock put back with fill) after them, in order. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor. Glows are lights without a flame (x, y, z, colour): fire deep in the chasm, crystals in the Hollow's roof. Rocks (x, y, z, radius) are boulders; spires are stalagmites and stalactites; bridges are rope bridges; crystals glow; pools are still water; mist is lit haze. The west passage and the flooded crypt are unlit: only the player's own light (a view's carry: torch or magic) shows them. Burrows are natural side tunnels; ladders sit against the rock they go down; ropes hang from iron spikes; dropped torches lie burning where they fell.",
  "name": "The Neverdeep, floor 1: the Threshold",
  "cell": 0.8,
  "halls": [
@@ -305,6 +305,11 @@
    40,
    90,
    -48
+  ],
+  [
+   78.5,
+   80.5,
+   -48.8
   ]
  ],
  "views": {
@@ -441,6 +446,31 @@
     -19
    ],
    "carry": "magic"
+  },
+  "ladder": {
+   "eye": [
+    71,
+    70,
+    -46
+   ],
+   "look": [
+    77,
+    80,
+    -72
+   ]
+  },
+  "burrow": {
+   "eye": [
+    22,
+    93,
+    -47
+   ],
+   "look": [
+    6,
+    112,
+    -46.5
+   ],
+   "carry": "torch"
   }
  },
  "blocks": [
@@ -842,6 +872,12 @@
    80.7,
    -50.6,
    1.0
+  ],
+  [
+   76,
+   80.5,
+   -81,
+   3.2
   ]
  ],
  "spires": [
@@ -1342,5 +1378,103 @@
     12
    ]
   }
+ ],
+ "burrows": [
+  {
+   "what": "a dark side cave winding west from the Hollow",
+   "points": [
+    [
+     37,
+     84,
+     -48
+    ],
+    [
+     24,
+     92,
+     -48.5
+    ],
+    [
+     14,
+     100,
+     -47
+    ],
+    [
+     6,
+     112,
+     -46
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.3
+  },
+  {
+   "what": "a low burrow east, toward the guard room's depth",
+   "points": [
+    [
+     84,
+     92,
+     -48.5
+    ],
+    [
+     92,
+     100,
+     -49
+    ],
+    [
+     96,
+     112,
+     -50
+    ]
+   ],
+   "radius": 2.4,
+   "rough": 0.35
+  }
+ ],
+ "ladders": [
+  {
+   "what": "a ladder down the chasm's north wall to a ledge",
+   "top": [
+    76,
+    77,
+    -50.3
+   ],
+   "depth": 30,
+   "toward": [
+    0,
+    1
+   ]
+  }
+ ],
+ "ropes": [
+  {
+   "what": "a rope hanging from the bridge's middle",
+   "top": [
+    61.6,
+    75,
+    -50.3
+   ],
+   "length": 24
+  },
+  {
+   "what": "a climbing rope down the south wall",
+   "top": [
+    44,
+    70.5,
+    -50.3
+   ],
+   "length": 36
+  }
+ ],
+ "dropped": [
+  [
+   17,
+   98,
+   -46
+  ],
+  [
+   76,
+   79,
+   -76
+  ]
  ]
 }
