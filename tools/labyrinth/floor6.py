@@ -16,7 +16,7 @@ python3 floor6.py [neverdeep repo dir]
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labyrinth import Floor, maze, scatter  # noqa: E402
+from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, connect  # noqa: E402
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-6-lanternhold-market.json"))
@@ -35,22 +35,23 @@ def fire(x, y, z):
     F.d["braziers"].append([x, y, z, *WARM])
 
 
-def house(x, y, w, l, h, door_side, lit=True):
+def house(x, y, w, l, h, door_side, lit=True, z=None):
     """A carved stone house standing on the floor: walls, a doorway on door_side (x-, x+, y-, y+), a window in each
     other wall, a fire inside that shows through them."""
-    F.add("blocks", {"what": "a house", "min": [x - w / 2, y - l / 2, FL - 1], "max": [x + w / 2, y + l / 2, FL + h], "fill": True})
-    F.add("blocks", {"what": "inside a house", "min": [x - w / 2 + 1.2, y - l / 2 + 1.2, FL], "max": [x + w / 2 - 1.2, y + l / 2 - 1.2, FL + min(h - 1.5, 6.5)]})
+    Z = FL if z is None else z
+    F.add("blocks", {"what": "a house", "min": [x - w / 2, y - l / 2, Z - 1], "max": [x + w / 2, y + l / 2, Z + h], "fill": True})
+    F.add("blocks", {"what": "inside a house", "min": [x - w / 2 + 1.2, y - l / 2 + 1.2, Z], "max": [x + w / 2 - 1.2, y + l / 2 - 1.2, Z + min(h - 1.5, 6.5)]})
     for side in ("x-", "x+", "y-", "y+"):
         sx = {"x-": -1, "x+": 1}.get(side, 0); sy = {"y-": -1, "y+": 1}.get(side, 0)
         cx, cy = x + sx * w / 2, y + sy * l / 2
         if side == door_side:
-            F.add("blocks", {"what": "a house's doorway", "min": [cx - (1.6 if sx else 1.2), cy - (1.6 if sy else 1.2), FL], "max": [cx + (1.6 if sx else 1.2), cy + (1.6 if sy else 1.2), FL + 3.2]})
+            F.add("blocks", {"what": "a house's doorway", "min": [cx - (1.6 if sx else 1.2), cy - (1.6 if sy else 1.2), Z], "max": [cx + (1.6 if sx else 1.2), cy + (1.6 if sy else 1.2), Z + 3.2]})
             # a torch beside the door
-            F.d["torches"].append([cx + sx * 0.4 + (0 if sx else 2.2), cy + sy * 0.4 + (2.2 if sx else 0), FL + 2.6])
+            F.d["torches"].append([cx + sx * 0.4 + (0 if sx else 2.2), cy + sy * 0.4 + (2.2 if sx else 0), Z + 2.6])
         else:
-            F.add("blocks", {"what": "a house's window", "min": [cx - (1.6 if sx else 0.9), cy - (1.6 if sy else 0.9), FL + 2.4], "max": [cx + (1.6 if sx else 0.9), cy + (1.6 if sy else 0.9), FL + 4.0]})
+            F.add("blocks", {"what": "a house's window", "min": [cx - (1.6 if sx else 0.9), cy - (1.6 if sy else 0.9), Z + 2.4], "max": [cx + (1.6 if sx else 0.9), cy + (1.6 if sy else 0.9), Z + 4.0]})
     if lit:
-        fire(x, y, FL)
+        fire(x, y, Z)
 
 
 F.places.append((440, 35, FL, 40, "the Market", "Market"))
@@ -225,6 +226,91 @@ F.d["arches"].append({"what": "the Deep Gate", "at": [dg[0] - 6, dg[1], FL], "fa
 fire(dg[0] - 8, dg[1] - 2, FL); fire(dg[0] - 8, dg[1] + 2, FL)
 F.places.append((dg[0], dg[1], FL, 6, "the Deep Gate, the way down to floor 7", "Undercity"))
 
+# ================= the outer floor (a mile across): drawn from a second stream, so the middle stays as it was ======
+import random  # noqa: E402
+r2 = random.Random(6066)
+
+# ---------------- the High Town (north): houses on terraces climbing a cavern's slope ----------------
+TX0, TY0, TX1 = 460, 440, 900
+F.cave((TX0 + TX1) / 2, 640, FL, 230, "the cavern of the High Town", "High Town", rough=0.2, height=46)
+TERR = []
+for k in range(5):   # five terraces, each 6 m above the last, going north
+    y0, y1, z = TY0 + k * 70, TY0 + k * 70 + 70, FL + k * 6.0
+    F.add("blocks", {"what": f"a terrace of the High Town, {k + 1} up", "min": [TX0, y0, FL - 4], "max": [TX1, y1, z], "fill": True}) if k else None
+    for x in range(TX0 + 22, TX1 - 15, 30):
+        if r2.random() < 0.8:
+            house(x + r2.uniform(-4, 4), y0 + 40 + r2.uniform(-4, 4), r2.uniform(11, 17), r2.uniform(11, 16), r2.uniform(7, 12), "y-", lit=r2.random() < 0.85, z=z)
+    for x in range(TX0 + 40, TX1 - 20, 90):   # a stair up to the next terrace
+        if k < 4:
+            F.add("stairs", {"what": "a stair between terraces", "from": [x, y1 - 14, z], "to": [x, y1 + 1, z + 6], "width": 4, "height": 5})
+        fire(x - 3, y0 + 12, z); fire(x + 3, y0 + 12, z)
+    for x in range(TX0 + 30, TX1 - 30, 60):
+        F.d["garlands"].append({"from": [x, y0 + 8, z + 6], "to": [x + 30, y0 + 8, z + 6], "count": 8})
+    TERR.append((TX0 + 200, y0 + 20, z))
+tl = ((TX0 + TX1) / 2, TY0 + 4 * 70 + 45, FL + 24)
+F.add("blocks", {"what": "the Temple of the Lamp", "min": [tl[0] - 24, tl[1] - 16, tl[2]], "max": [tl[0] + 24, tl[1] + 16, tl[2] + 18]})
+for x in range(int(tl[0] - 18), int(tl[0] + 19), 9):
+    for y in (tl[1] - 10, tl[1] + 10):
+        F.d["pillars"].append({"at": [x, y, tl[2] + 1], "radius": 1.2, "height": 0})
+F.d["arches"].append({"what": "the Temple of the Lamp's door", "at": [tl[0], tl[1] - 16, tl[2]], "facing": [0, -1], "width": 6, "height": 9})
+F.d["glows"].append([tl[0], tl[1] + 6, tl[2] + 6, 1.0, 0.75, 0.4, 1600, 70])
+F.d["crystals"].append({"at": [tl[0], tl[1] + 6, tl[2]], "count": 10, "size": 2.6, "color": [1.0, 0.72, 0.35]})
+F.d["glows"].append([(TX0 + TX1) / 2, 640, FL + 44, 1.0, 0.7, 0.4, 2600, 260])
+F.places.append((tl[0], tl[1], tl[2], 20, "the Temple of the Lamp", "High Town"))
+F.places.append(((TX0 + TX1) / 2, 600, FL, 220, "the High Town", "High Town"))
+F.corridor((LX0 + 40, LY1 - 4, FL), (LX0 + 40, TY0 + 4, FL), 6.0, 7.0, "a lane from the lake up to the High Town")
+F.corridor((LX1 - 40, LY1 - 4, FL), (LX1 - 40, TY0 + 4, FL), 6.0, 7.0, "a lane from the lake up to the High Town")
+
+# ---------------- the Guild Quarter (far south): workshops, and the Proving Pit where delvers train ----------------
+GQ = carved_grid(F, r2, 480, -980, 10, 8, 34, FL, "a guild lane", "Guild Quarter", width=7.0, height=9.0, room=0.0)
+for x, y, z in GQ:
+    if r2.random() < 0.65:
+        side = r2.choice(("x-", "x+", "y-", "y+"))
+        dx = {"x-": 11, "x+": -11}.get(side, 0); dy = {"y-": 11, "y+": -11}.get(side, 0)
+        F.add("blocks", {"what": "a guild hall", "min": [x + dx - 8, y + dy - 8, FL], "max": [x + dx + 8, y + dy + 8, FL + 8]})
+        fire(x + dx, y + dy, FL)
+        F.d["stalls"].append({"at": [x + dx * 0.5, y + dy * 0.5, FL + 1], "facing": [-dx / 11 if dx else 0, -dy / 11 if dy else 0], "width": 3.0, "color": r2.choice(AWNINGS)})
+pp = (820, -760)
+F.cave(pp[0], pp[1], FL, 36, "the Proving Pit", "Guild Quarter", rough=0.05, height=24)
+F.add("blocks", {"what": "the Proving Pit, dug down", "min": [pp[0] - 31, pp[1] - 31, FL - 4], "max": [pp[0] + 31, pp[1] + 31, FL]})
+for k, rr in enumerate((18, 22.5, 27, 31.5)):   # tiers of seats stepping up round the pit to the floor
+    for a in range(0, 360, 8):
+        x, y = pp[0] + math.cos(math.radians(a)) * rr, pp[1] + math.sin(math.radians(a)) * rr
+        F.add("blocks", {"what": "a tier of seats", "min": [x - 2.6, y - 2.6, FL - 5], "max": [x + 2.6, y + 2.6, FL - 3 + k * 1.0], "fill": True})
+for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):   # the corners back up to the floor
+    F.add("blocks", {"what": "the floor round the pit", "min": [pp[0] + dx * 31 - (8 if dx > 0 else 0), pp[1] + dy * 31 - (8 if dy > 0 else 0), FL - 5], "max": [pp[0] + dx * 31 + (8 if dx < 0 else 0), pp[1] + dy * 31 + (8 if dy < 0 else 0), FL], "fill": True})
+for a in range(0, 360, 45):
+    fire(pp[0] + math.cos(math.radians(a)) * 31, pp[1] + math.sin(math.radians(a)) * 31, FL)
+F.d["glows"].append([pp[0], pp[1], FL + 20, 1.0, 0.7, 0.4, 1000, 60])
+F.places.append((pp[0], pp[1], FL, 18, "the Proving Pit", "Guild Quarter"))
+F.places.append((630, -860, FL, 160, "the Guild Quarter", "Guild Quarter"))
+F.corridor((650, GY0 + 4, FL), (650, -980 + 7 * 34, FL), 7.0, 8.0, "the lane south from the farms")
+connect(F, (pp[0] - 36, pp[1], FL), nearest(GQ, (pp[0] - 60, pp[1])), carved=True)
+connect(F, (UX0, UY0, FL), (pp[0] + 30, pp[1] + 20, FL), carved=True)
+
+# ---------------- the Chasm Docks (far east): a river far below the town, reached by stairs and lifts ----------------
+CDX, CDY0, CDY1 = 1260, -320, 420
+F.add("blocks", {"what": "the chasm", "min": [CDX - 30, CDY0, FL - 50], "max": [CDX + 30, CDY1, FL + 28], "rough": 1.5})
+F.add("blocks", {"what": "the chasm's riverbed", "min": [CDX - 30, CDY0, FL - 54], "max": [CDX + 30, CDY1, FL - 50], "fill": True})
+F.d["pools"].append({"what": "the underground river", "center": [CDX, (CDY0 + CDY1) / 2, FL - 48], "size": [40, CDY1 - CDY0]})
+F.add("blocks", {"what": "the Great Bridge", "min": [CDX - 32, 40, FL - 6], "max": [CDX + 32, 54, FL], "fill": True})
+for x in range(CDX - 28, CDX + 29, 14):
+    fire(x, 41.5, FL); fire(x, 52.5, FL)
+for k, y in enumerate(range(CDY0 + 40, CDY1 - 30, 110)):   # docks on the river, stairs down the chasm wall to each
+    side = 1 if k % 2 else -1
+    F.add("blocks", {"what": "a dock", "min": [CDX + side * 30 - (16 if side > 0 else 0), y - 10, FL - 54], "max": [CDX + side * 30 + (0 if side < 0 else 0) + (0 if side > 0 else 16), y + 10, FL - 47.5], "fill": True})
+    F.d["ladders"] = F.d.get("ladders", [])
+    F.d["ladders"].append({"top": [CDX + side * 29.4, y, FL], "depth": 47, "toward": [-side, 0]})
+    fire(CDX + side * 26, y, FL - 47.5)
+    F.d["glows"].append([CDX, y, FL - 40, 0.9, 0.7, 0.45, 500, 60])
+F.d["mist"].append({"what": "mist over the river", "center": [CDX, (CDY0 + CDY1) / 2, FL - 45], "half": [28, (CDY1 - CDY0) / 2, 4], "density": 0.03, "color": [0.7, 0.7, 0.75]})
+F.places.append((CDX, 47, FL, 20, "the Great Bridge", "Chasm Docks"))
+F.places.append((CDX, 50, FL - 48, 300, "the Chasm Docks", "Chasm Docks"))
+connect(F, (UX0 + 4 * S, 47, FL), (CDX - 32, 47, FL), carved=True, wander=3)
+connect(F, (CDX + 32, 47, FL), (CDX + 120, 47, FL), carved=True, wander=6)
+F.cave(CDX + 140, 47, FL, 18, "a watch post beyond the chasm", "Chasm Docks", rough=0.15)
+fire(CDX + 140, 47, FL)
+
 # ---------------- views ----------------
 lp = min(PIER, key=lambda p: abs(p[0] - li[0]))
 uc = next(p for p in U[3:] if p not in ufire and (p[0], p[1] + S, FL) in U and (p[0], p[1] + S, FL) not in ufire and p[1] > 0)
@@ -236,6 +322,12 @@ F.d["views"].update({
     "farms": {"eye": [650, GY1 - 8, FL + 1.7], "look": [650, -232, FL + 8]},
     "undercity": {"eye": [uc[0], uc[1], FL + 1.7], "look": [uc[0], uc[1] + 30, FL + 1.7]},
     "deep-gate": {"eye": [dg[0] - 26, dg[1] - 0.8, FL + 1.7], "look": [dg[0], dg[1], FL + 3]},
+})
+F.d["views"].update({
+    "high-town": {"eye": [(TX0 + TX1) / 2 - 40, TY0 + 14, FL + 1.7], "look": [tl[0], tl[1], tl[2] + 4]},
+    "temple": {"eye": [tl[0] - 4, tl[1] - 12, tl[2] + 1.7], "look": [tl[0], tl[1] + 8, tl[2] + 3]},
+    "proving-pit": {"eye": [pp[0] - 34, pp[1] - 1, FL + 1.7], "look": [pp[0], pp[1], FL - 4]},
+    "great-bridge": {"eye": [CDX, 53.5, FL + 1.7], "look": [CDX, 170, FL - 46], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-6.json"
 F.save(out)
