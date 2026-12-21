@@ -45,12 +45,21 @@ def fire(x, y, z):
 HOUSES = []
 
 
-def house(x, y, w, l, h, door_side, lit=True, z=None):
+def eave(h):
+    """How high a house's eaves come (as the viewer builds it): two storeys from 7.5 m up, each at most 3.5 m."""
+    h = min(h, 10.0)
+    n = 2 if h >= 7.5 else 1
+    return 0.7 + n * min((h - 0.7) / n, 3.5)
+
+
+def house(x, y, w, l, h, door_side, lit=True, z=None, open=False):
     """A town house standing on the floor: a stone footing, plastered walls in a timber frame (two storeys when it's
     tall enough), shuttered windows lit from inside, a door on door_side (x-, x+, y-, y+) with a lamp beside it, a
     steep tiled roof and a chimney. The viewer builds it (houses)."""
     Z = FL if z is None else z
     HOUSES.append({"what": "a house", "at": [x, y, Z + 1.0], "size": [w * 0.8, l * 0.8, min(h, 10.0)], "door": door_side, "lit": lit, "seed": len(HOUSES) * 7 + 3})
+    if open:   # rooms inside you can walk into: the door stands open, the windows are glass
+        HOUSES[-1]["open"] = True
 
 
 F.places.append((440, 35, FL, 40, "the Market", "Market"))
@@ -97,25 +106,28 @@ for i, gx in enumerate(range(WX0 + 18, WX1 - 10, 28)):
 for (i, j), (gx, gy, w, l, h) in lots.items():   # lanterns strung across the lanes, house to house
     n = lots.get((i, j + 1))
     if n and rng.random() < 0.55:
-        z = FL + min(h, n[4]) - 0.6
+        z = FL + min(eave(h), eave(n[4])) - 0.6
         F.d["garlands"].append({"from": [gx, gy + l / 2, z], "to": [n[0], n[1] - n[3] / 2, z], "count": 7})
     n = lots.get((i + 1, j))
     if n and rng.random() < 0.3:
-        z = FL + min(h, n[4]) - 0.6
+        z = FL + min(eave(h), eave(n[4])) - 0.6
         F.d["garlands"].append({"from": [gx + w / 2, gy, z], "to": [n[0] - n[2] / 2, n[1], z], "count": 7})
 # the Lantern Square, closed in on all sides by tall houses facing it, with a gap for the lane north and the lane
 # south, and the main street running through its south part east to west
 for dx, dy, side in [(-14, 27, "y-"), (14, 27, "y-"), (-13.5, -27, "y+"), (13.5, -27, "y+"),
                      (27.5, 13, "x-"), (-27.5, 13, "x+"), (27.5, -27, "x-"), (-27.5, -27, "x+")]:
-    house(SQ[0] + dx, SQ[1] + dy, 15, 15, rng.uniform(11, 14), side, lit=True)
-    lots[(1000 + dx, 1000 + dy)] = (SQ[0] + dx, SQ[1] + dy, 12, 12, 10)
+    house(SQ[0] + dx, SQ[1] + dy, 15, 15, rng.uniform(11, 14), side, lit=True, open=(dx, dy) == (14, 27))
+    lots[(1000 + dx, 1000 + dy)] = (SQ[0] + dx, SQ[1] + dy, 15, 15, 10)
 # the Great Lantern
 F.d["pillars"].append({"at": [SQ[0], SQ[1], FL + 1], "radius": 1.2, "height": 14})
 F.add("blocks", {"what": "the Great Lantern's cap", "min": [SQ[0] - 1.1, SQ[1] - 1.1, FL + 18.6], "max": [SQ[0] + 1.1, SQ[1] + 1.1, FL + 19.0], "fill": True})
 F.d["glows"].append([SQ[0], SQ[1], FL + 15.6, 1.0, 0.68, 0.32, 420, 70])
 for (i, j), (gx, gy, w, l, h) in lots.items():
     if math.dist((gx, gy), SQ) < 48:
-        F.d["garlands"].append({"from": [SQ[0], SQ[1], FL + 14.5], "to": [gx - math.copysign(w / 2, gx - SQ[0]) * 0, gy, FL + h - 0.6], "count": 10})
+        # to the middle of the house's face towards the square, under its eaves (never into the house)
+        dx, dy = SQ[0] - gx, SQ[1] - gy
+        t = min((w * 0.4 + 0.3) / abs(dx) if dx else 1e9, (l * 0.4 + 0.3) / abs(dy) if dy else 1e9)
+        F.d["garlands"].append({"from": [SQ[0], SQ[1], FL + 14.5], "to": [gx + dx * t, gy + dy * t, FL + eave(h) - 0.5], "count": 10})
 for k in range(6):
     a = k * math.pi / 3 + 0.3
     x, y = SQ[0] + math.cos(a) * 15, SQ[1] + math.sin(a) * 15
