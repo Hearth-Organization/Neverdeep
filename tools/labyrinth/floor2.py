@@ -1,4 +1,4 @@
-"""Writes Neverdeep's floor 2, the Ossuary, at full size (data/labyrinths/neverdeep-floor-2.json): about half a mile
+"""Writes Neverdeep's floor 2, the Ossuary, at full size (data/labyrinths/neverdeep-floor-2.json): about a mile
 across, a city of the dead under floor 1.
 
 python3 floor2.py [neverdeep repo dir]
@@ -14,10 +14,15 @@ python3 floor2.py [neverdeep repo dir]
   The Weeping Caves (north-east): natural caves where water drips from the roof into black pools.
   The Charnel Pit (far north): a round pit 200 ft deep, a stair winding down its wall past fire bowls; at its bottom
       the way down to floor 3. (The collapse's shaft is the other, quicker and deadlier way.)
+  The Urn Halls (west), the Hall of Kings, the Gravewood and its Chapel of Bells (north-west), the Chasm of Echoes and
+      its hanging coffins (north-east), the Silent Cloister (east).
+  The Lantern Barrows (south): low caverns of earthen burial mounds and spirit lanterns, each cavern's lanterns their own
+      colour; a line of white stones leads through them to the King-Barrow, a stepped mound with a tomb inside.
+  The Reliquary (far east): narrow passages of candle niches round the Reliquary Vault.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labyrinth import Floor, maze, scatter, cave_maze, nearest, connect  # noqa: E402
+from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, connect  # noqa: E402
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-2-ossuary-galleries.json"))
@@ -340,6 +345,74 @@ F.places.append((cx0, cy0 + 110, clz, 90, "the Silent Cloister", "Silent Cloiste
 F.tunnel((EX0 + 13 * S, EY0 + 6 * S, Z), (cx0 - 30, cy0, clz), radius=2.8, carved=True, wander=4)
 F.tunnel((cx0, cy0 + 250, clz), min(Wp, key=lambda p: math.dist(p[:2], (cx0, cy0 + 300))), radius=2.8, wander=5)
 
+# ---------------- the Lantern Barrows (south): low caverns of burial mounds, spirit lanterns on posts ----------------
+# each cavern's lanterns burn their own colour, so you can tell where you are; one line of white lanterns leads
+# through them all to the King-Barrow
+BZ = -38.0
+LANT = [[0.45, 1.0, 0.55], [0.45, 0.7, 1.0], [0.85, 0.5, 1.0], [1.0, 0.85, 0.4]]
+BC = []
+for k, (x, y, rr) in enumerate(((-480, -330, 110), (-200, -470, 120), (110, -400, 105), (380, -560, 115), (-40, -760, 125), (-380, -700, 100))):
+    F.cave(x, y, BZ, rr, "a cavern of barrows", "Lantern Barrows", rough=0.25, height=22)
+    BC.append((x, y, BZ, rr))
+    col = LANT[k % len(LANT)]
+    for mx, my in scatter(r2, (x - rr * 0.65, y - rr * 0.65, x + rr * 0.65, y + rr * 0.65), 14, 26):   # barrows: mounds of earth
+        if math.dist((mx, my), (x, y)) > rr * 0.7:
+            continue
+        m = r2.uniform(6, 10)
+        F.d["rocks"].append([mx, my, BZ - m * 0.6, m, 0.06])   # smooth, earthen
+        F.d["rocks"].append([mx + r2.uniform(-3, 3), my + r2.uniform(-3, 3), BZ - m * 0.65, m * 0.8, 0.06])
+        if r2.random() < 0.6:   # a spirit lantern on a post before it
+            lx, ly = mx + m * 0.9, my
+            F.d["pillars"].append({"at": [lx, ly, BZ], "radius": 0.35, "height": 2.4})
+            F.d["crystals"].append({"at": [lx, ly, BZ + 2.4], "count": 3, "size": 0.45, "color": col})
+            F.d["glows"].append([lx, ly, BZ + 2.8, *col, 22, 9])
+    F.d["glows"].append([x, y, BZ + 20, *col, 500, rr * 1.2])
+    F.d["mist"].append({"what": "low mist among the barrows", "center": [x, y, BZ + 1.2], "half": [rr * 0.7, rr * 0.7, 1.2], "density": 0.03, "color": [0.75, 0.8, 0.85]})
+for i, j in maze(r2, BC, extra=0.35, max_len=360):
+    F.burrow(BC[i][:3], BC[j][:3], radius=3.4, wander=9)
+# the King-Barrow: a great stepped mound in the deepest cavern, a stone doorway into the tomb inside
+kb = BC[4]
+for t, (hw, hh) in enumerate(((30, 4), (24, 8), (17, 12), (10, 15))):
+    F.add("blocks", {"what": "the King-Barrow", "min": [kb[0] - hw, kb[1] - hw, BZ - 1], "max": [kb[0] + hw, kb[1] + hw, BZ + hh], "fill": True})
+F.add("blocks", {"what": "the King-Barrow's passage", "min": [kb[0] - 2, kb[1] - 31, BZ], "max": [kb[0] + 2, kb[1] - 6, BZ + 3.6]})
+F.add("blocks", {"what": "the King-Barrow's tomb", "min": [kb[0] - 7, kb[1] - 7, BZ], "max": [kb[0] + 7, kb[1] + 7, BZ + 6]})
+F.d["arches"].append({"what": "the King-Barrow's door", "at": [kb[0], kb[1] - 30, BZ], "facing": [0, -1], "width": 4, "height": 4})
+F.d["coffins"].append([kb[0], kb[1] + 2, BZ, 0])
+for dx, dy in ((-34, -34), (34, -34), (-34, 34), (34, 34), (-6, -36), (6, -36)):   # green fires round the King-Barrow
+    F.d["braziers"].append([kb[0] + dx, kb[1] + dy, BZ, *GREEN])
+F.d["glows"].append([kb[0], kb[1], BZ + 4, 1.0, 0.95, 0.85, 200, 14])
+F.places.append((kb[0], kb[1], BZ, 30, "the King-Barrow", "Lantern Barrows"))
+F.places.append((-60, -540, BZ, 380, "the Lantern Barrows", "Lantern Barrows"))
+WHITE = [0.8, 0.8, 0.85]
+way = [(WX0 + 3 * S, WY0 - 10), BC[0][:2], BC[1][:2], BC[4][:2]]
+for (ax, ay), (bx, by) in zip(way, way[1:]):   # the white lanterns, every 30 m, to the King-Barrow
+    n = int(math.dist((ax, ay), (bx, by)) / 30)
+    for k in range(1, n):
+        x, y = ax + (bx - ax) * k / n + 5, ay + (by - ay) * k / n
+        F.d["crystals"].append({"at": [x, y, BZ + 0.2], "count": 2, "size": 0.5, "color": WHITE})
+F.corridor((WX0 + 3 * S, WY0, Z), (WX0 + 3 * S, WY0 - 30, Z), 3.0, 3.6, "a gallery south to the barrows")
+connect(F, (WX0 + 3 * S, WY0 - 30, Z), BC[0][:3], carved=False, radius=3.0)
+F.corridor((EX0 + 8 * S, EY0, Z), (EX0 + 8 * S, EY0 - 30, Z), 3.0, 3.6, "a gallery south to the barrows")
+connect(F, (EX0 + 8 * S, EY0 - 30, Z), BC[2][:3], carved=False, radius=3.0)
+
+# ---------------- the Reliquary (far east): narrow passages of niches, candles, and the vault of relics ----------------
+RQ = carved_grid(F, r2, 660, 300, 12, 16, 26, clz, "a passage of the Reliquary", "Reliquary", width=2.8, height=3.6, room=0.12)
+for x, y, z in RQ:
+    if r2.random() < 0.35:   # a candle in a niche: a small warm light
+        F.add("blocks", {"what": "a candle niche", "min": [x + 1.4, y - 0.6, z + 1.0], "max": [x + 2.2, y + 0.6, z + 2.2]})
+        F.d["glows"].append([x + 1.6, y, z + 1.4, 1.0, 0.75, 0.45, 30, 9])
+rv = (660 + 6 * 26, 300 + 8 * 26, clz)
+F.cave(rv[0], rv[1], clz, 18, "the Reliquary Vault", "Reliquary", rough=0.03, height=26)
+F.add("blocks", {"what": "the vault's dais", "min": [rv[0] - 4, rv[1] - 4, clz], "max": [rv[0] + 4, rv[1] + 4, clz + 1.2], "fill": True})
+F.d["crystals"].append({"at": [rv[0], rv[1], clz + 1.2], "count": 9, "size": 1.6, "color": [0.6, 0.45, 0.18]})
+for a in range(0, 360, 30):
+    F.d["glows"].append([rv[0] + math.cos(math.radians(a)) * 14, rv[1] + math.sin(math.radians(a)) * 14, clz + 1.2, 1.0, 0.75, 0.45, 18, 8])
+F.d["glows"].append([rv[0], rv[1], clz + 18, 1.0, 0.85, 0.55, 180, 36])
+F.places.append((rv[0], rv[1], clz, 18, "the Reliquary Vault", "Reliquary"))
+F.places.append((820, 500, clz, 220, "the Reliquary", "Reliquary"))
+connect(F, (cx0 + 30, cy0 + 110, clz), nearest(RQ, (660, 430)), carved=True, radius=2.4, wander=3)
+connect(F, nearest(RQ, (950, 690)), nearest(CC, (250, 1100)), carved=False, radius=3.0)
+
 # ---------------- views ----------------
 F.d["views"].update({
     "west-catacombs": {"eye": [WX0 + 6 * S, WY0 + 6 * S, Z + 2], "look": [WX0 + 6 * S, WY0 + 10 * S, Z + 2], "carry": "torch"},
@@ -351,6 +424,9 @@ F.d["views"].update({
 })
 F.d["views"].update({
     "urn-halls": {"eye": [UV[4][0] - 4.5, UV[4][1] - 4.5, Z + 1.7], "look": [UV[4][0] + 6, UV[4][1] + 6, Z + 1.2]},
+    "barrows": {"eye": [BC[1][0] - 40, BC[1][1] + 10, BZ + 1.7], "look": [BC[1][0] + 10, BC[1][1], BZ + 2], "float": True},
+    "king-barrow": {"eye": [kb[0] + 8, kb[1] - 62, BZ + 1.7], "look": [kb[0], kb[1], BZ + 8], "float": True},
+    "reliquary": {"eye": [rv[0] - 7, rv[1] - 4, clz + 1.7], "look": [rv[0], rv[1], clz + 3]},
     "kings": {"eye": [kx, ky0 + 8, kz + 1.7], "look": [kx, ky1, kz + 6]},
     "gravewood": {"eye": [cbx - 6, cby - 42, gwz + 1.9], "look": [cbx, cby, gwz + 8]},
     "chasm": {"eye": [LEDGES[2][0], LEDGES[2][1] - 6, LEDGES[2][2] + 1.7], "look": [CHX, LEDGES[2][1] + 70, LEDGES[2][2] - 6]},
