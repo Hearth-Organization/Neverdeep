@@ -62,6 +62,12 @@ for i, (a, b) in enumerate(zip(path, path[1:])):
     F.add("blocks", {"what": "the ledge path along the canyon", "min": [lo[0], hi[1] - 4, bed + lift - 1], "max": [hi[0], hi[1] + 1, bed + lift + 2.6], "fill": True})
     if i % 3 == 1:
         mushroom((a[0] + b[0]) / 2, hi[1] - 2, bed + lift + 2.6, rng.uniform(3, 6), 1.6)
+    # small glowing caps along the ledge (no draw from the seed, so the rest of the floor stays as it was)
+    for t, (h, c) in enumerate(((1.2, COLORS[0]), (0.8, COLORS[2]), (1.5, COLORS[1]))):
+        x = a[0] + (b[0] - a[0]) * (0.2 + 0.3 * t)
+        F.d["mushrooms"].append([round(x, 2), round(hi[1] - 1.6 - 0.8 * (t % 2), 2), bed + lift + 2.6, h, h * 0.5, *c])
+    # a glow under the water, lighting the canyon walls
+    F.d["glows"].append([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, bed + lift + 0.1, 0.3, 0.75, 0.9, 90, 24])
 F.places.append((path[len(path) // 2][0], path[len(path) // 2][1], bed + 4, 10, "the River Canyons", "Canyons"))
 # the Veil: the river falling into the canyon's head from a cleft high above
 hx, hy = path[-1]
@@ -114,6 +120,7 @@ for x, y in scatter(rng, (130, -230, 390, 200), 26, 34):
     F.cave(x, y, z, r, "a root hall", "Root Halls", rough=0.28, height=r * 1.3)
     R.append((x, y, z))
     F.d["roots"].append([x, y, z + r * 1.25, rng.randint(3, 7), r * 1.8, 0.9, 0.85, 0.4, max(3, r * 0.9)])
+    F.d["glows"].append([x, y, z + r * 1.35, 0.9, 0.82, 0.4, 160, r * 2.6])   # the roots' light, from the roof
 for i, j in maze(rng, R, extra=0.3, max_len=75):
     F.burrow(R[i], R[j], radius=2.8, rough=0.28, wander=5)
     mid = ((R[i][0] + R[j][0]) / 2, (R[i][1] + R[j][1]) / 2, (R[i][2] + R[j][2]) / 2)

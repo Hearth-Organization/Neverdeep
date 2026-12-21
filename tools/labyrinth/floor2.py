@@ -190,9 +190,11 @@ for w in range(nwall):
             x0, x1 = min(xx, xx + (-step_len if nyw > 0 else step_len)), max(xx, xx + (-step_len if nyw > 0 else step_len))
         z -= drop
         F.add("blocks", {"what": "a step of the ledge stair down the Charnel Pit", "min": [x0, y0, top - depth - 1], "max": [x1, y1, z], "fill": True})
-        if k == steps_per_wall // 2 and w % 2 == 0:
+        if k == steps_per_wall // 2:
             F.d["braziers"].append([(x0 + x1) / 2, (y0 + y1) / 2, z, 1.0, 0.5, 0.2])
-F.d["glows"].append([cp[0], cp[1], top - depth + 0.6, 1.0, 0.45, 0.15, 1600, 110])   # a pyre burning at the bottom
+F.d["glows"].append([cp[0], cp[1], top - depth + 0.6, 1.0, 0.45, 0.15, 2600, 140])   # a pyre burning at the bottom
+for a in range(45, 360, 90):   # fire bowls round the rim
+    F.d["braziers"].append([cp[0] + math.cos(math.radians(a)) * 30, cp[1] + math.sin(math.radians(a)) * 30, top, 1.0, 0.5, 0.2])
 F.d["mist"].append({"what": "smoke rising from the pyre", "center": [cp[0], cp[1], top - depth / 2], "half": [R - 4, R - 4, depth / 2], "density": 0.012, "color": [1.0, 0.6, 0.35]})
 F.cave(cp[0], cp[1], top - depth, 14, "the bottom of the Charnel Pit: the way down to floor 3", "Charnel Pit", rough=0.15, height=12)
 F.places.append((cp[0], cp[1], top - depth, 6, "the bottom of the Charnel Pit: the way down to floor 3", "Charnel Pit"))
@@ -207,7 +209,7 @@ F.d["views"].update({
     "necropolis": {"eye": [0, NY0 + 6, nz + 2], "look": [gm[0], gm[1], nz + 8]},
     "mausoleum": {"eye": [gm[0], gm[1] - 8, nz + 2], "look": [gm[0], gm[1] + 10, nz + 4]},
     "weeping": {"eye": [Wp[5][0] + 2, Wp[5][1] + 2, Wp[5][2] + 2], "look": [Wp[5][0] - 6, Wp[5][1] - 4, Wp[5][2] + 3], "carry": "magic"},
-    "charnel-pit": {"eye": [cp[0] - 27, cp[1] - 12, top + 7], "look": [cp[0], cp[1], top - 40], "float": True},
+    "charnel-pit": {"eye": [cp[0] - 26.5, cp[1] - 3, top + 2.4], "look": [cp[0] + 6, cp[1], top - 34], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-2.json"
 F.save(out)

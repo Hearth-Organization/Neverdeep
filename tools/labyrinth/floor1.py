@@ -117,6 +117,18 @@ for k in range(6):
     for (x, y) in ((QX0 + i, QY0 + i), (QX1 - i, QY1 - i), (QX0 + i, QY1 - i), (QX1 - i, QY0 + i)):
         if rng.random() < 0.7:
             F.d.setdefault("braziers", []).append([x, y, z, 1.0, 0.6, 0.3])
+# more fire bowls along each terrace's edge, so the pit reads as rings of light stepping down
+for k in range(-1, 4):
+    i = 30 + (k + 1) * 14 - 2.2
+    z = top - 4.5 * (k + 1)
+    for t in range(0, 1000, 26):
+        for x, y in ((QX0 + i + t, QY0 + i), (QX0 + i + t, QY1 - i), (QX0 + i, QY0 + i + t), (QX1 - i, QY0 + i + t)):
+            if QX0 + i <= x <= QX1 - i and QY0 + i <= y <= QY1 - i and not any(abs(x - px) < 6 and abs(y - py) < 6 for px in range(QX0 + 24, QX1 - 10, 38) for py in range(QY0 + 22, QY1 - 10, 38)):
+                F.d["braziers"].append([x, y, z, 1.0, 0.6, 0.3])
+# the quarrymen's old camp fire at the bottom of the pit
+for dx, dy in ((0, 0), (2.2, 0.8), (-1.6, 1.9), (0.4, -2.3)):
+    F.d["braziers"].append([238 + dx, 36 + dy, top - 22.5, 1.0, 0.55, 0.25])
+F.d["glows"].append([238, 36, top - 19, 1.0, 0.58, 0.28, 900, 80])
 # half-cut blocks left on the terraces
 for _ in range(60):
     k = rng.randint(0, 4); i = 30 + k * 14 + rng.uniform(2, 12)
@@ -244,7 +256,7 @@ F.places.append((LANDING_NORTH[0] + 10, LANDING_NORTH[1] + 8, LANDING_NORTH[2], 
 F.d["views"].update({
     "warrens": {"eye": [W[3][0] + 3, W[3][1] + 3, W[3][2] + 2], "look": [W[3][0] - 10, W[3][1] - 8, W[3][2] + 1], "carry": "torch"},
     "wind-hole": {"eye": [wh[0] + 9, wh[1] - 6, wh[2] + 2], "look": [wh[0], wh[1], wh[2] + 12]},
-    "quarry": {"eye": [QX0 + 6, sk[1] - 48, top + 2.3], "look": [sk[0], sk[1], top - 8], "float": True},
+    "quarry": {"eye": [QX0 + 22, 20, top + 1.7], "look": [250, 45, top - 9]},
     "blue-seam": {"eye": [(QX0 + QX1) / 2, QY1 - 70, top - 18], "look": [(QX0 + QX1) / 2, QY1, top + 6]},
     "pillars": {"eye": [rp[0] - 5, rp[1] - 6, rp[2] + 2], "look": [rp[0] + 5, rp[1] + 5, rp[2] + 3]},
     "catacombs": {"eye": [GX0 + 2 * S, GY0 + 2 * S, cz + 2], "look": [GX0 + 2 * S, GY0 + 6 * S, cz + 2], "carry": "torch"},
