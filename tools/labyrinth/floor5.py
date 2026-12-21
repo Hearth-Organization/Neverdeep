@@ -16,7 +16,7 @@ python3 floor5.py [neverdeep repo dir]
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labyrinth import Floor, maze, scatter  # noqa: E402
+from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, connect  # noqa: E402
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-5-cinder-forge.json"))
@@ -164,6 +164,88 @@ for i, j in maze(rng, O, extra=0.25, max_len=110):
 F.tunnel((AX0 + 2 * S, AY0 + 5 * S, FL), min(O, key=lambda p: math.dist(p[:2], (AX0 + 2 * S, AY0 + 5 * S))), radius=3.0, carved=True, wander=6)
 F.burrow((EX, EY1 - 6, FL), min(O, key=lambda p: math.dist(p[:2], (EX, EY1))), radius=3.0, wander=6)
 
+# ================= the outer floor (a mile across): drawn from a second stream, so the middle stays as it was ======
+import random  # noqa: E402
+r2 = random.Random(5055)
+for k in ("torches", "bridges", "spires"):
+    F.d.setdefault(k, [])
+
+# ---------------- the Glassworks (far west): where the old people blew and poured glass ----------------
+GLASS = [[0.25, 0.85, 0.8], [1.0, 0.55, 0.2], [0.55, 0.4, 1.0]]
+GWN = carved_grid(F, r2, -1080, -320, 9, 11, 56, FL, "a glassworks passage", "Glassworks", width=4.0, height=5.0, room=0.0)
+for x, y, z in GWN:
+    if r2.random() < 0.6:
+        w, l = r2.uniform(16, 26), r2.uniform(14, 22)
+        F.add("blocks", {"what": "a glassmaker's workshop", "min": [x - w / 2, y - l / 2, z], "max": [x + w / 2, y + l / 2, z + 9]})
+        lava_pool(x - w / 2 + 3, y, z, 3.5, 3.5, "a glassmaker's furnace")
+        for _ in range(r2.randint(2, 4)):   # glass left cooling on the benches
+            F.d["crystals"].append({"at": [x + r2.uniform(-w / 3, w / 3), y + r2.uniform(-l / 3, l / 3), z], "count": 5, "size": r2.uniform(0.8, 1.6), "color": r2.choice(GLASS)})
+gf = (-800, 0)
+F.cave(gf[0], gf[1], FL, 30, "the Glass Furnace, a great kiln", "Glassworks", rough=0.08, height=34)
+lava_pool(gf[0], gf[1], FL, 14, 14, "the Glass Furnace's fire bed")
+F.d["glows"].append([gf[0], gf[1], FL + 30, 1.0, 0.55, 0.2, 1500, 80])
+for a in range(0, 360, 40):
+    F.d["crystals"].append({"at": [gf[0] + math.cos(math.radians(a)) * 20, gf[1] + math.sin(math.radians(a)) * 20, FL], "count": 7, "size": 2.6, "color": GLASS[(a // 40) % 3]})
+F.places.append((gf[0], gf[1], FL, 20, "the Glass Furnace", "Glassworks"))
+F.places.append((-830, -40, FL, 260, "the Glassworks", "Glassworks"))
+connect(F, (gf[0] + 30, gf[1], FL), nearest(GWN, (gf[0] + 60, gf[1])), carved=True)
+connect(F, (gf[0] - 30, gf[1], FL), nearest(GWN, (gf[0] - 60, gf[1])), carved=True)
+connect(F, (EX - 50, 0, FL), nearest(GWN, (EX - 120, 0)), carved=True)
+connect(F, min(T, key=lambda p: p[0]), nearest(GWN, (-600, -300)), carved=False)
+
+# ---------------- the Giant's Steps (north): basalt columns standing out of a lake of molten rock ----------------
+gsx, gsy = -250, 760
+F.cave(gsx, gsy, FL - 10, 150, "the Giant's Steps, a cavern of basalt columns", "Giant's Steps", rough=0.2, height=50)
+F.d["lava"].append({"what": "the lake round the Giant's Steps", "center": [gsx, gsy, FL - 9.5], "size": [300, 300]})
+STEP = []
+hx = 0
+for i in range(-22, 23):
+    for j in range(-22, 23):
+        x, y = gsx + i * 6.2 + (j % 2) * 3.1, gsy + j * 5.4
+        if math.dist((x, y), (gsx, gsy)) > 125 or r2.random() < 0.42:
+            continue
+        top = FL + r2.uniform(-3.0, 0.6)
+        F.add("blocks", {"what": "a basalt column", "min": [x - 2.6, y - 2.4, FL - 12], "max": [x + 2.6, y + 2.4, top], "fill": True})
+        STEP.append((x, y, top))
+for x, y, z in r2.sample(STEP, 40):
+    F.d["braziers"].append([x, y, z, *FIRE]) if r2.random() < 0.25 else None
+F.d["glows"].append([gsx, gsy, FL + 36, 1.0, 0.45, 0.15, 1600, 220])
+F.d["mist"].append({"what": "heat haze over the lake", "center": [gsx, gsy, FL - 4], "half": [120, 120, 6], "density": 0.004, "color": [1.0, 0.55, 0.3]})
+F.places.append((gsx, gsy, FL, 120, "the Giant's Steps", "Giant's Steps"))
+for (ax, ay) in ((gsx, gsy - 150), (gsx + 150, gsy), (gsx - 150, gsy)):   # landings at the lake's edge
+    F.add("blocks", {"what": "a landing by the lake", "min": [ax - 12, ay - 12, FL - 12], "max": [ax + 12, ay + 12, FL], "fill": True})
+connect(F, (gsx, gsy - 150, FL), nearest(O, (gsx, gsy - 300)), carved=False, radius=3.2)
+connect(F, (gsx + 150, gsy, FL), (gc[0] + 10, gc[1] + 30, FL), carved=False, radius=3.2)
+
+# ---------------- the Ash Wastes (far south): a vast cavern drifted deep in grey ash ----------------
+AW = []
+for x, y in scatter(r2, (-900, -1020, 250, -420), 11, 230):
+    rr, h = r2.uniform(80, 120), r2.uniform(26, 40)
+    F.cave(x, y, FL, rr, "the Ash Wastes", "Ash Wastes", rough=0.3, height=h)
+    AW.append((x, y, FL))
+    for px, py in scatter(r2, (x - rr * 0.7, y - rr * 0.7, x + rr * 0.7, y + rr * 0.7), 30, 8):   # drifts of ash
+        F.d["rocks"].append([px, py, FL, r2.uniform(1.0, 2.6)])
+    for _ in range(3):   # vents breathing hot smoke
+        vx, vy = x + r2.uniform(-rr, rr) * 0.5, y + r2.uniform(-rr, rr) * 0.5
+        lava_pool(vx, vy, FL, 2.0, 2.0, "a smoking vent")
+        F.d["mist"].append({"what": "smoke rising from a vent", "center": [vx, vy, FL + h / 2], "half": [2.5, 2.5, h / 2], "density": 0.05, "color": [0.6, 0.55, 0.5]})
+    F.d["glows"].append([x, y, FL + h + 1, 1.0, 0.6, 0.35, 1000, 150])
+for i, j in maze(r2, AW, extra=0.3, max_len=330):
+    F.burrow(AW[i], AW[j], radius=3.6, wander=10)
+et = max(AW, key=lambda c: -c[1] + c[0] * 0.2)
+for k in range(7):   # the Ember Tree: a dead tree of black rock, embers glowing on its branches
+    a = k * 2 * math.pi / 7
+    F.d["spires"].append({"at": [et[0] + math.cos(a) * 1.5, et[1] + math.sin(a) * 1.5, FL], "height": 14 + (k % 3) * 3, "radius": 1.0})
+F.d["spires"].append({"at": [et[0], et[1], FL], "height": 12, "radius": 2.4})
+for k in range(9):
+    a = k * 2 * math.pi / 9
+    F.d["crystals"].append({"at": [et[0] + math.cos(a) * 4, et[1] + math.sin(a) * 4, FL + 12 + (k % 3) * 2], "count": 4, "size": 0.9, "color": [1.0, 0.4, 0.1]})
+F.d["glows"].append([et[0], et[1], FL + 15, 1.0, 0.45, 0.12, 500, 40])
+F.places.append((et[0], et[1], FL, 8, "the Ember Tree", "Ash Wastes"))
+F.places.append((-320, -720, FL, 400, "the Ash Wastes", "Ash Wastes"))
+connect(F, min(T, key=lambda p: p[1]), nearest(AW, (-300, -420)), carved=False, radius=3.2)
+connect(F, nearest(GWN, (-700, -330)), nearest(AW, (-700, -450)), carved=True)
+
 # ---------------- views ----------------
 fr = next(f for f in furnaces if f[0] > nodes[0][0] + 1)
 lt = next(t for t in T if any(l.get("what") == "molten rock pooled in a tube" and math.dist(l["center"][:2], t[:2]) < 1 for l in F.d["lava"]))
@@ -175,6 +257,11 @@ F.d["views"].update({
     "tubes": {"eye": [lt[0] + 7, lt[1] + 3, lt[2] + 1.7], "look": [lt[0], lt[1], lt[2]]},
     "chasm": {"eye": [EX + 10, 66, FL + 5], "look": [EX - 1, -30, FL - 12], "float": True},
     "cathedral": {"eye": [gc[0] + 13.2, gc[1] - 4.8, FL + 1.7], "look": [gc[0] - 10, gc[1] + 3, FL + 9]},
+})
+F.d["views"].update({
+    "glassworks": {"eye": [gf[0] + 18, gf[1] - 6, FL + 1.7], "look": [gf[0], gf[1], FL + 6]},
+    "giants-steps": {"eye": [gsx, gsy - 140, FL + 3.4], "look": [gsx, gsy - 50, FL - 4], "float": True},
+    "ash-wastes": {"eye": [et[0] - 30, et[1] - 16, FL + 1.7], "look": [et[0], et[1], FL + 8]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-5.json"
 F.save(out)
