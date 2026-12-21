@@ -17,9 +17,9 @@ Draw one with Hearth Engine (branch `hearth/main`, in `hearth-rust`):
 The views are the file's own (eye and look: feet east, north, and feet above the ground), plus `map` (straight down
 over the whole region). `SIZE=1920x1080` sets the picture size.
 
-`look` picks the continent's palette and ways (valdmere, mordessa, sahrun, elunwyr, kaelthos). A few things only some regions use:
+`look` picks the continent's palette and ways (valdmere, mordessa, sahrun, elunwyr, kaelthos, hrimgard). A few things only some regions use:
 `lava` on a river or lake (molten rock in a black gorge), `dunes` (sand seas: height, spacing and the wind's angle),
-`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood`, `palm`, `giant` or `jungle`, `islands` beside the `coast` (each with a `reef` shelf), and things of kind `boat`, `pier` and `lighthouse`. An area, dune sea or
+`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood`, `palm`, `giant` or `jungle`, `islands` beside the `coast` (each with a `reef` shelf, and `shore` for steep fjord sides), and things of kind `boat`, `pier`, `lighthouse` and `iceberg`. An area, dune sea or
 ridge can carry `label` ([x, y] in feet, or "none") to say where its name goes on the labelled map.
 
 | File | Continent | Region |
@@ -29,3 +29,4 @@ ridge can carry `label` ([x, y] in feet, or "none") to say where its name goes o
 | sahrun-qasira.json | Sahrun | Qasira (the desert capital) on the river Sahr, its green fields and palms, the Golden Sea and Red Erg dunes, the Mirror Oasis and the Sandstone Teeth mesas, 6 by 6 miles |
 | elunwyr-sylvarith.json | Elunwyr | Sylvarith (the elf capital) among giant trees on Lake Aelune, the Starwood Palace, the Silverwood, the river Lirien, meadows and the Moonfell Hills, 6 by 6 miles |
 | kaelthos-corallis.json | Kaelthos | Corallis (the island capital) on its harbour bay under the Firecrown, the Greenmaw jungle, Pearl Isle with its lighthouse, Turtle Key, the Twin Palms and Ember Rock, reefs and lagoons, 6 by 6 miles |
+| hrimgard-skarnheim.json | Hrimgard | Skarnheim (the northern capital) at the head of the Hrimfjord between the Frostwall and the Ironbacks, the Jarl's Hall, pine woods, two villages, icebergs at the fjord's mouth, 6 by 6 miles |
