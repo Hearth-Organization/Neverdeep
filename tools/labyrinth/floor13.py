@@ -210,7 +210,7 @@ link((250, 230 - 18, FL), (SW[0] + 100, SW[1] + 110, FL), 3.0)
 H0 = HOUSES[len(HOUSES) // 2]
 F.d["views"].update({
     "stair-foot": {"eye": [SF[0] + 6, SF[1] - 8, FL + 1.7], "look": [SF[0], SF[1] + 30, FL + 4]},
-    "silver-wood": {"eye": [SW[0] + 14, SW[1] - 112, FL + 3], "look": [SW[0], SW[1], FL + 22], "float": True},
+    "silver-wood": {"eye": [SW[0] - 50, SW[1] - 70, FL + 3], "look": [SW[0] - 120, SW[1] - 62, FL + 12], "float": True},
     "moon-lake": {"eye": [SW[0] - 30, SW[1] - 40, FL + 1.8], "look": [SW[0], SW[1], FL + 30], "float": True},
     "hushed-village": {"eye": [H0[0] + 2, H0[1] - 16, FL + 1.7], "look": [H0[0], H0[1], FL + 2.5]},
     "thorn-maze": {"eye": [TM[6][0] - TM[6][3] * 0.45, TM[6][1] - 2, TM[6][2] + 3], "look": [TM[6][0] + 4, TM[6][1], TM[6][2] + 4], "float": True},
