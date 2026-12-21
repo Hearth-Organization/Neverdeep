@@ -85,21 +85,36 @@ MR = (0.0, -40.0)
 MH = 92.0
 F.cave(MR[0], MR[1], FL, 170, "the Mother Root's cavern", "Mother Root", rough=0.22, height=MH)
 F.d["pools"].append({"what": "the lake round the Mother Root", "center": [MR[0], MR[1], FL + 0.4], "size": [150, 150]})
+TRUNK = []
 for k in range(12):                             # the root itself, as thick as a tower, out of the roof into the lake
     z = FL + MH + 6 - k * 9
-    F.d["rocks"].append([MR[0] + math.sin(k * 0.6) * 2, MR[1] + math.cos(k * 0.5) * 2, z, 16 - k * 0.3, 0.3])
+    x, y, r = MR[0] + math.sin(k * 0.6) * 2, MR[1] + math.cos(k * 0.5) * 2, 16 - k * 0.3
+    F.d["rocks"].append([x, y, z, r, 0.08])
+    TRUNK.append([x, y, z, r * 1.07])
+TRUNK.append([MR[0] + math.sin(12 * 0.6) * 2, MR[1] + math.cos(12 * 0.5) * 2, FL - 6, 13.8])
+F.d.setdefault("trunks", []).append({"what": "the Mother Root's bark", "points": TRUNK, "bark": [0.5, 0.38, 0.27]})
 for k in range(8):                              # its great feet spreading out under the water and up the shore
     a = k / 8 * math.tau + 0.2
-    root([(MR[0] + math.cos(a) * 10, MR[1] + math.sin(a) * 10, FL + 10), (MR[0] + math.cos(a) * 40, MR[1] + math.sin(a) * 40, FL + 2),
-          (MR[0] + math.cos(a) * 95, MR[1] + math.sin(a) * 95, FL - 1)], 7.0, 2.5, 0.3)
-n = 140                                         # the stair winding round its bark
-for i in range(n):
-    t = i / n
-    a = t * 3 * math.tau
-    x, y, z = MR[0] + math.cos(a) * 18, MR[1] + math.sin(a) * 18, FL + 2 + t * (MH - 20)
-    solid("the stair round the Mother Root", x - 2.2, y - 2.2, z - 0.6, x + 2.2, y + 2.2, z)
-    if i % 14 == 0:
-        fire(x, y, z)
+    pts = [(MR[0] + math.cos(a) * 10, MR[1] + math.sin(a) * 10, FL + 10), (MR[0] + math.cos(a) * 40, MR[1] + math.sin(a) * 40, FL + 2),
+           (MR[0] + math.cos(a) * 95, MR[1] + math.sin(a) * 95, FL - 1)]
+    root(pts, 7.0, 2.5, 0.12)
+    feet = []
+    for q in range(9):                          # the same curve for the bark over it
+        t = q / 8
+        p0 = [(1 - t) ** 2 * pts[0][i] + 2 * (1 - t) * t * pts[1][i] + t * t * pts[2][i] for i in range(3)]
+        feet.append([*p0, (7.0 + (2.5 - 7.0) * t) * 1.12])
+    F.d["trunks"].append({"what": "a foot of the Mother Root", "points": feet, "bark": [0.48, 0.37, 0.27]})
+F.d.setdefault("helices", []).append({"what": "the stair winding round the Mother Root's bark: wooden treads on brackets, a rope rail, lanterns",
+                                     "center": [MR[0], MR[1]], "radius": 17.2, "from_z": FL + 1.5, "to_z": FL + MH - 18, "turns": 3, "width": 3.0})
+F.d.setdefault("cover", []).extend([      # the shore: moss, ferns and grass, glowing ferns here and there, pebbles
+    {"what": "the Mother Root's shore", "center": [MR[0], MR[1], FL], "radius": 165, "kind": "ferns,ferns,grass,grass,moss,glowferns,pebbles", "density": 0.45},
+])
+for k in range(10):                             # cool light from the lake's edge, against the lamps' warm
+    a = k / 10 * math.tau + 0.15
+    glow(MR[0] + math.cos(a) * 72, MR[1] + math.sin(a) * 72, FL + 1.2, [0.35, 0.85, 0.8], 420, 46)
+for k in range(5):
+    a = k / 5 * math.tau + 0.5
+    glow(MR[0] + math.cos(a) * 110, MR[1] + math.sin(a) * 110, FL + MH * 0.7, [0.5, 0.55, 1.0], 500, 70)
 for k in range(30):                             # lesser roots hanging from the roof all round it
     a, d = r2.uniform(0, math.tau), r2.uniform(40, 150)
     hanging(MR[0] + math.cos(a) * d, MR[1] + math.sin(a) * d, FL + MH - 4, 10, 10, ROOTCOL if k % 3 else MOSS, 40)

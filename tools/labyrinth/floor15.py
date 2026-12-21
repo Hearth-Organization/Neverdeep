@@ -94,20 +94,18 @@ F.places.append((DS[0], DS[1], FL, DR - 20, "the Dune Sea", "Dune Sea"))
 # ---------------- the Buried Temple (in the Dune Sea) ----------------
 BT = (-90.0, 110.0)
 TZ = FL - 22                                    # the temple's floor, under the sand
-F.hall(BT[0], BT[1] + 6, TZ, 30, 36, 12, "the Buried Temple's hall", "Buried Temple")
-F.d["rocks"].append([BT[0], BT[1] + 6, FL, 9.5, 0.02])          # its dome, just showing above the sand
+F.hall(BT[0], BT[1] + 6, TZ, 30, 36, 16, "the Buried Temple's hall", "Buried Temple")
+F.d.setdefault("dress", []).append({"what": "the Buried Temple's hall: marble floor, pilasters and niches, two rows of columns, the altar and its statue", "min": [BT[0] - 15, BT[1] - 12, TZ], "max": [BT[0] + 15, BT[1] + 24, TZ + 16], "toward": [0, 1], "style": "temple", "seed": 15})
+F.d["rocks"].append([BT[0], BT[1] + 6, FL + 3.6, 9.5, 0.02])    # its dome, just showing above the sand
 F.add("stairs", {"what": "steps down into the temple", "from": [BT[0], BT[1] - 54, FL], "to": [BT[0], BT[1] - 12, TZ], "width": 5, "height": 6})
 for k in range(8):                              # columns standing up out of the sand round it
     a = k / 8 * math.tau
     F.d["pillars"].append({"at": [BT[0] + math.cos(a) * 26, BT[1] + 6 + math.sin(a) * 26, FL - 2], "radius": 1.8, "height": 6 + (k % 3) * 4})
-for k in range(4):
-    fire(BT[0] - 10 + (k % 2) * 20, BT[1] - 6 + (k // 2) * 22, TZ)
-glow(BT[0], BT[1] + 6, TZ + 8, GOLD, 600, 30)
+glow(BT[0], BT[1] + 6, TZ + 12, GOLD, 40, 22)
 glow(BT[0] + 30, BT[1] - 30, FL + 40, EMBER, 3000, 110)        # the Ember Sun's light falling on the temple
 glow(BT[0] - 30, BT[1] + 30, FL + 30, EMBER, 1500, 80)
 for k in range(2):
     fire(BT[0] - 5 + k * 10, BT[1] - 54, FL)
-F.d["crystals"].append({"at": [BT[0], BT[1] + 18, TZ], "count": 7, "size": 2.0, "color": EMBER, "down": False})
 F.places.append((BT[0], BT[1], FL, 30, "the Buried Temple", "Buried Temple"))
 
 # ---------------- the Wind Pillars (west) ----------------
@@ -222,7 +220,7 @@ F.d["views"].update({
     "stair-foot": {"eye": [SF[0] - 4, SF[1] - 18, FL + 1.7], "look": [SF[0], SF[1] + 30, FL + 6]},
     "dune-sea": {"eye": [DS[0] + 20, DS[1] - DR + 40, FL + 6], "look": [SUN[0], SUN[1], FL + 30], "float": True},
     "buried-temple": {"eye": [BT[0] + 10, BT[1] - 60, FL + 4], "look": [BT[0], BT[1], FL + 6], "float": True},
-    "temple-hall": {"eye": [BT[0] + 4, BT[1] - 6, TZ + 3], "look": [BT[0], BT[1] + 22, TZ + 3], "float": True},
+    "temple-hall": {"eye": [BT[0] + 2, BT[1] - 9, TZ + 2.2], "look": [BT[0], BT[1] + 24, TZ + 5.5], "float": True},
     "wind-pillars": {"eye": [WP[0] + 100, WP[1] - 20, FL + 2.5], "look": [WP[0], WP[1], FL + 10], "float": True},
     "caravan-camp": {"eye": [CC[0] - 52, CC[1] - 18, FL + 6], "look": [CC[0], CC[1], FL + 2], "float": True},
     "sandfalls": {"eye": [SFa[3][0] - SFa[3][3] * 0.6, SFa[3][1], SFa[3][2] + 2.5], "look": [SFa[3][0] + SFa[3][3] * 0.4, SFa[3][1], SFa[3][2] + SFa[3][3] * 0.5], "float": True},

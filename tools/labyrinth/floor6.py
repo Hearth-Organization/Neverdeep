@@ -42,23 +42,15 @@ def fire(x, y, z):
     F.d["braziers"].append([x, y, z, *WARM])
 
 
+HOUSES = []
+
+
 def house(x, y, w, l, h, door_side, lit=True, z=None):
-    """A carved stone house standing on the floor: walls, a doorway on door_side (x-, x+, y-, y+), a window in each
-    other wall, a fire inside that shows through them."""
+    """A town house standing on the floor: a stone footing, plastered walls in a timber frame (two storeys when it's
+    tall enough), shuttered windows lit from inside, a door on door_side (x-, x+, y-, y+) with a lamp beside it, a
+    steep tiled roof and a chimney. The viewer builds it (houses)."""
     Z = FL if z is None else z
-    F.add("blocks", {"what": "a house", "min": [x - w / 2, y - l / 2, Z - 1], "max": [x + w / 2, y + l / 2, Z + h], "fill": True})
-    F.add("blocks", {"what": "inside a house", "min": [x - w / 2 + 1.2, y - l / 2 + 1.2, Z], "max": [x + w / 2 - 1.2, y + l / 2 - 1.2, Z + min(h - 1.5, 6.5)]})
-    for side in ("x-", "x+", "y-", "y+"):
-        sx = {"x-": -1, "x+": 1}.get(side, 0); sy = {"y-": -1, "y+": 1}.get(side, 0)
-        cx, cy = x + sx * w / 2, y + sy * l / 2
-        if side == door_side:
-            F.add("blocks", {"what": "a house's doorway", "min": [cx - (1.6 if sx else 1.2), cy - (1.6 if sy else 1.2), Z], "max": [cx + (1.6 if sx else 1.2), cy + (1.6 if sy else 1.2), Z + 3.2]})
-            # a torch beside the door
-            F.d["torches"].append([cx + sx * 0.4 + (0 if sx else 2.2), cy + sy * 0.4 + (2.2 if sx else 0), Z + 2.6])
-        else:
-            F.add("blocks", {"what": "a house's window", "min": [cx - (1.6 if sx else 0.9), cy - (1.6 if sy else 0.9), Z + 2.4], "max": [cx + (1.6 if sx else 0.9), cy + (1.6 if sy else 0.9), Z + 4.0]})
-    if lit:
-        fire(x, y, Z)
+    HOUSES.append({"what": "a house", "at": [x, y, Z + 1.0], "size": [w * 0.8, l * 0.8, min(h, 10.0)], "door": door_side, "lit": lit, "seed": len(HOUSES) * 7 + 3})
 
 
 F.places.append((440, 35, FL, 40, "the Market", "Market"))
@@ -126,6 +118,7 @@ for a in range(0, 360, 90):
     fire(SQ[0] + math.cos(math.radians(a)) * 6, SQ[1] + math.sin(math.radians(a)) * 6, FL)
 F.places.append((SQ[0], SQ[1], FL, 20, "the Lantern Square and the Great Lantern", "Lantern Ward"))
 F.places.append(((WX0 + WX1) / 2, (WY0 + WY1) / 2, FL, 100, "the Lantern Ward", "Lantern Ward"))
+F.d.setdefault("paving", []).append({"what": "the Lantern Ward's cobbled streets and square", "min": [WX0 + 2, WY0 + 2], "max": [WX1 - 2, WY1 - 2]})
 
 # ---------------- the Lantern Lake (north) ----------------
 LX0, LY0, LX1, LY1 = 470, 175, 800, 390
@@ -438,5 +431,15 @@ F.d["views"].update({
     "orchards": {"eye": [cs[0] - cs[3] * 0.5, cs[1] - 4, cs[2] + 1.7], "look": [cs[0], cs[1], cs[2] + 2], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-6.json"
+F.d["houses"] = HOUSES
+# the Lantern Ward's roof: lumen crystals grown in it, a cool light over the warm streets
+r6 = random.Random(6061)
+for k in range(14):
+    x, y = r6.uniform(WX0 + 20, WX1 - 20), r6.uniform(WY0 + 20, WY1 - 20)
+    F.d["crystals"].append({"at": [x, y, FL + 27.5], "count": r6.randint(5, 9), "size": r6.uniform(1.2, 2.4), "color": [0.45, 0.75, 1.0], "down": True})
+    F.d["glows"].append([x, y, FL + 22, 0.45, 0.7, 1.0, 260, 45])
+F.d["ambient"] = [0.05, 0.065, 0.1]
+F.d["rock_tint"] = [0.8, 0.74, 0.68]
+F.d["haze"] = [0.07, 0.08, 0.12, 0.004]
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})
