@@ -11,6 +11,8 @@ python3 floor13.py [neverdeep repo dir]
   The Hushed Village (north): stone houses among the trees, doors open, tables still laid.
   The Thorn Maze (west): a tangle of caves bristling with stone thorns; the ways through them twist back on themselves.
   The Lantern Path (east): a long winding tunnel lined with lantern posts, the only warm light on the floor.
+  The Fallen Grove (north-west): a cavern where the stone trees have toppled, their trunks lying across each other.
+  The Pale Barrows (south-east): low caves of grassless mounds and standing stones, the wood's old burial ground.
   The Moonwell (north-east): a round well of silver water, the stair down to floor 14 winding round it.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, random, sys
@@ -173,6 +175,41 @@ for i in range(len(lp) - 1):                    # lantern posts between the turn
         glow(x, y, FL + 3.0, LAMP, 70, 14)
 F.places.append((560, 0, FL, 200, "the Lantern Path", "Lantern Path"))
 
+# ---------------- the Fallen Grove (north-west) ----------------
+FG = (-320.0, 800.0)
+F.cave(FG[0], FG[1], FL, 80, "the Fallen Grove", "Fallen Grove", rough=0.2, height=34)
+rf = random.Random(1305)
+for k in range(22):                             # toppled trunks lying every which way, their crowns broken off
+    a, d = rf.uniform(0, math.tau), rf.uniform(0, 60)
+    x, y = FG[0] + math.cos(a) * d, FG[1] + math.sin(a) * d
+    b = rf.uniform(0, math.tau)
+    L = rf.uniform(12, 22)
+    chain([(x, y, FL + 1.4), (x + math.cos(b) * L * 0.5, y + math.sin(b) * L * 0.5, FL + 1.8 + rf.uniform(0, 2)), (x + math.cos(b) * L, y + math.sin(b) * L, FL + 1.0)], 1.6, 0.9)
+    for j in range(2):
+        F.d["rocks"].append([x + math.cos(b) * (L + 2) + rf.uniform(-2, 2), y + math.sin(b) * (L + 2) + rf.uniform(-2, 2), FL + 1.5, rf.uniform(1.8, 2.8), 0.4])
+for k in range(6):
+    tree(FG[0] + rf.uniform(-55, 55), FG[1] + rf.uniform(-55, 55), FL, rf.uniform(10, 16), rf)
+for k in range(40):
+    a, d = rf.uniform(0, math.tau), rf.uniform(5, 70)
+    F.d["mushrooms"].append([FG[0] + math.cos(a) * d, FG[1] + math.sin(a) * d, FL, rf.uniform(0.5, 1.8), rf.uniform(0.5, 1.6), *SILVER])
+for k in range(6):
+    a = k / 6 * math.tau
+    glow(FG[0] + math.cos(a) * 45, FG[1] + math.sin(a) * 45, FL + 22, MOON, 800, 55)
+fire(FG[0] + 20, FG[1] - 30, FL)
+
+# ---------------- the Pale Barrows (south-east) ----------------
+PB = cave_maze(F, random.Random(1306), (180, -880, 640, -600), FL, 12, 70, 12, 20, "a barrow cave", "Pale Barrows", rough=0.2, zvar=2, tunnel=3.2)
+for x, y, z, r in PB:
+    for k in range(rf.randint(2, 4)):           # grassless mounds
+        F.d["rocks"].append([x + rf.uniform(-r, r) * 0.5, y + rf.uniform(-r, r) * 0.5, z - 1.6, rf.uniform(3, 5), 0.08])
+    for k in range(rf.randint(3, 6)):           # standing stones
+        a = rf.uniform(0, math.tau)
+        F.d["pillars"].append({"at": [x + math.cos(a) * r * 0.75, y + math.sin(a) * r * 0.75, z], "radius": 0.9, "height": rf.uniform(2.5, 5)})
+    glow(x, y, z + r * 0.8, SILVER, 200, r * 1.8)
+    if rf.random() < 0.4:
+        fire(x, y + r * 0.4, z)
+F.places.append((410, -740, FL, 140, "the Pale Barrows", "Pale Barrows"))
+
 # ---------------- the Moonwell (north-east) ----------------
 MW = (520.0, 560.0)
 F.cave(MW[0], MW[1], FL, 40, "the Moonwell", "Moonwell", rough=0.2, height=30)
@@ -200,6 +237,10 @@ link((*lp[-1], FL), (MW[0] - 10, MW[1] - 38, FL), 3.6)
 link((HV[0] + 92, HV[1], FL), (MW[0] - 38, MW[1], FL), 3.6)
 link(nearest(TM, (-260, 480))[:3], (HV[0] - 92, HV[1], FL), 3.6)
 link(nearest(TM, (-400, -560))[:3], (SF[0] - 20, SF[1], FL), 3.6)
+link((FG[0] + 78, FG[1] - 10, FL), (HV[0] - 90, HV[1] + 20, FL), 3.4)
+link((FG[0] - 20, FG[1] - 78, FL), nearest(TM, (-400, 500))[:3], 3.4)
+link(nearest(PB, (180, -600))[:3], (SF[0] + 22, SF[1], FL), 3.4)
+link(nearest(PB, (640, -600))[:3], (lp[1][0], lp[1][1], FL), 3.4)
 for p in [(-200, -300), (220, -420), (-180, 300), (250, 230)]:   # glades off the ways, a lone tree in each
     F.cave(p[0], p[1], FL, 18, "a stone glade", "Silver Wood", rough=0.2, height=20)
     tree(p[0], p[1], FL, 13, r2)
@@ -218,6 +259,8 @@ F.d["views"].update({
     "hushed-village": {"eye": [H0[0] + 2, H0[1] - 16, FL + 1.7], "look": [H0[0], H0[1], FL + 2.5]},
     "thorn-maze": {"eye": [TM[6][0] - TM[6][3] * 0.45, TM[6][1] - 2, TM[6][2] + 3], "look": [TM[6][0] + 4, TM[6][1], TM[6][2] + 4], "float": True},
     "lantern-path": {"eye": [lp[3][0] - 3, lp[3][1] - 2, FL + 1.7], "look": [lp[4][0], lp[4][1], FL + 2], "float": True},
+    "fallen-grove": {"eye": [FG[0] + 40, FG[1] - 40, FL + 3], "look": [FG[0], FG[1], FL + 4], "float": True},
+    "pale-barrows": {"eye": [PB[3][0] - PB[3][3] * 0.6, PB[3][1], PB[3][2] + 2.2], "look": [PB[3][0], PB[3][1], PB[3][2] + 1.5], "float": True},
     "moonwell": {"eye": [MW[0] - 22, MW[1] - 10, FL + 9], "look": [MW[0], MW[1], FL - 6], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-13.json"
