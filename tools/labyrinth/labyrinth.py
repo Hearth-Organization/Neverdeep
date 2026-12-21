@@ -1,0 +1,139 @@
+"""Helpers for writing Neverdeep's labyrinth floors: a floor is a list of cuts (halls, rooms, blocks, burrows...) and
+props, in the format Hearth Engine's labyrinth_view reads (metres; x east, y north, z up, 0 the ground far above).
+
+A big floor is made of districts, each a maze of places (nodes) joined by passages, around hand-placed key rooms.
+Everything comes from a fixed seed, so a floor is the same every time: it can be learned."""
+import json, math, random
+
+
+class Floor:
+    def __init__(self, name, cell, seed, base=None):
+        self.d = {"name": name, "cell": cell}
+        for k in ("halls", "rooms", "blocks", "torches", "views"):
+            self.d[k] = {} if k == "views" else []
+        if base:
+            for k, v in base.items():
+                if k not in ("name", "cell"):
+                    self.d[k] = v
+        self.rng = random.Random(seed)
+        self.places = []   # (x, y, floor z, radius, label, district) for the map and for links
+
+    def add(self, kind, item):
+        self.d.setdefault(kind, []).append(item)
+        return item
+
+    # ---- passages ----
+    def tunnel(self, a, b, radius=2.6, what=None, carved=False, wander=0.0, steps=None):
+        """A passage from floor point a to floor point b (x, y, floor z): straight bores with flat floors, bent
+        sideways `wander` metres here and there so it doesn't run dead straight."""
+        pts = [a]
+        L = math.dist(a[:2], b[:2])
+        n = steps or (max(1, int(L / 14)) if wander else 1)
+        dx, dy = (b[0] - a[0]) / max(L, 1e-6), (b[1] - a[1]) / max(L, 1e-6)
+        for i in range(1, n):
+            t = i / n
+            off = self.rng.uniform(-wander, wander)
+            pts.append((a[0] + (b[0] - a[0]) * t - dy * off, a[1] + (b[1] - a[1]) * t + dx * off, a[2] + (b[2] - a[2]) * t))
+        pts.append(b)
+        f = radius * 0.75
+        for p, q in zip(pts, pts[1:]):
+            h = {"from": [p[0], p[1], p[2] + f], "to": [q[0], q[1], q[2] + f], "radius": radius, "floor": f}
+            if what: h["what"] = what
+            if carved: h["carved"] = True
+            self.add("halls", h)
+        return pts
+
+    def burrow(self, a, b, radius=2.6, rough=0.25, what=None, wander=4.0):
+        """A natural winding tunnel: rough balls dug along a wandering line (floor points a to b)."""
+        L = math.dist(a[:2], b[:2])
+        n = max(2, int(L / 9))
+        dx, dy = (b[0] - a[0]) / max(L, 1e-6), (b[1] - a[1]) / max(L, 1e-6)
+        pts = []
+        for i in range(n + 1):
+            t = i / n
+            off = 0 if i in (0, n) else self.rng.uniform(-wander, wander)
+            z = a[2] + (b[2] - a[2]) * t + radius * 0.55
+            pts.append([round(a[0] + (b[0] - a[0]) * t - dy * off, 2), round(a[1] + (b[1] - a[1]) * t + dx * off, 2), round(z, 2)])
+        item = {"points": pts, "radius": radius, "rough": rough}
+        if what: item["what"] = what
+        self.add("burrows", item)
+        return pts
+
+    def corridor(self, a, b, width=3.0, height=4.0, what=None):
+        """A carved corridor with flat walls along x or y (catacombs), floor at a's z (b's z ignored)."""
+        x0, x1 = sorted((a[0], b[0])); y0, y1 = sorted((a[1], b[1]))
+        w = width / 2
+        blk = {"min": [x0 - w, y0 - w, a[2]], "max": [x1 + w, y1 + w, a[2] + height]}
+        if what: blk["what"] = what
+        return self.add("blocks", blk)
+
+    # ---- places ----
+    def cave(self, x, y, z, r, what, district, rough=0.25, level=True, height=None):
+        """A natural cave with its floor at z: a rough ball dug out, its floor made level."""
+        hgt = height or r * 1.1
+        b = max(hgt * 0.55, 2.0)
+        if r <= b * 1.2:
+            self.add("rooms", {"what": what, "at": [x, y, z + hgt * 0.45], "radius": max(r, b), "rough": rough})
+        else:
+            # wider than tall: a cluster of balls (a cave is dug as balls; one this wide would reach the sky)
+            step = b * 0.9
+            k = int((r - b * 0.5) / step) + 1
+            for i in range(-k, k + 1):
+                for j in range(-k, k + 1):
+                    px, py = x + i * step + (j % 2) * step / 2, y + j * step * 0.87
+                    if math.dist((px, py), (x, y)) <= r - b * 0.45:
+                        self.add("rooms", {"what": what, "at": [px, py, z + hgt * 0.45], "radius": b, "rough": rough})
+        if level:
+            self.add("blocks", {"what": f"{what}: its floor", "min": [x - r * 1.3, y - r * 1.3, z - r * 1.5], "max": [x + r * 1.3, y + r * 1.3, z], "fill": True})
+        self.places.append((x, y, z, r, what, district))
+
+    def hall(self, x, y, z, w, l, h, what, district):
+        """A carved room with flat walls, w across x, l across y, h tall, floor at z."""
+        self.add("blocks", {"what": what, "min": [x - w / 2, y - l / 2, z], "max": [x + w / 2, y + l / 2, z + h]})
+        self.places.append((x, y, z, max(w, l) / 2, what, district))
+
+    def save(self, path):
+        with open(path, "w") as f:
+            json.dump(self.d, f, indent=1)
+            f.write("\n")
+
+
+def maze(rng, nodes, extra=0.25, max_len=80.0):
+    """Joins places into a maze: a tree through near neighbours (every place reachable, few ways), then some extra
+    links for loops. Returns pairs of indexes."""
+    n = len(nodes)
+    cand = []
+    for i in range(n):
+        near = sorted(range(n), key=lambda j: math.dist(nodes[i][:2], nodes[j][:2]))[1:6]
+        for j in near:
+            d = math.dist(nodes[i][:2], nodes[j][:2])
+            if d <= max_len and i < j:
+                cand.append((d * rng.uniform(0.85, 1.25), i, j))
+    cand.sort()
+    parent = list(range(n))
+
+    def root(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]; a = parent[a]
+        return a
+    links, rest = [], []
+    for _, i, j in cand:
+        ri, rj = root(i), root(j)
+        if ri != rj:
+            parent[ri] = rj; links.append((i, j))
+        else:
+            rest.append((i, j))
+    rng.shuffle(rest)
+    links += rest[: int(len(rest) * extra)]
+    return links
+
+
+def scatter(rng, box, count, spacing):
+    """Places spread over a box (x0, y0, x1, y1), no two closer than spacing."""
+    pts, tries = [], 0
+    while len(pts) < count and tries < count * 200:
+        tries += 1
+        p = (rng.uniform(box[0], box[2]), rng.uniform(box[1], box[3]))
+        if all(math.dist(p, q) >= spacing for q in pts):
+            pts.append(p)
+    return pts
