@@ -1,5 +1,5 @@
 """Writes Neverdeep's floor 6, Lanternhold, at full size (data/labyrinths/neverdeep-floor-6.json): a safe floor about
-half a mile across, a whole town of an older people carved under the Cinder Forge, where no monsters come.
+a mile across, a whole town of an older people carved under the Cinder Forge, where no monsters come.
 
 python3 floor6.py [neverdeep repo dir]
 
@@ -13,6 +13,13 @@ python3 floor6.py [neverdeep repo dir]
   The Glow Farms (south): fields of small glowing mushrooms under the False Sun, a cluster of warm crystals in the roof.
   The Undercity (far east): old, half-forgotten passages round the town's edge, dim and quiet. At their far end the
       Deep Gate, the way down to floor 7.
+  The High Town (north): houses on five terraces up a cavern's slope. Landmark: the Temple of the Lamp at the top.
+  The Guild Quarter (far south): workshop lanes. Landmark: the Proving Pit, where delvers train.
+  The Chasm Docks (east): an underground river far below, docks reached by ladders. Landmark: the Great Bridge.
+  The Far Bank (beyond the chasm): the Lamplighters' Road, lit all the way, to two places:
+    the Old Town (north-east), the first Lanternhold, left dark after a roof fall: ruined streets closed by fallen rock,
+      with one lit cross of streets, the Lamp Walk. Landmark: the Founders' Lamp, never lit again, in a shaft of light.
+    the Mushroom Orchards (south-east), caves of tended mushrooms in rows, a keeper's hut in each. Landmark: the Cold Spring.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -311,6 +318,104 @@ connect(F, (CDX + 32, 47, FL), (CDX + 120, 47, FL), carved=True, wander=6)
 F.cave(CDX + 140, 47, FL, 18, "a watch post beyond the chasm", "Chasm Docks", rough=0.15)
 fire(CDX + 140, 47, FL)
 
+# ---------------- the Far Bank (beyond the chasm, east): the Lamplighters' Road, the Old Town, the Mushroom Orchards ----------------
+FB = (CDX + 140, 47, FL)   # the watch post at the far end of the Great Bridge
+
+
+def road(a, b, every=26.0, wander=5):
+    """The Lamplighters' Road: a carved road between two places, a lamp every so often along its line."""
+    connect(F, a, b, carved=True, radius=3.4, wander=wander)
+    n = max(1, int(math.dist(a[:2], b[:2]) / every))
+    for k in range(1, n):
+        t = k / n
+        F.d["torches"].append([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, FL + 2.6])
+
+
+def ruin(x, y, w, l, h, door_side):
+    """A house of the Old Town, roofless and dark: its walls stand, its doorway open, rubble inside."""
+    F.add("blocks", {"what": "a ruined house", "min": [x - w / 2, y - l / 2, FL - 1], "max": [x + w / 2, y + l / 2, FL + h], "fill": True})
+    F.add("blocks", {"what": "inside a ruined house", "min": [x - w / 2 + 1.2, y - l / 2 + 1.2, FL], "max": [x + w / 2 - 1.2, y + l / 2 - 1.2, FL + h + 1]})
+    sx = {"x-": -1, "x+": 1}.get(door_side, 0); sy = {"y-": -1, "y+": 1}.get(door_side, 0)
+    cx, cy = x + sx * w / 2, y + sy * l / 2
+    F.add("blocks", {"what": "a ruined doorway", "min": [cx - (1.6 if sx else 1.4), cy - (1.6 if sy else 1.4), FL], "max": [cx + (1.6 if sx else 1.4), cy + (1.6 if sy else 1.4), FL + 3.4]})
+    if r2.random() < 0.5:   # a wall half fallen
+        F.add("blocks", {"what": "a fallen wall", "min": [x - w / 2 - 0.5, y - l / 2 - 0.5 if sy >= 0 else y, FL + h * 0.4], "max": [x + w / 2 + 0.5, y if sy >= 0 else y + l / 2 + 0.5, FL + h + 1]})
+        for _ in range(3):   # its stones heaped at its foot
+            F.d["rocks"].append([x + r2.uniform(-w, w) * 0.4, y + (-l / 2 - 1.5 if sy >= 0 else l / 2 + 1.5), FL, r2.uniform(0.9, 1.5)])
+    F.d["rocks"].append([x + r2.uniform(-w, w) * 0.25, y + r2.uniform(-l, l) * 0.25, FL, r2.uniform(0.8, 1.6)])
+
+
+# the Old Town (north-east): the first Lanternhold, left after a roof fall; ruined streets in a great dark cavern
+OT = (1690, 560)
+F.cave(OT[0], OT[1], FL, 230, "the cavern of the Old Town", "Old Town", rough=0.2, height=40)
+for i in range(-6, 7):
+    for j in range(-6, 7):
+        x, y = OT[0] + i * 34 + r2.uniform(-5, 5), OT[1] + j * 34 + r2.uniform(-5, 5)
+        if math.dist((x, y), OT) > 190 or math.dist((x, y), OT) < 40 or r2.random() < 0.3:
+            continue
+        ruin(x, y, r2.uniform(11, 18), r2.uniform(11, 16), r2.uniform(5, 10), r2.choice(("x-", "x+", "y-", "y+")))
+        if r2.random() < 0.45:   # a lamplighters' fire left burning in the street
+            fire(x + 12, y + r2.uniform(-4, 4), FL)
+# where the roof came down: heaps of fallen rock that close streets, so the old town is a maze
+for _ in range(16):
+    a, d = r2.uniform(0, 2 * math.pi), r2.uniform(50, 200)
+    x, y = OT[0] + math.cos(a) * d, OT[1] + math.sin(a) * d
+    for _ in range(r2.randint(4, 8)):
+        F.d["rocks"].append([x + r2.uniform(-12, 12), y + r2.uniform(-12, 12), FL + r2.uniform(-2, 2), r2.uniform(3, 7)])
+# the Founders' Lamp in the old square: a great lamp on a stone post, never lit again; a little pale light from a crack
+F.add("blocks", {"what": "the old square", "min": [OT[0] - 34, OT[1] - 34, FL - 0.5], "max": [OT[0] + 34, OT[1] + 34, FL + 1.0], "fill": True})
+F.d["pillars"].append({"at": [OT[0], OT[1], FL + 1], "radius": 1.6, "height": 14})
+F.d["crystals"].append({"at": [OT[0], OT[1], FL + 15], "count": 8, "size": 2.2, "color": [0.35, 0.4, 0.5]})
+F.d["glows"].append([OT[0], OT[1], FL + 36, 0.6, 0.7, 0.9, 900, 120])
+F.d["mist"].append({"what": "dust in the light over the old square", "center": [OT[0], OT[1], FL + 18], "half": [6, 6, 18], "density": 0.04, "color": [0.7, 0.75, 0.85]})
+for a in range(0, 360, 60):   # the lamplighters keep a ring of fires round the old square
+    fire(OT[0] + math.cos(math.radians(a)) * 30, OT[1] + math.sin(math.radians(a)) * 30, FL + 1.0)
+for _ in range(16):   # faint light through other cracks in the roof
+    a, d = r2.uniform(0, 2 * math.pi), r2.uniform(50, 190)
+    F.d["glows"].append([OT[0] + math.cos(a) * d, OT[1] + math.sin(a) * d, FL + 22, 0.55, 0.65, 0.85, 900, 130])
+# the Lamp Walk: the one way the lamplighters keep lit through the ruins, a cross of streets to the old square;
+# off it the town is dark. The fallen rock is cleared from it.
+WALK = [(OT[0] + 17, OT[1] + d) for d in range(-190, 191, 4)] + [(OT[0] + d, OT[1] + 17) for d in range(-190, 191, 4)]
+F.d["rocks"] = [r for r in F.d["rocks"] if not any(math.dist(r[:2], w) < r[3] + 3.0 for w in WALK if abs(w[0] - r[0]) < 12 and abs(w[1] - r[1]) < 12)]
+for d in range(-180, 181, 22):
+    if abs(d) > 36:
+        fire(OT[0] + 13.5, OT[1] + d, FL); fire(OT[0] + d, OT[1] + 13.5, FL)
+F.places.append((OT[0], OT[1], FL, 20, "the Founders' Lamp", "Old Town"))
+F.places.append((OT[0], OT[1], FL, 230, "the Old Town", "Old Town"))
+
+# the Mushroom Orchards (south-east): caves of tended giant mushrooms in rows, the town's food
+MO = cave_maze(F, r2, (1440, -900, 1960, -180), FL, 12, 120, 22, 36, "an orchard cave", "Mushroom Orchards", rough=0.15, zvar=1.0, tunnel=3.2, height=0.8)
+CAPS = [[0.95, 0.55, 0.25], [0.85, 0.8, 0.35], [0.9, 0.45, 0.4]]
+for x, y, z, r in MO:
+    col = r2.choice(CAPS)
+    for u in range(-int(r * 0.6), int(r * 0.6) + 1, 9):   # rows of mushrooms, as an orchard is planted, a walk between rows
+        for v in range(-int(r * 0.6), int(r * 0.6) + 1, 6):
+            if u * u + v * v < (r * 0.62) ** 2 and math.dist((x + u, y + v), (x + r * 0.55, y - r * 0.55)) > 9 and (r < 30 or u * u + v * v > 160):
+                F.d["mushrooms"].append([x + u + r2.uniform(-0.5, 0.5), y + v + r2.uniform(-0.5, 0.5), z, r2.uniform(2.6, 4.2), r2.uniform(1.4, 2.2), *col])
+    house(x + r * 0.55, y - r * 0.55, 8, 8, 5.5, "x-", z=z)   # the keeper's hut
+    F.d["glows"].append([x, y, z + r * 0.75, *col, 220, r * 1.4])
+cs = max(MO, key=lambda c: c[3])
+F.add("blocks", {"what": "the Cold Spring", "min": [cs[0] - 9, cs[1] - 9, cs[2] - 2.5], "max": [cs[0] + 9, cs[1] + 9, cs[2] + 0.3], "rough": 0.8})
+F.d["pools"].append({"what": "the Cold Spring", "center": [cs[0], cs[1], cs[2] - 0.3], "size": [18, 18]})
+F.d["glows"].append([cs[0], cs[1], cs[2] - 1.0, 0.6, 0.85, 1.0, 900, 40])
+F.d["mist"].append({"what": "cold mist off the spring", "center": [cs[0], cs[1], cs[2] + 1.5], "half": [10, 10, 1.6], "density": 0.05, "color": [0.8, 0.9, 1.0]})
+F.places.append((cs[0], cs[1], cs[2], 12, "the Cold Spring", "Mushroom Orchards"))
+F.places.append((1700, -540, FL, 300, "the Mushroom Orchards", "Mushroom Orchards"))
+
+# the Lamplighters' Road: from the watch post north to the Old Town, south to the orchards, and on round the far bank
+road((FB[0] + 18, FB[1], FL), (OT[0] - 200, OT[1] - 120, FL))
+road((FB[0], FB[1] - 18, FL), nearest(MO, (FB[0] + 60, -200))[:3])
+road((OT[0] + 120, OT[1] - 190, FL), nearest(MO, (1880, -200))[:3], wander=8)
+F.places.append((1600, 47, FL, 30, "the Lamplighters' Road", "Far Bank"))
+
+# a street of the Old Town clear of fallen rock for 50 m, to look along
+def clear(x, y0, y1):
+    return all(not (abs(r[0] - x) < r[3] + 2.5 and min(y0, y1) - r[3] < r[1] < max(y0, y1) + r[3]) for r in F.d["rocks"])
+
+
+osx, osy = next((OT[0] + i * 34 + 17, OT[1] + j) for j in (110, 140, 80, -60, -90) for i in (0, 1, -1, 2, -2, 3, -3)
+                if clear(OT[0] + i * 34 + 17, OT[1] + j, OT[1] + j - 50 * (1 if j > 0 else -1)))
+
 # ---------------- views ----------------
 lp = min(PIER, key=lambda p: abs(p[0] - li[0]))
 uc = next(p for p in U[3:] if p not in ufire and (p[0], p[1] + S, FL) in U and (p[0], p[1] + S, FL) not in ufire and p[1] > 0)
@@ -328,6 +433,9 @@ F.d["views"].update({
     "temple": {"eye": [tl[0] - 4, tl[1] - 12, tl[2] + 1.7], "look": [tl[0], tl[1] + 8, tl[2] + 3]},
     "proving-pit": {"eye": [pp[0] - 20, pp[1] - 2, FL - 0.5], "look": [pp[0] + 10, pp[1] + 2, FL - 3], "float": True},
     "great-bridge": {"eye": [CDX, 53.5, FL + 1.7], "look": [CDX, 170, FL - 46], "float": True},
+    "old-streets": {"eye": [OT[0] + 17, OT[1] + 130, FL + 1.7], "look": [OT[0] + 17, OT[1], FL + 5], "float": True},
+    "old-town": {"eye": [OT[0] - 26, OT[1] - 22, FL + 2.7], "look": [OT[0], OT[1], FL + 10], "float": True},
+    "orchards": {"eye": [cs[0] - cs[3] * 0.5, cs[1] - 4, cs[2] + 1.7], "look": [cs[0], cs[1], cs[2] + 2], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-6.json"
 F.save(out)
