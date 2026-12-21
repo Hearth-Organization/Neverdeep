@@ -212,7 +212,7 @@ F.d["views"].update({
     "silk-landing": {"eye": [SL[0] + 4, SL[1] + 16, FL + 1.7], "look": [SL[0], SL[1] - 20, FL + 6]},
     "web-chasm": {"eye": [CX + CWD / 2 + 2, 80, FL + 1.7], "look": [CX - 10, -40, FL - 30], "float": True},
     "old-arch": {"eye": [CX + CWD / 2 + 3, 40, FL + 1.7], "look": [CX - CWD / 2, 40, FL]},
-    "hanging-larder": {"eye": [HL[0] + 70, HL[1] - 10, FL + 2], "look": [HL[0], HL[1], FL + 20], "float": True},
+    "hanging-larder": {"eye": [HL[0] + 52, HL[1] - 12, FL + 3], "look": [HL[0], HL[1], FL + 20], "float": True},
     "egg-chamber": {"eye": [EC[0] + 40, EC[1] + 20, FL + 2.5], "look": [EC[0], EC[1], FL + 3], "float": True},
     "spinning-galleries": {"eye": [SG[40][0], SG[40][1], FL + 3], "look": [SG[49][0], SG[49][1], FL + 3], "float": True},
     "weavers-throne": {"eye": [WT[0], WT[1] + 95, WZ + 3], "look": [WT[0], WT[1], WZ + 28], "float": True},
