@@ -17,7 +17,7 @@ python3 floor2.py [neverdeep repo dir]
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labyrinth import Floor, maze, scatter  # noqa: E402
+from labyrinth import Floor, maze, scatter, cave_maze, nearest, connect  # noqa: E402
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-2-ossuary-galleries.json"))
@@ -202,6 +202,144 @@ F.tunnel((gm[0], NY1 - 2, nz), (cp[0] - 20, cp[1] - 32, top), radius=2.8, wander
 F.tunnel(max(Wp, key=lambda p: p[1] - p[0] * 0.5), (cp[0] + 30, cp[1] - 15, top), radius=2.6, wander=5)
 F.tunnel((bf[0] + 80, bf[1] + 40, bf[2]), (cp[0] - 33, cp[1] + 5, top), radius=2.6, wander=6)
 
+# ================= the outer floor (a mile across): drawn from a second stream, so the middle stays as it was ======
+import random  # noqa: E402
+r2 = random.Random(2022)
+FIRE = [1.0, 0.55, 0.25]
+GREEN = [0.4, 1.0, 0.5]
+for k in ("ropes", "bridges", "torches", "lava"):
+    F.d.setdefault(k, [])
+
+# ---------------- the Urn Halls (far west): small vaults full of niches for the ashes of the dead ----------------
+UX0, UY0, US = -980, -120, 22
+grid_maze(UX0, UY0, 24, 36, US, Z, "an urn hall", rng=r2)
+UV = []
+for i in range(0, 24, 3):
+    for j in range(0, 36, 3):
+        if r2.random() < 0.5:
+            x, y = UX0 + i * US, UY0 + j * US
+            F.add("blocks", {"what": "an urn vault", "min": [x - 6, y - 6, Z], "max": [x + 6, y + 6, Z + 5]})
+            UV.append((x, y))
+            F.d["braziers"].append([x + 4.5, y + 4.5, Z, *FIRE])
+F.places.append((UX0 + 12 * US, UY0 + 18 * US, Z, 260, "the Urn Halls", "Urn Halls"))
+F.corridor((WX0, WY0 + 8 * S, Z), (UX0 + 23 * US, WY0 + 8 * S, Z), 3.0, 4.0, "a gallery west into the Urn Halls")
+
+# ---------------- the Hall of Kings (west): a royal crypt, a great carved hall of tombs ----------------
+kx, ky0, ky1, kz = -560, 700, 1000, -36.0
+F.add("blocks", {"what": "the Hall of Kings", "min": [kx - 22, ky0, kz], "max": [kx + 22, ky1, kz + 26]})
+for y in range(ky0 + 14, ky1 - 6, 16):
+    for side in (-1, 1):
+        F.d["pillars"].append({"at": [kx + side * 13, y, kz + 1], "radius": 1.8, "height": 0})
+        F.d["coffins"].append([kx + side * 18, y + 8, kz + 1.2, 90])   # a king's tomb on its plinth between the columns
+        F.add("blocks", {"what": "a royal tomb's plinth", "min": [kx + side * 18 - 2.2, y + 5, kz], "max": [kx + side * 18 + 2.2, y + 11, kz + 1.2], "fill": True})
+        F.d["braziers"].append([kx + side * 9, y + 8, kz, *GREEN])
+for k, y in enumerate(range(ky0 + 30, ky1 - 20, 60)):   # side chapels, one per dynasty
+    for side in (-1, 1):
+        F.add("blocks", {"what": "a dynasty's chapel", "min": [kx + side * 22 - (14 if side < 0 else 0), y - 9, kz], "max": [kx + side * 22 + (14 if side > 0 else 0), y + 9, kz + 10]})
+        F.d["coffins"].append([kx + side * 30, y, kz, 0])
+        F.d["torches"].append([kx + side * 35.4, y, kz + 2.6])
+F.add("blocks", {"what": "the First King's dais", "min": [kx - 10, ky1 - 22, kz], "max": [kx + 10, ky1 - 2, kz + 2.0], "fill": True})
+F.d["coffins"].append([kx, ky1 - 12, kz + 2.0, 0])
+F.d["glows"].append([kx, ky1 - 12, kz + 24, 0.45, 1.0, 0.55, 1200, 90])
+F.d["crystals"].append({"at": [kx, ky1 - 12, kz + 26], "count": 9, "size": 2.0, "color": [0.4, 1.0, 0.5], "down": True})
+F.d["arches"].append({"what": "the Hall of Kings' door", "at": [kx, ky0, kz], "facing": [0, -1], "width": 9, "height": 12})
+F.places.append((kx, (ky0 + ky1) / 2, kz, 40, "the Hall of Kings", "Hall of Kings"))
+F.places.append((kx, ky1 - 12, kz + 2.0, 6, "the First King's tomb", "Hall of Kings"))
+F.tunnel((bf[0] - 60, bf[1] + 60, bf[2]), (kx, ky0 - 30, kz), radius=3.0, carved=True, wander=6)
+F.corridor((kx, ky0 - 30, kz), (kx, ky0, kz), 6.0, 8.0, "the way to the Hall of Kings")
+F.tunnel((UX0 + 12 * US, UY0 + 35 * US, Z), (kx - 22, ky0 + 40, kz), radius=2.8, carved=True, wander=6)
+
+# ---------------- the Gravewood (north-west): an underground graveyard among dead stone trees ----------------
+GB = (-1000, 1020, -300, 1360)
+gwz = -42.0
+GW = []
+for x, y in scatter(r2, GB, 9, 140):
+    w, l, h = r2.uniform(120, 190), r2.uniform(100, 160), r2.uniform(22, 34)
+    rr = (w + l) / 4 * 0.8
+    F.cave(x, y, gwz, rr, "the Gravewood", "Gravewood", rough=0.25, height=h)
+    GW.append((x, y, gwz))
+    w = l = rr * 1.4
+    for gx, gy in scatter(r2, (x - w / 2, y - l / 2, x + w / 2, y + l / 2), 70, 5):
+        if r2.random() < 0.18:   # a dead tree of stone, bare branches of spires
+            F.d["spires"].append({"at": [gx, gy, gwz], "height": r2.uniform(8, 16), "radius": r2.uniform(0.8, 1.4)})
+        else:                    # a grave marker, leaning a little out of true
+            t = r2.uniform(0.25, 0.45)
+            F.add("blocks", {"what": "a grave marker", "min": [gx - 0.6, gy - t, gwz - 0.5], "max": [gx + 0.6, gy + t, gwz + r2.uniform(1.0, 1.9)], "fill": True})
+    F.d["mist"].append({"what": "grave mist", "center": [x, y, gwz + 1.5], "half": [w / 2 - 6, l / 2 - 6, 2], "density": 0.03, "color": [0.55, 0.7, 0.6]})
+    F.d["glows"].append([x, y, gwz + h + 1, 0.55, 0.8, 0.65, 700, 130])
+    for _ in range(3):
+        F.d["braziers"].append([x + r2.uniform(-w / 3, w / 3), y + r2.uniform(-l / 3, l / 3), gwz, *GREEN])
+for i, j in maze(r2, GW, extra=0.3, max_len=220):
+    F.burrow(GW[i], GW[j], radius=3.4, wander=8)
+cb = max(GW, key=lambda c: c[0])
+cbx, cby = cb[0], cb[1]
+F.add("blocks", {"what": "the Chapel of Bells", "min": [cbx - 9, cby - 14, gwz - 1], "max": [cbx + 9, cby + 14, gwz + 12], "fill": True})
+F.add("blocks", {"what": "inside the Chapel of Bells", "min": [cbx - 7.6, cby - 12.6, gwz], "max": [cbx + 7.6, cby + 12.6, gwz + 9]})
+F.add("blocks", {"what": "the Chapel of Bells' door", "min": [cbx - 1.6, cby - 15, gwz], "max": [cbx + 1.6, cby - 12, gwz + 4]})
+F.add("blocks", {"what": "the bell tower", "min": [cbx - 4, cby + 6, gwz + 12], "max": [cbx + 4, cby + 14, gwz + 22], "fill": True})
+for dx in (-1, 1):
+    F.add("blocks", {"what": "the bell tower's opening", "min": [cbx + dx * 4 - 0.6, cby + 8.5, gwz + 17], "max": [cbx + dx * 4 + 0.6, cby + 11.5, gwz + 20]})
+F.d["glows"].append([cbx, cby + 10, gwz + 18.5, 0.5, 1.0, 0.55, 500, 60])
+F.d["braziers"] += [[cbx - 4, cby + 8, gwz, *GREEN], [cbx + 4, cby + 8, gwz, *GREEN]]
+F.places.append((cbx, cby, gwz, 14, "the Chapel of Bells", "Gravewood"))
+F.places.append(((GB[0] + GB[2]) / 2, (GB[1] + GB[3]) / 2, gwz, 300, "the Gravewood", "Gravewood"))
+F.corridor((kx, ky1, kz), (kx, ky1 + 20, kz), 5.0, 6.0, "the back of the Hall of Kings")
+connect(F, (kx, ky1 + 20, kz), nearest(GW, (kx, ky1 + 60)), carved=False, radius=3.2)
+
+# ---------------- the Chasm of Echoes (north-east): ledges and bridges, coffins left on the walls ----------------
+CHX, CHY0, CHY1, chz = 330, 760, 1340, -40.0
+F.add("blocks", {"what": "the Chasm of Echoes", "min": [CHX - 18, CHY0, chz - 80], "max": [CHX + 18, CHY1, chz + 22], "rough": 2.2})
+LEDGES = []
+for k, y in enumerate(range(CHY0 + 30, CHY1 - 20, 46)):
+    z = chz - (k % 4) * 14
+    side = 1 if k % 2 else -1
+    F.add("blocks", {"what": "a ledge on the chasm wall", "min": [CHX + side * 18 - (10 if side > 0 else -0), y - 14, chz - 82], "max": [CHX + side * 18 + (0 if side > 0 else 10), y + 14, z], "fill": True})
+    F.add("blocks", {"what": "a cave behind a ledge", "min": [CHX + side * 18 + (0 if side > 0 else -16), y - 9, z], "max": [CHX + side * 18 + (16 if side > 0 else 0), y + 9, z + 7]})
+    LEDGES.append((CHX + side * 13, y, z))
+    for c in range(3):   # coffins set along the ledge, as the old custom was: the dead put high on the walls
+        F.d["coffins"].append([CHX + side * 12, y - 8 + c * 8, z, 0])
+    F.d["braziers"].append([CHX + side * 17, y + 12, z, *FIRE])
+for a, b in zip(LEDGES, LEDGES[1:]):   # rope bridges from ledge to ledge, across the chasm
+    if a[2] == b[2]:
+        F.d["bridges"].append({"from": [a[0], a[1] + 6, a[2]], "to": [b[0], b[1] - 6, b[2]], "width": 2.0})
+    else:
+        lo, hi = (a, b) if a[2] < b[2] else (b, a)
+        F.d["ropes"].append({"top": [hi[0], hi[1] + (6 if hi is a else -6), hi[2]], "length": hi[2] - lo[2]})
+        F.d["bridges"].append({"from": [a[0], a[1] + 6, lo[2]], "to": [b[0], b[1] - 6, lo[2]], "width": 2.0})
+for y in range(CHY0 + 40, CHY1 - 20, 70):   # the embers' light thrown up the walls
+    F.d["glows"].append([CHX, y, chz - 60, 1.0, 0.5, 0.2, 900, 90])
+F.d["lava"].append({"what": "embers glowing far down the chasm", "center": [CHX, (CHY0 + CHY1) / 2, chz - 78], "size": [20, CHY1 - CHY0 - 10]})
+F.d["mist"].append({"what": "haze in the chasm", "center": [CHX, (CHY0 + CHY1) / 2, chz - 40], "half": [16, (CHY1 - CHY0) / 2, 36], "density": 0.008, "color": [0.8, 0.6, 0.45]})
+F.places.append((CHX, (CHY0 + CHY1) / 2, chz, 30, "the Chasm of Echoes", "Chasm of Echoes"))
+F.places.append((LEDGES[3][0], LEDGES[3][1], LEDGES[3][2], 6, "the Hanging Coffins", "Chasm of Echoes"))
+F.tunnel(max(Wp, key=lambda p: p[1]), (LEDGES[0][0] + 10, LEDGES[0][1], LEDGES[0][2]), radius=2.8, wander=6)
+F.tunnel((cp[0] + 30, cp[1] + 30, top), (LEDGES[1][0] - 10, LEDGES[1][1], LEDGES[1][2]), radius=2.8, wander=6)
+# caves round the chasm's far end
+CC = cave_maze(F, r2, (-250, 1000, 250, 1360), -40.0, 16, 60, 6, 11, "a cave of echoes", "Chasm of Echoes", zvar=4)
+connect(F, nearest(CC, (300, 1300)), (LEDGES[-1][0] - 10, LEDGES[-1][1], LEDGES[-1][2]), carved=False)
+connect(F, nearest(CC, (-260, 1200)), nearest(GW, (-260, 1200)), carved=False)
+connect(F, nearest(CC, (60, 1000)), (cp[0], cp[1] + 34, top), carved=False)
+
+# ---------------- the Silent Cloister (far east): a monastery of the dead, courts and cells ----------------
+cx0, cy0, clz = 520, 120, -32.0
+for (dx, dy) in ((0, 0), (0, 110), (0, 220)):
+    x, y = cx0 + dx, cy0 + dy
+    F.add("blocks", {"what": "a cloister court", "min": [x - 30, y - 30, clz], "max": [x + 30, y + 30, clz + 14]})
+    for t in range(-24, 25, 8):   # the arcade round the court
+        for px, py in ((x + t, y - 22), (x + t, y + 22), (x - 22, y + t), (x + 22, y + t)):
+            F.d["pillars"].append({"at": [px, py, clz + 1], "radius": 0.9, "height": 0})
+    for t in range(-24, 25, 12):  # monks' cells off the court
+        for sx_ in (-1, 1):
+            F.add("blocks", {"what": "a cell off the cloister", "min": [x + sx_ * 30 - (8 if sx_ < 0 else 0), y + t - 3, clz], "max": [x + sx_ * 30 + (8 if sx_ > 0 else 0), y + t + 3, clz + 4]})
+    F.add("blocks", {"what": "a cloister garden of pale stone", "min": [x - 8, y - 8, clz - 0.5], "max": [x + 8, y + 8, clz + 0.4], "fill": True})
+    F.d["braziers"] += [[x - 12, y - 12, clz, *FIRE], [x + 12, y + 12, clz, *FIRE], [x - 12, y + 12, clz, *FIRE], [x + 12, y - 12, clz, *FIRE]]
+F.corridor((cx0, cy0 + 30, clz), (cx0, cy0 + 80, clz), 4.0, 5.0, "a walk between the courts")
+F.corridor((cx0, cy0 + 140, clz), (cx0, cy0 + 190, clz), 4.0, 5.0, "a walk between the courts")
+F.d["glows"].append([cx0, cy0 + 220, clz + 12, 0.95, 0.9, 0.75, 700, 60])
+F.places.append((cx0, cy0 + 110, clz, 90, "the Silent Cloister", "Silent Cloister"))
+F.tunnel((EX0 + 13 * S, EY0 + 6 * S, Z), (cx0 - 30, cy0, clz), radius=2.8, carved=True, wander=4)
+F.tunnel((cx0, cy0 + 250, clz), min(Wp, key=lambda p: math.dist(p[:2], (cx0, cy0 + 300))), radius=2.8, wander=5)
+
 # ---------------- views ----------------
 F.d["views"].update({
     "west-catacombs": {"eye": [WX0 + 6 * S, WY0 + 6 * S, Z + 2], "look": [WX0 + 6 * S, WY0 + 10 * S, Z + 2], "carry": "torch"},
@@ -210,6 +348,13 @@ F.d["views"].update({
     "mausoleum": {"eye": [gm[0], gm[1] - 8, nz + 2], "look": [gm[0], gm[1] + 10, nz + 4]},
     "weeping": {"eye": [Wp[5][0] + 2, Wp[5][1] + 2, Wp[5][2] + 2], "look": [Wp[5][0] - 6, Wp[5][1] - 4, Wp[5][2] + 3], "carry": "magic"},
     "charnel-pit": {"eye": [cp[0] - 26.5, cp[1] - 3, top + 2.4], "look": [cp[0] + 6, cp[1], top - 34], "float": True},
+})
+F.d["views"].update({
+    "urn-halls": {"eye": [UV[4][0] - 4.5, UV[4][1] - 4.5, Z + 1.7], "look": [UV[4][0] + 6, UV[4][1] + 6, Z + 1.2]},
+    "kings": {"eye": [kx, ky0 + 8, kz + 1.7], "look": [kx, ky1, kz + 6]},
+    "gravewood": {"eye": [cbx - 6, cby - 42, gwz + 1.9], "look": [cbx, cby, gwz + 8]},
+    "chasm": {"eye": [LEDGES[2][0], LEDGES[2][1] - 6, LEDGES[2][2] + 1.7], "look": [CHX, LEDGES[2][1] + 70, LEDGES[2][2] - 6]},
+    "cloister": {"eye": [cx0 - 18, cy0 - 18, clz + 1.7], "look": [cx0 + 10, cy0 + 10, clz + 4]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-2.json"
 F.save(out)
