@@ -17,7 +17,13 @@ Draw one with Hearth Engine (branch `hearth/main`, in `hearth-rust`):
 The views are the file's own (eye and look: feet east, north, and feet above the ground), plus `map` (straight down
 over the whole region). `SIZE=1920x1080` sets the picture size.
 
+`look` picks the continent's palette and ways (valdmere, mordessa, sahrun). A few things only some regions use:
+`lava` on a river or lake (molten rock in a black gorge), `dunes` (sand seas: height, spacing and the wind's angle),
+`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood` or `palm`. An area, dune sea or
+ridge can carry `label` ([x, y] in feet, or "none") to say where its name goes on the labelled map.
+
 | File | Continent | Region |
 | --- | --- | --- |
 | valdmere-varenhold.json | Valdmere | Varenhold (the capital of Ostmark) and the Ost valley, 6 by 6 miles |
 | mordessa-nyxmoor.json | Mordessa | Nyxmoor (the demon capital) under the Demon Spine, the lava Ember Run and the Cinder Mere, 6 by 6 miles |
+| sahrun-qasira.json | Sahrun | Qasira (the desert capital) on the river Sahr, its green fields and palms, the Golden Sea and Red Erg dunes, the Mirror Oasis and the Sandstone Teeth mesas, 6 by 6 miles |
