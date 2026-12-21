@@ -59,6 +59,20 @@
     3
    ],
    "rough": 1.5
+  },
+  {
+   "what": "where the river pours down a hole to floor 4",
+   "min": [
+    75,
+    27,
+    -78
+   ],
+   "max": [
+    82,
+    37,
+    -60
+   ],
+   "rough": 1.5
   }
  ],
  "torches": [],
