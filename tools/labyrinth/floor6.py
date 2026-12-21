@@ -84,7 +84,7 @@ for gx in range(WX0 + 32, WX1 - 10, 28):   # fire bowls down the main street, bo
 lots = {}
 for i, gx in enumerate(range(WX0 + 18, WX1 - 10, 28)):
     for j, gy in enumerate(range(WY0 + 18, WY1 - 10, 28)):
-        if math.dist((gx, gy), SQ) < 30 or (abs(gy - 35) < 14 and (gx < WX0 + 40 or gx > WX1 - 40)) or rng.random() < 0.15:
+        if math.dist((gx, gy), SQ) < 46 or (abs(gy - 35) < 14 and (gx < WX0 + 40 or gx > WX1 - 40)) or rng.random() < 0.15:
             continue
         w, l, h = rng.uniform(9, 21), rng.uniform(9, 21), rng.uniform(6, 15)
         gx, gy = gx + rng.uniform(-5, 5), gy + rng.uniform(-5, 5)   # not quite in rows
@@ -103,10 +103,16 @@ for (i, j), (gx, gy, w, l, h) in lots.items():   # lanterns strung across the la
     if n and rng.random() < 0.3:
         z = FL + min(h, n[4]) - 0.6
         F.d["garlands"].append({"from": [gx + w / 2, gy, z], "to": [n[0] - n[2] / 2, n[1], z], "count": 7})
-# the Lantern Square and the Great Lantern
+# the Lantern Square, closed in on all sides by tall houses facing it, with a gap for the lane north and the lane
+# south, and the main street running through its south part east to west
+for dx, dy, side in [(-14, 27, "y-"), (14, 27, "y-"), (-13.5, -27, "y+"), (13.5, -27, "y+"),
+                     (27.5, 13, "x-"), (-27.5, 13, "x+"), (27.5, -27, "x-"), (-27.5, -27, "x+")]:
+    house(SQ[0] + dx, SQ[1] + dy, 15, 15, rng.uniform(11, 14), side, lit=True)
+    lots[(1000 + dx, 1000 + dy)] = (SQ[0] + dx, SQ[1] + dy, 12, 12, 10)
+# the Great Lantern
 F.d["pillars"].append({"at": [SQ[0], SQ[1], FL + 1], "radius": 1.2, "height": 14})
-F.add("blocks", {"what": "the Great Lantern's cap", "min": [SQ[0] - 1.8, SQ[1] - 1.8, FL + 18.2], "max": [SQ[0] + 1.8, SQ[1] + 1.8, FL + 18.8], "fill": True})
-F.d["glows"].append([SQ[0], SQ[1], FL + 16.6, 1.0, 0.68, 0.32, 1400, 85])
+F.add("blocks", {"what": "the Great Lantern's cap", "min": [SQ[0] - 1.1, SQ[1] - 1.1, FL + 18.6], "max": [SQ[0] + 1.1, SQ[1] + 1.1, FL + 19.0], "fill": True})
+F.d["glows"].append([SQ[0], SQ[1], FL + 15.6, 1.0, 0.68, 0.32, 420, 70])
 for (i, j), (gx, gy, w, l, h) in lots.items():
     if math.dist((gx, gy), SQ) < 48:
         F.d["garlands"].append({"from": [SQ[0], SQ[1], FL + 14.5], "to": [gx - math.copysign(w / 2, gx - SQ[0]) * 0, gy, FL + h - 0.6], "count": 10})

@@ -91,23 +91,31 @@ for k in range(12):                             # the root itself, as thick as a
     x, y, r = MR[0] + math.sin(k * 0.6) * 2, MR[1] + math.cos(k * 0.5) * 2, 16 - k * 0.3
     F.d["rocks"].append([x, y, z, r, 0.08])
     TRUNK.append([x, y, z, r * 1.07])
-TRUNK.append([MR[0] + math.sin(12 * 0.6) * 2, MR[1] + math.cos(12 * 0.5) * 2, FL - 6, 13.8])
-F.d.setdefault("trunks", []).append({"what": "the Mother Root's bark", "points": TRUNK, "bark": [0.5, 0.38, 0.27]})
+TRUNK.append([MR[0] + math.sin(11.5 * 0.6) * 2, MR[1] + math.cos(11.5 * 0.5) * 2, FL + 1, 15.5])
+TRUNK.append([MR[0] + math.sin(12 * 0.6) * 2, MR[1] + math.cos(12 * 0.5) * 2, FL - 4, 18.0])
+F.d.setdefault("trunks", []).append({"what": "the Mother Root's bark", "points": TRUNK, "bark": [0.5, 0.38, 0.27], "flare": 0.55})
 for k in range(8):                              # its great feet spreading out under the water and up the shore
     a = k / 8 * math.tau + 0.2
-    pts = [(MR[0] + math.cos(a) * 10, MR[1] + math.sin(a) * 10, FL + 10), (MR[0] + math.cos(a) * 40, MR[1] + math.sin(a) * 40, FL + 2),
-           (MR[0] + math.cos(a) * 95, MR[1] + math.sin(a) * 95, FL - 1)]
+    pts = [(MR[0] + math.cos(a) * 6, MR[1] + math.sin(a) * 6, FL + 14), (MR[0] + math.cos(a) * 36, MR[1] + math.sin(a) * 36, FL + 1),
+           (MR[0] + math.cos(a) * 95, MR[1] + math.sin(a) * 95, FL - 1.5)]
     root(pts, 7.0, 2.5, 0.12)
     feet = []
     for q in range(9):                          # the same curve for the bark over it
         t = q / 8
         p0 = [(1 - t) ** 2 * pts[0][i] + 2 * (1 - t) * t * pts[1][i] + t * t * pts[2][i] for i in range(3)]
-        feet.append([*p0, (7.0 + (2.5 - 7.0) * t) * 1.12])
+        feet.append([*p0, (7.0 + (2.5 - 7.0) * t) * 1.12 * (1.0 + 0.6 * (1 - t) ** 3)])
     F.d["trunks"].append({"what": "a foot of the Mother Root", "points": feet, "bark": [0.48, 0.37, 0.27]})
+    for side in (-1, 1):                        # small roots running off each foot over the shore
+        b = a + side * 0.18
+        q0 = (MR[0] + math.cos(a) * 60 + math.cos(b + 1.57 * side) * 2, MR[1] + math.sin(a) * 60 + math.sin(b + 1.57 * side) * 2, FL - 0.2)
+        q1 = (q0[0] + math.cos(b) * 22, q0[1] + math.sin(b) * 22, FL - 0.6)
+        q2 = (q0[0] + math.cos(b + side * 0.4) * 40, q0[1] + math.sin(b + side * 0.4) * 40, FL - 1.0)
+        F.d["trunks"].append({"what": "a small root over the shore", "points": [[*q0, 1.3], [*q1, 0.9], [*q2, 0.45]], "bark": [0.48, 0.37, 0.27]})
 F.d.setdefault("helices", []).append({"what": "the stair winding round the Mother Root's bark: wooden treads on brackets, a rope rail, lanterns",
-                                     "center": [MR[0], MR[1]], "radius": 17.2, "from_z": FL + 1.5, "to_z": FL + MH - 18, "turns": 3, "width": 3.0})
+                                     "center": [MR[0], MR[1]], "radius": 18.4, "from_z": FL + 1.5, "to_z": FL + MH - 18, "turns": 3, "width": 3.0})
 F.d.setdefault("cover", []).extend([      # the shore: moss, ferns and grass, glowing ferns here and there, pebbles
-    {"what": "the Mother Root's shore", "center": [MR[0], MR[1], FL], "radius": 165, "kind": "ferns,ferns,grass,grass,moss,glowferns,pebbles", "density": 0.45},
+    {"what": "the Mother Root's shore", "center": [MR[0], MR[1], FL], "radius": 165, "kind": "ferns,ferns,ferns,grass,grass,moss,glowferns,pebbles", "density": 0.6},
+    {"what": "moss thick round the root's feet", "center": [MR[0], MR[1], FL], "radius": 75, "kind": "moss,moss,moss,ferns,grass", "density": 0.7},
 ])
 for k in range(10):                             # cool light from the lake's edge, against the lamps' warm
     a = k / 10 * math.tau + 0.15
@@ -115,6 +123,15 @@ for k in range(10):                             # cool light from the lake's edg
 for k in range(5):
     a = k / 5 * math.tau + 0.5
     glow(MR[0] + math.cos(a) * 110, MR[1] + math.sin(a) * 110, FL + MH * 0.7, [0.5, 0.55, 1.0], 500, 70)
+for k in range(12):                             # the far walls: a faint cool glow on them, glowing lichen, so the dark has depth
+    a = k / 12 * math.tau + 0.1
+    glow(MR[0] + math.cos(a) * 150, MR[1] + math.sin(a) * 150, FL + 18 + (k % 3) * 14, [0.4, 0.75, 0.6] if k % 2 else [0.45, 0.5, 0.95], 900, 75)
+    F.d["mushrooms"].extend([[MR[0] + math.cos(a + d * 0.02) * 158, MR[1] + math.sin(a + d * 0.02) * 158, FL + 0.2, 0.6, 1.2, 0.4, 1.0, 0.75] for d in range(-4, 5)])
+for k in range(5):                              # the far side, behind the trunk from the shore path: light so it isn't black
+    a = math.pi / 2 + (k - 2) * 0.28
+    glow(MR[0] + math.cos(a) * 128, MR[1] + math.sin(a) * 128, FL + 22 + (k % 2) * 20, [0.45, 0.6, 0.95] if k % 2 else [0.4, 0.78, 0.62], 1300, 95)
+F.d["haze"] = [0.12, 0.17, 0.16, 0.0035]
+F.d["ambient"] = [0.14, 0.17, 0.16]
 for k in range(30):                             # lesser roots hanging from the roof all round it
     a, d = r2.uniform(0, math.tau), r2.uniform(40, 150)
     hanging(MR[0] + math.cos(a) * d, MR[1] + math.sin(a) * d, FL + MH - 4, 10, 10, ROOTCOL if k % 3 else MOSS, 40)
