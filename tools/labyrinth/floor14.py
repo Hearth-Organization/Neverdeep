@@ -210,7 +210,7 @@ link((-700, -100 + 16, FL), (HL[0] - 60, HL[1] - 70, FL), 3.0)
 # ---------------- views for pictures ----------------
 F.d["views"].update({
     "silk-landing": {"eye": [SL[0] + 4, SL[1] + 16, FL + 1.7], "look": [SL[0], SL[1] - 20, FL + 6]},
-    "web-chasm": {"eye": [CX + CWD / 2 + 2, 80, FL + 1.7], "look": [CX - 10, -40, FL - 30], "float": True},
+    "web-chasm": {"eye": [CX + 4, 40, FL + 2.5], "look": [CX, -160, FL - 45], "float": True},
     "old-arch": {"eye": [CX + CWD / 2 + 3, 40, FL + 1.7], "look": [CX - CWD / 2, 40, FL]},
     "hanging-larder": {"eye": [HL[0] + 52, HL[1] - 12, FL + 3], "look": [HL[0], HL[1], FL + 20], "float": True},
     "egg-chamber": {"eye": [EC[0] + 40, EC[1] + 20, FL + 2.5], "look": [EC[0], EC[1], FL + 3], "float": True},

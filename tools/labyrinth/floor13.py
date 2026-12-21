@@ -23,7 +23,7 @@ F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace(" 
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
     F.d.setdefault(k, [])
-F.d["ambient"] = [0.15, 0.16, 0.19]
+F.d["ambient"] = [0.2, 0.21, 0.25]
 F.d["bounce"] = 0.9
 F.d["haze"] = [0.35, 0.38, 0.48, 0.0012]
 F.d["rock_tint"] = [0.8, 0.8, 0.84]       # pale stone
@@ -101,7 +101,10 @@ glow(SW[0], SW[1], FL + WH - 17, MOON, 9000, 230)
 F.d["pools"].append({"what": "the Moon Lake", "center": [SW[0], SW[1], FL + 0.3], "size": [70, 60]})
 for k in range(16):
     a = k / 16 * math.tau
-    glow(SW[0] + math.cos(a) * 110, SW[1] + math.sin(a) * 110, FL + WH - 22, MOON, 900, 80)
+    glow(SW[0] + math.cos(a) * 110, SW[1] + math.sin(a) * 110, FL + WH - 22, MOON, 1300, 90)
+for k in range(40):                             # silver motes drifting among the trees
+    a, d = r2.uniform(0, math.tau), r2.uniform(50, WR - 20)
+    glow(SW[0] + math.cos(a) * d, SW[1] + math.sin(a) * d, FL + r2.uniform(3, 10), SILVER, 90, 16)
 rt = random.Random(1301)
 for x, y in scatter(rt, (SW[0] - WR, SW[1] - WR, SW[0] + WR, SW[1] + WR), 120, 17):
     d = math.hypot(x - SW[0], y - SW[1])
