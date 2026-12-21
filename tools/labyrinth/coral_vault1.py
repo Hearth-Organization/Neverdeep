@@ -11,6 +11,7 @@ python3 coral_vault1.py [neverdeep repo dir]
   The Pearl Chambers (south-east): a maze of small domed rooms, a giant pearl glowing in some of them.
   The Wreck Hall (south-west): a cavern where a ship of stone lies stranded in black water, a hole stove in its
       side, its mast still standing.
+  The Kelp Halls (east): flooded caves hung with curtains of long glowing sea-threads, a path of stones through them.
   The Tide Pools (south): a tangle of low caves, each holding its own pool.
   The Drowned Stair (south): a stair down into the dark, the way down to floor 2.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
@@ -205,6 +206,24 @@ for k in range(12):
     a, d = r2.uniform(0, math.tau), r2.uniform(0, 55)
     jelly(WH[0] + math.cos(a) * d, WH[1] + math.sin(a) * d, FL + r2.uniform(18, 32))
 
+# ---------------- the Kelp Halls (east) ----------------
+KH = cave_maze(F, random.Random(7061), (380, -470, 790, 20), FL, 11, 90, 18, 28, "a kelp hall", "Kelp Halls", rough=0.3, zvar=2, tunnel=3.6)
+KELP = [0.45, 0.85, 0.4]
+for x, y, z, r in KH:
+    F.d["pools"].append({"what": "a kelp hall's flood", "center": [x, y, z + 0.6], "size": [r * 1.4, r * 1.4]})
+    for k in range(r2.randint(8, 14)):          # kelp curtains: long strands from the roof down into the water
+        a, d = r2.uniform(0, math.tau), r2.uniform(r * 0.2, r * 0.8)
+        F.d["roots"].append([x + math.cos(a) * d, y + math.sin(a) * d, z + r * 1.05, 2.0, 6, *KELP, r * 1.05])
+    for k in range(7):                          # stepping stones across
+        t = k / 6
+        F.d["rocks"].append([x - r * 0.7 + t * r * 1.4, y + math.sin(t * 3) * 3, z - 0.4, 1.4, 0.1])
+    glow(x, y, z - 0.2, KELP, 160, r * 1.2)
+    glow(x, y, z + r * 0.9, SEA, 260, r * 1.8)
+    for k in range(4):
+        jelly(x + r2.uniform(-r, r) * 0.6, y + r2.uniform(-r, r) * 0.6, z + r * r2.uniform(0.5, 0.9))
+    fire(x + r * 0.75, y, z + 0.6)
+F.places.append((585, -225, FL, 200, "the Kelp Halls", "Kelp Halls"))
+
 # ---------------- the Tide Pools (south) and the Drowned Stair ----------------
 TP = cave_maze(F, random.Random(7051), (-240, -720, 200, -300), FL, 16, 60, 8, 14, "a tide pool cave", "Tide Pools", rough=0.3, zvar=2, tunnel=3.0)
 for x, y, z, r in TP:
@@ -243,6 +262,9 @@ link(nearest(TP, (200, -500))[:3], nearest(PC, (300, -520)), 3.0)
 link(nearest(TP, (0, -720))[:3], (DS[0], DS[1] + 20, FL))
 link(nearest(BH, (600, 80))[:3], nearest(PC, (540, -520)), 3.0)
 link(nearest(PC, (300, -760)), (DS[0] + 20, DS[1], FL), 3.0)
+link(nearest(KH, (380, 20))[:3], (260, -150, FL), 3.2)
+link(nearest(KH, (790, 20))[:3], nearest(BH, (790, 80))[:3], 3.2)
+link(nearest(KH, (500, -470))[:3], nearest(PC, (420, -520)), 3.2)
 for p in [(-230, 470), (250, 450), (-260, -120), (260, -150)]:   # sea caves off the ways, each with its own light
     F.cave(p[0], p[1], FL, 16, "a sea cave", "Tidegate", rough=0.3, height=14)
     F.d["pools"].append({"what": "a sea cave's pool", "center": [p[0], p[1], FL + 0.3], "size": [14, 12]})
@@ -264,6 +286,7 @@ F.d["views"].update({
     "blowholes": {"eye": [BH[2][0] - BH[2][3] * 0.6, BH[2][1], BH[2][2] + 2.5], "look": [BH[2][0], BH[2][1], BH[2][2] + 6], "float": True},
     "pearl-chambers": {"eye": [PEARL[0] + 5, PEARL[1] + 2, FL + 3], "look": [PEARL[0], PEARL[1], FL + 1.6], "float": True},
     "wreck-hall": {"eye": [WH[0] + 4, WH[1] - 30, FL + 3], "look": [WH[0] - 2, WH[1], FL + 3], "float": True},
+    "kelp-halls": {"eye": [KH[2][0] - KH[2][3] * 0.4, KH[2][1] - 4, KH[2][2] + 3], "look": [KH[2][0], KH[2][1], KH[2][2] + 4], "float": True},
     "tide-pools": {"eye": [TP[3][0] - TP[3][3] * 0.6, TP[3][1], TP[3][2] + 2], "look": [TP[3][0], TP[3][1], TP[3][2] + 1], "float": True},
     "drowned-stair": {"eye": [DS[0] + 3, DS[1] + 14, FL + 3], "look": [DS[0], DS[1] - 10, FL - 2], "float": True},
 })
