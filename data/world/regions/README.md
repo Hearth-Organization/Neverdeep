@@ -20,3 +20,4 @@ over the whole region). `SIZE=1920x1080` sets the picture size.
 | File | Continent | Region |
 | --- | --- | --- |
 | valdmere-varenhold.json | Valdmere | Varenhold (the capital of Ostmark) and the Ost valley, 6 by 6 miles |
+| mordessa-nyxmoor.json | Mordessa | Nyxmoor (the demon capital) under the Demon Spine, the lava Ember Run and the Cinder Mere, 6 by 6 miles |
