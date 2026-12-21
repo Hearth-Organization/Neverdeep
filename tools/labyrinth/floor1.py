@@ -1,4 +1,4 @@
-"""Writes Neverdeep's floor 1, the Threshold, at full size (data/labyrinths/neverdeep-floor-1.json): about half a mile
+"""Writes Neverdeep's floor 1, the Threshold, at full size (data/labyrinths/neverdeep-floor-1.json): about a mile
 across, the first floor's world of districts around the carved halls you come down into.
 
 python3 floor1.py [neverdeep repo dir]
@@ -14,6 +14,11 @@ python3 floor1.py [neverdeep repo dir]
   The Crystal Vault (north): a great cavern, its roof hung with glowing crystal over a still lake.
   The Buried Shrine (north-east): a carved temple, pillared nave and chapels; behind its altar the Great Stair, the
       way down to floor 2. A rolling stone door at the shrine's back way is the shortcut home to the landing.
+  The Old Mine (far west), the Stone Forest and its Great Column, the Delvers' Camp and the Long Gallery, the Wells and
+      the Bottomless Well: the outer floor, out to about a mile.
+  The Swallowed Village (south): a village from the surface, swallowed by the ground, its houses half sunk in earth,
+      roots hanging through the roof. Landmark: the Sunken Belltower, daylight falling where its top broke the ground.
+  The Root Tunnels (south-east): burrows where roots came down, some of them glowing a faint green.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -392,6 +397,56 @@ F.places.append(((WB[0] + WB[2]) / 2, (WB[1] + WB[3]) / 2, top, 150, "the Wells"
 connect(F, (QX1 + 30, 60, top), nearest(WS, (QX1 + 80, 60)), carved=True)
 connect(F, nearest(WS, (600, 640)), nearest(DC, (600, 760)), carved=False)
 
+# ---------------- the Swallowed Village (south): a surface village the ground swallowed, under its own sinkhole ----------
+# its houses half sunk in earth, roots of the forest above hanging through the roof, daylight falling where the
+# Sunken Belltower broke up through the ground; round it the Root Tunnels, a tangle of burrows full of roots
+VZ = -34.0
+F.d.setdefault("roots", [])
+WARM = [1.0, 0.6, 0.3]
+SV = (-260, -470)
+F.cave(SV[0], SV[1], VZ, 150, "the cavern of the Swallowed Village", "Swallowed Village", rough=0.3, height=26)
+for i in range(-4, 5):
+    for j in range(-4, 5):
+        x, y = SV[0] + i * 30 + r2.uniform(-6, 6), SV[1] + j * 30 + r2.uniform(-6, 6)
+        if math.dist((x, y), SV) > 125 or math.dist((x, y), SV) < 22 or r2.random() < 0.35:
+            continue
+        w, l, h, sink = r2.uniform(9, 14), r2.uniform(8, 12), r2.uniform(6, 8), r2.uniform(1.0, 3.5)   # sunk into the earth
+        F.add("blocks", {"what": "a swallowed house", "min": [x - w / 2, y - l / 2, VZ - sink], "max": [x + w / 2, y + l / 2, VZ - sink + h], "fill": True})
+        F.add("blocks", {"what": "inside a swallowed house", "min": [x - w / 2 + 1, y - l / 2 + 1, VZ], "max": [x + w / 2 - 1, y + l / 2 - 1, VZ - sink + h - 1]})
+        F.add("blocks", {"what": "a swallowed house's doorway", "min": [x - 1.3, y - l / 2 - 0.5, VZ], "max": [x + 1.3, y - l / 2 + 1.5, VZ + 2.6]})
+        F.d["rocks"].append([x + r2.uniform(-w, w) * 0.6, y + r2.uniform(-l, l) * 0.6, VZ - 1.5, r2.uniform(2.5, 4.5), 0.1])   # earth heaped against it
+        if r2.random() < 0.3:
+            F.d["braziers"].append([x, y - l / 2 - 3, VZ, *WARM])   # a delvers' fire in the old street
+for _ in range(12):   # roots of the forest above, hanging through the cavern's roof
+    a, d = r2.uniform(0, 2 * math.pi), r2.uniform(20, 130)
+    F.d["roots"].append([SV[0] + math.cos(a) * d, SV[1] + math.sin(a) * d, VZ + 20, 5, 8, 0.55, 0.45, 0.3, 14])
+# the Sunken Belltower: its top broke up through the ground, and daylight falls in round it
+bt = (SV[0] + 8, SV[1] + 8)
+F.add("blocks", {"what": "the Sunken Belltower", "min": [bt[0] - 5, bt[1] - 5, VZ - 2], "max": [bt[0] + 5, bt[1] + 5, -1.0], "fill": True})
+F.add("blocks", {"what": "inside the Sunken Belltower", "min": [bt[0] - 3.8, bt[1] - 3.8, VZ], "max": [bt[0] + 3.8, bt[1] + 3.8, -3.0]})
+F.add("blocks", {"what": "the Sunken Belltower's door", "min": [bt[0] - 1.4, bt[1] - 5.5, VZ], "max": [bt[0] + 1.4, bt[1] - 3.5, VZ + 3.2]})
+for k in range(4):   # windows up the tower
+    F.add("blocks", {"what": "a belltower window", "min": [bt[0] - 1.0, bt[1] - 5.5, VZ + 8 + k * 6], "max": [bt[0] + 1.0, bt[1] + 5.5, VZ + 10 + k * 6]})
+F.add("blocks", {"what": "the hole the Sunken Belltower broke in the ground", "min": [bt[0] - 11, bt[1] - 9, VZ + 18], "max": [bt[0] + 11, bt[1] + 9, -0.5], "rough": 1.2})
+F.d["glows"].append([bt[0], bt[1], VZ + 22, 0.95, 0.92, 0.8, 2600, 160])
+F.d["mist"].append({"what": "daylight falling round the Sunken Belltower", "center": [bt[0], bt[1], VZ + 12], "half": [11, 9, 13], "density": 0.035, "color": [0.95, 0.92, 0.8]})
+F.places.append((bt[0], bt[1], VZ, 10, "the Sunken Belltower", "Swallowed Village"))
+F.places.append((SV[0], SV[1], VZ, 150, "the Swallowed Village", "Swallowed Village"))
+# the Root Tunnels (south-east): burrows where the forest's roots came down after the water
+RT = cave_maze(F, r2, (-60, -760, 520, -260), VZ - 4, 20, 64, 5, 9, "a root cave", "Root Tunnels", zvar=3, tunnel=2.4, height=1.1)
+RG = []   # the caves where the roots glow
+for x, y, z, r in RT:
+    F.d["roots"].append([x, y, z + r * 1.1, r * 0.6, r2.randint(4, 9), 0.55, 0.45, 0.3, r])
+    if r2.random() < 0.25:
+        F.d["roots"].append([x, y, z + r * 1.1, r * 0.4, 3, 0.4, 0.9, 0.5, r * 0.8])   # a few that glow, a faint green
+        RG.append((x, y, z, r))
+    elif r2.random() < 0.3:
+        F.d["braziers"].append([x, y, z, *WARM])
+F.places.append((230, -510, VZ, 250, "the Root Tunnels", "Root Tunnels"))
+connect(F, nearest(RT, (-80, -470)), (SV[0] + 140, SV[1], VZ), carved=False, radius=3.0)
+connect(F, (SV[0], SV[1] + 140, VZ), nearest(W, (SV[0], -120)), carved=False, radius=3.0)
+connect(F, nearest(RT, (300, -260)), (QX0 + 10, QY0 + 10, top), carved=False, radius=3.0)
+
 # ---------------- views for pictures ----------------
 F.d["views"].update({
     "warrens": {"eye": [W[3][0] + 3, W[3][1] + 3, W[3][2] + 2], "look": [W[3][0] - 10, W[3][1] - 8, W[3][2] + 1], "carry": "torch"},
@@ -413,6 +468,8 @@ F.d["views"].update({
     "camp": {"eye": [cpx - 38, cpy - 18, cpz + 1.7], "look": [cpx, cpy, cpz + 3]},
     "gallery": {"eye": [cv[0] + 30, 655, -36.0 + 1.7], "look": [cv[0] + 30, 800, -36.0 + 3]},
     "wells": {"eye": [bw[0] - 26, bw[1] - 10, top + 1.7], "look": [bw[0], bw[1], top - 6]},
+    "village": {"eye": [SV[0] + 15, SV[1] - 72, VZ + 1.7], "look": [bt[0], bt[1], VZ + 12], "float": True},
+    "root-tunnels": {"eye": [RG[0][0] + RG[0][3] * 0.7, RG[0][1], RG[0][2] + 1.7], "look": [RG[0][0] - RG[0][3], RG[0][1], RG[0][2] + 2.5]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-1.json"
 F.save(out)
