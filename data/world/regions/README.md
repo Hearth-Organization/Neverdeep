@@ -19,7 +19,7 @@ over the whole region). `SIZE=1920x1080` sets the picture size.
 
 `look` picks the continent's palette and ways (valdmere, mordessa, sahrun, elunwyr, kaelthos, hrimgard, aurelan). A few things only some regions use:
 `lava` on a river or lake (molten rock in a black gorge), `dunes` (sand seas: height, spacing and the wind's angle),
-`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood`, `palm`, `giant` or `jungle`, `islands` beside the `coast` (each with a `reef` shelf, and `shore` for steep fjord sides), and things of kind `boat`, `pier`, `lighthouse` and `iceberg`, and `floating` stones (sky islands: where, size and height in feet, a `shrine` on top, a `seed` for their shape). A region can also set `houses` ("stilt": huts on posts for its towns) and `wild_trees` (how many lone trees stand on open ground, over the look's own). An area, dune sea or
+`mesa` on a ridge (flat tops on cliffs in two tiers), woods of kind `dead`, `blood`, `palm`, `giant` or `jungle`, `islands` beside the `coast` (each with a `reef` shelf, and `shore` for steep fjord sides), and things of kind `boat`, `pier`, `lighthouse`, `iceberg`, `spire` (the Sunspire, a buried tower about 720 ft tall) and `ruins` (broken columns, walls and an arch half sunk in sand), and `floating` stones (sky islands: where, size and height in feet, a `shrine` on top, a `seed` for their shape). A region can also set `houses` ("stilt": huts on posts for its towns) and `wild_trees` (how many lone trees stand on open ground, over the look's own). An area, dune sea or
 ridge can carry `label` ([x, y] in feet, or "none") to say where its name goes on the labelled map.
 
 | File | Continent | Region |
