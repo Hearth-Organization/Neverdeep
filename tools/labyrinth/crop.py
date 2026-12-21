@@ -28,7 +28,20 @@ for k, v in d.items():
     for x in v:
         if k == "halls":
             a, b, r = x["from"], x["to"], x["radius"]
-            if hits(min(a[0], b[0]) - r, min(a[1], b[1]) - r, max(a[0], b[0]) + r, max(a[1], b[1]) + r): keep.append(x)
+            if hits(min(a[0], b[0]) - r, min(a[1], b[1]) - r, max(a[0], b[0]) + r, max(a[1], b[1]) + r):
+                # trim a long hall to the part that reaches into the square (a bore is the same wherever it's cut)
+                t0, t1 = 0.0, 1.0
+                for i, (lo, hi) in enumerate(((X0 - M - r, X1 + M + r), (Y0 - M - r, Y1 + M + r))):
+                    dd = b[i] - a[i]
+                    if abs(dd) < 1e-9:
+                        continue
+                    u0, u1 = (lo - a[i]) / dd, (hi - a[i]) / dd
+                    t0, t1 = max(t0, min(u0, u1)), min(t1, max(u0, u1))
+                if t0 < t1:
+                    y = dict(x)
+                    y["from"] = [a[i] + (b[i] - a[i]) * t0 for i in range(3)]
+                    y["to"] = [a[i] + (b[i] - a[i]) * t1 for i in range(3)]
+                    keep.append(y)
         elif k == "rooms":
             a, r = x["at"], x["radius"] * (1 + x.get("rough", 0))
             if hits(a[0] - r, a[1] - r, a[0] + r, a[1] + r): keep.append(x)
