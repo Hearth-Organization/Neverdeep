@@ -1,5 +1,5 @@
 {
- "about": "The Neverdeep, floor 6: Lanternhold, a safe floor. Beyond floor 5's east tunnel (metres; x east, y north; z 0 is floor 2's level). A rolling stone door, rolled aside in its slot, guards the way in; past it a ledge looks over a long cavern where an older people carved a town into the rock: a broad stair down to the street, a well in its middle, and on both sides a terrace with carved house fronts, doorways and windows in two rows, stairs cut up to the terraces, warm fire bowls and torches at the doors, rooms behind them lit from inside. Another stone door guards the way on, east at street level. No monsters live here: a place to rest, trade and heal. door_stones are rolling stone doors.",
+ "about": "The Neverdeep, floor 6: Lanternhold, a safe floor. Beyond floor 5's east tunnel (metres; x east, y north; z 0 is floor 2's level). A rolling stone door, rolled aside in its slot, guards the way in; past it a ledge looks over a long cavern where an older people carved a town into the rock: a broad stair down to the street, a well in its middle, and on both sides a terrace with carved house fronts, doorways and windows in two rows, stairs cut up to the terraces, warm fire bowls and torches at the doors, rooms behind them lit from inside, market stalls down the street under strings of paper lanterns. Another stone door guards the way on, east at street level. No monsters live here: a place to rest, trade and heal. door_stones are rolling stone doors; stalls are market stalls; garlands are strings of paper lanterns.",
  "name": "The Neverdeep, floor 6: Lanternhold",
  "cell": 0.6,
  "halls": [
@@ -2237,5 +2237,338 @@
     -147
    ]
   }
- }
+ },
+ "stalls": [
+  {
+   "at": [
+    410,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.72,
+    0.2,
+    0.16
+   ]
+  },
+  {
+   "at": [
+    414,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.26,
+    0.52,
+    0.24
+   ]
+  },
+  {
+   "at": [
+    418,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.82,
+    0.62,
+    0.18
+   ]
+  },
+  {
+   "at": [
+    422,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.2,
+    0.32,
+    0.62
+   ]
+  },
+  {
+   "at": [
+    426,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.26,
+    0.52,
+    0.24
+   ]
+  },
+  {
+   "at": [
+    430,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.16,
+    0.5,
+    0.52
+   ]
+  },
+  {
+   "at": [
+    450,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.2,
+    0.32,
+    0.62
+   ]
+  },
+  {
+   "at": [
+    454,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.46,
+    0.24,
+    0.56
+   ]
+  },
+  {
+   "at": [
+    458,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.16,
+    0.5,
+    0.52
+   ]
+  },
+  {
+   "at": [
+    462,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.8,
+    0.42,
+    0.16
+   ]
+  },
+  {
+   "at": [
+    466,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.46,
+    0.24,
+    0.56
+   ]
+  },
+  {
+   "at": [
+    470,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.72,
+    0.2,
+    0.16
+   ]
+  },
+  {
+   "at": [
+    474,
+    23.2,
+    -149.0
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 3.0,
+   "color": [
+    0.8,
+    0.42,
+    0.16
+   ]
+  },
+  {
+   "at": [
+    478,
+    46.8,
+    -149.0
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "width": 3.0,
+   "color": [
+    0.82,
+    0.62,
+    0.18
+   ]
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    408,
+    55.6,
+    -140
+   ],
+   "to": [
+    411,
+    14.4,
+    -140
+   ],
+   "count": 12
+  },
+  {
+   "from": [
+    418,
+    55.6,
+    -140
+   ],
+   "to": [
+    421,
+    14.4,
+    -140
+   ],
+   "count": 12
+  },
+  {
+   "from": [
+    428,
+    55.6,
+    -140
+   ],
+   "to": [
+    431,
+    14.4,
+    -140
+   ],
+   "count": 12
+  },
+  {
+   "from": [
+    438,
+    55.6,
+    -140
+   ],
+   "to": [
+    441,
+    14.4,
+    -140
+   ],
+   "count": 12
+  },
+  {
+   "from": [
+    448,
+    55.6,
+    -140
+   ],
+   "to": [
+    451,
+    14.4,
+    -140
+   ],
+   "count": 12
+  },
+  {
+   "from": [
+    458,
+    55.6,
+    -140
+   ],
+   "to": [
+    461,
+    14.4,
+    -140
+   ],
+   "count": 12
+  },
+  {
+   "from": [
+    468,
+    55.6,
+    -140
+   ],
+   "to": [
+    471,
+    14.4,
+    -140
+   ],
+   "count": 12
+  }
+ ]
 }
