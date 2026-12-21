@@ -219,8 +219,63 @@ F.corridor((250, 600 - 10, FL), (250, SD[1], FL), 5.0, 9.0, "a side way")
 F.corridor((-250, -450 + 10, FL), (-250, HL[1] - 140, FL), 5.0, 9.0, "a side way")
 F.corridor((300 - 13, -150, FL), (HL[0] + HW / 2, -150, FL), 5.0, 9.0, "a side way")
 
+# ---------------- more districts, so no part of the floor is empty ----------------
+INK = [0.35, 0.45, 1.0]
+CS = carved_grid(F, random.Random(5061), -400, 40, 10, 8, 30, FL, "the Catalogue Stacks", "Catalogue Stacks", width=3.4, height=9.0, room=0.25)
+for i, (x, y, z) in enumerate(CS):           # shelves line the passages; a lamp on every third crossing
+    if i % 3 == 1:
+        fire(x + 1.4, y + 1.4, z)
+    glow(x, y, z + 7.5, LAMP, 150, 22)               # a lamp hung over every crossing
+F.places.append((-265, 145, FL, 140, "the Catalogue Stacks", "Catalogue Stacks"))
+F.corridor((-400, 40, FL), (-420, 40, FL), 5.0, 9.0, "a side way")
+F.corridor((-420, 43, FL), (-420, HL[1] + 20, FL), 5.0, 9.0, "a side way")
+
+CW_ = cave_maze(F, random.Random(5071), (300, 500, 760, 740), FL, 14, 74, 16, 26, "a fallen hall", "Collapsed Wing", rough=0.3, zvar=2, tunnel=3.2)
+for x, y, z, r in CW_:                        # where the roof fell: sand drifts, broken pillars, light through cracks
+    F.d["rocks"].append([x + r * 0.4, y - r * 0.3, z - 1.5, r * 0.45, 0.35])
+    F.d["pillars"].append({"at": [x - r * 0.5, y + r * 0.2, z], "radius": 1.4, "height": r * 0.7})
+    sandfall(x, y + r * 0.3, z + r * 1.1, z)
+    F.d["mist"].append({"what": "light through the broken roof", "center": [x, y + r * 0.3, z + r * 0.55], "half": [3.5, 3.5, r * 0.55], "density": 0.05, "color": [1.0, 0.85, 0.6]})
+    glow(x, y + r * 0.3, z + r * 1.0, [1.0, 0.85, 0.6], 700, r * 2.2)
+    glow(x, y, z + r * 0.5, SAND, 200, r * 1.6)
+    fire(x - r * 0.3, y - r * 0.4, z)
+    fire(x + r * 0.5, y + r * 0.5, z)
+    rc = random.Random(int(x * 7 + y))
+    for k in range(5):                          # fallen dressed stones, tumbled where they landed
+        bx, by, bs = x + rc.uniform(-r * 0.7, r * 0.7), y + rc.uniform(-r * 0.7, r * 0.7), rc.uniform(1.2, 2.6)
+        solid("a fallen block", bx - bs, by - bs * 0.6, z - 1, bx + bs, by + bs * 0.6, z + rc.uniform(0.8, 2.4))
+    a = rc.uniform(0, math.tau)                 # a piece of the old hall wall still standing, its doorway open
+    wx, wy = x + math.cos(a) * r * 0.45, y + math.sin(a) * r * 0.45
+    solid("a standing wall", wx - 6, wy - 0.8, z - 1, wx + 6, wy + 0.8, z + r * 0.6)
+    dig("its doorway", wx - 1.6, wy - 1.2, z, wx + 1.6, wy + 1.2, z + 4.2)
+F.places.append((530, 620, FL, 120, "the Collapsed Wing", "Collapsed Wing"))
+connect(F, (480, SD[1], FL), nearest(CW_, (480, 500))[:3], carved=False, radius=3.4, wander=5)
+connect(F, (550, 490, FL), nearest(CW_, (600, 520))[:3], carved=False, radius=3.4, wander=5)
+connect(F, (250, 600, FL), nearest(CW_, (330, 600))[:3], carved=False, radius=3.0, wander=5)
+
+IC = cave_maze(F, random.Random(5081), (620, -170, 830, 170), FL, 10, 62, 9, 15, "an ink cistern", "Ink Cisterns", rough=0.25, zvar=1.5, tunnel=3.0)
+for x, y, z, r in IC:                         # cisterns of dark ink-water, blue lamps on the rims
+    F.d["pools"].append({"what": "ink-water", "center": [x, y, z + 0.4], "size": [r * 1.3, r * 1.3]})
+    glow(x, y, z + r * 0.8, INK, 220, r * 1.8)
+    fire(x + r * 0.6, y, z, [0.5, 0.6, 1.0])
+F.places.append((725, 0, FL, 110, "the Ink Cisterns", "Ink Cisterns"))
+connect(F, (550 + 150, 130, FL), nearest(IC, (700, 170))[:3], carved=False, radius=3.2, wander=5)
+connect(F, nearest(IC, (650, -170))[:3], (PG[0] + 30, PG[1] + 70, FL), carved=False, radius=3.2, wander=5)
+
+CC = carved_grid(F, random.Random(5091), 190, -470, 8, 7, 30, FL, "a copyist's cell", "Copyists' Cells", width=3.0, height=5.0, room=0.35)
+for i, (x, y, z) in enumerate(CC):           # small cells with a desk and a candle
+    if i % 3 == 0:
+        solid("a copying desk", x - 1.5, y + 2.5, FL - 1, x + 1.5, y + 3.4, FL + 1.0)
+        fire(x, y + 3, FL + 1.0)
+F.places.append((295, -380, FL, 110, "the Copyists' Cells", "Copyists' Cells"))
+F.corridor((SF[0], -470, FL), (190, -470, FL), 5.0, 9.0, "a side way")
+F.corridor((400, -380, FL), (PG[0] - 60, -380, FL), 5.0, 9.0, "a side way")
+
 # ---------------- views for pictures ----------------
 F.d["views"].update({
+    "catalogue-stacks": {"eye": [CS[22][0], CS[22][1], FL + 1.7], "look": [CS[22][0], CS[22][1] + 40, FL + 3]},
+    "collapsed-wing": {"eye": [CW_[3][0] - CW_[3][3] * 0.35, CW_[3][1] - CW_[3][3] * 0.2, FL + 3], "look": [CW_[3][0] + CW_[3][3] * 0.5, CW_[3][1] + CW_[3][3] * 0.3, FL + 5], "float": True},
+    "ink-cisterns": {"eye": [IC[2][0] - IC[2][3] * 0.5, IC[2][1], FL + 2], "look": [IC[2][0] + 8, IC[2][1], FL + 1], "float": True},
     "stair-foot": {"eye": [SF[0] + 4, SF[1] - 10, FL + 1.7], "look": [SF[0], SF[1] + 30, FL + 4]},
     "hall-of-lamps": {"eye": [HL[0] + 4, HL[1] - HLN / 2 + 8, FL + 1.7], "look": [HL[0], HL[1], FL + 6]},
     "lamp-niches": {"eye": [HL[0] - 6, HL[1], FL + 3], "look": [HL[0] + HW / 2, HL[1] + 30, FL + 8]},
