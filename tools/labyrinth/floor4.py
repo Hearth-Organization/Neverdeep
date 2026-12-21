@@ -59,7 +59,7 @@ houses = []
 sq = (-90, -200)
 for gx in range(SX0 + 20, SX1 - 12, 26):
     for gy in range(SY0 + 20, SY1 - 12, 26):
-        if math.dist((gx, gy), sq) < 30 or rng.random() < 0.12:
+        if math.dist((gx, gy), sq) < 30 or math.dist((gx, gy), (40, -260)) < 46 or rng.random() < 0.12:
             continue
         w, l, h = rng.uniform(12, 17), rng.uniform(12, 17), rng.uniform(8, 16)
         F.add("blocks", {"what": "a drowned house", "min": [gx - w / 2, gy - l / 2, FL - 1], "max": [gx + w / 2, gy + l / 2, FL + h], "fill": True})
@@ -80,10 +80,16 @@ F.add("blocks", {"what": "the Whirlpool, a drain dropping to floor 5", "min": [s
 F.d["mist"].append({"what": "spray over the Whirlpool", "center": [sq[0], sq[1], FL + 2], "half": [9, 9, 3], "density": 0.04, "color": [0.6, 0.75, 0.85]})
 F.places.append((sq[0], sq[1], FL, 6, "the Whirlpool, a drain dropping to floor 5", "Streets"))
 # the Sunken Spire
-sp = (40, -260)
-F.add("blocks", {"what": "the Sunken Spire", "min": [sp[0] - 7, sp[1] - 7, FL - 1], "max": [sp[0] + 7, sp[1] + 7, FL + 30], "fill": True})
-F.add("blocks", {"what": "the Spire's lit window", "min": [sp[0] - 2, sp[1] - 7.5, FL + 25], "max": [sp[0] + 2, sp[1] - 5, FL + 28]})
-F.d["glows"].append([sp[0], sp[1] - 6.2, FL + 26, 0.55, 0.85, 1.0, 900, 160])
+sp = (40, -260)   # stands alone in a square of open water
+for half, top in ((8, FL + 12), (6, FL + 21), (4, FL + 27)):
+    F.add("blocks", {"what": "the Sunken Spire", "min": [sp[0] - half, sp[1] - half, FL - 1], "max": [sp[0] + half, sp[1] + half, top], "fill": True})
+    F.add("blocks", {"what": "a ledge round the Spire", "min": [sp[0] - half - 0.6, sp[1] - half - 0.6, top - 0.8], "max": [sp[0] + half + 0.6, sp[1] + half + 0.6, top], "fill": True})
+for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):   # the lamp room's windows, one each side
+    wx, wy = sp[0] + dx * 4, sp[1] + dy * 4
+    F.add("blocks", {"what": "the Spire's lit window", "min": [wx - (0.4 if dx else 1.2), wy - (1.2 if dx else 0.4), FL + 23], "max": [wx + (0.4 if dx else 1.2), wy + (1.2 if dx else 0.4), FL + 25.5]})
+F.d["glows"].append([sp[0], sp[1], FL + 24, 0.55, 0.85, 1.0, 1400, 170])
+for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+    blue_fire(sp[0] + dx * 9.2, sp[1] + dy * 9.2, FL + 12)
 F.places.append((sp[0], sp[1], FL, 7, "the Sunken Spire, a lamp burning at its top", "Streets"))
 F.places.append(((SX0 + SX1) / 2, (SY0 + SY1) / 2, FL, 100, "the Flooded Streets", "Streets"))
 F.d["mist"].append({"what": "mist on the canals", "center": [(SX0 + SX1) / 2, (SY0 + SY1) / 2, FL + 1.5], "half": [230, 120, 1.8], "density": 0.012, "color": [0.4, 0.55, 0.65]})
@@ -107,9 +113,11 @@ for lvl, (dz, off) in enumerate(((0.0, 0), (9.0, 14))):
     if lvl == 0:
         a, b = next((a, b) for a, b in links if cells[a][0] == cells[b][0] and cells[a][1] in (3, 4))
         aq = ((AX0 + cells[a][0] * S, AY0 + cells[a][1] * S), (AX0 + cells[b][0] * S, AY0 + cells[b][1] * S))
+        for t in (0.55, 1.0):
+            blue_fire(aq[0][0] - 2.2, aq[0][1] + (aq[1][1] - aq[0][1]) * t, z)
     for (i, j) in cells:
         F.places.append((AX0 + off + i * S, AY0 + off + j * S, z, 2.5, "the Aqueducts", "Aqueducts"))
-        if rng.random() < 0.06:
+        if rng.random() < 0.14:
             blue_fire(AX0 + off + i * S + 2.2, AY0 + off + j * S + 2.2, z)
 for (i, j) in [(3, 2), (10, 6), (6, 8), (13, 3)]:
     x, y = AX0 + i * S, AY0 + j * S
@@ -119,16 +127,20 @@ F.corridor((130, 60, FL + 4.6), (130, AY0 + 2 * S, FL + 4.6), 4.0, 6.0, "the way
 F.add("stairs", {"what": "down from the north way", "from": [130, AY0 + 2 * S, FL + 4.6], "to": [AX0 + 15 * S, AY0 + 2 * S, FL], "width": 4, "height": 5})
 
 # ---------------- the Salt Grottos (west) ----------------
-G = []
+G, GR, GC = [], [], []
 for x, y in scatter(rng, (-450, -60, -150, 120), 14, 34):
     z = FL + 2 + rng.uniform(-1, 3)
     r = rng.uniform(7, 13)
     F.cave(x, y, z, r, "a salt grotto", "Salt Grottos", rough=0.25, height=r * 1.2)
     G.append((x, y, z))
-    for _ in range(rng.randint(2, 4)):
+    GR.append(r)
+    F.d["glows"].append([x, y, z + r * 1.25, 0.6, 0.85, 1.0, 160, r * 2.6])   # light from the salt in the roof
+    for c in range(rng.randint(2, 4)):
         a = rng.uniform(0, 6.283)
-        F.d["crystals"].append({"at": [x + math.cos(a) * r * 0.7, y + math.sin(a) * r * 0.7, z], "count": 6, "size": rng.uniform(0.9, 1.8), "color": [0.85, 0.92, 1.0]})
-    F.d["crystals"].append({"at": [x, y, z + r * 1.15], "count": 7, "size": 1.4, "color": [0.85, 0.92, 1.0], "down": True})
+        if c == 0:
+            GC.append((x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55, z))
+        F.d["crystals"].append({"at": [x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55, z], "count": 7, "size": rng.uniform(1.6, 2.8), "color": [0.25, 0.6, 0.95]})
+    F.d["crystals"].append({"at": [x, y, z + r * 1.15], "count": 8, "size": 2.0, "color": [0.25, 0.6, 0.95], "down": True})
 for i, j in maze(rng, G, extra=0.25, max_len=80):
     F.burrow(G[i], G[j], radius=2.8, rough=0.25, wander=5)
 F.burrow((CX0, 10, FL + 1.5), max(G, key=lambda p: p[0]), radius=3.0, wander=4)
@@ -136,11 +148,11 @@ F.burrow((CX0, 10, FL + 1.5), max(G, key=lambda p: p[0]), radius=3.0, wander=4)
 # ---------------- views ----------------
 F.d["views"].update({
     "cistern": {"eye": [CX1 - 4, 26.5, FL + 3.5], "look": [-35, 26.5, FL + 4], "float": True},
-    "throne": {"eye": [-35, 12, FL + 3.5], "look": [-35, 40, FL + 4], "float": True},
+    "throne": {"eye": [-30.5, 15.5, FL + 3.5], "look": [-35, 40, FL + 4], "float": True},
     "streets": {"eye": [SX1 - 20, SY0 + 33 + 52, WL + 2.9], "look": [sp[0] - 40, sp[1], FL + 10], "float": True},
-    "spire": {"eye": [sp[0] - 30, sp[1] + 33 - 2 + 26 + 4, WL + 2.9], "look": [sp[0], sp[1], FL + 20], "float": True},
-    "aqueducts": {"eye": [aq[0][0] + 1.6, aq[0][1], FL + 2], "look": [aq[1][0] + 1.6, aq[1][1] + 30, FL + 2], "carry": "magic"},
-    "salt": {"eye": [G[2][0] + 3, G[2][1] + 2, G[2][2] + 2], "look": [G[2][0] - 6, G[2][1] - 4, G[2][2] + 3]},
+    "spire": {"eye": [sp[0] - 30, sp[1] + 30, WL + 2.2], "look": [sp[0], sp[1], FL + 17], "float": True},
+    "aqueducts": {"eye": [aq[0][0] + 1.6, aq[0][1] + 5, FL + 2], "look": [aq[1][0] + 1.6, aq[1][1] + 30, FL + 1.6]},
+    "salt": {"eye": [2 * G[2][0] - GC[2][0], 2 * G[2][1] - GC[2][1], G[2][2] + 1.7], "look": [GC[2][0], GC[2][1], G[2][2] + 1.0]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-4.json"
 F.save(out)
