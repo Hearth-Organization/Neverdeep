@@ -57,9 +57,27 @@ def house(x, y, w, l, h, door_side, lit=True, z=None, open=False):
     tall enough), shuttered windows lit from inside, a door on door_side (x-, x+, y-, y+) with a lamp beside it, a
     steep tiled roof and a chimney. The viewer builds it (houses)."""
     Z = FL if z is None else z
+    # never into another house: shrink a little to fit, or leave the lot empty (each upper storey juts 0.45 m)
+    def clash(w, l):
+        for o in HOUSES:
+            if abs(o["at"][2] - (Z + 1.0)) > 3:
+                continue
+            ox, oy = o["at"][0], o["at"][1]
+            if abs(ox - x) < (o["size"][0] + w * 0.8) / 2 + 1.6 and abs(oy - y) < (o["size"][1] + l * 0.8) / 2 + 1.6:
+                return True
+        return False
+    for _ in range(6):
+        if not clash(w, l):
+            break
+        w, l = w * 0.9, l * 0.9
+    else:
+        return False
+    if w * 0.8 < 6 or l * 0.8 < 6:
+        return False
     HOUSES.append({"what": "a house", "at": [x, y, Z + 1.0], "size": [w * 0.8, l * 0.8, min(h, 10.0)], "door": door_side, "lit": lit, "seed": len(HOUSES) * 7 + 3})
     if open:   # rooms inside you can walk into: the door stands open, the windows are glass
         HOUSES[-1]["open"] = True
+    return True
 
 
 F.places.append((440, 35, FL, 40, "the Market", "Market"))
@@ -101,8 +119,8 @@ for i, gx in enumerate(range(WX0 + 18, WX1 - 10, 28)):
             gy = gy - (gy + l / 2 - 20) if gy < 26 else gy + (31 - (gy - l / 2))
         dx, dy = SQ[0] - gx, SQ[1] - gy   # doors face the way to the square
         side = ("x+" if dx > 0 else "x-") if abs(dx) > abs(dy) else ("y+" if dy > 0 else "y-")
-        house(gx, gy, w, l, h, side, lit=rng.random() < 0.8)
-        lots[(i, j)] = (gx, gy, w, l, h)
+        if house(gx, gy, w, l, h, side, lit=rng.random() < 0.8):
+            lots[(i, j)] = (gx, gy, HOUSES[-1]["size"][0] / 0.8, HOUSES[-1]["size"][1] / 0.8, h)
 for (i, j), (gx, gy, w, l, h) in lots.items():   # lanterns strung across the lanes, house to house
     n = lots.get((i, j + 1))
     if n and rng.random() < 0.55:
