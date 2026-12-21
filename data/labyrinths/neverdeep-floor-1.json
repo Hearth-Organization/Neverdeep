@@ -1,7 +1,7 @@
 {
-  "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor.",
+  "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point; blocks are carved boxes (or rock put back with fill) after them, in order. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor. Glows are lights without a flame (x, y, z, colour): fire deep in the chasm, crystals in the Hollow's roof.",
   "name": "The Neverdeep, floor 1: the Threshold",
-  "cell": 0.6,
+  "cell": 0.8,
   "halls": [
     {
       "what": "the way in, down from the surface",
@@ -17,21 +17,6 @@
       ],
       "radius": 3.2,
       "floor": 2.6
-    },
-    {
-      "what": "the great hall",
-      "from": [
-        0,
-        -42,
-        -14
-      ],
-      "to": [
-        0,
-        42,
-        -14
-      ],
-      "radius": 9.5,
-      "floor": 6.5
     },
     {
       "what": "the east passage",
@@ -92,6 +77,21 @@
       ],
       "radius": 3.0,
       "floor": 2.4
+    },
+    {
+      "what": "down to the Hollow",
+      "from": [
+        10,
+        30,
+        -18
+      ],
+      "to": [
+        40,
+        58,
+        -47
+      ],
+      "radius": 3.0,
+      "floor": 2.6
     }
   ],
   "rooms": [
@@ -130,6 +130,15 @@
         -34
       ],
       "radius": 9
+    },
+    {
+      "what": "the Hollow, a cavern a hundred and sixty feet tall",
+      "at": [
+        60,
+        75,
+        -38
+      ],
+      "radius": 30
     }
   ],
   "torches": [
@@ -262,6 +271,51 @@
       0,
       148,
       -30
+    ],
+    [
+      44,
+      60,
+      -47
+    ],
+    [
+      50,
+      64,
+      -48
+    ],
+    [
+      57,
+      67,
+      -48.5
+    ],
+    [
+      64,
+      67,
+      -48.5
+    ],
+    [
+      57,
+      83,
+      -48.5
+    ],
+    [
+      64,
+      83,
+      -48.5
+    ],
+    [
+      70,
+      95,
+      -48
+    ],
+    [
+      80,
+      60,
+      -48
+    ],
+    [
+      40,
+      90,
+      -48
     ]
   ],
   "views": {
@@ -280,7 +334,7 @@
     "hall": {
       "eye": [
         2.5,
-        -46,
+        -40,
         -12
       ],
       "look": [
@@ -312,6 +366,166 @@
         140,
         -34
       ]
+    },
+    "hollow": {
+      "eye": [
+        39,
+        57,
+        -46
+      ],
+      "look": [
+        70,
+        90,
+        -48
+      ]
+    },
+    "chasm": {
+      "eye": [
+        60.5,
+        75,
+        -46
+      ],
+      "look": [
+        96,
+        75,
+        -88
+      ]
     }
-  }
+  },
+  "blocks": [
+    {
+      "what": "the great hall, carved: flat walls, 72 ft wide, 54 ft tall",
+      "min": [
+        -11,
+        -44,
+        -20.5
+      ],
+      "max": [
+        11,
+        44,
+        -4
+      ]
+    },
+    {
+      "what": "the antechamber's floor, level with the hall",
+      "min": [
+        -12,
+        -66,
+        -32
+      ],
+      "max": [
+        12,
+        -44,
+        -20.5
+      ],
+      "fill": true
+    },
+    {
+      "what": "the Hollow's floor, level",
+      "min": [
+        25,
+        40,
+        -80
+      ],
+      "max": [
+        95,
+        110,
+        -50
+      ],
+      "fill": true
+    },
+    {
+      "what": "the chasm across the Hollow, 200 ft deep, on into the rock both ways",
+      "min": [
+        22,
+        70,
+        -112
+      ],
+      "max": [
+        98,
+        80,
+        -49
+      ]
+    },
+    {
+      "what": "the stone bridge over the chasm",
+      "min": [
+        58,
+        67,
+        -51.6
+      ],
+      "max": [
+        63,
+        83,
+        -50
+      ],
+      "fill": true
+    }
+  ],
+  "glows": [
+    [
+      28,
+      75,
+      -104,
+      1.0,
+      0.35,
+      0.08
+    ],
+    [
+      42,
+      75,
+      -104,
+      1.0,
+      0.35,
+      0.08
+    ],
+    [
+      56,
+      75,
+      -104,
+      1.0,
+      0.35,
+      0.08
+    ],
+    [
+      70,
+      75,
+      -104,
+      1.0,
+      0.35,
+      0.08
+    ],
+    [
+      84,
+      75,
+      -104,
+      1.0,
+      0.35,
+      0.08
+    ],
+    [
+      96,
+      75,
+      -104,
+      1.0,
+      0.35,
+      0.08
+    ],
+    [
+      40,
+      100,
+      -30,
+      0.35,
+      0.55,
+      1.0
+    ],
+    [
+      80,
+      50,
+      -30,
+      0.35,
+      0.55,
+      1.0
+    ]
+  ]
 }
