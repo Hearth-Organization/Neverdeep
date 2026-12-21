@@ -1,5 +1,5 @@
 {
- "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point; blocks are carved boxes (or rock put back with fill) after them, in order. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor. Glows are lights without a flame (x, y, z, colour): fire deep in the chasm, crystals in the Hollow's roof. Rocks (x, y, z, radius) are boulders; spires are stalagmites and stalactites; bridges are rope bridges; crystals glow; pools are still water; mist is lit haze. The west passage and the flooded crypt are unlit: only the player's own light (a view's carry: torch or magic) shows them. Burrows are natural side tunnels; ladders sit against the rock they go down; ropes hang from iron spikes; dropped torches lie burning where they fell.",
+ "about": "The Neverdeep, floor 1: the Threshold. Laid out by hand (metres; z 0 is the ground above, x east, y north). Halls are tunnels with flat floors (radius, and floor: how far the floor is below the middle line); rooms are dug out round a point; blocks are carved boxes (or rock put back with fill) after them, in order. Drawn by Hearth Engine's labyrinth_view. A view's eye must be inside a hall or room: the camera drops from it to a person's shoulder height over the floor. Glows are lights without a flame (x, y, z, colour): fire deep in the chasm, crystals in the Hollow's roof. Rocks (x, y, z, radius) are boulders; spires are stalagmites and stalactites; bridges are rope bridges; crystals glow; pools are still water; mist is lit haze. The west passage and the flooded crypt are unlit: only the player's own light (a view's carry: torch or magic) shows them. Burrows are natural side tunnels; ladders sit against the rock they go down; ropes hang from iron spikes; dropped torches lie burning where they fell. Stairs are carved step by step; arches are stone doorways; remains are what earlier adventurers left.",
  "name": "The Neverdeep, floor 1: the Threshold",
  "cell": 0.8,
  "halls": [
@@ -59,21 +59,6 @@
     0,
     92,
     -18
-   ],
-   "radius": 3.0,
-   "floor": 2.4
-  },
-  {
-   "what": "the stair down",
-   "from": [
-    0,
-    92,
-    -18
-   ],
-   "to": [
-    0,
-    138,
-    -36
    ],
    "radius": 3.0,
    "floor": 2.4
@@ -352,12 +337,12 @@
   "stair": {
    "eye": [
     0.8,
-    72,
-    -18
+    80,
+    -16
    ],
    "look": [
     0,
-    140,
+    130,
     -34
    ]
   },
@@ -471,6 +456,42 @@
     -46.5
    ],
    "carry": "torch"
+  },
+  "hall-north": {
+   "eye": [
+    0,
+    18,
+    -15
+   ],
+   "look": [
+    0,
+    50,
+    -16
+   ]
+  },
+  "remains": {
+   "eye": [
+    56.5,
+    59.5,
+    -47.2
+   ],
+   "look": [
+    60.5,
+    63.5,
+    -50.4
+   ]
+  },
+  "hall-side": {
+   "eye": [
+    -4,
+    22,
+    -17
+   ],
+   "look": [
+    11,
+    31,
+    -17
+   ]
   }
  },
  "blocks": [
@@ -1475,6 +1496,122 @@
    76,
    79,
    -76
+  ]
+ ],
+ "stairs": [
+  {
+   "what": "the carved stair down to the landing (floor 2's door)",
+   "from": [
+    0,
+    92,
+    -20.4
+   ],
+   "to": [
+    0,
+    138,
+    -38.4
+   ],
+   "width": 5,
+   "height": 5
+  }
+ ],
+ "arches": [
+  {
+   "what": "the great hall's north door",
+   "at": [
+    0,
+    43.2,
+    -17
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 6.4,
+   "height": 8
+  },
+  {
+   "what": "the east passage door",
+   "at": [
+    10.5,
+    4,
+    -17
+   ],
+   "facing": [
+    1,
+    0
+   ],
+   "width": 6,
+   "height": 7
+  },
+  {
+   "what": "the west passage door",
+   "at": [
+    -10.5,
+    18.2,
+    -17
+   ],
+   "facing": [
+    -1,
+    0.3
+   ],
+   "width": 6,
+   "height": 7
+  },
+  {
+   "what": "the way down to the Hollow",
+   "at": [
+    10.5,
+    30.6,
+    -17
+   ],
+   "facing": [
+    1,
+    0.95
+   ],
+   "width": 6.4,
+   "height": 7.5
+  },
+  {
+   "what": "the head of the stair",
+   "at": [
+    0,
+    91,
+    -17
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "width": 4.6,
+   "height": 5.8
+  }
+ ],
+ "remains": [
+  [
+   60,
+   63,
+   -48
+  ],
+  [
+   -62,
+   36,
+   -20
+  ],
+  [
+   13,
+   101,
+   -45
+  ],
+  [
+   2,
+   146,
+   -38
+  ],
+  [
+   70,
+   96,
+   -48
   ]
  ]
 }
