@@ -1,8 +1,5308 @@
 {
- "about": "The Neverdeep, floor 3: the Glowroot Caverns. Natural caverns at the bottom of floor 2's shaft (metres; x east, y north; z 0 is floor 2's level, far above), grown through with giant glowing mushrooms, crossed by an underground river that runs through a low passage, along a rocky shelf, into the east grotto's sunken pool. Glowing roots hang from the passage's roof and in tangles from the great cavern's roof, 150 ft up. Lit only by the mushrooms and roots; the rock hands their light back (bounce), so the walls and roof show without anything else glowing; rock_tint makes it a cool slate.",
  "name": "The Neverdeep, floor 3: the Glowroot Caverns",
- "cell": 0.65,
- "halls": [],
+ "cell": 0.75,
+ "halls": [
+  {
+   "from": [
+    0,
+    34,
+    -57.0
+   ],
+   "to": [
+    -1.7443142844180701,
+    49.828697554814326,
+    -57.285714285714285
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    -1.7443142844180701,
+    49.828697554814326,
+    -57.285714285714285
+   ],
+   "to": [
+    -3.5541442108710943,
+    65.65149279953542,
+    -57.57142857142857
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    -3.5541442108710943,
+    65.65149279953542,
+    -57.57142857142857
+   ],
+   "to": [
+    -4.808680026044406,
+    81.5243145407682,
+    -57.857142857142854
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    -4.808680026044406,
+    81.5243145407682,
+    -57.857142857142854
+   ],
+   "to": [
+    -8.517513500784151,
+    97.17602838474272,
+    -58.142857142857146
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    -8.517513500784151,
+    97.17602838474272,
+    -58.142857142857146
+   ],
+   "to": [
+    -4.765139457749172,
+    113.49992308617448,
+    -58.42857142857143
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    -4.765139457749172,
+    113.49992308617448,
+    -58.42857142857143
+   ],
+   "to": [
+    -9.75054835939949,
+    129.03663013493184,
+    -58.714285714285715
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    -9.75054835939949,
+    129.03663013493184,
+    -58.714285714285715
+   ],
+   "to": [
+    -10,
+    145,
+    -59.0
+   ],
+   "radius": 4.0,
+   "floor": 3.0
+  },
+  {
+   "from": [
+    100,
+    270,
+    -59.6
+   ],
+   "to": [
+    113.39786810136624,
+    276.7967576535331,
+    -59.4
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    113.39786810136624,
+    276.7967576535331,
+    -59.4
+   ],
+   "to": [
+    127.93347231563027,
+    278.2082310393501,
+    -59.2
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    127.93347231563027,
+    278.2082310393501,
+    -59.2
+   ],
+   "to": [
+    142.80865745257464,
+    278.01235472447996,
+    -59.0
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    142.80865745257464,
+    278.01235472447996,
+    -59.0
+   ],
+   "to": [
+    157.14114940765356,
+    280.3852261371065,
+    -58.800000000000004
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    157.14114940765356,
+    280.3852261371065,
+    -58.800000000000004
+   ],
+   "to": [
+    171.8739032564011,
+    280.86352458636816,
+    -58.6
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    171.8739032564011,
+    280.86352458636816,
+    -58.6
+   ],
+   "to": [
+    184.69690688073618,
+    290.3813074311821,
+    -58.4
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    184.69690688073618,
+    290.3813074311821,
+    -58.4
+   ],
+   "to": [
+    199.07230327244102,
+    292.55109784377913,
+    -58.2
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    199.07230327244102,
+    292.55109784377913,
+    -58.2
+   ],
+   "to": [
+    214.6255992374643,
+    289.1454969426692,
+    -58.0
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    214.6255992374643,
+    289.1454969426692,
+    -58.0
+   ],
+   "to": [
+    228.91123331979975,
+    291.74016228628125,
+    -57.800000000000004
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  },
+  {
+   "from": [
+    228.91123331979975,
+    291.74016228628125,
+    -57.800000000000004
+   ],
+   "to": [
+    242,
+    300,
+    -57.6
+   ],
+   "radius": 3.2,
+   "floor": 2.4000000000000004
+  }
+ ],
+ "rooms": [
+  {
+   "what": "the Great Glowroot, the main cavern",
+   "at": [
+    0,
+    0,
+    -42
+   ],
+   "radius": 34,
+   "rough": 0.25
+  },
+  {
+   "what": "the east grotto",
+   "at": [
+    62,
+    24,
+    -46
+   ],
+   "radius": 24,
+   "rough": 0.3
+  },
+  {
+   "what": "where the shaft from floor 2 comes down",
+   "at": [
+    -6,
+    -26,
+    -20
+   ],
+   "radius": 7,
+   "rough": 0.25
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -96.62500000000001,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -109.00000000000001,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -96.62500000000001,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -71.87500000000001,
+    185.40249999999997,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -84.25000000000001,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -71.87500000000001,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -84.25000000000001,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -71.87500000000001,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -84.25000000000001,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -71.87500000000001,
+    314.5975,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -59.50000000000001,
+    163.87,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -47.12500000000001,
+    185.40249999999997,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -59.50000000000001,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -47.12500000000001,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -59.50000000000001,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -47.12500000000001,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -59.50000000000001,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -47.12500000000001,
+    314.5975,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -59.50000000000001,
+    336.13,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -34.75,
+    163.87,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -22.375,
+    185.40249999999997,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -34.75,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -22.375,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -34.75,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -22.375,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -34.75,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -22.375,
+    314.5975,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -34.75,
+    336.13,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -10.0,
+    163.87,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    2.3750000000000018,
+    185.40249999999997,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -10.0,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    2.3750000000000018,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -10.0,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    2.3750000000000018,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -10.0,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    2.3750000000000018,
+    314.5975,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    -10.0,
+    336.13,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    14.750000000000004,
+    163.87,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    27.125000000000007,
+    185.40249999999997,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    14.750000000000004,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    27.125000000000007,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    14.750000000000004,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    27.125000000000007,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    14.750000000000004,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    27.125000000000007,
+    314.5975,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    14.750000000000004,
+    336.13,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    39.50000000000001,
+    163.87,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    51.87500000000001,
+    185.40249999999997,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    39.50000000000001,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    51.87500000000001,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    39.50000000000001,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    51.87500000000001,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    39.50000000000001,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    51.87500000000001,
+    314.5975,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    39.50000000000001,
+    336.13,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    64.25000000000001,
+    206.935,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    76.62500000000001,
+    228.4675,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    64.25000000000001,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    76.62500000000001,
+    271.5325,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    64.25000000000001,
+    293.065,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms",
+   "at": [
+    89.00000000000001,
+    250.0,
+    -39.5
+   ],
+   "radius": 27.500000000000004,
+   "rough": 0.22
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -141.675,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -147.12,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -141.675,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -147.12,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -141.675,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -147.12,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -141.675,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -130.78500000000003,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -136.23000000000002,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -130.78500000000003,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -136.23000000000002,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -130.78500000000003,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -136.23000000000002,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -130.78500000000003,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -136.23000000000002,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -130.78500000000003,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -136.23000000000002,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -130.78500000000003,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -125.34000000000002,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -119.89500000000001,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -114.45000000000002,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -109.00500000000001,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -98.115,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -103.56,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -335.2687,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -92.67000000000002,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -87.22500000000001,
+    -164.73129999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -335.2687,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -81.78,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -76.335,
+    -164.73129999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -335.2687,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -70.89,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -65.445,
+    -164.73129999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -335.2687,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -60.0,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -54.555,
+    -164.73129999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -335.2687,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -49.11,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -43.665,
+    -164.73129999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -335.2687,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -38.22,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -32.775,
+    -164.73129999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -21.88499999999999,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -27.32999999999999,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -325.7944,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -10.99499999999999,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -16.43999999999999,
+    -174.2056,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -316.3201,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -5.54999999999999,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    -0.10499999999998888,
+    -183.67989999999998,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -306.8458,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    10.785000000000018,
+    -297.3715,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    10.785000000000018,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    10.785000000000018,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    10.785000000000018,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    10.785000000000018,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    10.785000000000018,
+    -202.62849999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    5.340000000000018,
+    -193.15419999999997,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    16.230000000000018,
+    -287.8972,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    21.67500000000002,
+    -278.4229,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    16.230000000000018,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    21.67500000000002,
+    -259.4743,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    16.230000000000018,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    21.67500000000002,
+    -240.5257,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    16.230000000000018,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    21.67500000000002,
+    -221.5771,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    16.230000000000018,
+    -212.1028,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    27.12000000000002,
+    -268.9486,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    27.12000000000002,
+    -250.0,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools",
+   "at": [
+    27.12000000000002,
+    -231.0514,
+    -54.1
+   ],
+   "radius": 12.100000000000001,
+   "rough": 0.25
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    165.04942270204526,
+    161.2260326802617,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    162.37282112455202,
+    165.88331942509996,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    165.04942270204526,
+    170.5406061699382,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    170.40262585703178,
+    161.2260326802617,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    167.72602427953854,
+    165.88331942509996,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    170.40262585703178,
+    170.5406061699382,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    173.07922743452505,
+    165.88331942509996,
+    -52.98010724905848
+   ],
+   "radius": 5.94800350554056,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    357.5094055664414,
+    11.084142284468378,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    354.5252466870317,
+    16.276578734641248,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    357.5094055664414,
+    21.46901518481412,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    363.4777233252608,
+    11.084142284468378,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    360.4935644458511,
+    16.276578734641248,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    363.4777233252608,
+    21.46901518481412,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    366.46188220467053,
+    16.276578734641248,
+    -60.182176793201975
+   ],
+   "radius": 6.631464176465991,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    142.12032384333062,
+    -183.78480364994346,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    139.05002096055347,
+    -178.44247663391118,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    142.12032384333062,
+    -173.1001496178789,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    148.26092960888494,
+    -183.78480364994346,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    145.19062672610778,
+    -178.44247663391118,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    148.26092960888494,
+    -173.1001496178789,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    151.3312324916621,
+    -178.44247663391118,
+    -54.558954257820716
+   ],
+   "radius": 6.822895295060361,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    345.93273260865914,
+    147.03339655405662,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    342.7944583160331,
+    152.49399382322588,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    345.93273260865914,
+    157.95459109239513,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    352.2092811939111,
+    147.03339655405662,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    349.0710069012851,
+    152.49399382322588,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    352.2092811939111,
+    157.95459109239513,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    355.3475554865371,
+    152.49399382322588,
+    -58.30462042154126
+   ],
+   "radius": 6.973942872502236,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    204.06785562246012,
+    -184.4919116172134,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    201.95733050740702,
+    -180.81959791702099,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    204.06785562246012,
+    -177.14728421682858,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    208.28890585256633,
+    -184.4919116172134,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    206.17838073751324,
+    -180.81959791702099,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    208.28890585256633,
+    -177.14728421682858,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    210.39943096761945,
+    -180.81959791702099,
+    -51.047695703913824
+   ],
+   "radius": 4.69005581122912,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    356.2731420494831,
+    -74.23784471174531,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    353.60898234727495,
+    -69.60220682990308,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    356.2731420494831,
+    -64.96656894806085,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    361.60146145389945,
+    -74.23784471174531,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    358.9373017516913,
+    -69.60220682990308,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    361.60146145389945,
+    -64.96656894806085,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    364.2656211561076,
+    -69.60220682990308,
+    -61.175044110984146
+   ],
+   "radius": 5.920354893795955,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    193.6411185726518,
+    111.83695418773662,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    190.97736438136587,
+    116.47188648057414,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    193.6411185726518,
+    121.10681877341166,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    198.96862695522367,
+    111.83695418773662,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    196.30487276393774,
+    116.47188648057414,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    198.96862695522367,
+    121.10681877341166,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    201.6323811465096,
+    116.47188648057414,
+    -51.497351232946855
+   ],
+   "radius": 5.919453758413179,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    322.3488051282244,
+    114.96967320855182,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    319.96518369781853,
+    119.117174497458,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    322.3488051282244,
+    123.26467578636417,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    327.1160479890361,
+    114.96967320855182,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    324.7324265586302,
+    119.117174497458,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    327.1160479890361,
+    123.26467578636417,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    329.4996694194419,
+    119.117174497458,
+    -55.5881510331195
+   ],
+   "radius": 5.296936512012986,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    251.4028314070301,
+    32.015941350670225,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    249.22216594180597,
+    35.81029926016021,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    251.4028314070301,
+    39.60465716965019,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    255.76416233747835,
+    32.015941350670225,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    253.58349687225422,
+    35.81029926016021,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    255.76416233747835,
+    39.60465716965019,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    257.9448278027025,
+    35.81029926016021,
+    -50.673627341473946
+   ],
+   "radius": 4.845923256053617,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    374.378580604739,
+    -210.84695515518982,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    370.864032342719,
+    -204.73164117927504,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    374.378580604739,
+    -198.61632720336027,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    381.40767712877897,
+    -210.84695515518982,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    377.89312886675896,
+    -204.73164117927504,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    381.40767712877897,
+    -198.61632720336027,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    384.9222253907989,
+    -204.73164117927504,
+    -58.73174782756218
+   ],
+   "radius": 7.81010724893331,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    202.42071888434754,
+    179.5704439692833,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    199.2335526116256,
+    185.11611328381946,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    202.42071888434754,
+    190.66178259835561,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    208.79505142979139,
+    179.5704439692833,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    205.60788515706946,
+    185.11611328381946,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    208.79505142979139,
+    190.66178259835561,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    211.9822177025133,
+    185.11611328381946,
+    -50.58126686188774
+   ],
+   "radius": 7.082591717159822,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    159.94361903644025,
+    109.13843189871739,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    157.49155034531586,
+    113.4050314212738,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    159.94361903644025,
+    117.67163094383022,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    164.84775641868902,
+    109.13843189871739,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    162.39568772756462,
+    113.4050314212738,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    164.84775641868902,
+    117.67163094383022,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    167.29982510981338,
+    113.4050314212738,
+    -56.078476960278124
+   ],
+   "radius": 5.44904153583196,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    204.36027057920563,
+    -38.738664590792894,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    201.61794036182457,
+    -33.96701001254982,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    204.36027057920563,
+    -29.195355434306748,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    209.8449310139678,
+    -38.738664590792894,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    207.10260079658673,
+    -33.96701001254982,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    209.8449310139678,
+    -29.195355434306748,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    212.5872612313489,
+    -33.96701001254982,
+    -48.63829487390516
+   ],
+   "radius": 6.094067149735723,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    227.77806560072716,
+    -6.630092086625546,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    224.5620830855828,
+    -1.0342825102743518,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    227.77806560072716,
+    4.5615270660768426,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    234.21003063101588,
+    -6.630092086625546,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    230.99404811587152,
+    -1.0342825102743518,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    234.21003063101588,
+    4.5615270660768426,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    237.42601314616024,
+    -1.0342825102743518,
+    -48.34900883467041
+   ],
+   "radius": 7.14662781143192,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    320.85236187185416,
+    -228.36621522287336,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    318.47064877494864,
+    -224.22203443425775,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    320.85236187185416,
+    -220.07785364564214,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    325.61578806566524,
+    -228.36621522287336,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    323.2340749687597,
+    -224.22203443425775,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    325.61578806566524,
+    -220.07785364564214,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    327.9975011625708,
+    -224.22203443425775,
+    -56.03109185431329
+   ],
+   "radius": 5.292695770901178,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    142.14702525395867,
+    -64.5754132964211,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    139.9753677510823,
+    -60.796729241416216,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    142.14702525395867,
+    -57.01804518641133,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    146.49034025971142,
+    -64.5754132964211,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    144.31868275683505,
+    -60.796729241416216,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    146.49034025971142,
+    -57.01804518641133,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    148.6619977625878,
+    -60.796729241416216,
+    -57.85072154766626
+   ],
+   "radius": 4.82590556194749,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    143.35152391037187,
+    75.95563282675752,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    140.47447701075228,
+    80.96169443209561,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    143.35152391037187,
+    85.9677560374337,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    149.10561770961104,
+    75.95563282675752,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    146.22857080999145,
+    80.96169443209561,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    149.10561770961104,
+    85.9677560374337,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    151.98266460923062,
+    80.96169443209561,
+    -56.834259218832266
+   ],
+   "radius": 6.393437554710205,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    279.44274868369575,
+    124.29795968666417,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    276.6097522734306,
+    129.22737344052547,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    279.44274868369575,
+    134.15678719438677,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    285.108741504226,
+    124.29795968666417,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    282.27574509396084,
+    129.22737344052547,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    285.108741504226,
+    134.15678719438677,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    287.94173791449106,
+    129.22737344052547,
+    -51.376008465551905
+   ],
+   "radius": 6.295547578366924,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    188.6783333437824,
+    -88.42317909879854,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    185.81069242209267,
+    -83.43348389505837,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    188.6783333437824,
+    -78.4437886913182,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    194.41361518716192,
+    -88.42317909879854,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    191.54597426547218,
+    -83.43348389505837,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    194.41361518716192,
+    -78.4437886913182,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    197.2812561088517,
+    -83.43348389505837,
+    -50.51815995518625
+   ],
+   "radius": 6.372535381532775,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    190.44718818078195,
+    -137.1433903330838,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    186.9487422672343,
+    -131.05609444351091,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    190.44718818078195,
+    -124.96879855393803,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    197.44408000787723,
+    -137.1433903330838,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    193.9456340943296,
+    -131.05609444351091,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    197.44408000787723,
+    -124.96879855393803,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    200.94252592142487,
+    -131.05609444351091,
+    -49.36637108381341
+   ],
+   "radius": 7.774324252328079,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    220.0863670996079,
+    49.41286584342588,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    216.81088537208865,
+    55.11220404930941,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    220.0863670996079,
+    60.81154225519295,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    226.63733055464647,
+    49.41286584342588,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    223.3618488271272,
+    55.11220404930941,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    226.63733055464647,
+    60.81154225519295,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    229.91281228216576,
+    55.11220404930941,
+    -47.97064543166347
+   ],
+   "radius": 7.278848283376158,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    157.21839468969114,
+    34.06220770373092,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    154.26004643475116,
+    39.209733667326475,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    157.21839468969114,
+    44.35725963092203,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    163.1350911995711,
+    34.06220770373092,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    160.17674294463112,
+    39.209733667326475,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    163.1350911995711,
+    44.35725963092203,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    166.09343945451107,
+    39.209733667326475,
+    -53.8701825168785
+   ],
+   "radius": 6.5741072331999435,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    327.12404544416376,
+    -178.3391901780825,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    324.0957582591792,
+    -173.06997047620936,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    327.12404544416376,
+    -167.80075077433622,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    333.18061981413285,
+    -178.3391901780825,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    330.1523326291483,
+    -173.06997047620936,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    333.18061981413285,
+    -167.80075077433622,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    336.2089069991174,
+    -173.06997047620936,
+    -57.15573002243649
+   ],
+   "radius": 6.72952707774346,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    383.05502250417464,
+    97.87697893345138,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    379.63983163257814,
+    103.81941105002932,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    383.05502250417464,
+    109.76184316660725,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    389.88540424736766,
+    97.87697893345138,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    386.47021337577115,
+    103.81941105002932,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    389.88540424736766,
+    109.76184316660725,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    393.30059511896417,
+    103.81941105002932,
+    -59.66926828477357
+   ],
+   "radius": 7.5893130479922535,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    237.79451385507465,
+    -103.45904577688712,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    235.32639672725267,
+    -99.16452197447688,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    237.79451385507465,
+    -94.86999817206664,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    242.7307481107186,
+    -103.45904577688712,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    240.2626309828966,
+    -99.16452197447688,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    242.7307481107186,
+    -94.86999817206664,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    245.19886523854055,
+    -99.16452197447688,
+    -48.040827317269574
+   ],
+   "radius": 5.48470472849328,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    303.23573603067734,
+    -63.214056579415,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    301.07503238676526,
+    -59.454432239008014,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    303.23573603067734,
+    -55.69480789860103,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    307.55714331850146,
+    -63.214056579415,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    305.3964396745894,
+    -59.454432239008014,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    307.55714331850146,
+    -55.69480789860103,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "a root hall",
+   "at": [
+    309.7178469624135,
+    -59.454432239008014,
+    -54.245961851499395
+   ],
+   "radius": 4.801563653137917,
+   "rough": 0.28
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    255.04999999999998,
+    291.387,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    250.1,
+    300.0,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    255.04999999999998,
+    308.613,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    264.95,
+    291.387,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    260.0,
+    300.0,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    264.95,
+    308.613,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  },
+  {
+   "what": "the Sporewell",
+   "at": [
+    269.9,
+    300.0,
+    -51.0
+   ],
+   "radius": 11.0,
+   "rough": 0.2
+  }
+ ],
  "blocks": [
   {
    "what": "the main cavern's floor",
@@ -73,113 +5373,1493 @@
     -60
    ],
    "rough": 1.5
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -51.49967961813646,
+    -26,
+    -63.5
+   ],
+   "max": [
+    -28,
+    -2.8753710767407217,
+    -36.5
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -51.49967961813646,
+    -6.875371076740722,
+    -63.5
+   ],
+   "max": [
+    -28,
+    -1.8753710767407217,
+    -59.9
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -67.39326698163623,
+    -16.717619897828776,
+    -63.15
+   ],
+   "max": [
+    -39.49967961813646,
+    -2.8753710767407217,
+    -36.15
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -67.39326698163623,
+    -6.875371076740722,
+    -63.15
+   ],
+   "max": [
+    -39.49967961813646,
+    -1.8753710767407217,
+    -59.55
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -83.34032908309187,
+    -16.717619897828776,
+    -62.8
+   ],
+   "max": [
+    -55.39326698163624,
+    -3.4171544687160633,
+    -35.8
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -83.34032908309187,
+    -7.417154468716063,
+    -62.8
+   ],
+   "max": [
+    -55.39326698163624,
+    -2.4171544687160633,
+    -59.199999999999996
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -98.79192300782469,
+    -19.57025513992066,
+    -62.45
+   ],
+   "max": [
+    -71.34032908309187,
+    -3.4171544687160633,
+    -35.45
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -98.79192300782469,
+    -7.417154468716063,
+    -62.45
+   ],
+   "max": [
+    -71.34032908309187,
+    -2.4171544687160633,
+    -58.85
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -114.73408746049505,
+    -19.57025513992066,
+    -62.1
+   ],
+   "max": [
+    -86.79192300782469,
+    -6.211066939554865,
+    -35.1
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -114.73408746049505,
+    -10.211066939554865,
+    -62.1
+   ],
+   "max": [
+    -86.79192300782469,
+    -5.211066939554865,
+    -58.5
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -125.12161882792523,
+    -18.211066939554865,
+    -61.75
+   ],
+   "max": [
+    -102.73408746049505,
+    5.958534208003501,
+    -34.75
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -125.12161882792523,
+    1.9585342080035009,
+    -61.75
+   ],
+   "max": [
+    -102.73408746049505,
+    6.958534208003501,
+    -58.15
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -133.11746868987228,
+    -6.041465791996499,
+    -61.4
+   ],
+   "max": [
+    -113.12161882792523,
+    19.817335923346754,
+    -34.4
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -133.11746868987228,
+    15.817335923346754,
+    -61.4
+   ],
+   "max": [
+    -113.12161882792523,
+    20.817335923346754,
+    -57.8
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -139.256534698224,
+    7.817335923346752,
+    -61.05
+   ],
+   "max": [
+    -121.1174686898723,
+    34.59271641066758,
+    -34.05
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -139.256534698224,
+    30.592716410667578,
+    -61.05
+   ],
+   "max": [
+    -121.1174686898723,
+    35.59271641066758,
+    -57.449999999999996
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -148.47875383704837,
+    22.592716410667578,
+    -60.7
+   ],
+   "max": [
+    -127.25653469822399,
+    47.66752708445942,
+    -33.7
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -148.47875383704837,
+    43.66752708445942,
+    -60.7
+   ],
+   "max": [
+    -127.25653469822399,
+    48.66752708445942,
+    -57.1
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -163.44379175958002,
+    35.66752708445942,
+    -60.35
+   ],
+   "max": [
+    -136.47875383704837,
+    53.32859058676972,
+    -33.35
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -163.44379175958002,
+    49.32859058676972,
+    -60.35
+   ],
+   "max": [
+    -136.47875383704837,
+    54.32859058676972,
+    -56.75
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -179.42432764497048,
+    40.53962112237475,
+    -60.0
+   ],
+   "max": [
+    -151.44379175958002,
+    53.32859058676972,
+    -33.0
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -179.42432764497048,
+    49.32859058676972,
+    -60.0
+   ],
+   "max": [
+    -151.44379175958002,
+    54.32859058676972,
+    -56.4
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -195.40632901145915,
+    40.53962112237475,
+    -59.65
+   ],
+   "max": [
+    -167.42432764497048,
+    53.29832549270262,
+    -32.65
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -195.40632901145915,
+    49.29832549270262,
+    -59.65
+   ],
+   "max": [
+    -167.42432764497048,
+    54.29832549270262,
+    -56.05
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -211.4026522589959,
+    40.95533488012605,
+    -59.3
+   ],
+   "max": [
+    -183.40632901145915,
+    53.29832549270262,
+    -32.3
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -211.4026522589959,
+    49.29832549270262,
+    -59.3
+   ],
+   "max": [
+    -183.40632901145915,
+    54.29832549270262,
+    -55.699999999999996
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -226.97663854908166,
+    40.95533488012605,
+    -58.95
+   ],
+   "max": [
+    -199.4026522589959,
+    56.62288870198343,
+    -31.950000000000003
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -226.97663854908166,
+    52.62288870198343,
+    -58.95
+   ],
+   "max": [
+    -199.4026522589959,
+    57.62288870198343,
+    -55.35
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -239.23141376646217,
+    44.62288870198343,
+    -58.6
+   ],
+   "max": [
+    -214.97663854908166,
+    66.90979709913933,
+    -31.6
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -239.23141376646217,
+    62.909797099139325,
+    -58.6
+   ],
+   "max": [
+    -214.97663854908166,
+    67.90979709913933,
+    -55.0
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -244.13700228856098,
+    54.90979709913933,
+    -58.25
+   ],
+   "max": [
+    -227.23141376646217,
+    82.13921603919914,
+    -31.25
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -244.13700228856098,
+    78.13921603919914,
+    -58.25
+   ],
+   "max": [
+    -227.23141376646217,
+    83.13921603919914,
+    -54.65
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -250.2501874010575,
+    70.13921603919914,
+    -57.9
+   ],
+   "max": [
+    -232.13700228856098,
+    96.92532329501029,
+    -30.9
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -250.2501874010575,
+    92.92532329501029,
+    -57.9
+   ],
+   "max": [
+    -232.13700228856098,
+    97.92532329501029,
+    -54.3
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -260.1341280205181,
+    84.92532329501029,
+    -57.55
+   ],
+   "max": [
+    -238.2501874010575,
+    109.50736278910568,
+    -30.549999999999997
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -260.1341280205181,
+    105.50736278910568,
+    -57.55
+   ],
+   "max": [
+    -238.2501874010575,
+    110.50736278910568,
+    -53.949999999999996
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -275.50658611859,
+    97.50736278910568,
+    -57.2
+   ],
+   "max": [
+    -248.13412802051812,
+    113.94442623501483,
+    -30.200000000000003
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -275.50658611859,
+    109.94442623501483,
+    -57.2
+   ],
+   "max": [
+    -248.13412802051812,
+    114.94442623501483,
+    -53.6
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -291.48305512945484,
+    101.07699442508601,
+    -56.85
+   ],
+   "max": [
+    -263.50658611859,
+    113.94442623501483,
+    -29.85
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -291.48305512945484,
+    109.94442623501483,
+    -56.85
+   ],
+   "max": [
+    -263.50658611859,
+    114.94442623501483,
+    -53.25
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -307.24403713281305,
+    98.321736489825,
+    -56.5
+   ],
+   "max": [
+    -279.48305512945484,
+    113.07699442508601,
+    -29.5
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -307.24403713281305,
+    109.07699442508601,
+    -56.5
+   ],
+   "max": [
+    -279.48305512945484,
+    114.07699442508601,
+    -52.9
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -323.1250038454503,
+    98.321736489825,
+    -56.15
+   ],
+   "max": [
+    -295.24403713281305,
+    112.269785840357,
+    -29.15
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -323.1250038454503,
+    108.269785840357,
+    -56.15
+   ],
+   "max": [
+    -295.24403713281305,
+    113.269785840357,
+    -52.55
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -339.03055075309584,
+    100.269785840357,
+    -55.8
+   ],
+   "max": [
+    -311.1250038454503,
+    114.00575172962077,
+    -28.799999999999997
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -339.03055075309584,
+    110.00575172962077,
+    -55.8
+   ],
+   "max": [
+    -311.1250038454503,
+    115.00575172962077,
+    -52.199999999999996
+   ],
+   "fill": true
+  },
+  {
+   "what": "the river canyon",
+   "min": [
+    -348.99166162590785,
+    102.00575172962077,
+    -55.45
+   ],
+   "max": [
+    -327.03055075309584,
+    126.5267848411314,
+    -28.450000000000003
+   ],
+   "rough": 2.2
+  },
+  {
+   "what": "the ledge path along the canyon",
+   "min": [
+    -348.99166162590785,
+    122.5267848411314,
+    -55.45
+   ],
+   "max": [
+    -327.03055075309584,
+    127.5267848411314,
+    -51.85
+   ],
+   "fill": true
+  },
+  {
+   "what": "the cleft the river falls from",
+   "min": [
+    -351.99166162590785,
+    111.5267848411314,
+    -53.75
+   ],
+   "max": [
+    -333.99166162590785,
+    129.52678484113142,
+    -19.75
+   ],
+   "rough": 2.0
+  },
+  {
+   "what": "the Spore Forest, a cavern of giant mushrooms: its floor",
+   "min": [
+    -159.5,
+    100.5,
+    -68.0
+   ],
+   "max": [
+    139.5,
+    399.5,
+    -62.0
+   ],
+   "fill": true
+  },
+  {
+   "what": "the Mire, a low cavern of shallow pools: its floor",
+   "min": [
+    -183.5,
+    -373.5,
+    -67.2
+   ],
+   "max": [
+    63.5,
+    -126.5,
+    -64.0
+   ],
+   "fill": true
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -30.369395766354888,
+    -209.62864928188864,
+    -65.2
+   ],
+   "max": [
+    -21.206765756324696,
+    -199.1239380865879,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -71.39230769278441,
+    -267.99482568538804,
+    -65.2
+   ],
+   "max": [
+    -60.990719860324056,
+    -257.0749537610495,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -61.29492187657535,
+    -252.15746191338428,
+    -65.2
+   ],
+   "max": [
+    -48.54983053360949,
+    -245.11184989673524,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -30.803514822290563,
+    -305.1619959477298,
+    -65.2
+   ],
+   "max": [
+    -21.20749401268954,
+    -292.4649765115365,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -14.122977694764183,
+    -252.4306109041585,
+    -65.2
+   ],
+   "max": [
+    -0.6900656506521781,
+    -246.31300795441373,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    4.9382566552326,
+    -235.17762735004294,
+    -65.2
+   ],
+   "max": [
+    17.96175635347587,
+    -225.23525131773903,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -29.62022191067684,
+    -256.55252395529624,
+    -65.2
+   ],
+   "max": [
+    -18.441842053760745,
+    -243.0030278605582,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -72.65475972317768,
+    -300.4279639593197,
+    -65.2
+   ],
+   "max": [
+    -59.81131178601748,
+    -287.8853992783698,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -108.95169966968665,
+    -197.31449758634474,
+    -65.2
+   ],
+   "max": [
+    -96.19545629751785,
+    -185.2844311088343,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -96.14784896515707,
+    -256.9685522838429,
+    -65.2
+   ],
+   "max": [
+    -84.50975253847048,
+    -250.90610654350215,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -2.952203157697504,
+    -274.1802004738668,
+    -65.2
+   ],
+   "max": [
+    10.295604660895968,
+    -266.164278258951,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -78.20769537373349,
+    -278.47528660533584,
+    -65.2
+   ],
+   "max": [
+    -71.85471133506104,
+    -266.14307198757416,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    5.161011910182074,
+    -233.33661391679496,
+    -65.2
+   ],
+   "max": [
+    13.375700692199567,
+    -226.91587438529925,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -112.14978228299782,
+    -202.9890303645884,
+    -65.2
+   ],
+   "max": [
+    -102.7115928863739,
+    -191.32908242805226,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -27.82302922675725,
+    -245.50092941136336,
+    -65.2
+   ],
+   "max": [
+    -17.996140869999216,
+    -238.7190341498649,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -63.33666604358312,
+    -276.71453147785604,
+    -65.2
+   ],
+   "max": [
+    -54.744179654858925,
+    -270.09023351497666,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -74.49567001913829,
+    -182.22720695665492,
+    -65.2
+   ],
+   "max": [
+    -67.47200880207433,
+    -176.12945378135026,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -64.49418557228424,
+    -260.3953288259332,
+    -65.2
+   ],
+   "max": [
+    -55.34062962598897,
+    -250.49243381103352,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -59.397188192674435,
+    -255.7201395839691,
+    -65.2
+   ],
+   "max": [
+    -53.05225905629375,
+    -248.68871392734175,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -89.22135082572028,
+    -313.8905765627359,
+    -65.2
+   ],
+   "max": [
+    -82.80241552975089,
+    -306.65473653640765,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -79.15153486188807,
+    -219.15050531586184,
+    -65.2
+   ],
+   "max": [
+    -72.64598809716277,
+    -211.39098849158364,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -19.228644868006395,
+    -204.5330852130685,
+    -65.2
+   ],
+   "max": [
+    -5.930556510349892,
+    -192.293158249282,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -22.422323191238334,
+    -203.92363246667324,
+    -65.2
+   ],
+   "max": [
+    -13.723513378854248,
+    -192.344835499484,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -108.11113282639386,
+    -206.82801669248065,
+    -65.2
+   ],
+   "max": [
+    -99.9075316580265,
+    -196.6878567212174,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -109.36460958706725,
+    -213.51507145141923,
+    -65.2
+   ],
+   "max": [
+    -102.64595855248213,
+    -205.06676801706053,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "min": [
+    -75.39450016798665,
+    -286.2950157772246,
+    -65.2
+   ],
+   "max": [
+    -66.9405044924589,
+    -273.15370322000075,
+    -63.8
+   ],
+   "rough": 0.6
+  },
+  {
+   "what": "the Sinkhole, a drop to floor 4",
+   "min": [
+    -67,
+    -257,
+    -134.0
+   ],
+   "max": [
+    -53,
+    -243,
+    -63.0
+   ],
+   "rough": 1.8
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    156.91147245128298,
+    155.0687675968444,
+    -59.92811075459904
+   ],
+   "max": [
+    178.5405761077941,
+    176.69787125335552,
+    -57.84665557177348
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    348.4363568522766,
+    4.21937114106672,
+    -67.81364096966796
+   ],
+   "max": [
+    372.5507720394256,
+    28.333786328215776,
+    -65.60792021031051
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    132.78536255327077,
+    -190.8477408067482,
+    -62.38184955288108
+   ],
+   "max": [
+    157.5958908989448,
+    -166.03721246107418,
+    -60.141323135597375
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    336.39111076946284,
+    139.81409769140362,
+    -66.2785632940435
+   ],
+   "max": [
+    361.75090303310736,
+    165.17388995504814,
+    -64.01057368086127
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    197.65100653527847,
+    -189.34697211925575,
+    -56.88501409491947
+   ],
+   "max": [
+    214.705754939748,
+    -172.29222371478622,
+    -54.88501409491947
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    348.17302012660775,
+    -80.36648845498664,
+    -68.09539900478009
+   ],
+   "max": [
+    369.7015833767748,
+    -58.83792520481953,
+    -66.01897084227174
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    185.54222956682287,
+    105.70924328345927,
+    -58.41680499136004
+   ],
+   "max": [
+    207.0675159610526,
+    127.23452967768901,
+    -56.34054067164855
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    315.10163290042476,
+    109.48638083925256,
+    -61.922008179311945
+   ],
+   "max": [
+    334.36322021683566,
+    128.74796815566341,
+    -59.922008179311945
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    244.7727273157931,
+    26.999529703699086,
+    -56.638473641881454
+   ],
+   "max": [
+    262.39426642871535,
+    44.62106881662133,
+    -54.638473641881454
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    363.6929338686984,
+    -218.9318361773356,
+    -67.5418550764955
+   ],
+   "max": [
+    392.0933238648195,
+    -190.53144618121448,
+    -65.12183557668943
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    192.73044567132433,
+    172.23867379807433,
+    -58.66385857904756
+   ],
+   "max": [
+    218.4853246428146,
+    197.9935527695646,
+    -56.37611463047305
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    152.48833948059743,
+    103.4976831743066,
+    -62.53678367141337
+   ],
+   "max": [
+    172.3030359745318,
+    123.31237966824101,
+    -60.53678367141337
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    196.02247870615815,
+    -45.04713210297841,
+    -55.73236202364089
+   ],
+   "max": [
+    218.1827228870153,
+    -22.886887922121232,
+    -53.62434981459803
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    218.00017936781347,
+    -14.028151258332388,
+    -56.49563664610233
+   ],
+   "max": [
+    243.98791686392957,
+    11.959586237783684,
+    -54.19624977129652
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    313.6109917489394,
+    -233.84511765407808,
+    -62.361479303232436
+   ],
+   "max": [
+    332.85715818858006,
+    -214.59895121443742,
+    -60.361479303232436
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    135.54430900783962,
+    -69.57110299041165,
+    -63.799189734714204
+   ],
+   "max": [
+    153.09305650583048,
+    -52.02235549242078,
+    -61.799189734714204
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    134.60413889233652,
+    69.3372625144407,
+    -64.22769677354248
+   ],
+   "max": [
+    157.85300272764638,
+    92.58612634975053,
+    -62.06525358177698
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    270.8292949514755,
+    117.78092329804015,
+    -58.67155604391883
+   ],
+   "max": [
+    293.72219523644617,
+    140.67382358301077,
+    -56.526911029670295
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    179.95954629904895,
+    -95.0199118614816,
+    -57.89069533671903
+   ],
+   "max": [
+    203.1324022318954,
+    -71.84705592863514,
+    -55.7320525400767
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    179.81049909009673,
+    -145.19122944774378,
+    -58.14069533614149
+   ],
+   "max": [
+    208.08076909856246,
+    -116.92095943927805,
+    -55.727181835718206
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    210.12757922098874,
+    41.87793444317094,
+    -56.24949371503963
+   ],
+   "max": [
+    236.59611843326567,
+    68.34647365544788,
+    -53.92606675442578
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    148.22382070244942,
+    27.25681142514476,
+    -61.44428975007844
+   ],
+   "max": [
+    172.12966518681282,
+    51.16265590950819,
+    -59.24899752586027
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    317.9168288514329,
+    -185.30547425392473,
+    -64.88525710017996
+   ],
+   "max": [
+    342.3878364068637,
+    -160.834466698494,
+    -62.66170672240841
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    372.6714623794216,
+    90.02066005367976,
+    -68.25858133276583
+   ],
+   "max": [
+    400.2689643721207,
+    117.61816204637887,
+    -65.87870623313087
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    230.29044056745428,
+    -109.13671238991921,
+    -54.528313004218624
+   ],
+   "max": [
+    250.23482139833894,
+    -89.19233155903456,
+    -52.528313004218624
+   ],
+   "fill": true
+  },
+  {
+   "what": "a root hall: its floor",
+   "min": [
+    296.6663239416113,
+    -68.18454797198605,
+    -60.17451393133951
+   ],
+   "max": [
+    314.1265554075674,
+    -50.724316506029986,
+    -58.17451393133951
+   ],
+   "fill": true
+  },
+  {
+   "what": "the Sporewell: its floor",
+   "min": [
+    236.6,
+    276.6,
+    -63.0
+   ],
+   "max": [
+    283.4,
+    323.4,
+    -60.0
+   ],
+   "fill": true
+  },
+  {
+   "what": "the Sporewell's chimney",
+   "min": [
+    248,
+    288,
+    -50.0
+   ],
+   "max": [
+    272,
+    312,
+    -8
+   ],
+   "rough": 2.5
   }
  ],
  "torches": [],
- "glows": [],
- "rooms": [
-  {
-   "what": "the Great Glowroot, the main cavern",
-   "at": [
-    0,
-    0,
-    -42
-   ],
-   "radius": 34,
-   "rough": 0.25
-  },
-  {
-   "what": "the east grotto",
-   "at": [
-    62,
-    24,
-    -46
-   ],
-   "radius": 24,
-   "rough": 0.3
-  },
-  {
-   "what": "where the shaft from floor 2 comes down",
-   "at": [
-    -6,
-    -26,
-    -20
-   ],
-   "radius": 7,
-   "rough": 0.25
-  }
- ],
- "burrows": [
-  {
-   "what": "the river's way between the caverns",
-   "points": [
-    [
-     24,
-     8,
-     -58
-    ],
-    [
-     40,
-     16,
-     -58
-    ],
-    [
-     52,
-     22,
-     -58
-    ]
-   ],
-   "radius": 7,
-   "rough": 0.25
-  },
-  {
-   "what": "the river's bed",
-   "points": [
-    [
-     -34,
-     -20,
-     -62.5
-    ],
-    [
-     -20,
-     -12,
-     -62.5
-    ],
-    [
-     -6,
-     -8,
-     -62.5
-    ],
-    [
-     8,
-     0,
-     -62.5
-    ],
-    [
-     24,
-     8,
-     -62.5
-    ],
-    [
-     40,
-     16,
-     -62.5
-    ],
-    [
-     56,
-     24,
-     -62.5
-    ],
-    [
-     74,
-     32,
-     -62.5
-    ]
-   ],
-   "radius": 3.2,
-   "rough": 0.2
-  }
- ],
  "views": {
   "arrival": {
    "eye": [
@@ -264,8 +6944,1596 @@
     22,
     -22
    ]
+  },
+  "canyon": {
+   "eye": [
+    -133.256534698224,
+    32.59271641066758,
+    -55.45
+   ],
+   "look": [
+    -189.40632901145915,
+    47.29832549270262,
+    -56.5
+   ]
+  },
+  "veil": {
+   "eye": [
+    -301.24403713281305,
+    108.321736489825,
+    -49.5
+   ],
+   "look": [
+    -342.99166162590785,
+    120.5267848411314,
+    -39.75
+   ]
+  },
+  "spore-forest": {
+   "eye": [
+    -50,
+    190,
+    -60.0
+   ],
+   "look": [
+    -2,
+    260,
+    -46.0
+   ]
+  },
+  "mire": {
+   "eye": [
+    -10,
+    -220,
+    -62.0
+   ],
+   "look": [
+    -60,
+    -250,
+    -62.0
+   ]
+  },
+  "root-halls": {
+   "eye": [
+    209.17838073751324,
+    -178.81959791702099,
+    -52.88501409491947
+   ],
+   "look": [
+    200.17838073751324,
+    -185.81959791702099,
+    -49.88501409491947
+   ]
+  },
+  "sporewell": {
+   "eye": [
+    248,
+    292,
+    -58.0
+   ],
+   "look": [
+    260,
+    300,
+    -30.0
+   ]
   }
  },
+ "about": "python3 floor3.py [neverdeep repo dir]  The Great Glowroot and the east grotto (middle, hand-made: data/labyrinths/parts/floor-3-glowroot-caverns.json):    where floor 2's shaft comes down, the river, the low passage of glowing roots, the hole the river pours down.  The River Canyons (west): the river winding down a deep, narrow canyon, a ledge path along it. Landmark: the Veil,    where the river falls into the canyon from a cleft high in the rock.  The Spore Forest (north): the biggest cavern on the floor, a forest of giant glowing mushrooms. Landmark: the Elder    Cap, a mushroom over a hundred feet tall.  The Mire (south): a low wet cavern of shallow pools and mist, roots hanging into the water. The Sinkhole in its    middle drops to floor 4.  The Root Halls (east): a maze of burrows braided with glowing roots.  The Sporewell (north-east): a tall round chimney filled with drifting, glowing spores. Everything comes from a fixed seed: the floor is the same every time, so it can be learned.",
+ "glows": [
+  [
+   -342.99166162590785,
+   120.5267848411314,
+   -20.75,
+   0.5,
+   0.8,
+   1.0,
+   600,
+   80
+  ],
+  [
+   260,
+   300,
+   -10,
+   0.4,
+   1.0,
+   0.7,
+   900,
+   90
+  ]
+ ],
+ "burrows": [
+  {
+   "what": "the river's way between the caverns",
+   "points": [
+    [
+     24,
+     8,
+     -58
+    ],
+    [
+     40,
+     16,
+     -58
+    ],
+    [
+     52,
+     22,
+     -58
+    ]
+   ],
+   "radius": 7,
+   "rough": 0.25
+  },
+  {
+   "what": "the river's bed",
+   "points": [
+    [
+     -34,
+     -20,
+     -62.5
+    ],
+    [
+     -20,
+     -12,
+     -62.5
+    ],
+    [
+     -6,
+     -8,
+     -62.5
+    ],
+    [
+     8,
+     0,
+     -62.5
+    ],
+    [
+     24,
+     8,
+     -62.5
+    ],
+    [
+     40,
+     16,
+     -62.5
+    ],
+    [
+     56,
+     24,
+     -62.5
+    ],
+    [
+     74,
+     32,
+     -62.5
+    ]
+   ],
+   "radius": 3.2,
+   "rough": 0.2
+  },
+  {
+   "points": [
+    [
+     -6.0,
+     -30.0,
+     -59.24
+    ],
+    [
+     -8.34,
+     -39.17,
+     -59.45
+    ],
+    [
+     -8.21,
+     -48.99,
+     -59.67
+    ],
+    [
+     -15.37,
+     -56.88,
+     -59.88
+    ],
+    [
+     -19.2,
+     -65.65,
+     -60.1
+    ],
+    [
+     -19.82,
+     -75.27,
+     -60.31
+    ],
+    [
+     -19.33,
+     -85.19,
+     -60.53
+    ],
+    [
+     -22.97,
+     -94.01,
+     -60.74
+    ],
+    [
+     -21.55,
+     -104.17,
+     -60.95
+    ],
+    [
+     -22.19,
+     -113.79,
+     -61.17
+    ],
+    [
+     -24.56,
+     -122.95,
+     -61.38
+    ],
+    [
+     -28.14,
+     -131.79,
+     -61.6
+    ],
+    [
+     -38.82,
+     -138.74,
+     -61.81
+    ],
+    [
+     -38.14,
+     -148.71,
+     -62.03
+    ],
+    [
+     -40.0,
+     -158.0,
+     -62.24
+    ]
+   ],
+   "radius": 3.2,
+   "rough": 0.25
+  },
+  {
+   "points": [
+    [
+     -119.12,
+     -6.04,
+     -58.85
+    ],
+    [
+     -115.68,
+     -15.5,
+     -59.02
+    ],
+    [
+     -122.38,
+     -24.39,
+     -59.18
+    ],
+    [
+     -124.82,
+     -33.52,
+     -59.35
+    ],
+    [
+     -122.92,
+     -42.89,
+     -59.52
+    ],
+    [
+     -123.85,
+     -52.1,
+     -59.68
+    ],
+    [
+     -117.9,
+     -61.7,
+     -59.85
+    ],
+    [
+     -120.55,
+     -70.82,
+     -60.02
+    ],
+    [
+     -126.2,
+     -79.77,
+     -60.18
+    ],
+    [
+     -119.32,
+     -89.42,
+     -60.35
+    ],
+    [
+     -124.95,
+     -98.37,
+     -60.52
+    ],
+    [
+     -128.17,
+     -107.45,
+     -60.68
+    ],
+    [
+     -122.26,
+     -117.05,
+     -60.85
+    ],
+    [
+     -130.65,
+     -125.84,
+     -61.02
+    ],
+    [
+     -126.15,
+     -135.36,
+     -61.18
+    ],
+    [
+     -130.13,
+     -144.4,
+     -61.35
+    ],
+    [
+     -122.49,
+     -154.1,
+     -61.52
+    ],
+    [
+     -123.72,
+     -163.29,
+     -61.68
+    ],
+    [
+     -129.37,
+     -172.24,
+     -61.85
+    ],
+    [
+     -129.54,
+     -181.5,
+     -62.02
+    ],
+    [
+     -127.92,
+     -190.85,
+     -62.18
+    ],
+    [
+     -130.0,
+     -200.0,
+     -62.35
+    ]
+   ],
+   "radius": 3.0,
+   "rough": 0.25
+  },
+  {
+   "points": [
+    [
+     196.3,
+     116.47,
+     -54.8
+    ],
+    [
+     185.34,
+     111.76,
+     -56.2
+    ],
+    [
+     173.77,
+     113.62,
+     -57.6
+    ],
+    [
+     162.4,
+     113.41,
+     -59.0
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     253.58,
+     35.81,
+     -53.1
+    ],
+    [
+     243.16,
+     41.7,
+     -52.86
+    ],
+    [
+     233.91,
+     49.42,
+     -52.62
+    ],
+    [
+     223.36,
+     55.11,
+     -52.39
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     207.1,
+     -33.97,
+     -52.08
+    ],
+    [
+     214.24,
+     -26.58,
+     -52.23
+    ],
+    [
+     218.45,
+     -17.07,
+     -52.37
+    ],
+    [
+     226.15,
+     -10.08,
+     -52.51
+    ],
+    [
+     230.99,
+     -1.03,
+     -52.66
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     253.58,
+     35.81,
+     -53.1
+    ],
+    [
+     249.9,
+     25.4,
+     -52.99
+    ],
+    [
+     241.86,
+     17.65,
+     -52.88
+    ],
+    [
+     238.54,
+     7.01,
+     -52.77
+    ],
+    [
+     230.99,
+     -1.03,
+     -52.66
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     162.4,
+     113.41,
+     -59.0
+    ],
+    [
+     159.1,
+     104.92,
+     -59.38
+    ],
+    [
+     152.24,
+     98.22,
+     -59.76
+    ],
+    [
+     148.99,
+     89.71,
+     -60.14
+    ],
+    [
+     146.23,
+     80.96,
+     -60.53
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     167.73,
+     165.88,
+     -56.31
+    ],
+    [
+     177.72,
+     169.67,
+     -55.94
+    ],
+    [
+     187.29,
+     174.28,
+     -55.57
+    ],
+    [
+     196.29,
+     180.0,
+     -55.2
+    ],
+    [
+     205.61,
+     185.12,
+     -54.84
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     146.23,
+     80.96,
+     -60.53
+    ],
+    [
+     146.87,
+     69.57,
+     -59.82
+    ],
+    [
+     152.06,
+     59.7,
+     -59.12
+    ],
+    [
+     153.65,
+     48.63,
+     -58.41
+    ],
+    [
+     160.18,
+     39.21,
+     -57.71
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     349.07,
+     152.49,
+     -62.47
+    ],
+    [
+     344.77,
+     142.85,
+     -61.45
+    ],
+    [
+     340.9,
+     132.89,
+     -60.43
+    ],
+    [
+     330.44,
+     127.74,
+     -59.4
+    ],
+    [
+     324.73,
+     119.12,
+     -58.38
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     324.73,
+     119.12,
+     -58.38
+    ],
+    [
+     313.48,
+     118.98,
+     -57.53
+    ],
+    [
+     303.64,
+     124.75,
+     -56.68
+    ],
+    [
+     292.33,
+     124.33,
+     -55.84
+    ],
+    [
+     282.28,
+     129.23,
+     -54.99
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     193.95,
+     -131.06,
+     -54.19
+    ],
+    [
+     203.08,
+     -127.79,
+     -53.65
+    ],
+    [
+     207.29,
+     -117.38,
+     -53.12
+    ],
+    [
+     217.6,
+     -115.83,
+     -52.59
+    ],
+    [
+     223.28,
+     -107.56,
+     -52.05
+    ],
+    [
+     230.31,
+     -101.23,
+     -51.52
+    ],
+    [
+     240.26,
+     -99.16,
+     -50.99
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     349.07,
+     152.49,
+     -62.47
+    ],
+    [
+     355.36,
+     144.42,
+     -62.78
+    ],
+    [
+     359.78,
+     134.92,
+     -63.09
+    ],
+    [
+     367.14,
+     127.67,
+     -63.4
+    ],
+    [
+     374.23,
+     120.22,
+     -63.72
+    ],
+    [
+     379.96,
+     111.72,
+     -64.03
+    ],
+    [
+     386.47,
+     103.82,
+     -64.34
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     167.73,
+     165.88,
+     -56.31
+    ],
+    [
+     170.79,
+     156.66,
+     -56.06
+    ],
+    [
+     179.37,
+     150.64,
+     -55.8
+    ],
+    [
+     184.42,
+     142.57,
+     -55.55
+    ],
+    [
+     189.93,
+     134.77,
+     -55.3
+    ],
+    [
+     193.11,
+     125.61,
+     -55.05
+    ],
+    [
+     196.3,
+     116.47,
+     -54.8
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     358.94,
+     -69.6,
+     -64.48
+    ],
+    [
+     350.2,
+     -66.94,
+     -63.17
+    ],
+    [
+     341.5,
+     -64.04,
+     -61.86
+    ],
+    [
+     332.27,
+     -63.99,
+     -60.56
+    ],
+    [
+     322.71,
+     -65.68,
+     -59.25
+    ],
+    [
+     313.88,
+     -63.45,
+     -57.94
+    ],
+    [
+     305.4,
+     -59.45,
+     -56.63
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     191.55,
+     -83.43,
+     -54.19
+    ],
+    [
+     192.65,
+     -92.93,
+     -54.19
+    ],
+    [
+     188.4,
+     -102.69,
+     -54.19
+    ],
+    [
+     190.26,
+     -112.14,
+     -54.19
+    ],
+    [
+     189.89,
+     -121.71,
+     -54.19
+    ],
+    [
+     193.95,
+     -131.06,
+     -54.19
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     206.18,
+     -180.82,
+     -53.35
+    ],
+    [
+     199.55,
+     -171.89,
+     -53.51
+    ],
+    [
+     203.73,
+     -160.31,
+     -53.68
+    ],
+    [
+     197.36,
+     -151.32,
+     -53.85
+    ],
+    [
+     195.99,
+     -141.11,
+     -54.02
+    ],
+    [
+     193.95,
+     -131.06,
+     -54.19
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     323.23,
+     -224.22,
+     -58.82
+    ],
+    [
+     327.6,
+     -214.39,
+     -59.28
+    ],
+    [
+     330.65,
+     -204.39,
+     -59.74
+    ],
+    [
+     324.52,
+     -193.14,
+     -60.2
+    ],
+    [
+     333.27,
+     -183.91,
+     -60.66
+    ],
+    [
+     330.15,
+     -173.07,
+     -61.12
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     144.32,
+     -60.8,
+     -60.26
+    ],
+    [
+     151.64,
+     -69.75,
+     -59.05
+    ],
+    [
+     165.36,
+     -65.37,
+     -57.83
+    ],
+    [
+     172.9,
+     -73.86,
+     -56.62
+    ],
+    [
+     183.06,
+     -76.91,
+     -55.41
+    ],
+    [
+     191.55,
+     -83.43,
+     -54.19
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     196.3,
+     116.47,
+     -54.8
+    ],
+    [
+     203.95,
+     109.38,
+     -54.46
+    ],
+    [
+     208.42,
+     100.87,
+     -54.11
+    ],
+    [
+     207.6,
+     90.04,
+     -53.77
+    ],
+    [
+     213.29,
+     82.08,
+     -53.42
+    ],
+    [
+     216.71,
+     73.12,
+     -53.08
+    ],
+    [
+     219.55,
+     63.9,
+     -52.73
+    ],
+    [
+     223.36,
+     55.11,
+     -52.39
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     207.1,
+     -33.97,
+     -52.08
+    ],
+    [
+     208.46,
+     -45.27,
+     -52.51
+    ],
+    [
+     204.61,
+     -54.93,
+     -52.93
+    ],
+    [
+     194.99,
+     -62.77,
+     -53.35
+    ],
+    [
+     191.31,
+     -72.49,
+     -53.77
+    ],
+    [
+     191.55,
+     -83.43,
+     -54.19
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     145.19,
+     -178.44,
+     -58.6
+    ],
+    [
+     152.95,
+     -172.49,
+     -57.97
+    ],
+    [
+     159.15,
+     -164.94,
+     -57.34
+    ],
+    [
+     164.96,
+     -156.98,
+     -56.71
+    ],
+    [
+     172.25,
+     -150.54,
+     -56.08
+    ],
+    [
+     182.56,
+     -147.21,
+     -55.45
+    ],
+    [
+     188.01,
+     -138.89,
+     -54.82
+    ],
+    [
+     193.95,
+     -131.06,
+     -54.19
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     377.89,
+     -204.73,
+     -63.58
+    ],
+    [
+     371.28,
+     -197.44,
+     -63.17
+    ],
+    [
+     361.95,
+     -194.23,
+     -62.76
+    ],
+    [
+     351.96,
+     -192.01,
+     -62.35
+    ],
+    [
+     348.4,
+     -180.11,
+     -61.94
+    ],
+    [
+     339.79,
+     -175.82,
+     -61.53
+    ],
+    [
+     330.15,
+     -173.07,
+     -61.12
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     360.49,
+     16.28,
+     -64.07
+    ],
+    [
+     362.21,
+     6.7,
+     -64.11
+    ],
+    [
+     357.16,
+     -2.75,
+     -64.16
+    ],
+    [
+     363.99,
+     -12.42,
+     -64.2
+    ],
+    [
+     363.5,
+     -21.96,
+     -64.25
+    ],
+    [
+     356.48,
+     -31.38,
+     -64.3
+    ],
+    [
+     359.27,
+     -40.97,
+     -64.34
+    ],
+    [
+     355.9,
+     -50.46,
+     -64.39
+    ],
+    [
+     356.49,
+     -60.01,
+     -64.43
+    ],
+    [
+     358.94,
+     -69.6,
+     -64.48
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     305.4,
+     -59.45,
+     -56.63
+    ],
+    [
+     299.42,
+     -67.97,
+     -55.93
+    ],
+    [
+     288.93,
+     -69.08,
+     -55.22
+    ],
+    [
+     280.95,
+     -74.31,
+     -54.52
+    ],
+    [
+     271.26,
+     -76.73,
+     -53.81
+    ],
+    [
+     264.11,
+     -83.33,
+     -53.11
+    ],
+    [
+     255.53,
+     -87.56,
+     -52.4
+    ],
+    [
+     251.0,
+     -98.45,
+     -51.69
+    ],
+    [
+     240.26,
+     -99.16,
+     -50.99
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     330.15,
+     -173.07,
+     -61.12
+    ],
+    [
+     335.82,
+     -164.51,
+     -61.43
+    ],
+    [
+     331.94,
+     -153.3,
+     -61.73
+    ],
+    [
+     340.75,
+     -145.61,
+     -62.04
+    ],
+    [
+     340.87,
+     -135.51,
+     -62.34
+    ],
+    [
+     340.58,
+     -125.3,
+     -62.65
+    ],
+    [
+     341.81,
+     -115.51,
+     -62.95
+    ],
+    [
+     350.14,
+     -107.69,
+     -63.26
+    ],
+    [
+     352.5,
+     -98.21,
+     -63.56
+    ],
+    [
+     353.81,
+     -88.44,
+     -63.87
+    ],
+    [
+     355.64,
+     -78.82,
+     -64.17
+    ],
+    [
+     358.94,
+     -69.6,
+     -64.48
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     282.28,
+     129.23,
+     -54.99
+    ],
+    [
+     272.52,
+     129.2,
+     -54.97
+    ],
+    [
+     262.98,
+     127.67,
+     -54.95
+    ],
+    [
+     253.22,
+     127.67,
+     -54.92
+    ],
+    [
+     243.72,
+     125.86,
+     -54.9
+    ],
+    [
+     234.26,
+     123.84,
+     -54.88
+    ],
+    [
+     225.56,
+     116.71,
+     -54.86
+    ],
+    [
+     214.69,
+     124.16,
+     -54.84
+    ],
+    [
+     205.36,
+     121.24,
+     -54.82
+    ],
+    [
+     196.3,
+     116.47,
+     -54.8
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     145.19,
+     -178.44,
+     -58.6
+    ],
+    [
+     155.19,
+     -183.09,
+     -57.73
+    ],
+    [
+     165.49,
+     -179.95,
+     -56.85
+    ],
+    [
+     175.87,
+     -174.99,
+     -55.97
+    ],
+    [
+     185.9,
+     -178.7,
+     -55.1
+    ],
+    [
+     196.14,
+     -177.13,
+     -54.22
+    ],
+    [
+     206.18,
+     -180.82,
+     -53.35
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     223.36,
+     55.11,
+     -52.39
+    ],
+    [
+     214.18,
+     53.45,
+     -53.15
+    ],
+    [
+     205.36,
+     50.35,
+     -53.91
+    ],
+    [
+     196.95,
+     45.65,
+     -54.67
+    ],
+    [
+     187.01,
+     46.99,
+     -55.43
+    ],
+    [
+     177.71,
+     45.8,
+     -56.19
+    ],
+    [
+     168.23,
+     45.36,
+     -56.95
+    ],
+    [
+     160.18,
+     39.21,
+     -57.71
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     196.3,
+     116.47,
+     -54.8
+    ],
+    [
+     185.49,
+     114.03,
+     -55.75
+    ],
+    [
+     181.78,
+     101.58,
+     -56.71
+    ],
+    [
+     172.7,
+     96.69,
+     -57.66
+    ],
+    [
+     163.15,
+     92.48,
+     -58.62
+    ],
+    [
+     152.9,
+     89.24,
+     -59.57
+    ],
+    [
+     146.23,
+     80.96,
+     -60.53
+    ]
+   ],
+   "radius": 2.8,
+   "rough": 0.28
+  },
+  {
+   "points": [
+    [
+     86.0,
+     30.0,
+     -58.95
+    ],
+    [
+     95.75,
+     27.31,
+     -58.78
+    ],
+    [
+     104.44,
+     33.16,
+     -58.61
+    ],
+    [
+     113.73,
+     34.12,
+     -58.44
+    ],
+    [
+     123.38,
+     32.26,
+     -58.27
+    ],
+    [
+     131.95,
+     39.04,
+     -58.11
+    ],
+    [
+     141.96,
+     34.29,
+     -57.94
+    ],
+    [
+     151.14,
+     36.14,
+     -57.77
+    ],
+    [
+     160.18,
+     39.21,
+     -57.6
+    ]
+   ],
+   "radius": 3.0,
+   "rough": 0.25
+  },
+  {
+   "points": [
+    [
+     205.61,
+     185.12,
+     -54.73
+    ],
+    [
+     212.95,
+     191.61,
+     -55.03
+    ],
+    [
+     213.35,
+     202.01,
+     -55.33
+    ],
+    [
+     221.23,
+     208.2,
+     -55.63
+    ],
+    [
+     226.67,
+     215.77,
+     -55.93
+    ],
+    [
+     225.38,
+     227.1,
+     -56.24
+    ],
+    [
+     228.74,
+     235.84,
+     -56.54
+    ],
+    [
+     236.93,
+     241.86,
+     -56.84
+    ],
+    [
+     239.4,
+     251.09,
+     -57.14
+    ],
+    [
+     244.6,
+     258.79,
+     -57.44
+    ],
+    [
+     248.15,
+     267.42,
+     -57.75
+    ],
+    [
+     256.27,
+     273.48,
+     -58.05
+    ],
+    [
+     260.0,
+     282.0,
+     -58.35
+    ]
+   ],
+   "radius": 3.0,
+   "rough": 0.25
+  }
+ ],
  "pools": [
   {
    "what": "the river",
@@ -361,6 +8629,606 @@
    "size": [
     16,
     12
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -39.749839809068234,
+    -14.43768553837036,
+    -61.5
+   ],
+   "size": [
+    19.49967961813646,
+    19.12462892325928
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -53.44647329988635,
+    -9.796495487284748,
+    -61.15
+   ],
+   "size": [
+    23.893587363499776,
+    9.842248821088052
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -69.36679803236406,
+    -10.06738718327242,
+    -60.8
+   ],
+   "size": [
+    23.947062101455636,
+    9.30046542911271
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -85.06612604545828,
+    -11.493704804318362,
+    -60.45
+   ],
+   "size": [
+    23.45159392473282,
+    12.153100671204596
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -100.76300523415986,
+    -12.890661039737761,
+    -60.1
+   ],
+   "size": [
+    23.942164452670355,
+    9.359188200365795
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -113.92785314421013,
+    -6.126266365775682,
+    -59.75
+   ],
+   "size": [
+    18.387531367430185,
+    20.169601147558367
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -123.11954375889877,
+    6.887935065675126,
+    -59.4
+   ],
+   "size": [
+    15.995849861947065,
+    21.85880171534325
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -130.18700169404815,
+    21.205026167007166,
+    -59.05
+   ],
+   "size": [
+    14.13906600835169,
+    22.775380487320824
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -137.8676442676362,
+    35.1301217475635,
+    -58.7
+   ],
+   "size": [
+    17.222219138824386,
+    21.074810673791845
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -149.9612727983142,
+    44.49805883561457,
+    -58.35
+   ],
+   "size": [
+    22.96503792253165,
+    13.661063502310299
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -165.43405970227525,
+    46.93410585457224,
+    -58.0
+   ],
+   "size": [
+    23.980535885390452,
+    8.788969464394974
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -181.4153283282148,
+    46.91897330753868,
+    -57.65
+   ],
+   "size": [
+    23.982001366488674,
+    8.75870437032787
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -197.40449063522752,
+    47.12683018641434,
+    -57.3
+   ],
+   "size": [
+    23.996323247536736,
+    8.342990612576564
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -213.18964540403877,
+    48.78911179105474,
+    -56.95
+   ],
+   "size": [
+    23.57398629008577,
+    11.667553821857375
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -227.1040261577719,
+    55.76634290056138,
+    -56.6
+   ],
+   "size": [
+    20.254775217380512,
+    18.286908397155905
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -235.68420802751157,
+    68.52450656916923,
+    -56.25
+   ],
+   "size": [
+    12.90558852209881,
+    23.22941894005981
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -241.19359484480924,
+    83.53226966710471,
+    -55.9
+   ],
+   "size": [
+    14.113185112496524,
+    22.786107255811146
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -249.1921577107878,
+    97.21634304205799,
+    -55.55
+   ],
+   "size": [
+    17.883940619460617,
+    20.582039494095397
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -261.82035706955406,
+    105.72589451206025,
+    -55.2
+   ],
+   "size": [
+    23.37245809807189,
+    12.437063445909146
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -277.4948206240224,
+    107.51071033005041,
+    -54.85
+   ],
+   "size": [
+    23.976469010864832,
+    8.867431809928817
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -293.36354613113394,
+    105.69936545745551,
+    -54.5
+   ],
+   "size": [
+    23.760982003358208,
+    10.755257935261014
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -309.18452048913167,
+    105.295761165091,
+    -54.15
+   ],
+   "size": [
+    23.880966712637246,
+    9.948049350532003
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -325.07777729927307,
+    107.13776878498888,
+    -53.8
+   ],
+   "size": [
+    23.905546907645544,
+    9.735965889263767
+   ]
+  },
+  {
+   "what": "the river",
+   "center": [
+    -338.01110618950185,
+    114.26626828537609,
+    -53.45
+   ],
+   "size": [
+    17.961110872812014,
+    20.521033111510633
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -25.788080761339792,
+    -204.37629368423828,
+    -64.35
+   ],
+   "size": [
+    9.162630010030192,
+    10.504711195300718
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -66.19151377655423,
+    -262.5348897232188,
+    -64.35
+   ],
+   "size": [
+    10.401587832460354,
+    10.919871924338564
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -54.92237620509242,
+    -248.63465590505976,
+    -64.35
+   ],
+   "size": [
+    12.745091342965864,
+    7.045612016649031
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -26.00550441749005,
+    -298.81348622963316,
+    -64.35
+   ],
+   "size": [
+    9.596020809601022,
+    12.697019436193322
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -7.40652167270818,
+    -249.37180942928612,
+    -64.35
+   ],
+   "size": [
+    13.432912044112005,
+    6.117602949744748
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    11.450006504354235,
+    -230.20643933389098,
+    -64.35
+   ],
+   "size": [
+    13.02349969824327,
+    9.942376032303923
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -24.031031982218792,
+    -249.7777759079272,
+    -64.35
+   ],
+   "size": [
+    11.178379856916099,
+    13.549496094738014
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -66.23303575459758,
+    -294.15668161884474,
+    -64.35
+   ],
+   "size": [
+    12.843447937160203,
+    12.54256468094994
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -102.57357798360225,
+    -191.29946434758952,
+    -64.35
+   ],
+   "size": [
+    12.756243372168786,
+    12.030066477510452
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -90.32880075181377,
+    -253.9373294136725,
+    -64.35
+   ],
+   "size": [
+    11.638096426686594,
+    6.06244574034073
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    3.671700751599232,
+    -270.1722393664089,
+    -64.35
+   ],
+   "size": [
+    13.247807818593472,
+    8.015922214915774
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -75.03120335439726,
+    -272.309179296455,
+    -64.35
+   ],
+   "size": [
+    6.352984038672433,
+    12.332214617761707
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    9.26835630119082,
+    -230.1262441510471,
+    -64.35
+   ],
+   "size": [
+    8.214688782017493,
+    6.420739531495701
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -107.43068758468586,
+    -197.15905639632032,
+    -64.35
+   ],
+   "size": [
+    9.438189396623937,
+    11.659947936536152
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -22.909585048378233,
+    -242.10998178061413,
+    -64.35
+   ],
+   "size": [
+    9.826888356758037,
+    6.781895261498458
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -59.040422849221024,
+    -273.40238249641635,
+    -64.35
+   ],
+   "size": [
+    8.592486388724193,
+    6.624297962879407
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -70.98383941060631,
+    -179.1783303690026,
+    -64.35
+   ],
+   "size": [
+    7.023661217063969,
+    6.097753175304642
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -59.9174075991366,
+    -255.44388131848334,
+    -64.35
+   ],
+   "size": [
+    9.153555946295263,
+    9.902895014899642
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -56.22472362448409,
+    -252.20442675565542,
+    -64.35
+   ],
+   "size": [
+    6.344929136380692,
+    7.031425656627313
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -86.01188317773558,
+    -310.27265654957176,
+    -64.35
+   ],
+   "size": [
+    6.418935295969396,
+    7.235840026328213
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -75.89876147952542,
+    -215.27074690372274,
+    -64.35
+   ],
+   "size": [
+    6.505546764725285,
+    7.7595168242781805
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -12.579600689178143,
+    -198.41312173117524,
+    -64.35
+   ],
+   "size": [
+    13.298088357656502,
+    12.239926963786488
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -18.072918285046292,
+    -198.13423398307862,
+    -64.35
+   ],
+   "size": [
+    8.698809812384088,
+    11.578796967189248
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -104.00933224221018,
+    -201.75793670684902,
+    -64.35
+   ],
+   "size": [
+    8.203601168367351,
+    10.140159971263255
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -106.00528406977469,
+    -209.29091973423988,
+    -64.35
+   ],
+   "size": [
+    6.718651034585113,
+    8.448303434358726
+   ]
+  },
+  {
+   "what": "a shallow pool in the Mire",
+   "center": [
+    -71.16750233022277,
+    -279.72435949861267,
+    -64.35
+   ],
+   "size": [
+    8.45399567552774,
+    13.141312557223829
    ]
   }
  ],
@@ -944,6 +9812,1556 @@
    0.55,
    0.45,
    1.0
+  ],
+  [
+   -53.45,
+   -4.88,
+   -59.55,
+   4.01,
+   1.6,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -100.76,
+   -8.21,
+   -58.5,
+   3.62,
+   1.6,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -130.19,
+   32.59,
+   -57.449999999999996,
+   5.39,
+   1.6,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -165.43,
+   51.33,
+   -56.4,
+   5.48,
+   1.6,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -213.19,
+   54.62,
+   -55.35,
+   4.58,
+   1.6,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -241.19,
+   94.93,
+   -54.3,
+   5.97,
+   1.6,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -277.49,
+   111.94,
+   -53.25,
+   5.65,
+   1.6,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -325.08,
+   112.01,
+   -52.199999999999996,
+   5.44,
+   1.6,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   10.05,
+   185.02,
+   -62.0,
+   5.27,
+   2.27,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   9.56,
+   173.25,
+   -62.0,
+   5.17,
+   1.85,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   3.93,
+   176.39,
+   -62.0,
+   9.04,
+   3.0,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   8.16,
+   189.28,
+   -62.0,
+   9.54,
+   4.01,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   6.86,
+   169.65,
+   -62.0,
+   8.78,
+   3.04,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   6.57,
+   181.78,
+   -62.0,
+   3.37,
+   1.09,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   15.2,
+   185.39,
+   -62.0,
+   6.51,
+   2.16,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   14.9,
+   180.98,
+   -62.0,
+   11.99,
+   3.65,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   19.93,
+   233.89,
+   -62.0,
+   14.21,
+   5.24,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   7.36,
+   234.53,
+   -62.0,
+   1.92,
+   0.71,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   31.93,
+   228.41,
+   -62.0,
+   19.36,
+   8.04,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   17.02,
+   228.59,
+   -62.0,
+   17.74,
+   7.93,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   27.57,
+   244.53,
+   -62.0,
+   10.1,
+   3.34,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   14.1,
+   234.97,
+   -62.0,
+   9.19,
+   3.86,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   7.7,
+   227.37,
+   -62.0,
+   9.0,
+   3.45,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   16.8,
+   244.78,
+   -62.0,
+   20.17,
+   8.41,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   10.37,
+   240.91,
+   -62.0,
+   11.64,
+   4.87,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   24.28,
+   230.95,
+   -62.0,
+   10.03,
+   3.17,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   3.98,
+   214.39,
+   -62.0,
+   12.99,
+   4.68,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   5.56,
+   218.83,
+   -62.0,
+   11.0,
+   4.02,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -4.62,
+   217.72,
+   -62.0,
+   2.31,
+   0.97,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   1.03,
+   217.26,
+   -62.0,
+   10.95,
+   4.15,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   17.29,
+   226.73,
+   -62.0,
+   9.06,
+   3.38,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -1.01,
+   223.11,
+   -62.0,
+   12.23,
+   5.01,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   17.8,
+   211.02,
+   -62.0,
+   2.28,
+   1.02,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   20.63,
+   218.92,
+   -62.0,
+   3.24,
+   1.08,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   11.51,
+   216.39,
+   -62.0,
+   10.38,
+   3.51,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -2.68,
+   232.77,
+   -62.0,
+   6.89,
+   2.96,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -10.36,
+   236.15,
+   -62.0,
+   4.12,
+   1.31,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -14.34,
+   223.64,
+   -62.0,
+   2.19,
+   0.91,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -3.91,
+   227.51,
+   -62.0,
+   7.26,
+   2.38,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -12.85,
+   217.54,
+   -62.0,
+   21.61,
+   8.99,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   85.8,
+   239.01,
+   -62.0,
+   13.55,
+   5.9,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   90.88,
+   228.83,
+   -62.0,
+   11.97,
+   3.82,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   86.9,
+   232.08,
+   -62.0,
+   4.72,
+   1.77,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   82.96,
+   233.46,
+   -62.0,
+   6.99,
+   2.15,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   77.44,
+   226.28,
+   -62.0,
+   13.09,
+   5.57,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   78.42,
+   236.33,
+   -62.0,
+   10.38,
+   4.1,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -9.6,
+   200.02,
+   -62.0,
+   3.74,
+   1.15,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -20.78,
+   195.71,
+   -62.0,
+   4.96,
+   2.06,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -13.23,
+   195.4,
+   -62.0,
+   7.94,
+   3.06,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -11.08,
+   187.35,
+   -62.0,
+   2.78,
+   0.87,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -14.66,
+   200.1,
+   -62.0,
+   3.38,
+   1.06,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -4.4,
+   186.87,
+   -62.0,
+   5.97,
+   1.91,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -10.29,
+   287.12,
+   -62.0,
+   3.87,
+   1.16,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   1.47,
+   274.67,
+   -62.0,
+   10.79,
+   4.28,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -3.02,
+   290.53,
+   -62.0,
+   13.25,
+   5.86,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   0.47,
+   269.73,
+   -62.0,
+   13.64,
+   5.19,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   10.72,
+   269.76,
+   -62.0,
+   5.73,
+   1.97,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -5.69,
+   285.32,
+   -62.0,
+   21.96,
+   7.32,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -9.01,
+   292.6,
+   -62.0,
+   6.63,
+   2.54,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -18.76,
+   290.23,
+   -62.0,
+   6.31,
+   2.13,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -15.11,
+   299.36,
+   -62.0,
+   13.88,
+   5.33,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   2.49,
+   291.41,
+   -62.0,
+   4.14,
+   1.83,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -14.32,
+   306.4,
+   -62.0,
+   10.15,
+   3.66,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   2.11,
+   301.64,
+   -62.0,
+   6.95,
+   2.34,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -7.53,
+   311.15,
+   -62.0,
+   4.01,
+   1.73,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -20.14,
+   303.35,
+   -62.0,
+   6.82,
+   2.87,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -11.05,
+   301.26,
+   -62.0,
+   10.78,
+   3.24,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   17.5,
+   294.49,
+   -62.0,
+   5.46,
+   2.26,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   16.84,
+   287.12,
+   -62.0,
+   5.37,
+   1.84,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   30.7,
+   287.77,
+   -62.0,
+   11.44,
+   4.95,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   25.01,
+   279.2,
+   -62.0,
+   3.5,
+   1.24,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   34.49,
+   291.32,
+   -62.0,
+   10.78,
+   4.28,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   26.65,
+   291.17,
+   -62.0,
+   7.97,
+   3.58,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   34.19,
+   215.57,
+   -62.0,
+   16.28,
+   5.3,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   21.1,
+   217.3,
+   -62.0,
+   10.43,
+   4.41,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   19.09,
+   203.14,
+   -62.0,
+   10.52,
+   3.71,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   24.54,
+   210.6,
+   -62.0,
+   11.18,
+   4.13,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   37.33,
+   210.44,
+   -62.0,
+   5.56,
+   2.09,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -54.25,
+   315.61,
+   -62.0,
+   4.11,
+   1.31,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -43.27,
+   321.33,
+   -62.0,
+   6.53,
+   2.05,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -44.55,
+   325.88,
+   -62.0,
+   5.66,
+   2.07,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -69.11,
+   309.31,
+   -62.0,
+   21.19,
+   7.02,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -68.48,
+   319.76,
+   -62.0,
+   9.25,
+   2.93,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -52.77,
+   304.84,
+   -62.0,
+   11.69,
+   3.9,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -65.08,
+   305.17,
+   -62.0,
+   2.95,
+   1.1,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -64.45,
+   325.55,
+   -62.0,
+   8.23,
+   2.66,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -58.39,
+   324.73,
+   -62.0,
+   13.59,
+   5.05,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -53.51,
+   325.65,
+   -62.0,
+   8.18,
+   3.19,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -14.44,
+   293.13,
+   -62.0,
+   11.39,
+   4.67,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -31.2,
+   303.72,
+   -62.0,
+   7.35,
+   2.7,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -26.78,
+   304.24,
+   -62.0,
+   3.8,
+   1.4,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -28.13,
+   310.29,
+   -62.0,
+   13.42,
+   5.6,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -42.29,
+   305.3,
+   -62.0,
+   2.9,
+   1.02,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -30.92,
+   298.08,
+   -62.0,
+   7.58,
+   2.74,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -39.43,
+   288.44,
+   -62.0,
+   12.47,
+   5.56,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -36.61,
+   303.34,
+   -62.0,
+   8.0,
+   3.1,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -29.77,
+   290.5,
+   -62.0,
+   2.3,
+   0.97,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   41.07,
+   300.61,
+   -62.0,
+   8.47,
+   3.38,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   36.08,
+   296.54,
+   -62.0,
+   7.15,
+   3.14,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   43.16,
+   288.25,
+   -62.0,
+   8.98,
+   2.8,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   31.67,
+   297.73,
+   -62.0,
+   12.29,
+   5.15,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   32.49,
+   289.08,
+   -62.0,
+   22.38,
+   8.72,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -56.68,
+   243.28,
+   -62.0,
+   7.51,
+   3.36,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -48.88,
+   239.8,
+   -62.0,
+   11.51,
+   5.09,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -53.48,
+   265.06,
+   -62.0,
+   12.1,
+   5.04,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -62.49,
+   251.04,
+   -62.0,
+   7.57,
+   2.47,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -57.2,
+   263.09,
+   -62.0,
+   1.9,
+   0.75,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -48.75,
+   244.26,
+   -62.0,
+   6.1,
+   2.46,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -64.59,
+   259.97,
+   -62.0,
+   8.83,
+   2.76,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -67.74,
+   263.37,
+   -62.0,
+   9.06,
+   3.91,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -67.63,
+   244.22,
+   -62.0,
+   7.93,
+   2.98,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -45.54,
+   249.73,
+   -62.0,
+   8.95,
+   3.22,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -2,
+   260,
+   -62.0,
+   34,
+   15,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -26.11,
+   -233.68,
+   -64.0,
+   2.55,
+   0.93,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -21.52,
+   -224.05,
+   -64.0,
+   1.62,
+   0.51,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -24.1,
+   -227.3,
+   -64.0,
+   1.62,
+   0.52,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -29.77,
+   -224.83,
+   -64.0,
+   2.2,
+   0.92,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -19.03,
+   -227.88,
+   -64.0,
+   5.03,
+   1.93,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -120.67,
+   -257.75,
+   -64.0,
+   1.78,
+   0.7,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -123.26,
+   -251.31,
+   -64.0,
+   3.96,
+   1.59,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -117.81,
+   -262.81,
+   -64.0,
+   3.43,
+   1.19,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -126.29,
+   -255.98,
+   -64.0,
+   2.86,
+   0.95,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -118.09,
+   -252.49,
+   -64.0,
+   3.54,
+   1.43,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   11.1,
+   -220.7,
+   -64.0,
+   2.52,
+   1.08,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -3.1,
+   -227.43,
+   -64.0,
+   2.83,
+   1.23,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   7.06,
+   -225.05,
+   -64.0,
+   3.39,
+   1.09,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   7.49,
+   -218.39,
+   -64.0,
+   3.07,
+   1.21,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   2.7,
+   -222.06,
+   -64.0,
+   2.97,
+   0.91,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -42.78,
+   -272.3,
+   -64.0,
+   3.29,
+   1.07,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -38.14,
+   -277.42,
+   -64.0,
+   2.54,
+   0.98,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -32.19,
+   -270.94,
+   -64.0,
+   3.51,
+   1.39,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -37.77,
+   -267.1,
+   -64.0,
+   3.19,
+   1.18,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -35.99,
+   -273.61,
+   -64.0,
+   4.23,
+   1.81,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -109.3,
+   -244.15,
+   -64.0,
+   1.55,
+   0.62,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -102.48,
+   -237.34,
+   -64.0,
+   2.06,
+   0.87,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   -103.14,
+   -246.52,
+   -64.0,
+   3.69,
+   1.41,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -95.24,
+   -240.7,
+   -64.0,
+   3.2,
+   1.36,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   -99.64,
+   -243.34,
+   -64.0,
+   1.52,
+   0.52,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -59.73,
+   -271.47,
+   -64.0,
+   2.54,
+   0.96,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -63.36,
+   -280.75,
+   -64.0,
+   2.81,
+   1.26,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -55.67,
+   -276.25,
+   -64.0,
+   3.84,
+   1.64,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   -66.36,
+   -273.22,
+   -64.0,
+   2.59,
+   0.94,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   -67.8,
+   -279.0,
+   -64.0,
+   3.04,
+   1.0,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   263.08,
+   302.35,
+   -60.0,
+   3.71,
+   1.4,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   268.49,
+   295.01,
+   -60.0,
+   5.98,
+   2.68,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   264.36,
+   297.25,
+   -60.0,
+   2.15,
+   0.95,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   254.68,
+   303.99,
+   -60.0,
+   2.28,
+   0.72,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   268.97,
+   301.72,
+   -60.0,
+   3.69,
+   1.37,
+   0.35,
+   1.0,
+   0.6
+  ],
+  [
+   259.07,
+   289.03,
+   -60.0,
+   2.73,
+   0.88,
+   0.3,
+   0.9,
+   1.0
+  ],
+  [
+   250.41,
+   301.53,
+   -60.0,
+   4.66,
+   1.96,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   262.78,
+   308.84,
+   -60.0,
+   2.97,
+   1.17,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   264.47,
+   293.05,
+   -60.0,
+   6.3,
+   2.16,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   253.7,
+   293.49,
+   -60.0,
+   4.03,
+   1.25,
+   0.9,
+   0.45,
+   1.0
+  ],
+  [
+   258.08,
+   307.11,
+   -60.0,
+   3.41,
+   1.14,
+   0.55,
+   0.45,
+   1.0
+  ],
+  [
+   258.54,
+   300.5,
+   -60.0,
+   4.51,
+   1.59,
+   0.35,
+   1.0,
+   0.6
   ]
  ],
  "rocks": [
@@ -1110,7 +11528,84 @@
    -59
   ]
  ],
- "mist": [],
+ "mist": [
+  {
+   "what": "spray rising from the Veil",
+   "center": [
+    -342.99166162590785,
+    120.5267848411314,
+    -47.75
+   ],
+   "half": [
+    8,
+    8,
+    6
+   ],
+   "density": 0.04,
+   "color": [
+    0.7,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "what": "spores drifting in the forest",
+   "center": [
+    -10,
+    250,
+    -52.0
+   ],
+   "half": [
+    90,
+    90,
+    10
+   ],
+   "density": 0.012,
+   "color": [
+    0.5,
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "what": "mist over the Mire",
+   "center": [
+    -60,
+    -250,
+    -62.0
+   ],
+   "half": [
+    85,
+    85,
+    3
+   ],
+   "density": 0.03,
+   "color": [
+    0.6,
+    0.85,
+    0.75
+   ]
+  },
+  {
+   "what": "glowing spores drifting up the Sporewell",
+   "center": [
+    260,
+    300,
+    -32
+   ],
+   "half": [
+    11,
+    11,
+    26
+   ],
+   "density": 0.03,
+   "color": [
+    0.4,
+    1.0,
+    0.7
+   ]
+  }
+ ],
  "lichen": [],
  "roots": [
   [
@@ -1231,6 +11726,567 @@
    0.85,
    0.4,
    7
+  ],
+  [
+   16.75053755827713,
+   -244.55546387136383,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -47.4665321775895,
+   -197.00868583320675,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -11.681388536272962,
+   -264.33279715990966,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -53.824032278393105,
+   -256.4186461571981,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -41.54638890774873,
+   -260.9128708094168,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -53.9825223801182,
+   -310.65341359812635,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -63.215232416488575,
+   -298.6378263486388,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -33.99097995179219,
+   -174.70035502130543,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -15.160119823394972,
+   -263.49830178146476,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   -59.35521603579471,
+   -240.8944445906233,
+   -45.0,
+   6,
+   20,
+   0.9,
+   0.85,
+   0.4,
+   9
+  ],
+  [
+   167.72602427953854,
+   165.88331942509996,
+   -47.448048044604676,
+   7,
+   14.973994839123085,
+   0.9,
+   0.85,
+   0.4,
+   7.4869974195615425
+  ],
+  [
+   360.4935644458511,
+   16.276578734641248,
+   -54.014451370335,
+   6,
+   16.694595129564732,
+   0.9,
+   0.85,
+   0.4,
+   8.347297564782366
+  ],
+  [
+   145.19062672610778,
+   -178.44247663391118,
+   -48.21318450786947,
+   6,
+   17.17651962392818,
+   0.9,
+   0.85,
+   0.4,
+   8.58825981196409
+  ],
+  [
+   349.0710069012851,
+   152.49399382322588,
+   -51.81836586180142,
+   6,
+   17.556779259446188,
+   0.9,
+   0.85,
+   0.4,
+   8.778389629723094
+  ],
+  [
+   206.17838073751324,
+   -180.81959791702099,
+   -46.68561582353989,
+   5,
+   11.807133510786596,
+   0.9,
+   0.85,
+   0.4,
+   5.903566755393298
+  ],
+  [
+   358.9373017516913,
+   -69.60220682990308,
+   -55.668700048922176,
+   4,
+   14.90438994242338,
+   0.9,
+   0.85,
+   0.4,
+   7.45219497121169
+  ],
+  [
+   196.30487276393774,
+   116.47188648057414,
+   -45.99184528980733,
+   4,
+   14.90212134985136,
+   0.9,
+   0.85,
+   0.4,
+   7.45106067492568
+  ],
+  [
+   324.7324265586302,
+   119.117174497458,
+   -50.66162966180673,
+   6,
+   13.334945065207517,
+   0.9,
+   0.85,
+   0.4,
+   6.6674725326037585
+  ],
+  [
+   253.58349687225422,
+   35.81029926016021,
+   -46.16657983759191,
+   6,
+   12.199527078176937,
+   0.9,
+   0.85,
+   0.4,
+   6.099763539088468
+  ],
+  [
+   377.89312886675896,
+   -204.73164117927504,
+   -51.46780192470813,
+   7,
+   19.661808458853088,
+   0.9,
+   0.85,
+   0.4,
+   9.830904229426544
+  ],
+  [
+   205.60788515706946,
+   185.11611328381946,
+   -43.99396127879504,
+   4,
+   17.830300826416334,
+   0.9,
+   0.85,
+   0.4,
+   8.915150413208167
+  ],
+  [
+   162.39568772756462,
+   113.4050314212738,
+   -51.01048728009876,
+   5,
+   13.717866803493044,
+   0.9,
+   0.85,
+   0.4,
+   6.858933401746522
+  ],
+  [
+   207.10260079658673,
+   -33.96701001254982,
+   -42.970386266109,
+   6,
+   15.341707509824197,
+   0.9,
+   0.85,
+   0.4,
+   7.670853754912098
+  ],
+  [
+   230.99404811587152,
+   -1.0342825102743518,
+   -41.702145205856105,
+   7,
+   17.9915105742342,
+   0.9,
+   0.85,
+   0.4,
+   8.9957552871171
+  ],
+  [
+   323.2340749687597,
+   -224.22203443425775,
+   -51.108514668789816,
+   6,
+   13.32426907359737,
+   0.9,
+   0.85,
+   0.4,
+   6.662134536798685
+  ],
+  [
+   144.31868275683505,
+   -60.796729241416216,
+   -53.36229189914167,
+   5,
+   12.14913288322445,
+   0.9,
+   0.85,
+   0.4,
+   6.074566441612225
+  ],
+  [
+   146.22857080999145,
+   80.96169443209561,
+   -50.88791519941648,
+   6,
+   16.095367270599116,
+   0.9,
+   0.85,
+   0.4,
+   8.047683635299558
+  ],
+  [
+   282.27574509396084,
+   129.22737344052547,
+   -45.520708969588256,
+   6,
+   15.84893096651813,
+   0.9,
+   0.85,
+   0.4,
+   7.924465483259065
+  ],
+  [
+   191.54597426547218,
+   -83.43348389505837,
+   -44.59125641851591,
+   4,
+   16.042746415047546,
+   0.9,
+   0.85,
+   0.4,
+   8.021373207523773
+  ],
+  [
+   193.9456340943296,
+   -131.05609444351091,
+   -42.135705870109675,
+   6,
+   19.57172539047628,
+   0.9,
+   0.85,
+   0.4,
+   9.78586269523814
+  ],
+  [
+   223.3618488271272,
+   55.11220404930941,
+   -41.20080751775418,
+   5,
+   18.32437330080711,
+   0.9,
+   0.85,
+   0.4,
+   9.162186650403555
+  ],
+  [
+   160.17674294463112,
+   39.209733667326475,
+   -47.755803062224004,
+   7,
+   16.55020002763622,
+   0.9,
+   0.85,
+   0.4,
+   8.27510001381811
+  ],
+  [
+   330.1523326291483,
+   -173.06997047620936,
+   -50.89679924383593,
+   4,
+   16.94146676914437,
+   0.9,
+   0.85,
+   0.4,
+   8.470733384572185
+  ],
+  [
+   386.47021337577115,
+   103.81941105002932,
+   -52.61067642894861,
+   7,
+   19.105962918022456,
+   0.9,
+   0.85,
+   0.4,
+   9.552981459011228
+  ],
+  [
+   240.2626309828966,
+   -99.16452197447688,
+   -42.93966837398562,
+   5,
+   13.807648267535527,
+   0.9,
+   0.85,
+   0.4,
+   6.903824133767763
+  ],
+  [
+   305.3964396745894,
+   -59.454432239008014,
+   -49.780171880399095,
+   6,
+   12.087852553354196,
+   0.9,
+   0.85,
+   0.4,
+   6.043926276677098
+  ],
+  [
+   179.35028024575118,
+   114.93845895092397,
+   -54.238662171530954,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   238.4726728496907,
+   45.46125165473481,
+   -50.082270198153616,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   186.666954718304,
+   175.4997163544597,
+   -52.91138510112326,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   217.1041325386131,
+   -115.1103082089939,
+   -49.92774741996841,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   182.01544852173814,
+   141.17760295283705,
+   -52.89359812171101,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   192.7458041799009,
+   -107.24478916928464,
+   -51.52961718789745,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   167.93232851115363,
+   -72.1151065682373,
+   -54.56562113739545,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   209.83336079553249,
+   85.79204526494178,
+   -50.93330371303716,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   354.02273074795363,
+   -188.9008058277422,
+   -59.69177114954892,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   359.7154330987712,
+   -26.662814047630917,
+   -61.61344552629113,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   272.82953532874296,
+   -79.30947710674245,
+   -51.151413467779065,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   239.2903089289493,
+   122.8496299605498,
+   -52.23372585065942,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   175.6845037318105,
+   -179.6310372754661,
+   -53.31316861525842,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   191.76929588587916,
+   47.16096885831794,
+   -52.38753214014302,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
+  ],
+  [
+   171.26672178696458,
+   98.71679045633488,
+   -55.00289712671276,
+   3,
+   6,
+   0.9,
+   0.85,
+   0.4,
+   3
   ]
  ],
  "ambient": [
@@ -1243,5 +12299,18 @@
   0.62,
   0.68,
   0.86
+ ],
+ "crystals": [],
+ "spires": [],
+ "falls": [
+  {
+   "top": [
+    -346.99166162590785,
+    120.5267848411314,
+    -23.75
+   ],
+   "bottom": -52.75,
+   "width": 6
+  }
  ]
 }
