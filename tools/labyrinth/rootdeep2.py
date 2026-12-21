@@ -215,8 +215,50 @@ link((-700, -300 + 15, FL), (BC[0] - 40, BC[1] - 85, FL), 3.0)
 link((720 - 15, -600, FL), (RS[0] + 28, RS[1] + 10, FL), 3.0)
 link((-300, 420 - 15, FL), (BC[0] + 60, BC[1] + 70, FL), 3.0)
 
+# ---------------- more districts, so no part of the floor is empty ----------------
+RC = carved_grid(F, random.Random(6051), -640, -660, 12, 9, 32, FL, "the Root Cellars", "Root Cellars", width=3.2, height=5.0, room=0.3)
+for i, (x, y, z) in enumerate(RC):            # the elves' stores: barrels along the walls, a lamp at every other turn
+    if i % 2 == 0:
+        glow(x, y, z + 4.2, LAMP, 70, 14)
+    if i % 3 == 1:
+        for k in range(3):
+            F.d["rocks"].append([x - 1.2 + k * 1.2, y + 1.3, z + 0.6, 0.6, 0.05])
+    if i % 5 == 0:
+        hanging(x, y, z + 5, 1.5, 4, ROOTCOL, 3)
+F.places.append((-464, -532, FL, 180, "the Root Cellars", "Root Cellars"))
+link(nearest(RC, (-290, -660))[:3], (SF[0] - 20, SF[1], FL), 3.2)
+link(nearest(RC, (-460, -400))[:3], (-300, -420 - 15, FL), 3.0)
+
+MG = cave_maze(F, random.Random(6061), (-760, -330, -260, -40), FL, 11, 80, 11, 18, "a mushroom glade", "Mushroom Glade", rough=0.28, zvar=2, tunnel=3.0)
+for x, y, z, r in MG:                         # mushrooms as tall as trees, glowing gold and green
+    rr = random.Random(int(x * 3 + y))
+    for k in range(int(r * 0.6)):
+        a, d = rr.uniform(0, math.tau), rr.uniform(0, r * 0.7)
+        F.d["mushrooms"].append([x + math.cos(a) * d, y + math.sin(a) * d, z, rr.uniform(2, 7), rr.uniform(1.5, 4), *rr.choice([SAP, MOSS, [0.9, 1.0, 0.5]])])
+    glow(x, y, z + r * 0.8, SAP, 220, r * 1.8)
+F.places.append((-510, -185, FL, 150, "the Mushroom Glade", "Mushroom Glade"))
+link(nearest(MG, (-520, -40))[:3], (BC[0], BC[1] - 92, FL), 3.2)
+link(nearest(MG, (-700, -330))[:3], (-700, -300 + 15, FL), 3.0)
+link(nearest(MG, (-460, -330))[:3], nearest(RC, (-460, -400))[:3], 3.0)
+
+HGd = cave_maze(F, random.Random(6071), (110, -340, 310, 440), FL, 9, 80, 12, 20, "a hanging garden", "Hanging Gardens", rough=0.28, zvar=3, tunnel=3.2, height=1.4)
+for x, y, z, r in HGd:                        # roots hung with glowing bulbs, curtains of them from the roof
+    for k in range(5):
+        a = k / 5 * math.tau
+        hanging(x + math.cos(a) * r * 0.5, y + math.sin(a) * r * 0.5, z + r * 1.4, r * 0.3, 7, ROOTCOL, r * 1.1)
+        glow(x + math.cos(a) * r * 0.5, y + math.sin(a) * r * 0.5, z + r * 0.5, BLOOM[k % 4], 90, 10)
+    glow(x, y, z + r, SAP, 260, r * 2)
+F.places.append((210, 50, FL, 150, "the Hanging Gardens", "Hanging Gardens"))
+link(nearest(HGd, (110, -300))[:3], (CX + CW / 2 + 12, CY0 + 30 + 72, FL), 3.2)
+link(nearest(HGd, (110, 300))[:3], (CX + CW / 2 + 12, CY1 - 10, FL), 3.2)
+link(nearest(HGd, (310, 0))[:3], nearest(SW, (330, 0))[:3], 3.2)
+link(nearest(HGd, (250, 440))[:3], (250, 300 - 15, FL), 3.0)
+
 # ---------------- views for pictures ----------------
 F.d["views"].update({
+    "mushroom-glade": {"eye": [MG[2][0] - MG[2][3] * 0.4, MG[2][1], FL + 2.5], "look": [MG[2][0] + MG[2][3], MG[2][1], FL + 4], "float": True},
+    "hanging-gardens": {"eye": [HGd[3][0] - HGd[3][3] * 0.6, HGd[3][1] - HGd[3][3] * 0.2, FL + 2.5], "look": [HGd[3][0] + HGd[3][3] * 0.3, HGd[3][1] + HGd[3][3] * 0.3, FL + HGd[3][3] * 0.9], "float": True},
+    "root-cellars": {"eye": [RC[50][0], RC[50][1], FL + 1.7], "look": [RC[50][0], RC[50][1] + 30, FL + 2]},
     "stair-foot": {"eye": [SF[0] + 4, SF[1] - 10, FL + 1.7], "look": [SF[0], SF[1] + 30, FL + 6]},
     "root-bridges": {"eye": [CX + 2, -200, FL + 8], "look": [CX, -60, FL - 6], "float": True},
     "on-a-root": {"eye": [RB[4][0][0] + 12, RB[4][0][1], RB[4][0][2] + 5.5], "look": [RB[4][1][0], RB[4][1][1], RB[4][1][2] + 3], "float": True},
