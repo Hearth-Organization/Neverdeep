@@ -50,7 +50,7 @@ def dig(what, x0, y0, z0, x1, y1, z1):
 
 
 # ---------------- the Rift and the Hanging City (middle) ----------------
-RX, RW, RL = 0.0, 46.0, 560.0           # the Rift runs north-south along x = RX, RW wide between its upper walls
+RX, RW, RL = 0.0, 46.0, 820.0           # the Rift runs north-south along x = RX, RW wide between its upper walls
 TOPZ, DEEP = FL + 60, FL - 260
 dig("the Rift", RX - RW / 2, -RL / 2, DEEP, RX + RW / 2, RL / 2, TOPZ)
 F.add("blocks", {"what": "the Rift's walls, broken", "min": [RX - RW / 2 - 2, -RL / 2, DEEP], "max": [RX + RW / 2 + 2, RL / 2, TOPZ], "rough": 2.0})
@@ -167,6 +167,61 @@ F.add("stairs", {"what": "the Rift Stair, down to floor 13", "from": [RX, LL[1] 
 F.places.append((LL[0], LL[1] - 10, LEVELS[-1], 25, "the Last Ledge", "Last Ledge"))
 F.places.append((RX, LL[1] - 80, LEVELS[-1] - 40, 6, "the Rift Stair: the way down to floor 13", "Last Ledge"))
 
+# ---------------- the Old Quarter (north-west): the first houses, cut into a hill of rock ----------------
+OQ = cave_maze(F, r2, (-760, 260, -180, 760), FL, 16, 100, 18, 30, "a court of the Old Quarter", "Old Quarter", rough=0.12, zvar=1.5, height=0.8)
+for x, y, z, r in OQ:
+    for k in range(r2.randint(3, 5)):                       # houses cut into the court's walls, doors toward its middle
+        a = r2.uniform(0, 2 * math.pi)
+        hx, hy = x + math.cos(a) * (r + 4), y + math.sin(a) * (r + 4)
+        dig("a house of the Old Quarter", hx - 4, hy - 4, z, hx + 4, hy + 4, z + 5)
+        dig("its door", x + math.cos(a) * (r - 2) - 1, y + math.sin(a) * (r - 2) - 1, z, hx + 1, hy + 1, z + 3)
+        if r2.random() < 0.5:
+            fire(hx, hy, z)
+    fire(x, y, z)
+    F.d["glows"].append([x, y, z + r * 0.6, *WARM, 300, r * 1.4])
+F.places.append((-470, 510, FL, 260, "the Old Quarter", "Old Quarter"))
+connect(F, nearest(OQ, (-180, 300))[:3], (RX - RW / 2 - 9, 300, FL), carved=True, radius=3.0, wander=4)
+connect(F, nearest(OQ, (-460, 260))[:3], (TG[0], 15, FL), carved=True, radius=3.0, wander=4)
+
+# ---------------- the Pulley Works (north-east): the great wheels that raised the city's cages ----------------
+PW = (420.0, 560.0)
+F.hall(PW[0], PW[1], FL, 120, 90, 40, "the Pulley Works", "Pulley Works")
+for k, (dx, dy) in enumerate([(-30, -20), (30, -20), (-30, 20), (30, 20)]):
+    cx, cy = PW[0] + dx, PW[1] + dy
+    for j in range(32):                                     # a wheel standing in the x-z plane
+        a = j * 2 * math.pi / 32
+        F.add("blocks", {"what": "a pulley wheel's rim", "min": [cx + math.cos(a) * 11 - 1.1, cy - 1.2, FL + 14 + math.sin(a) * 11 - 1.1], "max": [cx + math.cos(a) * 11 + 1.1, cy + 1.2, FL + 14 + math.sin(a) * 11 + 1.1], "fill": True})
+    solid("a pulley wheel's hub", cx - 2, cy - 2, FL + 12, cx + 2, cy + 2, FL + 16)
+    for sy in (-1, 1):
+        solid("a pulley wheel's post", cx - 1.5, cy + sy * 3 - 1, FL - 1, cx + 1.5, cy + sy * 3 + 1, FL + 16)
+    F.d["ropes"].append({"top": [cx + 11, cy, FL + 14], "length": 14})
+    fire(cx - 12, cy + 4, FL)
+for k in range(3):
+    F.d["glows"].append([PW[0] - 40 + k * 40, PW[1], FL + 34, *WARM, 1200, 90])
+F.places.append((PW[0], PW[1], FL, 60, "the Pulley Works", "Pulley Works"))
+connect(F, (RX + RW / 2 + 9, 380, FL), (PW[0] - 60, PW[1] - 20, FL), carved=True, radius=3.4, wander=4)
+connect(F, (LS[2][0], LS[2][1] - 14, FL), (PW[0], PW[1] - 45, FL), carved=True, radius=3.0, wander=4)
+
+# ---------------- the Ash Gardens (south-east): where the city grew its food ----------------
+AG = (440.0, -560.0)
+F.cave(AG[0], AG[1], FL, 170, "the Ash Gardens", "Ash Gardens", rough=0.2, height=50)
+for i in range(-6, 7):                                       # terraced beds in rows, walls between
+    y = AG[1] + i * 22
+    hw = math.sqrt(max(150 ** 2 - (i * 22) ** 2, 0))
+    solid("a garden bed's wall", AG[0] - hw, y - 0.6, FL - 1, AG[0] + hw, y + 0.6, FL + 1.0)
+    for x in range(int(AG[0] - hw + 6), int(AG[0] + hw - 6), 5):
+        if r2.random() < 0.7:
+            h = r2.uniform(1.0, 2.2)
+            F.d["mushrooms"].append([x + r2.uniform(-1, 1), y + 11 + r2.uniform(-3, 3), FL, round(h, 2), round(h * 0.5, 2), 0.95, 0.6, 0.3])
+    fire(AG[0] - hw + 4, y + 11, FL)
+    fire(AG[0] + hw - 4, y + 11, FL)
+for k in range(5):
+    a = k * 2 * math.pi / 5
+    F.d["glows"].append([AG[0] + math.cos(a) * 80, AG[1] + math.sin(a) * 80, FL + 40, *WARM, 1300, 150])
+F.places.append((AG[0], AG[1], FL, 170, "the Ash Gardens", "Ash Gardens"))
+connect(F, (LS[0][0], LS[0][1] - 14, FL), (AG[0], AG[1] + 165, FL), carved=False, radius=3.4)
+connect(F, (RX + RW / 2 + 9, -360, FL), (AG[0] - 165, AG[1] + 40, FL), carved=True, radius=3.0, wander=4)
+
 # ---------------- views for pictures ----------------
 F.d["views"].update({
     "toll-gate": {"eye": [TG[0] - 20, 0, FL + 1.7], "look": [TG[0] + 30, 0, FL + 4]},
@@ -175,6 +230,9 @@ F.d["views"].update({
     "rift-deep": {"eye": [RX, -120, FL - 30], "look": [RX, 60, FL - 120], "float": True},
     "undercroft": {"eye": [VC[0] - 13, VC[1] - 4, FL + 1.7], "look": [VC[0] + 6, VC[1] + 4, FL + 3]},
     "lift-shaft": {"eye": [LS[1][0] + 2, LS[1][1] - 9, FL + 5], "look": [LS[1][0], LS[1][1] + 3, FL - 40], "float": True},
+    "old-quarter": {"eye": [OQ[3][0] - OQ[3][3] * 0.6, OQ[3][1], FL + 2], "look": [OQ[3][0] + 10, OQ[3][1], FL + 3], "float": True},
+    "pulley-works": {"eye": [PW[0] - 55, PW[1] - 38, FL + 1.7], "look": [PW[0], PW[1], FL + 12]},
+    "ash-gardens": {"eye": [AG[0] - 30, AG[1] - 140, FL + 6], "look": [AG[0], AG[1], FL + 2], "float": True},
     "last-ledge": {"eye": [RX + 6, LL[1] - 22, LEVELS[-1] + 2], "look": [RX, LL[1] + 120, LEVELS[-1] + 45], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-12.json"
