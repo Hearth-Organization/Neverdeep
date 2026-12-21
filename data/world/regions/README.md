@@ -1,0 +1,22 @@
+# Neverdeep: the continents, a region at a time
+
+Each file here designs one region of a continent at real 1 to 1 scale (the world is Earth-sized; see
+hearth-workspace `anime-game/notes/world-map`). Everything big is placed on purpose in the file: the hills and
+ridges, far mountains, rivers, lakes and coast, woods, farmland, roads, towns and villages, castles, mills, farms and
+temples. Only the small detail (each field inside the farmland, each tree, each house along a street, the bumps of the
+ground) is filled in by rules that follow the design.
+
+Positions are feet east (x) and north (y) of the region's middle; heights are feet (the middle's ground at 0).
+`place` is the region's longitude and latitude on the world map.
+
+Draw one with Hearth Engine (branch `hearth/main`, in `hearth-rust`):
+
+    cargo build --release -p hearth-game --example region_view
+    target/release/examples/region_view <region.json> <pictures folder> [view,view,...]
+
+The views are the file's own (eye and look: feet east, north, and feet above the ground), plus `map` (straight down
+over the whole region). `SIZE=1920x1080` sets the picture size.
+
+| File | Continent | Region |
+| --- | --- | --- |
+| valdmere-varenhold.json | Valdmere | Varenhold (the capital of Ostmark) and the Ost valley, 6 by 6 miles |
