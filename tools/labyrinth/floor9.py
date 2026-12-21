@@ -97,9 +97,11 @@ for i in range(NT):
     y0 = TC[1] + TR - (i + 1) * (2 * TR / (NT + 1))
     y1 = y0 + 2 * TR / (NT + 1)
     z = TOP - i * STEP                    # this basin's lip
+    yn = max(abs(y0 - TC[1]), abs(y1 - TC[1]))
+    hw = math.sqrt(max(TR * TR - yn * yn, 0)) * 0.9 + 4     # as wide as the cavern is here
     F.add("blocks", {"what": "a terrace basin", "min": [TC[0] - TR * 1.2, y0 - 3, FL - 1], "max": [TC[0] + TR * 1.2, y1, z], "fill": True})
-    F.add("blocks", {"what": "a terrace basin's water", "min": [TC[0] - TR * 1.2, y0 + 1.2, z - 1.0], "max": [TC[0] + TR * 1.2, y1 - 1.2, z]})
-    pool("a terrace basin", TC[0], (y0 + y1) / 2, z - 0.3, TR * 2.4, y1 - y0 - 2.4)
+    F.add("blocks", {"what": "a terrace basin's water", "min": [TC[0] - hw, y0 + 1.2, z - 1.0], "max": [TC[0] + hw, y1 - 1.2, z]})
+    pool("a terrace basin", TC[0], (y0 + y1) / 2, z - 0.3, hw * 2, y1 - y0 - 2.4)
     for x in range(int(TC[0] - TR + 20), int(TC[0] + TR - 20), 26):    # small falls over its lip into the next
         jx = x + r2.uniform(-8, 8)
         if math.dist((jx, y0), TC) < TR * 0.85:
@@ -111,7 +113,7 @@ for i in range(NT):
     for x in range(int(TC[0] - TR + 20 + 15 * (i % 2)), int(TC[0] + TR - 20), 30):   # lamps along every lip
         if math.dist((x, y0 + 4), TC) < TR * 0.85:
             fire(x, y0 + 2.2, z)
-pool("the dark pool under the Terraces", TC[0], TC[1] - TR + 10, FL - 0.4, TR * 2.4, 30)
+pool("the dark pool under the Terraces", TC[0], TC[1] - TR + 30, FL - 0.4, TR * 1.1, 20)
 glowworms(TC[0], TC[1], FL + TH - 3, TR * 0.85, 420)
 F.d["glows"].append([TC[0], TC[1], FL + TH - 8, *BLUE, 1400, 220])
 for k in range(5):
@@ -184,8 +186,11 @@ connect(F, nearest(DG, (-640, -600))[:3], nearest(SN, (SX0 + 5 * SS, -500)), car
 ML = (320.0, 40.0)
 MR = 230.0
 F.cave(ML[0], ML[1], FL, MR, "the cavern of the Mirror Lake", "Mirror Lake", rough=0.2, height=56)
-F.add("blocks", {"what": "the Mirror Lake's bed", "min": [ML[0] - MR * 0.8, ML[1] - MR * 0.8, FL - 3], "max": [ML[0] + MR * 0.8, ML[1] + MR * 0.8, FL]})
-pool("the Mirror Lake", ML[0], ML[1], FL - 0.25, MR * 1.7, MR * 1.7)
+for k in range(-4, 5):                    # the lake's bed, round, in slabs
+    yy = ML[1] + k * MR * 0.18
+    hw = math.sqrt(max((MR * 0.8) ** 2 - (k * MR * 0.18) ** 2, 0))
+    F.add("blocks", {"what": "the Mirror Lake's bed", "min": [ML[0] - hw, yy - MR * 0.09, FL - 3], "max": [ML[0] + hw, yy + MR * 0.09, FL]})
+    pool("the Mirror Lake", ML[0], yy, FL - 0.25, hw * 2, MR * 0.18)
 ISL = (ML[0] + 40, ML[1] + 10)
 F.d["rocks"].append([ISL[0], ISL[1], FL - 6, 16, 0.12])                       # the island
 F.add("blocks", {"what": "the Island Shrine's floor", "min": [ISL[0] - 9, ISL[1] - 9, FL + 6], "max": [ISL[0] + 9, ISL[1] + 9, FL + 7], "fill": True})
@@ -197,7 +202,8 @@ F.add("blocks", {"what": "the Island Shrine's roof", "min": [ISL[0] - 8.5, ISL[1
 F.d["crystals"].append({"at": [ISL[0], ISL[1], FL + 7], "count": 9, "size": 1.4, "color": BLUE})
 F.d["glows"].append([ISL[0], ISL[1], FL + 10, *WARM, 600, 60])
 # the causeway of stepping stones from the west shore
-sx, sy = ML[0] - MR * 0.78, ML[1] - 10
+sx, sy = ML[0] - MR * 0.76, ML[1] - 10
+CS = (sx, sy)
 d = math.dist((sx, sy), ISL)
 for t in range(0, int(d - 14), 4):
     x = sx + (ISL[0] - sx) * t / d + r2.uniform(-0.6, 0.6)
@@ -247,7 +253,7 @@ F.d["views"].update({
     "terraces": {"eye": [TC[0] + 10, TC[1] + TR * 0.86, TOP + 14], "look": [TC[0] - 10, TC[1] - 40, FL + 4], "float": True},
     "rain-hall": {"eye": [RH[0] - 62, RH[1] - 36, FL + 1.7], "look": [RH[0], RH[1], FL + 10]},
     "drip-gardens": {"eye": [DG[0][0] - DG[0][3] * 0.6, DG[0][1] + DG[0][3] * 0.2, DG[0][2] + 2.5], "look": [DG[0][0] + 10, DG[0][1] - 4, DG[0][2] + 4], "float": True},
-    "mirror-lake": {"eye": [sx + 2, sy, FL + 2.2], "look": [ISL[0], ISL[1], FL + 8], "float": True},
+    "mirror-lake": {"eye": [CS[0] + 2, CS[1], FL + 2.2], "look": [ISL[0], ISL[1], FL + 8], "float": True},
     "undertow": {"eye": [UT[0] - 17, UT[1] - 12, FL + 3], "look": [UT[0] + 2, UT[1] + 12, FL - 36], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-9.json"
