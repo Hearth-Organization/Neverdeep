@@ -16,7 +16,7 @@ python3 floor3.py [neverdeep repo dir]
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labyrinth import Floor, maze, scatter  # noqa: E402
+from labyrinth import Floor, maze, scatter, cave_maze, nearest, connect  # noqa: E402
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-3-glowroot-caverns.json"))
@@ -139,6 +139,116 @@ F.places.append((sw[0], sw[1], sw[2], 18, "the Sporewell, glowing spores driftin
 F.tunnel((sf[0] + 110, sf[1] + 20, sf[2]), (sw[0] - 18, sw[1], sw[2]), radius=3.2, wander=6)
 F.burrow(max(R, key=lambda p: p[1]), (sw[0], sw[1] - 18, sw[2]), radius=3.0, wander=5)
 
+# ================= the outer floor (a mile across): drawn from a second stream, so the middle stays as it was ======
+import random  # noqa: E402
+r2 = random.Random(3033)
+for k in ("bridges", "torches", "lava", "ladders"):
+    F.d.setdefault(k, [])
+
+
+def cap(x, y, z, h, c=None):
+    c = c or r2.choice(COLORS)
+    F.d["mushrooms"].append([round(x, 2), round(y, 2), z, round(h, 2), round(h * r2.uniform(0.3, 0.45), 2), *c])
+
+
+# ---------------- the Drowned Grove (far west): giant mushrooms standing in shallow glowing water ----------------
+dgz = -66.0
+DG = []
+for x, y in scatter(r2, (-1000, -380, -420, 380), 10, 150):
+    rr, h = r2.uniform(60, 90), r2.uniform(30, 44)
+    F.cave(x, y, dgz, rr, "the Drowned Grove", "Drowned Grove", rough=0.22, height=h)
+    F.d["pools"].append({"what": "glowing water in the Drowned Grove", "center": [x, y, dgz + 0.7], "size": [rr * 2.2, rr * 2.2]})
+    DG.append((x, y, dgz, rr))
+    for mx, my in scatter(r2, (x - rr * 0.7, y - rr * 0.7, x + rr * 0.7, y + rr * 0.7), 22, 9):
+        cap(mx, my, dgz, r2.uniform(6, 16) if r2.random() < 0.6 else r2.uniform(2, 4))
+    F.d["glows"].append([x, y, dgz + 0.2, 0.3, 0.8, 0.9, 500, rr * 1.4])   # light from under the water
+for i, j in maze(r2, [d[:3] for d in DG], extra=0.3, max_len=260):
+    F.burrow(DG[i][:3], DG[j][:3], radius=3.4, wander=8)
+mc = max(DG, key=lambda d: d[3])
+F.d["mushrooms"].append([mc[0], mc[1], dgz, 34.0, 15.0, 0.4, 1.0, 0.8])
+F.places.append((mc[0], mc[1], dgz, 15, "the Mother Cap", "Drowned Grove"))
+F.places.append((-710, 0, dgz, 300, "the Drowned Grove", "Drowned Grove"))
+connect(F, (path[-6][0], path[-6][1] + 8, bed + 2), nearest(DG, (-400, 0))[:3], carved=False, radius=3.2)
+connect(F, nearest(DG, (-420, -300))[:3], (mr[0] - 90, mr[1], mr[2]), carved=False, radius=3.0)
+
+# ---------------- the Hive (north): round chambers stacked on three levels, a nest of the deep's creatures ----------------
+HV = []
+for lvl, hz in enumerate((-70.0, -56.0, -42.0)):
+    for x, y in scatter(r2, (-720, 440, 80, 1100), 34, 46):
+        r = r2.uniform(5, 9)
+        F.add("rooms", {"what": "a hive chamber", "at": [x, y, hz + r * 0.5], "radius": r, "rough": 0.12})
+        F.add("blocks", {"what": "a hive chamber's floor", "min": [x - r, y - r, hz - 3], "max": [x + r, y + r, hz], "fill": True})
+        HV.append((x, y, hz))
+        if r2.random() < 0.3:
+            F.d["crystals"].append({"at": [x, y, hz + r * 1.1], "count": 5, "size": 1.0, "color": [1.0, 0.75, 0.3], "down": True})
+for i, j in maze(r2, HV, extra=0.2, max_len=70):
+    a, b = HV[i], HV[j]
+    F.burrow(a, b, radius=2.4, rough=0.12, wander=3)
+qc = (-320, 780, -56.0)
+F.cave(qc[0], qc[1], qc[2], 26, "the Queen's Chamber", "Hive", rough=0.1, height=30)
+F.d["glows"].append([qc[0], qc[1], qc[2] + 28, 1.0, 0.7, 0.3, 900, 70])
+F.d["crystals"].append({"at": [qc[0], qc[1], qc[2] + 29], "count": 12, "size": 2.4, "color": [1.0, 0.7, 0.3], "down": True})
+F.burrow(qc, nearest(HV, (qc[0] + 40, qc[1])), radius=3.0, wander=3)
+F.burrow(qc, nearest(HV, (qc[0] - 40, qc[1] + 20)), radius=3.0, wander=3)
+F.places.append((qc[0], qc[1], qc[2], 20, "the Queen's Chamber", "Hive"))
+F.places.append((-320, 770, -56.0, 300, "the Hive", "Hive"))
+connect(F, (sf[0] - 60, sf[1] + 100, sf[2]), nearest(HV, (-60, 440)), carved=False)
+connect(F, nearest(DG, (-600, 380))[:3], nearest(HV, (-650, 460)), carved=False)
+
+# ---------------- the Moonpool Caverns (north-east): caves of still white pools ----------------
+MP = cave_maze(F, r2, (150, 460, 800, 1100), -60.0, 22, 70, 8, 15, "a moonpool cave", "Moonpool Caverns", zvar=4, height=1.3)
+for x, y, z, r in MP:
+    if r2.random() < 0.7:
+        F.add("blocks", {"what": "a moonpool", "min": [x - r * 0.5, y - r * 0.5, z - 1.5], "max": [x + r * 0.5, y + r * 0.5, z + 0.2], "rough": 0.6})
+        F.d["pools"].append({"what": "a moonpool", "center": [x, y, z - 0.3], "size": [r, r]})
+        F.d["glows"].append([x, y, z - 1.0, 0.75, 0.85, 1.0, 220, r * 2.2])
+    for _ in range(r2.randint(2, 5)):
+        F.d["spires"].append({"at": [x + r2.uniform(-r, r) * 0.6, y + r2.uniform(-r, r) * 0.6, z + r * 1.25], "height": r2.uniform(2, 6), "radius": r2.uniform(0.4, 0.9), "down": True})
+mpb = (480, 800, -62.0)
+F.cave(mpb[0], mpb[1], mpb[2], 40, "the Moonpool", "Moonpool Caverns", rough=0.15, height=36)
+F.add("blocks", {"what": "the Moonpool's water", "min": [mpb[0] - 20, mpb[1] - 20, mpb[2] - 3], "max": [mpb[0] + 20, mpb[1] + 20, mpb[2] + 0.3], "rough": 1.2})
+F.d["pools"].append({"what": "the Moonpool", "center": [mpb[0], mpb[1], mpb[2] - 0.3], "size": [40, 40]})
+F.add("blocks", {"what": "the crack over the Moonpool", "min": [mpb[0] - 3, mpb[1] - 3, mpb[2] + 30], "max": [mpb[0] + 3, mpb[1] + 3, -8], "rough": 1.0})
+F.d["glows"].append([mpb[0], mpb[1], mpb[2] + 34, 0.8, 0.88, 1.0, 1600, 120])
+F.d["mist"].append({"what": "a beam of pale light on the Moonpool", "center": [mpb[0], mpb[1], mpb[2] + 16], "half": [3.5, 3.5, 17], "density": 0.06, "color": [0.8, 0.88, 1.0]})
+F.places.append((mpb[0], mpb[1], mpb[2], 20, "the Moonpool", "Moonpool Caverns"))
+F.places.append((470, 780, -60.0, 300, "the Moonpool Caverns", "Moonpool Caverns"))
+connect(F, mpb, nearest(MP, (mpb[0] - 60, mpb[1]))[:3], carved=False)
+connect(F, mpb, nearest(MP, (mpb[0] + 60, mpb[1] + 40))[:3], carved=False)
+connect(F, (sw[0], sw[1] + 18, sw[2]), nearest(MP, (sw[0], 470))[:3], carved=False)
+connect(F, nearest(HV, (80, 800)), nearest(MP, (150, 800))[:3], carved=False)
+
+# ---------------- the Fallen Giant (south): a huge dead stalk of fungus lying across a gorge ----------------
+gz = -66.0
+GX0, GX1, GY = -300, 500, -620
+F.add("blocks", {"what": "the Gorge", "min": [GX0, GY - 24, gz - 60], "max": [GX1, GY + 24, gz + 30], "rough": 1.2})
+F.d["lava"].append({"what": "embers deep in the Gorge", "center": [(GX0 + GX1) / 2, GY, gz - 56], "size": [GX1 - GX0 - 20, 30]})
+FG = []
+for k in range(18):   # the Fallen Giant: a great trunk lying north-south across the gorge, its top a walkway
+    y = GY - 34 + k * 4
+    F.add("blocks", {"what": "the Fallen Giant", "min": [96 - 5 + (k % 3) * 0.3, y, gz - 7], "max": [104 + 5 - (k % 3) * 0.3, y + 4.4, gz + 0.4], "fill": True})
+F.d["mushrooms"].append([100, GY + 40, gz, 7.0, 9.0, 0.35, 1.0, 0.6])   # its cap, broken off at the far side
+for y in range(GY - 30, GY + 40, 14):   # small glowing caps grown along the trunk
+    F.d["mushrooms"].append([97.5 if (y // 14) % 2 else 102.5, y, gz + 0.4, 1.3, 0.6, 0.35, 1.0, 0.7])
+for x in range(GX0 + 40, GX1 - 20, 80):   # the embers' light up the gorge's walls
+    F.d["glows"].append([x, GY, gz - 30, 1.0, 0.5, 0.2, 700, 70])
+for x in range(GX0 + 30, GX1 - 20, 60):
+    F.d["roots"].append([x, GY, gz + 26, 4, 10, 0.9, 0.85, 0.4, 5])
+for side in (-1, 1):
+    for x, y in scatter(r2, (GX0, GY + side * 60 - 70, GX1, GY + side * 60 + 70), 12, 70):
+        r = r2.uniform(7, 12)
+        F.cave(x, y, gz, r, "a cave by the Gorge", "Gorge", rough=0.25, height=r * 1.2)
+        FG.append((x, y, gz))
+for i, j in maze(r2, FG, extra=0.25, max_len=150):
+    F.burrow(FG[i], FG[j], radius=3.0, wander=6)
+F.burrow((100, GY - 36, gz), nearest(FG, (100, GY - 80)), radius=3.4, wander=3)
+F.burrow((100, GY + 36, gz), nearest(FG, (100, GY + 80)), radius=3.4, wander=3)
+F.places.append((100, GY, gz, 20, "the Fallen Giant", "Gorge"))
+F.places.append((100, GY, gz, 200, "the Gorge", "Gorge"))
+connect(F, (mr[0], mr[1] - 95, mr[2]), nearest(FG, (mr[0], GY + 60)), carved=False)
+connect(F, min(R, key=lambda p: p[1]), nearest(FG, (300, GY + 60)), carved=False)
+connect(F, nearest(DG, (-450, -380))[:3], nearest(FG, (-300, GY + 60)), carved=False)
+
 # ---------------- views ----------------
 F.d["views"].update({
     "canyon": {"eye": [path[8][0], path[8][1] + 4, bed + 3 * 0.35 + 6], "look": [path[12][0], path[12][1], bed + 6]},
@@ -147,6 +257,12 @@ F.d["views"].update({
     "mire": {"eye": [mr[0] + 50, mr[1] + 30, mr[2] + 2], "look": [mr[0], mr[1], mr[2] + 2]},
     "root-halls": {"eye": [R[4][0] + 3, R[4][1] + 2, R[4][2] + 2], "look": [R[4][0] - 6, R[4][1] - 5, R[4][2] + 5]},
     "sporewell": {"eye": [sw[0] - 12, sw[1] - 8, sw[2] + 2], "look": [sw[0], sw[1], sw[2] + 30]},
+})
+F.d["views"].update({
+    "drowned-grove": {"eye": [mc[0] + mc[3] * 0.55, mc[1], dgz + 1.7], "look": [mc[0], mc[1], dgz + 14], "float": True},
+    "hive": {"eye": [qc[0] + 17, qc[1] - 5, qc[2] + 1.7], "look": [qc[0] - 10, qc[1] + 3, qc[2] + 6]},
+    "moonpool": {"eye": [mpb[0] + 26, mpb[1] - 8, mpb[2] + 1.7], "look": [mpb[0], mpb[1], mpb[2] + 10]},
+    "fallen-giant": {"eye": [70, GY - 20, gz + 3], "look": [100, GY + 4, gz - 8], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-3.json"
 F.save(out)
