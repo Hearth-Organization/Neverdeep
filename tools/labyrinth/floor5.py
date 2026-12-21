@@ -260,7 +260,7 @@ F.d["views"].update({
 })
 F.d["views"].update({
     "glassworks": {"eye": [gf[0] + 18, gf[1] - 6, FL + 1.7], "look": [gf[0], gf[1], FL + 6]},
-    "giants-steps": {"eye": [gsx, gsy - 140, FL + 3.4], "look": [gsx, gsy - 50, FL - 4], "float": True},
+    "giants-steps": {"eye": [gsx, gsy - 112, FL + 3.4], "look": [gsx, gsy - 20, FL - 4], "float": True},
     "ash-wastes": {"eye": [et[0] - 30, et[1] - 16, FL + 1.7], "look": [et[0], et[1], FL + 8]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-5.json"

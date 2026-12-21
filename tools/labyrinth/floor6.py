@@ -324,9 +324,9 @@ F.d["views"].update({
     "deep-gate": {"eye": [dg[0] - 26, dg[1] - 0.8, FL + 1.7], "look": [dg[0], dg[1], FL + 3]},
 })
 F.d["views"].update({
-    "high-town": {"eye": [(TX0 + TX1) / 2 - 40, TY0 + 14, FL + 1.7], "look": [tl[0], tl[1], tl[2] + 4]},
+    "high-town": {"eye": [(TX0 + TX1) / 2 - 40, TY0 + 34, FL + 1.7], "look": [tl[0], tl[1], tl[2] + 4]},
     "temple": {"eye": [tl[0] - 4, tl[1] - 12, tl[2] + 1.7], "look": [tl[0], tl[1] + 8, tl[2] + 3]},
-    "proving-pit": {"eye": [pp[0] - 34, pp[1] - 1, FL + 1.7], "look": [pp[0], pp[1], FL - 4]},
+    "proving-pit": {"eye": [pp[0] - 20, pp[1] - 2, FL - 0.5], "look": [pp[0] + 10, pp[1] + 2, FL - 3], "float": True},
     "great-bridge": {"eye": [CDX, 53.5, FL + 1.7], "look": [CDX, 170, FL - 46], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-6.json"

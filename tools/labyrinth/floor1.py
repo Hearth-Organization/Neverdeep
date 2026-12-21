@@ -409,7 +409,7 @@ mt = nearest([p for p in MT if p[2] == -40.0 and (p[0], p[1] + MS, p[2]) in MT],
 F.d["views"].update({
     "mine": {"eye": [mt[0], mt[1] - 2, -40.0 + 1.7], "look": [mt[0], mt[1] + 30, -40.0 + 1.6]},
     "headframe": {"eye": [hs[0] - 3, hs[1] - 6.5, -40.0 + 1.7], "look": [hs[0] + 3, hs[1] + 12, -50]},
-    "stone-forest": {"eye": [gcol[0] - 55, gcol[1] - 30, sfz + 1.7], "look": [gcol[0], gcol[1], sfz + 12]},
+    "stone-forest": {"eye": [gcol[0] - 32, gcol[1] - 16, sfz + 1.7], "look": [gcol[0], gcol[1], sfz + 12]},
     "camp": {"eye": [cpx - 38, cpy - 18, cpz + 1.7], "look": [cpx, cpy, cpz + 3]},
     "gallery": {"eye": [cv[0] + 30, 655, -36.0 + 1.7], "look": [cv[0] + 30, 800, -36.0 + 3]},
     "wells": {"eye": [bw[0] - 26, bw[1] - 10, top + 1.7], "look": [bw[0], bw[1], top - 6]},
