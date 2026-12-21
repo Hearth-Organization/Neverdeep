@@ -84,7 +84,9 @@ class Floor:
                     if math.dist((px, py), (x, y)) <= r - b * 0.45:
                         self.add("rooms", {"what": what, "at": [px, py, z + hgt * 0.45], "radius": b, "rough": rough})
         if level:
-            self.add("blocks", {"what": f"{what}: its floor", "min": [x - r * 1.3, y - r * 1.3, z - r * 1.5], "max": [x + r * 1.3, y + r * 1.3, z], "fill": True})
+            # rock put back under the floor, as deep as the bowl the balls dug (no deeper: a passage may run below)
+            deep = max(2.0, (max(r, b) if r <= b * 1.2 else b) - hgt * 0.45 + 1.0)
+            self.add("blocks", {"what": f"{what}: its floor", "min": [x - r * 1.3, y - r * 1.3, z - deep], "max": [x + r * 1.3, y + r * 1.3, z], "fill": True})
         self.places.append((x, y, z, r, what, district))
 
     def hall(self, x, y, z, w, l, h, what, district):
@@ -123,6 +125,18 @@ def maze(rng, nodes, extra=0.25, max_len=80.0):
             parent[ri] = rj; links.append((i, j))
         else:
             rest.append((i, j))
+    # join any places still cut off: each lone group to its nearest neighbour outside it
+    while True:
+        groups = {}
+        for i in range(n):
+            groups.setdefault(root(i), []).append(i)
+        if len(groups) <= 1:
+            break
+        g = min(groups.values(), key=len)
+        others = [j for j in range(n) if root(j) != root(g[0])]
+        i, j = min(((a, b) for a in g for b in others), key=lambda ab: math.dist(nodes[ab[0]][:2], nodes[ab[1]][:2]))
+        parent[root(i)] = root(j)
+        links.append((i, j))
     rng.shuffle(rest)
     links += rest[: int(len(rest) * extra)]
     return links

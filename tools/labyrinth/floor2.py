@@ -1,0 +1,214 @@
+"""Writes Neverdeep's floor 2, the Ossuary, at full size (data/labyrinths/neverdeep-floor-2.json): about half a mile
+across, a city of the dead under floor 1.
+
+python3 floor2.py [neverdeep repo dir]
+
+  The first galleries (south, hand-made: data/labyrinths/parts/floor-2-ossuary-galleries.json): the arrival, the
+      long gallery and its cross galleries, the pillared hall, the sunken crypt, the collapse with its shaft to floor 3.
+  The Endless Galleries (west and east): burial galleries in a grid that never seems to end, on two levels joined by
+      stairs, the lower one half flooded.
+  The Bone Fields (north-west): a wide low cavern whose floor is old bones. Landmark: the Ribcage, a giant's ribs
+      standing in two curving rows, lit by a pale green light.
+  The Sunken Necropolis (north): a cavern holding a town of tombs, its lanes a maze. Landmark: the Great Mausoleum,
+      green fire burning in its pillared hall.
+  The Weeping Caves (north-east): natural caves where water drips from the roof into black pools.
+  The Charnel Pit (far north): a round pit 200 ft deep, a stair winding down its wall past fire bowls; at its bottom
+      the way down to floor 3. (The collapse's shaft is the other, quicker and deadlier way.)
+Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
+import json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from labyrinth import Floor, maze, scatter  # noqa: E402
+
+REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
+base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-2-ossuary-galleries.json"))
+F = Floor("The Neverdeep, floor 2: the Ossuary", 0.7, 202, base)
+F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
+F.d["bounce"] = 0.5
+F.d["ambient"] = [0.07, 0.07, 0.09]
+rng = F.rng
+for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "remains", "dropped", "mist", "arches", "pillars",
+          "braziers", "coffins", "stairs"):
+    F.d.setdefault(k, [])
+Z = -30.0
+
+
+def grid_maze(x0, y0, nx, ny, s, z, what, flood_low=False, rng=rng):
+    """A maze of carved galleries on a grid (some crossings missing, some loops), with burial niches along them."""
+    cells = [(i, j) for i in range(nx) for j in range(ny)]
+    links = maze(rng, [(x0 + i * s, y0 + j * s, 0) for i, j in cells], extra=0.18, max_len=s * 1.05)
+    for a, b in links:
+        (i, j), (k, l) = cells[a], cells[b]
+        F.corridor((x0 + i * s, y0 + j * s, z), (x0 + k * s, y0 + l * s, z), 3.0, 3.6, what)
+        if flood_low and rng.random() < 0.5:
+            F.d["pools"].append({"what": "black water in a flooded gallery", "center": [x0 + (i + k) * s / 2, y0 + (j + l) * s / 2, z + 0.6], "size": [abs(k - i) * s + 3, abs(l - j) * s + 3]})
+        # niches along the gallery walls: small dug boxes
+        if rng.random() < 0.5:
+            if i == k:
+                for t in range(3):
+                    y = y0 + (j + (l - j) * (t + 1) / 4) * s
+                    side = rng.choice((-1, 1))
+                    xm = x0 + i * s + side * 2.0
+                    F.add("blocks", {"what": "a burial niche", "min": [xm - 0.5, y - 1.0, z + 0.6], "max": [xm + 0.5, y + 1.0, z + 1.6]})
+            else:
+                for t in range(3):
+                    x = x0 + (i + (k - i) * (t + 1) / 4) * s
+                    side = rng.choice((-1, 1))
+                    ym = y0 + j * s + side * 2.0
+                    F.add("blocks", {"what": "a burial niche", "min": [x - 1.0, ym - 0.5, z + 0.6], "max": [x + 1.0, ym + 0.5, z + 1.6]})
+    for (i, j) in cells:
+        F.places.append((x0 + i * s, y0 + j * s, z, 2, what, "Galleries"))
+        if rng.random() < 0.05:
+            F.d["remains"].append([x0 + i * s, y0 + j * s, z])
+    return cells
+
+
+# ---------------- the Endless Galleries ----------------
+WX0, WY0, S = -410, -90, 20
+grid_maze(WX0, WY0, 14, 16, S, Z, "a gallery of the west catacombs")
+grid_maze(WX0 + 10, WY0 + 10, 13, 15, S, Z - 8, "a lower gallery, half flooded", flood_low=True)
+for (i, j) in [(2, 3), (9, 5), (5, 12), (11, 13)]:   # stairs between the levels
+    x, y = WX0 + i * S, WY0 + j * S
+    F.d["stairs"].append({"what": "a stair between the catacomb levels", "from": [x, y, Z], "to": [x + 10, y, Z - 8], "width": 3, "height": 4})
+EX0, EY0 = 130, -90
+grid_maze(EX0, EY0, 14, 14, S, Z, "a gallery of the east catacombs")
+# into them from the first galleries
+F.corridor((-95, 0, -36), (WX0 + 13 * S, 0, -36), 3.0, 4.0, "the way west from the sunken crypt")
+F.corridor((WX0 + 13 * S, 0, -36), (WX0 + 13 * S, WY0 + 4 * S, -36), 3.0, 4.0, "the way west from the sunken crypt")
+F.add("stairs", {"what": "up into the west catacombs", "from": [WX0 + 13 * S, WY0 + 4 * S, -36], "to": [WX0 + 13 * S, WY0 + 4 * S + 8, Z], "width": 3, "height": 4})
+F.corridor((95, 0, Z), (EX0, 0, Z), 3.2, 4.5, "the way east from the pillared hall")
+F.d["torches"] += [[100, 1.6, Z + 2.5], [120, -1.6, Z + 2.5]]
+
+# ---------------- the Bone Fields (north-west) ----------------
+bf = (-300, 420, -40.0)
+F.cave(bf[0], bf[1], bf[2], 95, "the Bone Fields, a low cavern floored with old bones", "Bone Fields", rough=0.22, height=26)
+for _ in range(220):
+    a = rng.uniform(0, 6.283); r = rng.uniform(0, 85)
+    F.d["rocks"].append([bf[0] + math.cos(a) * r, bf[1] + math.sin(a) * r, bf[2], rng.uniform(0.3, 0.9)])
+for side in (-1, 1):   # the Ribcage: two curving rows of tall pale spires leaning in
+    for k in range(9):
+        t = (k - 4) / 4
+        x = bf[0] + 20 + k * 7
+        y = bf[1] + side * (9 + 4 * t * t)
+        F.d["spires"].append({"at": [x, y, bf[2]], "height": 13 - 6 * abs(t), "radius": 0.8})
+F.d["glows"].append([bf[0] + 48, bf[1], bf[2] + 25, 0.5, 0.95, 0.6, 500, 90])   # set in the roof over the ribs
+F.d["crystals"].append({"at": [bf[0] + 48, bf[1], bf[2] + 25], "count": 9, "size": 2.0, "color": [0.5, 0.95, 0.6], "down": True})
+F.d["mist"].append({"what": "a pale haze over the bones", "center": [bf[0], bf[1], bf[2] + 3], "half": [70, 70, 4], "density": 0.02, "color": [0.6, 0.9, 0.65]})
+F.places.append((bf[0] + 48, bf[1], bf[2], 12, "the Ribcage, a giant's ribs", "Bone Fields"))
+F.burrow((WX0 + 4 * S, WY0 + 15 * S, Z), (bf[0] - 10, bf[1] - 70, bf[2]), radius=2.8, wander=5)
+
+# ---------------- the Sunken Necropolis (north) ----------------
+NX0, NY0, NX1, NY1 = -120, 330, 140, 560
+nz = -46.0
+F.add("blocks", {"what": "the Necropolis cavern", "min": [NX0, NY0, nz], "max": [NX1, NY1, nz + 34], "rough": 2.0})
+F.add("blocks", {"what": "the Necropolis's lanes, paved level", "min": [NX0 + 3, NY0 + 3, nz - 6], "max": [NX1 - 3, NY1 - 3, nz], "fill": True})
+tombs = []
+for gx in range(NX0 + 18, NX1 - 10, 22):
+    for gy in range(NY0 + 18, NY1 - 10, 22):
+        if math.dist((gx, gy), (10, 445)) < 26 or rng.random() < 0.18:
+            continue
+        w, l, h = rng.uniform(8, 13), rng.uniform(8, 13), rng.uniform(6, 10)
+        F.add("blocks", {"what": "a tomb", "min": [gx - w / 2, gy - l / 2, nz - 1], "max": [gx + w / 2, gy + l / 2, nz + h], "fill": True})
+        tombs.append((gx, gy, w, l, h))
+for gx, gy, w, l, h in tombs:   # a doorway and a chamber inside each tomb
+    side = rng.choice(("n", "s", "e", "w"))
+    F.add("blocks", {"what": "inside a tomb", "min": [gx - w / 2 + 1.2, gy - l / 2 + 1.2, nz], "max": [gx + w / 2 - 1.2, gy + l / 2 - 1.2, nz + h - 1.5]})
+    if side in ("n", "s"):
+        yy = gy + (l / 2 if side == "n" else -l / 2)
+        F.add("blocks", {"what": "a tomb's door", "min": [gx - 1.2, yy - 1.5, nz], "max": [gx + 1.2, yy + 1.5, nz + 3.2]})
+    else:
+        xx = gx + (w / 2 if side == "e" else -w / 2)
+        F.add("blocks", {"what": "a tomb's door", "min": [xx - 1.5, gy - 1.2, nz], "max": [xx + 1.5, gy + 1.2, nz + 3.2]})
+    if rng.random() < 0.4:
+        F.d["coffins"].append([gx, gy, nz, rng.randint(0, 1)])
+# the Great Mausoleum
+gm = (10, 445)
+F.add("blocks", {"what": "the Great Mausoleum", "min": [gm[0] - 16, gm[1] - 13, nz - 1], "max": [gm[0] + 16, gm[1] + 13, nz + 20], "fill": True})
+F.add("blocks", {"what": "the Great Mausoleum's hall", "min": [gm[0] - 13, gm[1] - 10, nz], "max": [gm[0] + 13, gm[1] + 10, nz + 16]})
+F.add("blocks", {"what": "the Great Mausoleum's door", "min": [gm[0] - 2.5, gm[1] - 14, nz], "max": [gm[0] + 2.5, gm[1] - 9, nz + 7]})
+for dx in (-7, 7):
+    for dy in (-5, 0, 5):
+        F.d["pillars"].append({"at": [gm[0] + dx, gm[1] + dy, nz + 1], "radius": 1.0, "height": 0})
+F.d["braziers"] += [[gm[0] - 3, gm[1] + 7, nz, 0.4, 1.0, 0.5], [gm[0] + 3, gm[1] + 7, nz, 0.4, 1.0, 0.5],
+                    [gm[0] - 5, gm[1] - 17, nz, 0.4, 1.0, 0.5], [gm[0] + 5, gm[1] - 17, nz, 0.4, 1.0, 0.5]]
+F.d["coffins"].append([gm[0], gm[1] + 4, nz, 1])
+F.d["arches"].append({"what": "the Great Mausoleum's door", "at": [gm[0], gm[1] - 13.2, nz], "facing": [0, -1], "width": 5, "height": 7})
+F.places.append((gm[0], gm[1], nz, 16, "the Great Mausoleum", "Necropolis"))
+F.places.append(((NX0 + NX1) / 2, (NY0 + NY1) / 2, nz, 100, "the Sunken Necropolis, a town of tombs", "Necropolis"))
+F.d["glows"].append([(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33, 0.45, 0.9, 0.55, 1800, 170])
+F.d["crystals"].append({"at": [(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33], "count": 14, "size": 3.0, "color": [0.45, 0.9, 0.55], "down": True})
+for k in range(60):   # green grave-lights along the lanes
+    x = rng.uniform(NX0 + 10, NX1 - 10); y = rng.uniform(NY0 + 10, NY1 - 10)
+    if all(not (abs(x - t[0]) < t[2] / 2 + 1 and abs(y - t[1]) < t[3] / 2 + 1) for t in tombs):
+        F.d["braziers"].append([x, y, nz, 0.4, 1.0, 0.5])
+# into the Necropolis: north from the long gallery, down a stair; and from both catacombs
+F.corridor((0, 58, Z), (0, 280, Z), 3.0, 4.0, "the long gallery, on north")
+F.add("stairs", {"what": "down into the Necropolis", "from": [0, 280, Z], "to": [0, NY0 + 2, nz], "width": 4, "height": 5})
+F.tunnel((WX0 + 13 * S, WY0 + 15 * S, Z), (NX0, NY0 + 60, nz), radius=2.6, wander=5)
+F.tunnel((EX0, EY0 + 13 * S, Z), (NX1, NY0 + 40, nz), radius=2.6, wander=5)
+
+# ---------------- the Weeping Caves (north-east) ----------------
+Wp = []
+for x, y in scatter(rng, (190, 300, 440, 620), 22, 30):
+    z = -40 - 10 * (0.5 + 0.5 * math.sin(x * 0.03 + y * 0.02))
+    r = rng.uniform(5, 10)
+    F.cave(x, y, z, r, "a weeping cave", "Weeping Caves", rough=0.3)
+    Wp.append((x, y, z))
+    if rng.random() < 0.6:
+        F.add("blocks", {"what": "a black pool", "min": [x - r * 0.6, y - r * 0.5, z - 1.2], "max": [x + r * 0.6, y + r * 0.5, z + 0.3], "rough": 0.8})
+        F.d["pools"].append({"what": "a black pool", "center": [x, y, z - 0.4], "size": [r * 1.2, r]})
+    for _ in range(rng.randint(1, 4)):
+        F.d["spires"].append({"at": [x + rng.uniform(-r, r) * 0.6, y + rng.uniform(-r, r) * 0.6, z + r * 1.0], "height": rng.uniform(2, 5), "radius": rng.uniform(0.4, 0.8), "down": True})
+    if rng.random() < 0.3:
+        F.d["crystals"].append({"at": [x, y, z + r * 0.9], "count": 4, "size": 0.8, "color": [0.4, 0.8, 0.9], "down": True})
+for i, j in maze(rng, Wp, extra=0.25, max_len=70):
+    F.burrow(Wp[i], Wp[j], radius=2.6, rough=0.28, wander=4)
+F.tunnel((EX0 + 13 * S, EY0 + 13 * S, Z), min(Wp, key=lambda p: p[1]), radius=2.6, wander=5)
+F.tunnel((NX1, NY1 - 40, nz), min(Wp, key=lambda p: p[0]), radius=2.6, wander=5)
+
+# ---------------- the Charnel Pit (far north) ----------------
+cp = (60, 650)
+top, depth, R = -40.0, 62.0, 26.0
+F.cave(cp[0], cp[1], top, 34, "the rim of the Charnel Pit", "Charnel Pit", rough=0.2, height=22)
+F.add("blocks", {"what": "the Charnel Pit, 200 ft deep", "min": [cp[0] - R, cp[1] - R, top - depth], "max": [cp[0] + R, cp[1] + R, top + 1], "rough": 2.5})
+# a stair winding down the wall: a ledge of rock left along the pit's sides, wall after wall, stepping down
+walls = [(+1, 0), (0, +1), (-1, 0), (0, -1)]   # east wall going north, north wall going west, ...
+steps_per_wall, step_len, ledge = 16, (2 * R - 6) / 16, 4.5
+nwall = 9
+drop = depth / (nwall * steps_per_wall)
+z = top
+for w in range(nwall):
+    nxw, nyw = walls[w % 4]
+    for k in range(steps_per_wall):
+        u = -R + 3 + k * step_len
+        if nxw:   # an east or west wall: the steps run along y
+            x0, x1 = (cp[0] + R - ledge, cp[0] + R + 1) if nxw > 0 else (cp[0] - R - 1, cp[0] - R + ledge)
+            yy = cp[1] + (u if nxw > 0 else -u)
+            y0, y1 = min(yy, yy + (step_len if nxw > 0 else -step_len)), max(yy, yy + (step_len if nxw > 0 else -step_len))
+        else:
+            y0, y1 = (cp[1] + R - ledge, cp[1] + R + 1) if nyw > 0 else (cp[1] - R - 1, cp[1] - R + ledge)
+            xx = cp[0] + (-u if nyw > 0 else u)
+            x0, x1 = min(xx, xx + (-step_len if nyw > 0 else step_len)), max(xx, xx + (-step_len if nyw > 0 else step_len))
+        z -= drop
+        F.add("blocks", {"what": "a step of the ledge stair down the Charnel Pit", "min": [x0, y0, top - depth - 1], "max": [x1, y1, z], "fill": True})
+        if k == steps_per_wall // 2 and w % 2 == 0:
+            F.d["braziers"].append([(x0 + x1) / 2, (y0 + y1) / 2, z, 1.0, 0.5, 0.2])
+F.d["glows"].append([cp[0], cp[1], top - depth + 0.6, 1.0, 0.45, 0.15, 1600, 110])   # a pyre burning at the bottom
+F.d["mist"].append({"what": "smoke rising from the pyre", "center": [cp[0], cp[1], top - depth / 2], "half": [R - 4, R - 4, depth / 2], "density": 0.012, "color": [1.0, 0.6, 0.35]})
+F.cave(cp[0], cp[1], top - depth, 14, "the bottom of the Charnel Pit: the way down to floor 3", "Charnel Pit", rough=0.15, height=12)
+F.places.append((cp[0], cp[1], top - depth, 6, "the bottom of the Charnel Pit: the way down to floor 3", "Charnel Pit"))
+F.tunnel((gm[0], NY1 - 2, nz), (cp[0] - 20, cp[1] - 32, top), radius=2.8, wander=4)
+F.tunnel(max(Wp, key=lambda p: p[1] - p[0] * 0.5), (cp[0] + 30, cp[1] - 15, top), radius=2.6, wander=5)
+F.tunnel((bf[0] + 80, bf[1] + 40, bf[2]), (cp[0] - 33, cp[1] + 5, top), radius=2.6, wander=6)
+
+# ---------------- views ----------------
+F.d["views"].update({
+    "west-catacombs": {"eye": [WX0 + 6 * S, WY0 + 6 * S, Z + 2], "look": [WX0 + 6 * S, WY0 + 10 * S, Z + 2], "carry": "torch"},
+    "bone-fields": {"eye": [bf[0] - 10, bf[1] - 12, bf[2] + 2], "look": [bf[0] + 48, bf[1], bf[2] + 5]},
+    "necropolis": {"eye": [0, NY0 + 6, nz + 2], "look": [gm[0], gm[1], nz + 8]},
+    "mausoleum": {"eye": [gm[0], gm[1] - 8, nz + 2], "look": [gm[0], gm[1] + 10, nz + 4]},
+    "weeping": {"eye": [Wp[5][0] + 2, Wp[5][1] + 2, Wp[5][2] + 2], "look": [Wp[5][0] - 6, Wp[5][1] - 4, Wp[5][2] + 3], "carry": "magic"},
+    "charnel-pit": {"eye": [cp[0] - 27, cp[1] - 12, top + 7], "look": [cp[0], cp[1], top - 40], "float": True},
+})
+out = f"{REPO}/data/labyrinths/neverdeep-floor-2.json"
+F.save(out)
+print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})
