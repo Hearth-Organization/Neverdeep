@@ -23,7 +23,7 @@ REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.pat
 F = Floor("The Cinder Maw, floor 2: the Brimstone Keep", 0.8, 4002)
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
-          "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
+          "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
     F.d.setdefault(k, [])
 F.d["ambient"] = [0.24, 0.13, 0.09]
 F.d["bounce"] = 0.8
@@ -92,10 +92,11 @@ for k in range(13):                             # battlements
 for i in range(4):                              # inside: a throne hall
     for sx in (-1, 1):
         F.d["pillars"].append({"at": [K[0] + sx * 12, K[1] - 15 + i * 10, BZ + 2], "radius": 1.4, "height": 16})
-        fire(K[0] + sx * 18, K[1] - 15 + i * 10, BZ + 2)
+        if i % 2 == 0:
+            fire(K[0] + sx * 18, K[1] - 15 + i * 10, BZ + 2)
 solid("the dais", K[0] - 6, K[1] + 12, BZ + 1, K[0] + 6, K[1] + 20, BZ + 3)
 solid("the iron throne", K[0] - 1.6, K[1] + 17, BZ + 3, K[0] + 1.6, K[1] + 19, BZ + 7)
-glow(K[0], K[1], BZ + 14, LAMP, 900, 40)
+glow(K[0], K[1], BZ + 14, LAMP, 250, 30)
 for gy in (-1, 1):                              # the chain bridges, shore to gate
     F.add("bridges", {"what": "a chain bridge to the keep", "from": [K[0], K[1] + gy * 30, BZ + 2], "to": [K[0], K[1] + gy * 112, BZ], "width": 3.2})
     solid("a bridge's landing", K[0] - 6, K[1] + gy * 112 - 4, BZ - 6, K[0] + 6, K[1] + gy * 112 + 4, BZ)
@@ -110,7 +111,6 @@ for k in range(10):
 for k in range(20):                             # rocks round the shore
     a = r2.uniform(0, math.tau)
     F.d["rocks"].append([BL[0] + math.cos(a) * 128, BL[1] + math.sin(a) * 118, BZ, r2.uniform(3, 7), 0.25])
-F.d["mist"].append({"what": "heat haze over the lake", "center": [BL[0], BL[1], BZ + 6], "half": [110, 100, 5], "density": 0.012, "color": [1.0, 0.55, 0.3]})
 for side in (-1, 1):                            # the shore path round the lake, east and west
     for k in range(9):
         a = (k / 8 - 0.5) * math.pi * 0.9 + (0 if side > 0 else math.pi)
@@ -135,20 +135,21 @@ F.d["crystals"].append({"at": [OS[0], OS[1], FL], "count": 10, "size": 3.5, "col
 
 # ---------------- the Ash Market (east) ----------------
 AM = (520.0, 60.0)
-F.hall(AM[0], AM[1], FL, 70, 300, 16, "the Ash Market", "Ash Market")
-for i in range(12):
-    for side in (-1, 1):
-        y = AM[1] - 135 + i * 24
-        x = AM[0] + side * 26
-        solid("a market stall", x - 5, y - 4, FL - 1, x + 5, y + 4, FL + 1.1)
-        solid("a stall's back", x + side * 4.5 - 0.4, y - 4, FL, x + side * 4.5 + 0.4, y + 4, FL + 4.5)
-        solid("a stall's awning", x - 5, y - 4.4, FL + 4.5, x + 5, y + 4.4, FL + 4.9)
-        fire(x - side * 2, y, FL + 1.1, LAMP if (i + side) % 2 else EMBER)
-        if r2.random() < 0.5:
-            F.d["rocks"].append([x + side * 1.5, y + 2, FL + 1.8, 0.7, 0.3])        # wares
-for i in range(7):
-    for side in (-1, 1):
-        F.d["pillars"].append({"at": [AM[0] + side * 14, AM[1] - 135 + i * 45, FL], "radius": 1.6, "height": 16})
+F.hall(AM[0], AM[1], FL, 62, 300, 16, "the Ash Market", "Ash Market")
+AWN = [[0.55, 0.1, 0.12], [0.35, 0.12, 0.4], [0.6, 0.3, 0.08], [0.2, 0.08, 0.08], [0.45, 0.2, 0.05]]
+for i in range(16):                             # four rows of stalls, two aisles between them
+    y = AM[1] - 140 + i * 18.5
+    for x, f in ((-26, 1), (-7, -1), (7, 1), (26, -1)):
+        if (i == 7 or i == 8) and abs(x) < 10:  # a crossing in the middle
+            continue
+        F.d["stalls"].append({"at": [AM[0] + x, y, FL], "facing": [f, 0], "width": 8, "color": r2.choice(AWN)})
+    if i % 2 == 0:
+        fire(AM[0] - 12.5, y + 9, FL, LAMP)
+        fire(AM[0] + 12.5, y, FL, EMBER)
+for i in range(7):                              # strings of red lanterns over the aisles
+    y = AM[1] - 135 + i * 45
+    for xa in (-16.5, 16.5):
+        F.d["garlands"].append({"from": [AM[0] + xa - 9, y, FL + 9], "to": [AM[0] + xa + 9, y + 12, FL + 9], "count": 7, "color": [1.0, 0.35, 0.15]})
 for k in range(6):
     glow(AM[0], AM[1] - 125 + k * 50, FL + 13, LAMP, 600, 50)
 F.places.append((AM[0], AM[1], FL, 150, "the Ash Market", "Ash Market"))
@@ -187,16 +188,16 @@ F.places.append((-18, 488, FL, 170, "the Smelters' Run", "Smelters' Run"))
 # ---------------- the Cage Hall (south-east) ----------------
 CH = (480.0, -480.0)
 F.cave(CH[0], CH[1], FL, 70, "the Cage Hall", "Cage Hall", rough=0.22, height=40)
-for k in range(40):
+for k in range(26):
     a, d = r2.uniform(0, math.tau), r2.uniform(0, 60)
     x, y = CH[0] + math.cos(a) * d, CH[1] + math.sin(a) * d
     top = FL + 40 - d * 0.2
     z = r2.uniform(FL + 6, top - 10)
-    F.d["ropes"].append({"top": [x, y, top], "length": top - (z + 3.2)})
-    for (bx, by) in ((-1.2, -1.2), (1.2, -1.2), (-1.2, 1.2), (1.2, 1.2)):     # a cage: bars at its corners, a floor, a lid
-        solid("a cage's bar", x + bx - 0.12, y + by - 0.12, z, x + bx + 0.12, y + by + 0.12, z + 3.0)
-    solid("a cage's floor", x - 1.3, y - 1.3, z - 0.2, x + 1.3, y + 1.3, z)
-    solid("a cage's lid", x - 1.3, y - 1.3, z + 3.0, x + 1.3, y + 1.3, z + 3.2)
+    F.d["ropes"].append({"top": [x, y, top], "length": top - (z + 4.4)})
+    for (bx, by) in ((-1.6, -1.6), (1.6, -1.6), (-1.6, 1.6), (1.6, 1.6), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0)):   # bars round it, a floor, a lid
+        solid("a cage's bar", x + bx - 0.22, y + by - 0.22, z, x + bx + 0.22, y + by + 0.22, z + 4.2)
+    solid("a cage's floor", x - 1.9, y - 1.9, z - 0.4, x + 1.9, y + 1.9, z)
+    solid("a cage's lid", x - 1.9, y - 1.9, z + 4.0, x + 1.9, y + 1.9, z + 4.4)
 for k in range(6):
     a = k / 6 * math.tau
     glow(CH[0] + math.cos(a) * 40, CH[1] + math.sin(a) * 40, FL + 26, EMBER, 700, 55)
@@ -244,13 +245,13 @@ link((260, 300 - 15, FL), (BL[0] + 100, BL[1] + 120, BZ), 3.0)
 # ---------------- views for pictures ----------------
 F.d["views"].update({
     "stair-foot": {"eye": [SF[0] + 4, SF[1] - 10, FL + 1.7], "look": [SF[0], SF[1] + 30, FL + 6]},
-    "brimstone-keep": {"eye": [K[0] + 12, K[1] - 118, BZ + 2.5], "look": [K[0], K[1], BZ + 14], "float": True},
+    "brimstone-keep": {"eye": [K[0] + 40, K[1] - 100, BZ + 12], "look": [K[0], K[1] - 10, BZ + 10], "float": True},
     "keep-hall": {"eye": [K[0], K[1] - 20, BZ + 3.7], "look": [K[0], K[1] + 18, BZ + 5]},
     "obsidian-spires": {"eye": [OS[0] + 75, OS[1] - 10, FL + 2], "look": [OS[0], OS[1], FL + 10], "float": True},
-    "ash-market": {"eye": [AM[0] - 8, AM[1] - 100, FL + 2], "look": [AM[0] + 26, AM[1] - 60, FL + 2]},
+    "ash-market": {"eye": [AM[0] + 16.5, AM[1] - 145, FL + 2], "look": [AM[0] + 16.5, AM[1] - 60, FL + 3]},
     "horn-gate": {"eye": [HG[0], HG[1] - 30, FL + 2], "look": [HG[0], HG[1] + 10, FL + 16], "float": True},
     "smelters-run": {"eye": [SR[23][0] + 2, SR[23][1], FL + 2.5], "look": [SR[24][0], SR[24][1], FL + 1], "float": True},
-    "cage-hall": {"eye": [CH[0] + 50, CH[1] - 20, FL + 2], "look": [CH[0], CH[1], FL + 18], "float": True},
+    "cage-hall": {"eye": [CH[0] + 35, CH[1] - 15, FL + 3], "look": [CH[0], CH[1], FL + 14], "float": True},
 })
 out = f"{REPO}/data/labyrinths/cinder-maw-floor-2.json"
 F.save(out)
