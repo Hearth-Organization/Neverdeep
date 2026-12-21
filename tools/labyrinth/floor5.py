@@ -1,4 +1,4 @@
-"""Writes Neverdeep's floor 5, the Cinder Forge, at full size (data/labyrinths/neverdeep-floor-5.json): about half a
+"""Writes Neverdeep's floor 5, the Cinder Forge, at full size (data/labyrinths/neverdeep-floor-5.json): about a
 mile across, the fire-works of an older people, dug below the Drowned Colonnade.
 
 python3 floor5.py [neverdeep repo dir]
@@ -13,6 +13,12 @@ python3 floor5.py [neverdeep repo dir]
   The Lava Tubes (south-west): a maze of natural tubes, molten rock still pooling in some of their caves.
   The Ember Chasm (west): a long cavern split by a chasm, molten rock far below, three stone bridges across it.
   The Obsidian Caves (north): caves of black glass, red crystals in them. Landmark: the Glass Cathedral.
+  The Glassworks (far west): carved lanes of glass workshops. Landmark: the Glass Furnace.
+  The Giant's Steps (north-west): columns of black rock standing up out of a lake of molten rock.
+  The Ash Wastes (far south): vast caverns drifted deep in grey ash, smoking vents. Landmark: the Ember Tree.
+  The Bellows (north-east): smooth wind-worn tubes and caves. Landmark: the Great Bellows, a machine as big as a house
+      that blew the whole forge.
+  The Quench Halls (south-east): steaming pools where blades were quenched. Landmark: the Great Quench and its racks.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -246,6 +252,78 @@ F.places.append((-320, -720, FL, 400, "the Ash Wastes", "Ash Wastes"))
 connect(F, min(T, key=lambda p: p[1]), nearest(AW, (-300, -420)), carved=False, radius=3.2)
 connect(F, nearest(GWN, (-700, -330)), nearest(AW, (-700, -450)), carved=True)
 
+# ---------------- the Bellows (north-east): wind tubes that feed the forge's fires, and the Great Bellows ----------------
+# a maze of wide, smooth tubes the wind has worn, small caves where they meet; all of them lead in the end to the
+# Great Bellows, a machine as big as a house that the old smiths built to blow the whole forge
+BW = []
+for x, y in scatter(r2, (450, 160, 960, 820), 20, 72):
+    z = FL + r2.uniform(-3, 3)
+    r = r2.uniform(6, 10)
+    F.cave(x, y, z, r, "a wind cave", "Bellows", rough=0.12, height=r * 1.2)
+    BW.append((x, y, z))
+    if r2.random() < 0.45:
+        fire(x, y, z)
+    if r2.random() < 0.4:
+        F.d["mist"].append({"what": "dust blowing through", "center": [x, y, z + 3], "half": [r, r, 3], "density": 0.025, "color": [0.75, 0.6, 0.5]})
+for i, j in maze(r2, BW, extra=0.3, max_len=120):
+    F.burrow(BW[i], BW[j], radius=4.2, rough=0.06, wander=4)   # smooth, wind-worn
+gb = (720, 500, FL)
+F.hall(gb[0], gb[1], FL, 64, 44, 30, "the hall of the Great Bellows", "Bellows")
+F.add("blocks", {"what": "the hall of the Great Bellows: its floor", "min": [gb[0] - 32, gb[1] - 22, FL - 2], "max": [gb[0] + 32, gb[1] + 22, FL], "fill": True})
+for k, (z0, tilt) in enumerate(((FL + 4, 0), (FL + 12, 3))):   # the two great boards, the upper one lifted at its far end
+    F.add("blocks", {"what": "a board of the Great Bellows", "min": [gb[0] - 20, gb[1] - 10, z0], "max": [gb[0] + 8, gb[1] + 10, z0 + 1.4], "fill": True})
+    F.add("blocks", {"what": "a board of the Great Bellows, its raised end", "min": [gb[0] + 8, gb[1] - 10, z0 + tilt * 0.5], "max": [gb[0] + 18, gb[1] + 10, z0 + 1.4 + tilt], "fill": True})
+for k in range(5):   # the leather sides between the boards, in folds
+    z0, inset = FL + 5.4 + k * 1.32, (0.0 if k % 2 else 1.3)
+    F.add("blocks", {"what": "a fold of the Great Bellows' leather", "min": [gb[0] - 20 + inset, gb[1] - 10 + inset, z0], "max": [gb[0] + 16 - inset, gb[1] + 10 - inset, z0 + 1.32], "fill": True})
+F.add("blocks", {"what": "the Great Bellows' nozzle", "min": [gb[0] - 30, gb[1] - 2.5, FL + 6], "max": [gb[0] - 20, gb[1] + 2.5, FL + 10], "fill": True})
+for dx in (-16, -4, 8):   # the frame it hangs in, and chains to the roof
+    for dy in (-12, 12):
+        F.d["pillars"].append({"at": [gb[0] + dx, gb[1] + dy, FL], "radius": 1.1, "height": 30})
+for dx in range(-28, 29, 14):
+    for dy in (-19, 19):
+        fire(gb[0] + dx, gb[1] + dy, FL)
+F.d["glows"].append([gb[0], gb[1], FL + 26, 1.0, 0.55, 0.25, 1400, 70])
+F.places.append((gb[0], gb[1], FL, 20, "the Great Bellows", "Bellows"))
+F.places.append((700, 480, FL, 260, "the Bellows", "Bellows"))
+F.tunnel((gb[0] - 32, gb[1], FL), (gb[0] - 120, gb[1] - 40, FL), radius=4.0, carved=True, wander=3)   # the Wind Road, west
+connect(F, (gb[0] - 120, gb[1] - 40, FL), nearest(BW, (gb[0] - 140, gb[1] - 60)), carved=False, radius=4.0)
+for side in ((gb[0] + 32, gb[1]), (gb[0], gb[1] + 22), (gb[0], gb[1] - 22)):
+    connect(F, (*side, FL), nearest(BW, (side[0] + (side[0] - gb[0]) * 2, side[1] + (side[1] - gb[1]) * 2)), carved=False, radius=4.2)
+connect(F, nearest(BW, (450, 300)), nearest(O, (130, 330)), carved=False, radius=3.4)   # to the Obsidian Caves
+
+# ---------------- the Quench Halls (south-east): hot pools where the blades were quenched, under steam ----------------
+QH = carved_grid(F, r2, 470, -680, 10, 8, 48, FL, "a quench hall passage", "Quench Halls", width=6.0, height=7.0, room=0.0)
+for x, y, z in QH:
+    if r2.random() < 0.4:
+        F.add("blocks", {"what": "a quenching room", "min": [x - 9, y - 9, FL], "max": [x + 9, y + 9, FL + 8]})
+        F.add("blocks", {"what": "a quenching pool", "min": [x - 4, y - 4, FL - 1.4], "max": [x + 4, y + 4, FL]})
+        F.d["pools"].append({"what": "a quenching pool", "center": [x, y, FL - 0.5], "size": [8, 8]})
+        F.d["mist"].append({"what": "steam off a quenching pool", "center": [x, y, FL + 3], "half": [8, 8, 3], "density": 0.04, "color": [0.95, 0.9, 0.85]})
+        fire(x - 7, y + 7, FL); fire(x + 7, y - 7, FL)
+    elif r2.random() < 0.3:
+        fire(x, y, FL)
+gq = (QH[len(QH) // 2][0] + 24, QH[len(QH) // 2][1] + 24, FL)
+F.hall(gq[0], gq[1], FL, 56, 34, 16, "the Great Quench", "Quench Halls")
+F.add("blocks", {"what": "the Great Quench's pool", "min": [gq[0] - 22, gq[1] - 5, FL - 2], "max": [gq[0] + 22, gq[1] + 5, FL]})
+F.d["pools"].append({"what": "the Great Quench's pool", "center": [gq[0], gq[1], FL - 0.6], "size": [44, 10]})
+F.d["mist"].append({"what": "steam over the Great Quench", "center": [gq[0], gq[1], FL + 5], "half": [26, 14, 4], "density": 0.018, "color": [0.95, 0.88, 0.82]})
+for dx in range(-24, 25, 8):   # racks of stone where the blades cooled, a fire by each
+    for dy in (-12, 12):
+        x, y = gq[0] + dx, gq[1] + dy
+        for ex in (-1.6, 1.6):   # two stone uprights and a bar across, the blades hung from it
+            F.add("blocks", {"what": "a stone rack", "min": [x + ex - 0.6, y - 0.7, FL], "max": [x + ex + 0.6, y + 0.7, FL + 3.2], "fill": True})
+        F.add("blocks", {"what": "a stone rack's bar", "min": [x - 2.2, y - 0.7, FL + 1.8], "max": [x + 2.2, y + 0.7, FL + 3.2], "fill": True})
+        if dx % 16 == 0:
+            fire(gq[0] + dx + 4, gq[1] + dy * 1.3, FL)
+for dx in (-30, 30):   # molten rock in channels at each end, to heat the water
+    lava_pool(gq[0] + dx * 0.88, gq[1], FL, 3.0, 12, "a channel of molten rock heating the Great Quench")
+F.d["glows"].append([gq[0], gq[1], FL + 12, 1.0, 0.6, 0.35, 280, 50])
+F.places.append((gq[0], gq[1], FL, 20, "the Great Quench", "Quench Halls"))
+F.places.append((690, -510, FL, 230, "the Quench Halls", "Quench Halls"))
+connect(F, nearest(QH, (470, -500)), nearest(AW, (300, -480)), carved=True)   # west to the Ash Wastes
+connect(F, nearest(QH, (620, -340)), nearest(BW, (620, 160)), carved=True, wander=10)   # north past the forge to the Bellows
+
 # ---------------- views ----------------
 fr = next(f for f in furnaces if f[0] > nodes[0][0] + 1)
 lt = next(t for t in T if any(l.get("what") == "molten rock pooled in a tube" and math.dist(l["center"][:2], t[:2]) < 1 for l in F.d["lava"]))
@@ -262,6 +340,8 @@ F.d["views"].update({
     "glassworks": {"eye": [gf[0] + 18, gf[1] - 6, FL + 1.7], "look": [gf[0], gf[1], FL + 6]},
     "giants-steps": {"eye": [gsx, gsy - 112, FL + 3.4], "look": [gsx, gsy - 20, FL - 4], "float": True},
     "ash-wastes": {"eye": [et[0] - 30, et[1] - 16, FL + 1.7], "look": [et[0], et[1], FL + 8]},
+    "great-bellows": {"eye": [gb[0] + 28, gb[1] - 16, FL + 1.7], "look": [gb[0] - 6, gb[1], FL + 8]},
+    "great-quench": {"eye": [gq[0] - 21, gq[1] - 8.5, FL + 1.7], "look": [gq[0] + 10, gq[1] - 3, FL + 1.5]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-5.json"
 F.save(out)
