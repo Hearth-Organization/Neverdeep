@@ -121,13 +121,15 @@ F.places.append((SX0 + NA * 7, SY0 + AL / 2, FL, 150, "the Stacks", "Stacks"))
 
 # ---------------- the Reading Dome (middle) ----------------
 RD = (40.0, 160.0)
-F.add("rooms", {"what": "the Reading Dome", "at": [RD[0], RD[1], FL + 2], "radius": 42, "rough": 0.03})
-solid("the Reading Dome's floor", RD[0] - 46, RD[1] - 46, FL - 44, RD[0] + 46, RD[1] + 46, FL)
+# the dome: part of a great ball whose middle lies far below the floor, so it is wide and low (66 ft to the crown)
+# and its top stays under the sand
+F.add("rooms", {"what": "the Reading Dome", "at": [RD[0], RD[1], FL - 32], "radius": 52, "rough": 0.03})
+solid("the Reading Dome's floor", RD[0] - 56, RD[1] - 56, FL - 90, RD[0] + 56, RD[1] + 56, FL)
 for k in range(16):
     a = k * 2 * math.pi / 16
-    F.d["pillars"].append({"at": [RD[0] + math.cos(a) * 34, RD[1] + math.sin(a) * 34, FL], "radius": 1.5, "height": 20})
+    F.d["pillars"].append({"at": [RD[0] + math.cos(a) * 26, RD[1] + math.sin(a) * 26, FL], "radius": 1.5, "height": 14})
     wx, wy = RD[0] + math.cos(a) * 30, RD[1] + math.sin(a) * 30
-    F.d["glows"].append([wx, wy, FL + 26, *SUN, 260, 26])            # lamps where the daylight fell
+    F.d["glows"].append([wx, wy, FL + 9, *SUN, 260, 26])             # lamps where the daylight fell
 for k in range(10):                                   # reading tables round the middle
     a = k * 2 * math.pi / 10
     tx, ty = RD[0] + math.cos(a) * 18, RD[1] + math.sin(a) * 18

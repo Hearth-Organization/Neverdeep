@@ -303,6 +303,7 @@ sfz = -46.0
 cav = []
 for x, y in scatter(r2, SFB, 16, 150):
     w, l, h = r2.uniform(130, 220), r2.uniform(110, 200), r2.uniform(28, 44)
+    h = min(h, 33.0)                       # no taller: the ground is only 150 ft above, and the roof must hold
     rr = (w + l) / 4 * 0.8
     F.cave(x, y, sfz, rr, "the Stone Forest", "Stone Forest", rough=0.25, height=h)
     cav.append((x, y, sfz, h, rr))
@@ -329,7 +330,7 @@ connect(F, nearest(M1, (-700, 560)), nearest(cav, (-700, 700))[:3], carved=True)
 
 # ---------------- the Delvers' Camp (far north-east): the last camp of an expedition that went down before ----------------
 cpx, cpy, cpz = 250, 1050, -36.0
-F.cave(cpx, cpy, cpz, 70, "the Delvers' Camp, a great cavern", "Delvers' Camp", rough=0.2, height=30)
+F.cave(cpx, cpy, cpz, 70, "the Delvers' Camp, a great cavern", "Delvers' Camp", rough=0.2, height=28)
 F.d["braziers"] += [[cpx + dx, cpy + dy, cpz, 1.0, 0.55, 0.25] for dx, dy in ((0, 0), (2, 1), (-1.6, 1.6), (0.6, -2))]
 F.d["glows"].append([cpx, cpy, cpz + 4, 1.0, 0.6, 0.3, 1200, 90])
 for k in range(12):   # a fire at every shelter and lamps at the Ring of Names

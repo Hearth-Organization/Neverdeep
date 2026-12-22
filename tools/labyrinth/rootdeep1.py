@@ -97,7 +97,7 @@ glow(RG[0] + 18, RG[1] - 22, FL + 6, MOSS, 200, 25)
 
 # ---------------- the Heartroot (middle) ----------------
 HC = (0.0, 100.0)
-HH = 70.0
+HH = 62.0                             # a roof of rock kept over it, under the ground
 HZ = FL - 22                          # the Heartroot's floor: the ways slope down into it
 F.cave(HC[0], HC[1], HZ, 120, "the Heartroot", "Heartroot", rough=0.3, height=HH)
 # the trunk: from above the roof to the floor, gnarled

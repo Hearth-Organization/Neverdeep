@@ -33,7 +33,7 @@ F.d["stone_tint"] = [0.6, 0.44, 0.38]
 F.d["stone_scale"] = 1.4
 rng = F.rng
 r2 = random.Random(66011)
-FL = -40.0
+FL = -70.0                                   # deep enough that the great caverns keep a roof of rock over them
 RED = [1.0, 0.36, 0.12]
 EMBER = [1.0, 0.5, 0.2]
 LAVA_GLOW = [1.0, 0.42, 0.12]
@@ -58,17 +58,17 @@ def dig(what, x0, y0, z0, x1, y1, z1, rough=None):
 MW = (0.0, 640.0)
 for k in range(12):                                         # the throat, sloping down from the surface
     t = k / 11
-    x, y, z = MW[0], MW[1] + 160 - t * 240, 6 - t * 46
+    x, y, z = MW[0], MW[1] + 160 - t * 240, 6 - t * (6 - FL)
     F.add("rooms", {"what": "the Maw", "at": [x, y, z + 18], "radius": 40 - t * 8, "rough": 0.3})
 solid("the Maw's floor", MW[0] - 50, MW[1] - 90, -100, MW[0] + 50, MW[1] + 190, FL - 6)
 F.add("stairs", {"what": "the way down into the Maw", "from": [MW[0], MW[1] + 170, 6], "to": [MW[0], MW[1] - 70, FL], "width": 10, "height": 10})
 for k in range(8):
     y = MW[1] + 150 - k * 28
-    z = 6 - (150 - (y - MW[1])) / 240 * 46
+    z = 6 - (150 - (y - MW[1])) / 240 * (6 - FL)
     fire(MW[0] - 8, y, z)
     fire(MW[0] + 8, y + 14, z - 2)
 for k in range(1, 4):
-    F.d["glows"].append([MW[0], MW[1] + 110 - k * 55, 30 - k * 14, *EMBER, 900, 70])
+    F.d["glows"].append([MW[0], MW[1] + 110 - k * 55, 6 - (50 + 55 * k) / 240 * (6 - FL) + 16, *EMBER, 900, 70])
 F.places.append((MW[0], MW[1] + 160, 0, 30, "the way in from the surface", "Maw"))
 F.places.append((MW[0], MW[1], FL, 40, "the Maw", "Maw"))
 
@@ -80,21 +80,44 @@ for k in range(41):
     RV.append((x, y))
 for (x0, y0), (x1, y1) in zip(RV, RV[1:]):
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    dig("the Ember River's bed", cx - 17, cy - 13, FL - 9, cx + 17, cy + 13, FL + 30, rough=1.2)
     F.d["lava"].append({"what": "the Ember River", "center": [cx, cy, FL - 7.5], "size": [34, 22]})
     F.d["glows"].append([cx, cy, FL - 4, *LAVA_GLOW, 260, 40])
 F.d["mist"].append({"what": "smoke over the Ember River", "center": [0, 0, FL + 20], "half": [640, 60, 14], "density": 0.006, "color": [0.5, 0.3, 0.25]})
 # the cavern the river runs through
 for x in range(-560, 581, 140):
-    F.cave(x, 0, FL, 120, "the Ember River's cavern", "Ember River", rough=0.3, height=56)
+    F.cave(x, 0, FL, 120, "the Ember River's cavern", "Ember River", rough=0.3, height=50)
     F.d["glows"].append([x, 50, FL + 38, *EMBER, 1600, 150])
     F.d["glows"].append([x + 70, -50, FL + 38, *EMBER, 1600, 150])
-for (x0, y0), (x1, y1) in zip(RV, RV[1:]):                  # the river's bed dug again: the caverns' floors filled it
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    dig("the Ember River's bed", cx - 16, cy - 12, FL - 9, cx + 16, cy + 12, FL, rough=1.2)
+# the river's bed dug again (the caverns' floors filled it): a smooth winding channel, its banks sloping down to the
+# molten rock, not a box
+F.add("burrows", {"what": "the Ember River's bed", "points": [[round(x, 2), round(y, 2), FL - 1.5] for x, y in RV], "radius": 10.5, "rough": 0.12})
 for x, y in scatter(r2, (-600, -100, 600, 100), 50, 40):
     if min(math.dist((x, y), p) for p in RV) > 26:
         fire(x, y, FL)
+# the cavern dressed (its own random stream, so nothing else on the floor moves): the river's light thrown up on
+# the banks and the roof, great teeth of rock hanging from the roof, a few thick stumps and fallen boulders on the floor,
+# and cracks where molten rock shows through the floor away from the river
+r3 = random.Random(66013)
+for k, (x, y) in enumerate(RV[1:-1]):
+    F.d["glows"].append([x, y, FL + 1, *LAVA_GLOW, 1500, 110])                   # light off the river onto the walls
+off_river = lambda x, y, d: min(math.dist((x, y), p) for p in RV) > d
+for x, y in scatter(r3, (-600, -75, 600, 75), 70, 26):
+    if off_river(x, y, 16):
+        h = r3.uniform(8, 22)
+        F.d["spires"].append({"at": [x, y, FL + 50], "height": h, "radius": r3.uniform(1.8, 3.8), "down": True})
+for x, y in scatter(r3, (-600, -95, 600, 95), 36, 40):
+    if off_river(x, y, 22):
+        F.d["spires"].append({"at": [x, y, FL], "height": r3.uniform(3, 9), "radius": r3.uniform(1.6, 3.2)})
+for x, y in scatter(r3, (-610, -100, 610, 100), 60, 22):
+    if off_river(x, y, 16):
+        r = r3.uniform(1.2, 4.5)
+        F.d["rocks"].append([x, y, FL - r * 0.35, r, 0.3])
+for x, y in scatter(r3, (-560, -90, 560, 90), 9, 120):
+    if off_river(x, y, 40):
+        w, l = r3.uniform(5, 9), r3.uniform(3, 5)
+        dig("a crack of molten rock in the floor", x - w / 2, y - l / 2, FL - 3, x + w / 2, y + l / 2, FL + 0.5, rough=0.3)
+        F.d["lava"].append({"what": "molten rock in a crack", "center": [x, y, FL - 1.6], "size": [w, l]})
+        F.d["glows"].append([x, y, FL + 1, *LAVA_GLOW, 380, 28])
 F.places.append((0, 0, FL, 600, "the Ember River", "Ember River"))
 # the three bridges
 ib = RV[10]
@@ -124,7 +147,7 @@ connect(F, (MW[0], MW[1] - 80, FL), (MW[0] + 40, 110, FL), carved=False, radius=
 
 # ---------------- the Ash Dunes (west) ----------------
 AD = (-700.0, 380.0)
-F.cave(AD[0], AD[1], FL, 210, "the Ash Dunes", "Ash Dunes", rough=0.25, height=60)
+F.cave(AD[0], AD[1], FL, 210, "the Ash Dunes", "Ash Dunes", rough=0.25, height=54)
 for x, y in scatter(r2, (AD[0] - 190, AD[1] - 190, AD[0] + 190, AD[1] + 190), 60, 30):
     if math.dist((x, y), AD) < 185:
         r = r2.uniform(10, 26)
@@ -151,7 +174,7 @@ SC = []
 for x, y in scatter(r2, (-900, -700, -420, -260), 7, 110):
     SC.append((x, y))
     F.cave(x, y, FL, 36, "a smoke chimney's floor", "Smoke Chimneys", rough=0.25, height=40)
-    dig("a smoke chimney", x - 10, y - 10, FL - 120, x + 10, y + 10, FL + 120, rough=0.9)
+    dig("a smoke chimney", x - 10, y - 10, FL - 120, x + 10, y + 10, -14, rough=0.9)   # its top lost in the rock
     F.d["mist"].append({"what": "smoke rising in a chimney", "center": [x, y, FL + 30], "half": [9, 9, 80], "density": 0.01, "color": [0.6, 0.45, 0.4]})
     F.d["glows"].append([x, y, FL - 100, *LAVA_GLOW, 1200, 120])
     for k in range(10):                                        # a ledge spiralling round the shaft
@@ -206,7 +229,7 @@ connect(F, (RV[-1][0] - 20, RV[-1][1] + 40, FL), (FG[0] - 84, FG[1] - 20, FL), c
 
 # ---------------- the Ember Shrine (south), and the Cinder Stair down ----------------
 ES = (-80.0, -560.0)
-F.add("rooms", {"what": "the Ember Shrine", "at": [ES[0], ES[1], FL + 10], "radius": 30, "rough": 0.08})
+F.add("rooms", {"what": "the Ember Shrine", "at": [ES[0], ES[1], FL + 2], "radius": 28, "rough": 0.08})
 solid("the Ember Shrine's floor", ES[0] - 34, ES[1] - 34, FL - 24, ES[0] + 34, ES[1] + 34, FL)
 solid("the undying fire's hearth", ES[0] - 4, ES[1] - 4, FL - 1, ES[0] + 4, ES[1] + 4, FL + 1.2)
 fire(ES[0], ES[1], FL + 1.2, [1.0, 0.6, 0.25])

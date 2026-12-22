@@ -722,12 +722,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -996.2719609710299,
+    -36.89760282369714,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -1011.9625699276157,
     33.60917027893678,
     -454.5047561350707
    ],
    "radius": 30.492073108215486,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -1011.9625699276157,
+    33.60917027893678,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -742,12 +762,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -962.7995127395696,
+    -66.92962909395685,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -990.3477762577611,
     -44.215073597406125,
     -453.6305834018084
    ],
    "radius": 31.949027663652668,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -990.3477762577611,
+    -44.215073597406125,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -762,12 +802,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -971.552851688081,
+    -23.376920420051448,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -982.6340614290598,
     -8.867781052925967,
     -454.26659026840224
    ],
    "radius": 30.889016219329644,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -982.6340614290598,
+    -8.867781052925967,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -782,12 +842,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -962.3922011121784,
+    18.376900737580876,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -999.0973716336823,
     54.41020186191811,
     -452.407496981922
    ],
    "radius": 33.987505030129974,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -999.0973716336823,
+    54.41020186191811,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -802,12 +882,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -982.571399292761,
+    85.40218537623124,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -945.3104635868704,
     -134.8056719839583,
     -456.43994965922764
    ],
    "radius": 27.26675056795393,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -945.3104635868704,
+    -134.8056719839583,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -822,12 +922,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -963.024116642091,
+    -98.17161721343514,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -955.34669606992,
     -64.51494238513237,
     -456.6550089265087
    ],
    "radius": 26.908318455818883,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -955.34669606992,
+    -64.51494238513237,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -842,12 +962,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -966.9205315514207,
+    -44.89488411077062,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -947.0417399292492,
     -38.03674703222783,
     -452.44716762503845
    ],
    "radius": 33.921387291602606,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -947.0417399292492,
+    -38.03674703222783,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -862,12 +1002,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -946.412820870633,
+    12.05302752762156,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -944.670408934008,
     20.74049803216409,
     -456.2844398495661
    ],
    "radius": 27.525933584056475,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -944.670408934008,
+    20.74049803216409,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -882,12 +1042,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -961.7584325164543,
+    51.142645008365115,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -949.2923159211625,
     78.47978461943144,
     -453.6666971797735
    ],
    "radius": 31.88883803371082,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -949.2923159211625,
+    78.47978461943144,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -902,12 +1082,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -951.5911336063967,
+    111.25721344124469,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -936.1999774196989,
     136.9818910078774,
     -453.8383092742661
    ],
    "radius": 31.602817876223163,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -936.1999774196989,
+    136.9818910078774,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -922,12 +1122,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -920.7890367704417,
+    -134.72058971899855,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -935.034762404205,
     -97.29803535807929,
     -456.7736967176656
    ],
    "radius": 26.710505470557386,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -935.034762404205,
+    -97.29803535807929,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -942,12 +1162,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -926.6221893671215,
+    -64.78894782769719,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -937.7462932641139,
     -62.20850475468556,
     -454.21466262029725
    ],
    "radius": 30.975562299504624,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -937.7462932641139,
+    -62.20850475468556,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -962,12 +1202,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -921.6202235651391,
+    -29.57653839047593,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -919.7809097153262,
     -11.212961706811948,
     -450.340751822374
    ],
    "radius": 37.43208029604339,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -919.7809097153262,
+    -11.212961706811948,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -982,12 +1242,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -926.870618956428,
+    32.125021716847314,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -925.8779862564365,
     40.214822508499424,
     -450.0491548469187
    ],
    "radius": 37.91807525513541,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -925.8779862564365,
+    40.214822508499424,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1002,12 +1282,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -900.6439433511274,
+    65.12965221409564,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -928.4274831605608,
     91.89436507764157,
     -456.8620810377101
    ],
    "radius": 26.56319827048319,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -928.4274831605608,
+    91.89436507764157,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1022,12 +1322,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -908.2535270826137,
+    121.13319394313628,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -934.0801265934866,
     160.87493794749008,
     -450.66815153645547
    ],
    "radius": 36.886414105907534,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -934.0801265934866,
+    160.87493794749008,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1042,12 +1362,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -889.890907608058,
+    -144.58477534480662,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -885.8571558232841,
     -121.42083908235318,
     -451.7451973321596
    ],
    "radius": 35.091337779734026,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -885.8571558232841,
+    -121.42083908235318,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1062,12 +1402,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -906.9804668420372,
+    -101.52508883039167,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -890.1540731492069,
     -68.64194605340208,
     -450.3777094242172
    ],
    "radius": 37.370484292971376,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -890.1540731492069,
+    -68.64194605340208,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1082,12 +1442,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -899.9228584944531,
+    -54.16562884449206,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -894.9612122569445,
     -25.57626925304174,
     -453.84640822184355
    ],
    "radius": 31.5893196302608,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -894.9612122569445,
+    -25.57626925304174,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1102,12 +1482,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -887.3440378793334,
+    -3.0212787591526284,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -883.4697157870891,
     14.883661113060864,
     -453.5915897656138
    ],
    "radius": 32.01401705731041,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -883.4697157870891,
+    14.883661113060864,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1122,12 +1522,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -908.9683693379686,
+    53.65185848871126,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -871.6771668520961,
     69.28762727680123,
     -454.9538168080007
    ],
    "radius": 29.743638653332166,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -871.6771668520961,
+    69.28762727680123,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1142,12 +1562,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -892.6889332495103,
+    108.89440558303228,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -881.1014631017468,
     129.48795365378334,
     -453.68868435541907
    ],
    "radius": 31.85219274096817,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -881.1014631017468,
+    129.48795365378334,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1162,12 +1602,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -895.9307353888802,
+    156.57935998622014,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -856.0034772048868,
     -180.08611099074315,
     -456.7120951660007
    ],
    "radius": 26.81317472333212,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -856.0034772048868,
+    -180.08611099074315,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1182,12 +1642,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -880.8506497348833,
+    -151.45466525414147,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -859.6115405730675,
     -130.98505037333655,
     -454.01723448455544
    ],
    "radius": 31.30460919240759,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -859.6115405730675,
+    -130.98505037333655,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1202,12 +1682,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -873.0068795166924,
+    -92.4941936842823,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -866.6451891410944,
     -80.4429508043334,
     -450.8302574331179
    ],
    "radius": 36.616237611470204,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -866.6451891410944,
+    -80.4429508043334,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1222,12 +1722,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -878.0602323340279,
+    -43.326013168721374,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -849.9618465342178,
     -31.851899698562978,
     -450.1549558033006
    ],
    "radius": 37.741740327832304,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -849.9618465342178,
+    -31.851899698562978,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1242,12 +1762,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -863.6405905163523,
+    7.563485619279673,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -863.2371794155124,
     22.12423688136207,
     -454.4781383447303
    ],
    "radius": 30.53643609211613,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -863.2371794155124,
+    22.12423688136207,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1262,12 +1802,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -866.5419669123442,
+    42.893167247956704,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -860.6801051678161,
     65.62834850938142,
     -456.4410467618867
    ],
    "radius": 27.264922063522135,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -860.6801051678161,
+    65.62834850938142,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1282,12 +1842,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -877.7816950427591,
+    115.04748746587336,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -864.37432490094,
     117.2405694147872,
     -455.08454812224517
    ],
    "radius": 29.525753129591433,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -864.37432490094,
+    117.2405694147872,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1302,12 +1882,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -872.9268075171829,
+    142.5701594113027,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -848.2550838578338,
     178.6359134016967,
     -452.5874424127949
    ],
    "radius": 33.68759597867511,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -848.2550838578338,
+    178.6359134016967,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1322,12 +1922,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -834.929643672588,
+    -218.2956345033702,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -820.9789655640478,
     -184.69317413974076,
     -450.1268543854735
    ],
    "radius": 37.78857602421085,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -820.9789655640478,
+    -184.69317413974076,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1342,12 +1962,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -830.0873606324166,
+    -165.33400077110437,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -827.9278831785734,
     -117.70304482534316,
     -453.8315209831038
    ],
    "radius": 31.614131694826938,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -827.9278831785734,
+    -117.70304482534316,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1362,12 +2002,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -836.111646559255,
+    -103.5182429610235,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -814.6263230074308,
     -76.63959803457774,
     -453.47917321491906
    ],
    "radius": 32.201377975134896,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -814.6263230074308,
+    -76.63959803457774,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1382,12 +2042,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -833.2519001319357,
+    -49.02703520085725,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -825.7605052317093,
     -28.444174486280083,
     -453.43538682870366
    ],
    "radius": 32.27435528549395,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -825.7605052317093,
+    -28.444174486280083,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1402,12 +2082,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -829.9740598194934,
+    11.690854017228558,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -834.0202301809563,
     22.729162146452055,
     -450.4074745075018
    ],
    "radius": 37.3208758208304,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -834.0202301809563,
+    22.729162146452055,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1422,12 +2122,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -829.4194119854717,
+    51.43026486649626,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -827.3073336076085,
     88.59287244622817,
     -452.5288910283183
    ],
    "radius": 33.78518161946949,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -827.3073336076085,
+    88.59287244622817,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1442,12 +2162,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -836.597460751885,
+    102.15311011182071,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -824.2587493248291,
     125.86281480102075,
     -455.8327640010989
    ],
    "radius": 28.27872666483513,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -824.2587493248291,
+    125.86281480102075,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1462,12 +2202,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -827.5490144090476,
+    166.09144324514682,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -821.5932170896297,
     188.55238698645726,
     -455.15239607499376
    ],
    "radius": 29.41267320834377,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -821.5932170896297,
+    188.55238698645726,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1482,12 +2242,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -815.224318368628,
+    -207.64268288104338,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -801.0135948044048,
     -173.143604124652,
     -450.5179880435204
    ],
    "radius": 37.1366865941327,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -801.0135948044048,
+    -173.143604124652,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1502,12 +2282,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -812.3332603625375,
+    -165.26616128591317,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -797.0717133788363,
     -124.70206570296759,
     -454.7109497548605
    ],
    "radius": 30.148417075232466,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -797.0717133788363,
+    -124.70206570296759,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1522,12 +2322,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -815.5765260796418,
+    -108.71680184254497,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -807.7440362719199,
     -72.71942332793037,
     -453.67056414417607
    ],
    "radius": 31.8823930930399,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -807.7440362719199,
+    -72.71942332793037,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1542,12 +2362,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -800.1779252614311,
+    -64.81454086121158,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -803.7360593119439,
     -29.430092934766876,
     -453.13669526946035
    ],
    "radius": 32.7721745508994,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -803.7360593119439,
+    -29.430092934766876,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1562,12 +2402,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -797.802691803779,
+    -11.716182595050942,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -786.0695843360047,
     31.157521294724358,
     -450.66381543177147
    ],
    "radius": 36.893640947047516,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -786.0695843360047,
+    31.157521294724358,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1582,12 +2442,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -802.2416753012058,
+    45.98005549515618,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -790.1374028927457,
     76.82377353923242,
     -454.38298078214774
    ],
    "radius": 30.695032029753747,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -790.1374028927457,
+    76.82377353923242,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1602,12 +2482,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -806.2672882689811,
+    101.97685479924453,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -790.5272636685423,
     131.33630549469572,
     -452.2765507494161
    ],
    "radius": 34.20574875097318,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -790.5272636685423,
+    131.33630549469572,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1622,12 +2522,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -808.0480787939055,
+    148.0421897493959,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -805.1116129791061,
     177.42490474536007,
     -452.9259167552476
    ],
    "radius": 33.12347207458733,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -805.1116129791061,
+    177.42490474536007,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1642,12 +2562,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -767.2520366803719,
+    -173.11810772791566,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -780.4159918495534,
     -155.08191537308733,
     -455.20221652261966
    ],
    "radius": 29.329639128967212,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -780.4159918495534,
+    -155.08191537308733,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1662,12 +2602,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -763.8808621843176,
+    -123.61671808973807,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -783.4620632594643,
     -107.09435384022223,
     -456.28730321760804
    ],
    "radius": 27.521161303986627,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -783.4620632594643,
+    -107.09435384022223,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1682,12 +2642,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -759.892651625291,
+    -90.40298715328596,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -772.5942338408436,
     -45.9014175687933,
     -453.3081557752451
    ],
    "radius": 32.4864070412582,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -772.5942338408436,
+    -45.9014175687933,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1702,12 +2682,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -775.6305615531938,
+    -28.492381247175455,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -778.006028384614,
     5.443764794181407,
     -452.7397488806936
    ],
    "radius": 33.43375186551066,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -778.006028384614,
+    5.443764794181407,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1722,12 +2722,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -768.0454730986112,
+    25.23532457633044,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -786.885734216014,
     51.48104625457389,
     -456.4444912596788
    ],
    "radius": 27.25918123386873,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -786.885734216014,
+    51.48104625457389,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1742,12 +2762,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -775.5142148075166,
+    69.65533045422798,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -775.2701208917665,
     97.59206091033369,
     -452.4810910246563
    ],
    "radius": 33.86484829223955,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -775.2701208917665,
+    97.59206091033369,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1762,12 +2802,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -754.6222019482478,
+    127.82547786160663,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -782.5757838386563,
     161.81208894810644,
     -456.07126931038306
    ],
    "radius": 27.881217816028222,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -782.5757838386563,
+    161.81208894810644,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1782,12 +2842,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -777.4030147613983,
+    182.66450677423296,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -725.3076574407341,
     -182.48570404710145,
     -456.36712261993733
    ],
    "radius": 27.38812896677109,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -725.3076574407341,
+    -182.48570404710145,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1802,12 +2882,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -754.2193852142279,
+    -167.26475484968103,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -747.0275746813354,
     -126.01980964278184,
     -450.9778276881048
    ],
    "radius": 36.370287186491986,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -747.0275746813354,
+    -126.01980964278184,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1822,12 +2922,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -746.2438832014188,
+    -103.25522333211656,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -729.6707218236825,
     -72.79821546452344,
     -455.57470905812085
    ],
    "radius": 28.70881823646523,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -729.6707218236825,
+    -72.79821546452344,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1842,12 +2962,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -749.2329951369384,
+    -53.7857371405021,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -745.7096503176067,
     -22.01824768230041,
     -451.3369203547278
    ],
    "radius": 35.77179940878705,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -745.7096503176067,
+    -22.01824768230041,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1862,12 +3002,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -756.4838699736031,
+    10.429646134364011,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -734.4092386585197,
     12.928953206391654,
     -453.6120292212976
    ],
    "radius": 31.9799512978374,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -734.4092386585197,
+    12.928953206391654,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1882,12 +3042,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -744.0751804273673,
+    42.84386962821355,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -725.6261840803663,
     74.74024203625815,
     -452.9908547308114
    ],
    "radius": 33.01524211531432,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -725.6261840803663,
+    74.74024203625815,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1902,12 +3082,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -749.8543394214788,
+    108.14038256697692,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -724.7060342620872,
     116.4503744117594,
     -455.37608284213803
    ],
    "radius": 29.039861929769906,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -724.7060342620872,
+    116.4503744117594,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1922,12 +3122,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -757.8300507682941,
+    158.10158923547473,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -728.1576885292616,
     174.5347456342583,
     -450.3436157278933
    ],
    "radius": 37.42730712017783,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -728.1576885292616,
+    174.5347456342583,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1942,12 +3162,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -716.320600496073,
+    -196.1110819981864,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -718.1074186590694,
     -167.99894419240863,
     -452.8716503636308
    ],
    "radius": 33.21391606061534,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -718.1074186590694,
+    -167.99894419240863,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1962,12 +3202,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -730.8058591823213,
+    -167.1264000292781,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -714.1826198992968,
     -140.74701771328495,
     -453.36498843947805
    ],
    "radius": 32.391685934203274,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -714.1826198992968,
+    -140.74701771328495,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -1982,12 +3242,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -718.1501913626354,
+    -95.81816451949744,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -698.0437713764292,
     -83.69700357763375,
     -451.55692155608835
    ],
    "radius": 35.40513073985276,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -698.0437713764292,
+    -83.69700357763375,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2002,12 +3282,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -713.0093556140721,
+    -50.58798596628967,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -705.1961154774357,
     -14.512855595615894,
     -452.13015852350554
    ],
    "radius": 34.449735794157455,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -705.1961154774357,
+    -14.512855595615894,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2022,12 +3322,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -730.1271534226872,
+    -11.681061491959408,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -711.418112184986,
     14.50399215360345,
     -453.7444286072857
    ],
    "radius": 31.759285654523776,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -711.418112184986,
+    14.50399215360345,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2042,12 +3362,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -732.1028505400079,
+    39.94819129457832,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -697.2436155221437,
     88.86399655992342,
     -451.6369206903371
    ],
    "radius": 35.27179884943816,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -697.2436155221437,
+    88.86399655992342,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2062,12 +3402,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -725.7133480356816,
+    115.09599039281457,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -695.4680055085059,
     117.23005593456145,
     -450.29674357833966
    ],
    "radius": 37.505427369433896,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -695.4680055085059,
+    117.23005593456145,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2082,12 +3442,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -733.5807464592967,
+    157.0981512718426,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -715.333780648783,
     184.59598516038264,
     -456.75758087090173
    ],
    "radius": 26.737365215163756,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -715.333780648783,
+    184.59598516038264,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2102,12 +3482,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -703.2772328839561,
+    -165.56438781016664,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -668.3931390355681,
     -130.07940392959674,
     -451.626954332692
    ],
    "radius": 35.28840944551339,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -668.3931390355681,
+    -130.07940392959674,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2122,12 +3522,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -678.3280573569099,
+    -90.7251016408606,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -683.1232040336869,
     -77.47266808326918,
     -453.83319314241396
    ],
    "radius": 31.611344762643423,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -683.1232040336869,
+    -77.47266808326918,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2142,12 +3562,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -701.4814331777721,
+    -46.36122969819128,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -684.9801257228423,
     -25.362620772747707,
     -455.2648645168536
    ],
    "radius": 29.22522580524401,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -684.9801257228423,
+    -25.362620772747707,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2162,12 +3602,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -680.7067886245284,
+    9.512421278914553,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -684.5850117527593,
     26.682834449562016,
     -456.332304754264
    ],
    "radius": 27.446158742893385,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -684.5850117527593,
+    26.682834449562016,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2182,12 +3642,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -686.2017298195467,
+    57.74994471321294,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -667.185871777294,
     68.50207277312607,
     -450.34558561776765
    ],
    "radius": 37.424023970387225,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -667.185871777294,
+    68.50207277312607,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2202,12 +3682,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -702.5523429058135,
+    92.03487502061945,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -675.9863263484733,
     117.71044588422933,
     -451.14321228904504
    ],
    "radius": 36.094646184924976,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -675.9863263484733,
+    117.71044588422933,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2222,12 +3722,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -686.8659391692189,
+    165.49929668566736,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -667.941485669864,
     -165.9093435307065,
     -453.2906780442886
    ],
    "radius": 32.51553659285237,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -667.941485669864,
+    -165.9093435307065,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2242,12 +3762,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -651.6807524820136,
+    -130.91933809783313,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -648.5248100224788,
     -107.41020314433496,
     -450.2932954107307
    ],
    "radius": 37.511174315448805,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -648.5248100224788,
+    -107.41020314433496,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2262,12 +3802,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -650.4014861846535,
+    -76.26594068155859,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -654.6538418553139,
     -61.268486341816065,
     -452.3443578768729
    ],
    "radius": 34.092736871878515,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -654.6538418553139,
+    -61.268486341816065,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2282,12 +3842,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -640.9325481156797,
+    -26.689713133119824,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -663.0481758059714,
     6.811363549197722,
     -451.32384921916
    ],
    "radius": 35.79358463473327,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -663.0481758059714,
+    6.811363549197722,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2302,12 +3882,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -640.6565788248841,
+    25.935420377069814,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -649.272957080768,
     59.71126967660281,
     -453.3631651473391
    ],
    "radius": 32.39472475443485,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -649.272957080768,
+    59.71126967660281,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2322,12 +3922,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -652.7909197515127,
+    88.32745538283295,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -651.8409620743948,
     106.49153179711709,
     -451.9541765855884
    ],
    "radius": 34.743039024019346,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -651.8409620743948,
+    106.49153179711709,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2342,12 +3962,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -651.5227718737556,
+    127.55951625046706,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -668.1556809647624,
     167.35665565731918,
     -452.19655686776815
    ],
    "radius": 34.33907188705307,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -668.1556809647624,
+    167.35665565731918,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2362,12 +4002,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -624.1125298126232,
+    -130.98009587969068,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -641.8411180391962,
     -102.69103915204097,
     -453.6552680817748
    ],
    "radius": 31.907886530375347,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -641.8411180391962,
+    -102.69103915204097,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2382,12 +4042,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -609.6784326261784,
+    -76.51241686249138,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -629.9984096795797,
     -50.82918125730836,
     -450.3374935080299
    ],
    "radius": 37.43751081995013,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -629.9984096795797,
+    -50.82918125730836,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2402,12 +4082,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -628.7845469325476,
+    -35.03572294025826,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -641.2628735157766,
     12.199056784833193,
     -453.0149895145698
    ],
    "radius": 32.97501747571705,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -641.2628735157766,
+    12.199056784833193,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2422,12 +4122,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -613.065941810519,
+    33.05317766595674,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -626.7033421795521,
     43.37394827906115,
     -454.74508577092007
    ],
    "radius": 30.09152371513319,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -626.7033421795521,
+    43.37394827906115,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2442,12 +4162,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -621.9724989681479,
+    70.75320106187954,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -638.4107244232323,
     115.78974141389169,
     -450.04969614772347
    ],
    "radius": 37.917173087127594,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -638.4107244232323,
+    115.78974141389169,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2462,12 +4202,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -608.2444823013864,
+    120.9232885197518,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -611.3621956677886,
     -99.05918949225112,
     -455.66861704271474
    ],
    "radius": 28.552304928808734,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -611.3621956677886,
+    -99.05918949225112,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2482,12 +4242,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -581.3873981559183,
+    -81.34087173780054,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -611.7325786161413,
     -53.07008655348229,
     -452.90854337585944
    ],
    "radius": 33.15242770690093,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -611.7325786161413,
+    -53.07008655348229,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2502,12 +4282,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -588.3621012887361,
+    -31.54113775518794,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -596.166755861563,
     -1.7836847225907695,
     -452.9201423595209
    ],
    "radius": 33.133096067465154,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -596.166755861563,
+    -1.7836847225907695,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2522,12 +4322,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -580.7042402585874,
+    21.477078342588193,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -607.2805118655156,
     44.5777769139889,
     -456.6128655959533
    ],
    "radius": 26.978557340077895,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -607.2805118655156,
+    44.5777769139889,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2542,12 +4362,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -597.4017805294428,
+    72.36650568622414,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -600.6144060892209,
     115.6441725680991,
     -452.1789881900237
    ],
    "radius": 34.368353016627225,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -600.6144060892209,
+    115.6441725680991,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the Causeway, a field of stone columns",
@@ -2562,12 +4402,32 @@
   {
    "what": "the Causeway, a field of stone columns",
    "at": [
+    -567.1636172249937,
+    -63.766559397984786,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
     -575.0672115614861,
     -11.717061388757356,
     -453.5229106299045
    ],
    "radius": 32.12848228349249,
    "rough": 0.18
+  },
+  {
+   "what": "the Causeway, a field of stone columns",
+   "at": [
+    -575.0672115614861,
+    -11.717061388757356,
+    -468.0
+   ],
+   "radius": 27.0,
+   "rough": 0.108
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2582,12 +4442,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -365.3272685385989,
+    529.5387817006832,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -368.707333356101,
     583.1370464090038,
     -446.9057163711431
    ],
    "radius": 41.15713938142817,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -368.707333356101,
+    583.1370464090038,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2602,12 +4482,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -315.1563418995017,
+    460.01648532990606,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -328.2952797201209,
     506.15930541443123,
     -448.7320974143123
    ],
    "radius": 38.11317097614619,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -328.2952797201209,
+    506.15930541443123,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2622,12 +4522,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -306.4210624384347,
+    523.7655010926742,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -323.9329124756877,
     574.8395396740382,
     -447.7275703808997
    ],
    "radius": 39.78738269850055,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -323.9329124756877,
+    574.8395396740382,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2642,12 +4562,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -307.33632512824397,
+    581.3899738679487,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -337.79097167866047,
     635.0000949830752,
     -449.42626805241895
    ],
    "radius": 36.95621991263506,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -337.79097167866047,
+    635.0000949830752,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2662,12 +4602,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -306.080818623789,
+    658.9771750218521,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -342.0615460632507,
     687.5577019258563,
     -448.02198134992005
    ],
    "radius": 39.29669775013321,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -342.0615460632507,
+    687.5577019258563,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2682,12 +4642,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -306.0200126659404,
+    430.3170638150334,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -288.7548045405773,
     471.87322845066524,
     -452.9377407146335
    ],
    "radius": 31.103765475610818,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -288.7548045405773,
+    471.87322845066524,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2702,12 +4682,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -288.6398035780328,
+    502.74112740201133,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -300.93906984576586,
     525.4894032252279,
     -445.6973426807731
    ],
    "radius": 43.17109553204482,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -300.93906984576586,
+    525.4894032252279,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2722,12 +4722,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -307.40724677449725,
+    552.1480629802646,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -298.86292768305685,
     604.8553941916314,
     -449.98881996502973
    ],
    "radius": 36.01863339161714,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -298.86292768305685,
+    604.8553941916314,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2742,12 +4762,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -295.86397690071834,
+    627.3109517007031,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -298.10598711902867,
     640.0759697408333,
     -452.5564446642316
    ],
    "radius": 31.73925889294733,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -298.10598711902867,
+    640.0759697408333,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2762,12 +4802,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -282.5208712169145,
+    711.6381004195496,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -250.5274446431176,
     404.7402025921912,
     -446.74732330079564
    ],
    "radius": 41.42112783200728,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -250.5274446431176,
+    404.7402025921912,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2782,12 +4842,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -265.1156741369104,
+    431.9472098419552,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -246.47326844120724,
     470.2591469080554,
     -448.29675914202505
    ],
    "radius": 38.83873476329154,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -246.47326844120724,
+    470.2591469080554,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2802,12 +4882,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -264.79693573082335,
+    500.3952108172338,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -242.4195338978683,
     519.5423182186787,
     -449.9496030927728
    ],
    "radius": 36.083994845378676,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -242.4195338978683,
+    519.5423182186787,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2822,12 +4922,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -261.3184790653877,
+    574.9668341433356,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -244.6055237457027,
     603.5344561724836,
     -445.3958464843069
    ],
    "radius": 43.67358919282179,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -244.6055237457027,
+    603.5344561724836,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2842,12 +4962,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -260.61318808384834,
+    623.8495689010423,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -256.95238430354374,
     642.7956119713763,
     -448.692176743373
    ],
    "radius": 38.17970542771163,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -256.95238430354374,
+    642.7956119713763,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2862,12 +5002,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -258.4494701629721,
+    669.5398689278414,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -231.45412414670093,
     397.37030631596355,
     -447.59906833679327
    ],
    "radius": 40.0015527720112,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -231.45412414670093,
+    397.37030631596355,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2882,12 +5042,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -226.2033183646587,
+    429.58317324328476,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -226.3049277989062,
     457.870646837092,
     -446.34195002862145
    ],
    "radius": 42.096749952297614,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -226.3049277989062,
+    457.870646837092,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2902,12 +5082,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -231.89129327725456,
+    490.2412083956356,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -211.7608542241117,
     517.8019785347958,
     -447.72218896552624
    ],
    "radius": 39.79635172412295,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -211.7608542241117,
+    517.8019785347958,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2922,12 +5122,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -238.53915393265473,
+    547.5117862553099,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -211.7206779857099,
     581.221133602908,
     -446.7144430022848
    ],
    "radius": 41.47592832952541,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -211.7206779857099,
+    581.221133602908,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2942,12 +5162,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -246.26278250447908,
+    616.4893043559939,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -205.96725712864045,
     648.7421822877494,
     -446.99735248051877
    ],
    "radius": 41.00441253246873,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -205.96725712864045,
+    648.7421822877494,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2962,12 +5202,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -245.1825162926055,
+    692.4800373577235,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -202.7045404970646,
     711.9644305154332,
     -451.02903666423504
    ],
    "radius": 34.28493889294159,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -202.7045404970646,
+    711.9644305154332,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -2982,12 +5242,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -195.71086153737525,
+    422.8365474763962,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -210.8781876871818,
     447.5681488609504,
     -447.7044733061581
    ],
    "radius": 39.825877823069824,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -210.8781876871818,
+    447.5681488609504,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3002,12 +5282,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -196.65027622359506,
+    479.96073742508713,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -189.77732470177463,
     490.3425064092549,
     -446.93526916348975
    ],
    "radius": 41.10788472751705,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -189.77732470177463,
+    490.3425064092549,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3022,12 +5322,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -167.92816485311698,
+    537.0857108873265,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -209.92793702209798,
     564.716959197513,
     -452.18801344196015
    ],
    "radius": 32.353310930066435,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -209.92793702209798,
+    564.716959197513,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3042,12 +5362,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -176.97766775019832,
+    583.2546065989541,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -185.54534323942713,
     608.9432639915591,
     -447.34768050694703
    ],
    "radius": 40.420532488421664,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -185.54534323942713,
+    608.9432639915591,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3062,12 +5402,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -170.61409112033365,
+    652.5488032814521,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -186.69301275658066,
     681.8336881629299,
     -452.9947349532085
    ],
    "radius": 31.00877507798587,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -186.69301275658066,
+    681.8336881629299,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3082,12 +5442,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -195.81939942267365,
+    706.9597934262948,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -149.82203318279383,
     423.23653290344987,
     -447.14388460986976
    ],
    "radius": 40.76019231688378,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -149.82203318279383,
+    423.23653290344987,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3102,12 +5482,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -179.88735464206684,
+    431.3106512290268,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -156.38918583890558,
     454.7883430511282,
     -452.1638497118527
    ],
    "radius": 32.39358381357879,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -156.38918583890558,
+    454.7883430511282,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3122,12 +5522,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -166.79259358981588,
+    503.5309155771208,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -132.7529993148445,
     536.3153617439781,
     -446.48928062962847
    ],
    "radius": 41.851198950619256,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -132.7529993148445,
+    536.3153617439781,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3142,12 +5562,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -157.8274391430006,
+    574.4087648954971,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -140.4277256787588,
     586.8542773652395,
     -451.2666261248381
    ],
    "radius": 33.88895645860316,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -140.4277256787588,
+    586.8542773652395,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3162,12 +5602,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -160.79149601780367,
+    634.0879749496637,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -137.41606914117543,
     660.1701748541672,
     -451.29615764971976
    ],
    "radius": 33.83973725046708,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -137.41606914117543,
+    660.1701748541672,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3182,12 +5642,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -168.37557015378627,
+    665.3270855278769,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -153.86838378821201,
     722.4110145269743,
     -452.21846862513746
    ],
    "radius": 32.302552291437586,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -153.86838378821201,
+    722.4110145269743,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3202,12 +5682,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -107.08003850789889,
+    414.81132121259236,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -143.61432700151695,
     426.59850327821806,
     -446.0941707110515
    ],
    "radius": 42.50971548158086,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -143.61432700151695,
+    426.59850327821806,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3222,12 +5722,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -103.59472487396246,
+    461.5118546827289,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -119.66739608209772,
     499.53917137394956,
     -448.38969459876796
    ],
    "radius": 38.68384233538672,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -119.66739608209772,
+    499.53917137394956,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3242,12 +5762,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -109.10440218257632,
+    532.9390758653549,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -139.15645411739857,
     561.1681628609496,
     -450.6208448366248
    ],
    "radius": 34.96525860562533,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -139.15645411739857,
+    561.1681628609496,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3262,12 +5802,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -111.49607413439104,
+    588.4032773411724,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -119.55744680999483,
     632.2381551675942,
     -449.3856454994552
    ],
    "radius": 37.02392416757466,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -119.55744680999483,
+    632.2381551675942,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3282,12 +5842,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -128.57050858014716,
+    646.8695229829515,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -132.8492193578319,
     684.1568415053199,
     -447.4403290235373
    ],
    "radius": 40.266118294104494,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -132.8492193578319,
+    684.1568415053199,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3302,12 +5882,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -82.34534602499409,
+    434.40294316132116,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -89.069675981683,
     469.1376706085896,
     -446.88981578225656
    ],
    "radius": 41.18364036290577,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -89.069675981683,
+    469.1376706085896,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3322,12 +5922,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -89.32690073076704,
+    489.943637988059,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -83.02345175190544,
     532.9888104193975,
     -452.1076883934199
    ],
    "radius": 32.48718601096689,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -83.02345175190544,
+    532.9888104193975,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3342,12 +5962,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -105.02802142893546,
+    563.9155187195771,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -74.45788164594863,
     592.9720659467125,
     -448.3652167465769
    ],
    "radius": 38.7246387557052,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -74.45788164594863,
+    592.9720659467125,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3362,12 +6002,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -102.84266305697359,
+    630.3395081378756,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -72.43261259710762,
     653.0660870358877,
     -449.5345754349972
    ],
    "radius": 36.77570760833805,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -72.43261259710762,
+    653.0660870358877,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3382,12 +6042,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -46.93743837734203,
+    459.24744997709223,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -75.10995207888027,
     512.1828563734381,
     -447.8692606806737
    ],
    "radius": 39.55123219887724,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -75.10995207888027,
+    512.1828563734381,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3402,12 +6082,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -29.282838423773285,
+    542.7486840879292,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -76.34639904320062,
     559.099014877475,
     -448.24326672382693
    ],
    "radius": 38.92788879362178,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -76.34639904320062,
+    559.099014877475,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Sleeper",
@@ -3422,6 +6122,16 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -49.49002422712376,
+    589.1708165363625,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -68.88969842771162,
     627.1668316880676,
     -445.8257964406083
@@ -3432,12 +6142,32 @@
   {
    "what": "the cavern of the Sleeper",
    "at": [
+    -68.88969842771162,
+    627.1668316880676,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
     -42.12202359928891,
     484.698297561917,
     -446.23676936400665
    ],
    "radius": 42.27205105998892,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Sleeper",
+   "at": [
+    -42.12202359928891,
+    484.698297561917,
+    -466.0
+   ],
+   "radius": 31.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3452,12 +6182,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    132.25060570176612,
+    489.2052492523343,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     124.24721307014661,
     512.8799189686686,
     -455.512745087849
    ],
    "radius": 30.812091520251673,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    124.24721307014661,
+    512.8799189686686,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3472,12 +6222,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    127.01232288154833,
+    550.7591781144229,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     154.1534517701717,
     480.5439893094131,
     -455.42655620842487
    ],
    "radius": 30.9557396526252,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    154.1534517701717,
+    480.5439893094131,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3492,12 +6262,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    158.4621323579866,
+    500.2311262348131,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     135.27893681605374,
     514.1935428827873,
     -459.8218867051443
    ],
    "radius": 23.630188824759447,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    135.27893681605374,
+    514.1935428827873,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3512,12 +6302,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    164.64058411641582,
+    535.6526863329535,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     151.1168760980516,
     560.1401417763831,
     -456.8285409374592
    ],
    "radius": 28.61909843756803,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    151.1168760980516,
+    560.1401417763831,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3532,12 +6342,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    176.69722903358928,
+    495.89336141359644,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     159.88508176011038,
     509.3079525929902,
     -458.44416384647184
    ],
    "radius": 25.926393589213607,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    159.88508176011038,
+    509.3079525929902,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3552,12 +6382,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    177.60490206876784,
+    533.061962716625,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     205.2916354756393,
     477.2186792883226,
     -455.606175132226
    ],
    "radius": 30.65637477962332,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    205.2916354756393,
+    477.2186792883226,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the near rim of the Hand Bridge",
@@ -3572,6 +6422,16 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    208.69320271593932,
+    488.78590474278883,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     197.0129811286808,
     521.1662523881354,
     -457.06360508062517
@@ -3582,12 +6442,32 @@
   {
    "what": "the near rim of the Hand Bridge",
    "at": [
+    197.0129811286808,
+    521.1662523881354,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
     202.3630806090382,
     533.18301801793,
     -458.2873822691984
    ],
    "radius": 26.18769621800266,
    "rough": 0.2
+  },
+  {
+   "what": "the near rim of the Hand Bridge",
+   "at": [
+    202.3630806090382,
+    533.18301801793,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the far rim of the Hand Bridge",
@@ -3602,12 +6482,32 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    305.55633075693515,
+    509.3684249809252,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     303.8943649007076,
     533.9570320420831,
     -456.10778351874603
    ],
    "radius": 29.82036080208991,
    "rough": 0.2
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
+    303.8943649007076,
+    533.9570320420831,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the far rim of the Hand Bridge",
@@ -3622,12 +6522,32 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    348.55627834115114,
+    501.2476514650806,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     336.2429379440465,
     518.7067080906595,
     -458.83918016281126
    ],
    "radius": 25.268033061981217,
    "rough": 0.2
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
+    336.2429379440465,
+    518.7067080906595,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the far rim of the Hand Bridge",
@@ -3642,12 +6562,32 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    336.5925334011248,
+    549.4107567657348,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     340.6094444487104,
     477.2192172636622,
     -455.68378213426485
    ],
    "radius": 30.527029776225238,
    "rough": 0.2
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
+    340.6094444487104,
+    477.2192172636622,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the far rim of the Hand Bridge",
@@ -3662,12 +6602,32 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    361.6650152838918,
+    491.694753072114,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     341.97163729839394,
     529.0843607369868,
     -455.73512071298535
    ],
    "radius": 30.441465478357713,
    "rough": 0.2
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
+    341.97163729839394,
+    529.0843607369868,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the far rim of the Hand Bridge",
@@ -3682,12 +6642,32 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    371.1550123690836,
+    540.676190566247,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     347.5671836503826,
     552.4815994194918,
     -455.7147279792645
    ],
    "radius": 30.475453367892445,
    "rough": 0.2
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
+    347.5671836503826,
+    552.4815994194918,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the far rim of the Hand Bridge",
@@ -3702,6 +6682,16 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    364.4915237692584,
+    522.6199614348467,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     381.1652626955206,
     569.8207719254045,
     -456.89950985677535
@@ -3712,12 +6702,32 @@
   {
    "what": "the far rim of the Hand Bridge",
    "at": [
+    381.1652626955206,
+    569.8207719254045,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
     391.69141183431236,
     530.6047430980157,
     -456.01670273973554
    ],
    "radius": 29.97216210044076,
    "rough": 0.2
+  },
+  {
+   "what": "the far rim of the Hand Bridge",
+   "at": [
+    391.69141183431236,
+    530.6047430980157,
+    -470.0
+   ],
+   "radius": 22.5,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3732,12 +6742,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -354.32125479350856,
+    -614.7604045329784,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -314.35993686155035,
     -602.6617067509109,
     -447.3574441805112
    ],
    "radius": 38.40425969914796,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -314.35993686155035,
+    -602.6617067509109,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3752,12 +6782,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -342.5031806543967,
+    -568.26571989216,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -301.8672838609505,
     -534.6200112509621,
     -442.11219300540483
    ],
    "radius": 47.146344990991935,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -301.8672838609505,
+    -534.6200112509621,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3772,12 +6822,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -325.6017127570597,
+    -456.5138184737968,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -272.60704637836227,
     -719.0960506094995,
     -442.4394255410309
    ],
    "radius": 46.6009574316151,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -272.60704637836227,
+    -719.0960506094995,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3792,12 +6862,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -302.2316202150504,
+    -697.462055855372,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -288.0576480450021,
     -647.3406937331193,
     -440.47529982629754
    ],
    "radius": 49.87450028950407,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -288.0576480450021,
+    -647.3406937331193,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3812,12 +6902,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -314.25570893230963,
+    -628.9906577250738,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -278.458687841832,
     -597.0438157687861,
     -447.62909022702615
    ],
    "radius": 37.95151628828972,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -278.458687841832,
+    -597.0438157687861,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3832,12 +6942,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -283.92055445207865,
+    -571.8133172941448,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -270.23883018520655,
     -513.9726287759144,
     -449.11498001277016
    ],
    "radius": 35.47503331204971,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -270.23883018520655,
+    -513.9726287759144,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3852,12 +6982,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -309.7822571334889,
+    -500.813894139718,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -281.7733321705626,
     -449.4994046030921,
     -445.425353515495
    ],
    "radius": 41.624410807508326,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -281.7733321705626,
+    -449.4994046030921,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3872,12 +7022,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -224.18813131310452,
+    -726.2809019463474,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -247.69686487291779,
     -713.8967291345815,
     -442.5355217681597
    ],
    "radius": 46.440797053067215,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -247.69686487291779,
+    -713.8967291345815,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3892,12 +7062,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -253.69403302349167,
+    -675.1691602711842,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -265.9189814981528,
     -642.1633084934102,
     -442.14623214177385
    ],
    "radius": 47.089613097043554,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -265.9189814981528,
+    -642.1633084934102,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3912,12 +7102,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -231.93233111609857,
+    -601.4144467365485,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -275.03596777647493,
     -577.8039829544938,
     -448.5889281479599
    ],
    "radius": 36.35178642006686,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -275.03596777647493,
+    -577.8039829544938,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3932,12 +7142,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -250.83871278528994,
+    -511.4301264334576,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -244.47948022122873,
     -477.6405899219907,
     -440.5089383925572
    ],
    "radius": 49.8184360124047,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -244.47948022122873,
+    -477.6405899219907,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3952,12 +7182,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -231.75627199084698,
+    -452.0866170904134,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -241.40296661188214,
     -429.96673194006394,
     -440.0770882846427
    ],
    "radius": 50.538186192262216,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -241.40296661188214,
+    -429.96673194006394,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3972,12 +7222,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -188.13675396529695,
+    -719.2120582220725,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -235.98272977238932,
     -707.4494429588185,
     -447.87264089684527
    ],
    "radius": 37.54559850525784,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -235.98272977238932,
+    -707.4494429588185,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -3992,12 +7262,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -212.91658272521235,
+    -679.3274955209837,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -228.89219136601824,
     -626.0156527055875,
     -441.4784072108069
    ],
    "radius": 48.202654648655155,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -228.89219136601824,
+    -626.0156527055875,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4012,12 +7302,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -204.70717160249535,
+    -609.9734062255898,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -217.6819391324924,
     -561.0450115237114,
     -448.7296174749109
    ],
    "radius": 36.117304208481805,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -217.6819391324924,
+    -561.0450115237114,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4032,12 +7342,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -213.69386446509537,
+    -533.5211065867611,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -217.7228311150713,
     -499.5822456808961,
     -446.24516982354106
    ],
    "radius": 40.25805029409821,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -217.7228311150713,
+    -499.5822456808961,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4052,12 +7382,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -206.71234070299164,
+    -444.5006246135661,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -227.9185065199522,
     -437.7393087722488,
     -445.58415386208304
    ],
    "radius": 41.35974356319494,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -227.9185065199522,
+    -437.7393087722488,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4072,12 +7422,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -196.9093172156409,
+    -400.6133092969019,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -174.15568018666528,
     -705.1281010994602,
     -440.74785555710054
    ],
    "radius": 49.420240738165745,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -174.15568018666528,
+    -705.1281010994602,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4092,12 +7462,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -161.23180945958913,
+    -666.1944835055942,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -177.54378438626358,
     -618.4339625541872,
     -442.4562184333359
    ],
    "radius": 46.572969277773524,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -177.54378438626358,
+    -618.4339625541872,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4112,12 +7502,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -173.0476953480145,
+    -589.4557751322316,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -181.5594355302767,
     -547.2323362850433,
     -444.563089797197
    ],
    "radius": 43.06151700467163,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -181.5594355302767,
+    -547.2323362850433,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4132,12 +7542,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -162.24277438685544,
+    -524.6203830216335,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -169.18912436802145,
     -481.5013916121804,
     -447.12220486848787
    ],
    "radius": 38.79632521918684,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -169.18912436802145,
+    -481.5013916121804,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4152,12 +7582,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -165.7938466946843,
+    -443.2404820463932,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -162.73391713079357,
     -438.61234877110564,
     -445.165254762502
    ],
    "radius": 42.05790872916332,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -162.73391713079357,
+    -438.61234877110564,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4172,12 +7622,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -167.24382013527418,
+    -383.38486527349227,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -109.71302532150877,
     -742.2280181365751,
     -448.2722884426566
    ],
    "radius": 36.87951926223905,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -109.71302532150877,
+    -742.2280181365751,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4192,12 +7662,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -156.12959051391053,
+    -714.1888771604384,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -113.70878894476003,
     -673.8319964237269,
     -448.592362285876
    ],
    "radius": 36.346062856873324,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -113.70878894476003,
+    -673.8319964237269,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4212,12 +7702,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -138.69713224095554,
+    -632.2710633111367,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -110.01681841583479,
     -609.9728135088689,
     -448.2139398903551
    ],
    "radius": 36.976766849408165,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -110.01681841583479,
+    -609.9728135088689,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4232,12 +7742,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -138.0802055387177,
+    -564.4300728216903,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -134.4259104186939,
     -512.5978231985168,
     -444.0594484256944
    ],
    "radius": 43.90091929050924,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -134.4259104186939,
+    -512.5978231985168,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4252,12 +7782,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -138.6411786104865,
+    -473.88774397145704,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -103.74287116348962,
     -448.99582921215745,
     -442.60851893187953
    ],
    "radius": 46.319135113534145,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -103.74287116348962,
+    -448.99582921215745,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4272,12 +7822,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -138.95850985537794,
+    -423.6846732142662,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -97.89591442582628,
     -717.9195890610243,
     -442.1316078069025
    ],
    "radius": 47.113986988495896,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -97.89591442582628,
+    -717.9195890610243,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4292,12 +7862,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -95.4005857691224,
+    -711.9053462527318,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -85.12413159872496,
     -665.7215368026774,
     -445.8242179646008
    ],
    "radius": 40.95963672566538,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -85.12413159872496,
+    -665.7215368026774,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4312,12 +7902,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -112.32861227680135,
+    -641.0160413057869,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -86.10730962941365,
     -605.1489773578401,
     -440.1476282218768
    ],
    "radius": 50.42061963020532,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -86.10730962941365,
+    -605.1489773578401,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4332,12 +7942,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -110.41454785951515,
+    -565.2256393631363,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -77.72278534598706,
     -530.677632237099,
     -444.8050541987871
    ],
    "radius": 42.658243002021486,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -77.72278534598706,
+    -530.677632237099,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4352,12 +7982,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -85.03741224747195,
+    -489.775314458725,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -67.68735716926429,
     -449.77071022151915,
     -440.22778537701845
    ],
    "radius": 50.28702437163592,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -67.68735716926429,
+    -449.77071022151915,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4372,12 +8022,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -97.2806182998087,
+    -405.09704526664154,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -51.72723773646284,
     -681.2157180723711,
     -440.77691615892275
    ],
    "radius": 49.371806401795396,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -51.72723773646284,
+    -681.2157180723711,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4392,12 +8062,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -37.708416975332064,
+    -646.0410187692197,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -78.5700888329657,
     -617.5350184379996,
     -442.86800692881064
    ],
    "radius": 45.88665511864892,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -78.5700888329657,
+    -617.5350184379996,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4412,12 +8102,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -50.31328219463873,
+    -587.759644192504,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -69.32449775204294,
     -574.0730127586477,
     -444.7892283914131
    ],
    "radius": 42.68461934764491,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -69.32449775204294,
+    -574.0730127586477,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4432,12 +8142,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -27.866837001183583,
+    -513.3655426941551,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -43.429662483909624,
     -482.6257906625827,
     -440.6183992864189
    ],
    "radius": 49.63600118930189,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -43.429662483909624,
+    -482.6257906625827,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4452,12 +8182,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -65.02429467406675,
+    -405.00361891439786,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -30.010721789116793,
     -638.1198670022752,
     -440.3156009528367
    ],
    "radius": 50.14066507860552,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -30.010721789116793,
+    -638.1198670022752,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "the cavern of the Giants' Quarry",
@@ -4472,12 +8222,32 @@
   {
    "what": "the cavern of the Giants' Quarry",
    "at": [
+    -36.061098006314126,
+    -559.198183520248,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
     -11.541724317686452,
     -474.5620192611508,
     -442.30298142989574
    ],
    "radius": 46.82836428350711,
    "rough": 0.2
+  },
+  {
+   "what": "the cavern of the Giants' Quarry",
+   "at": [
+    -11.541724317686452,
+    -474.5620192611508,
+    -464.0
+   ],
+   "radius": 36.0,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4492,12 +8262,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -82.95942098904955,
+    -827.6760999231941,
+    -474.8923845883551
+   ],
+   "radius": 14.942958369685638,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -95.16198939336267,
     -814.2143473254882,
     -468.776694287249
    ],
    "radius": 14.620360389157854,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -95.16198939336267,
+    -814.2143473254882,
+    -474.8923845883551
+   ],
+   "radius": 14.942958369685638,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4512,12 +8302,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -71.38175486913333,
+    -842.3655409133912,
+    -474.8923845883551
+   ],
+   "radius": 14.942958369685638,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -69.3304200178931,
     -803.0548541821255,
     -465.3510439686217
    ],
    "radius": 20.329777586869998,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -69.3304200178931,
+    -803.0548541821255,
+    -474.8923845883551
+   ],
+   "radius": 14.942958369685638,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4532,12 +8342,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -69.87030505548248,
+    -797.3740531900272,
+    -474.8923845883551
+   ],
+   "radius": 14.942958369685638,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -55.57810164592582,
     -812.8164851746661,
     -465.6205225230688
    ],
    "radius": 19.880646662791417,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -55.57810164592582,
+    -812.8164851746661,
+    -474.8923845883551
+   ],
+   "radius": 14.942958369685638,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4552,12 +8382,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -290.57313357695574,
+    -947.8829076203847,
+    -475.3628281936333
+   ],
+   "radius": 9.337020561496095,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -291.78288464995694,
     -934.3191990427762,
     -470.00049452079884
    ],
    "radius": 11.703747398871005,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -291.78288464995694,
+    -934.3191990427762,
+    -475.3628281936333
+   ],
+   "radius": 9.337020561496095,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4572,12 +8422,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -280.28990780871135,
+    -943.6736373974445,
+    -475.3628281936333
+   ],
+   "radius": 9.337020561496095,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -280.8822867693933,
     -938.904894588562,
     -470.4394362239044
    ],
    "radius": 10.972177893695083,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -280.8822867693933,
+    -938.904894588562,
+    -475.3628281936333
+   ],
+   "radius": 9.337020561496095,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4592,12 +8462,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -282.64682730636343,
+    -924.4549492913359,
+    -475.3628281936333
+   ],
+   "radius": 9.337020561496095,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -270.7873469856771,
     -924.3974442662196,
     -469.86684504403854
    ],
    "radius": 11.92649652680486,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -270.7873469856771,
+    -924.3974442662196,
+    -475.3628281936333
+   ],
+   "radius": 9.337020561496095,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4612,12 +8502,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -97.4866931110972,
+    -995.1003396617822,
+    -475.7514845537204
+   ],
+   "radius": 8.894944725242159,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -90.56228656963042,
     -981.1882150381693,
     -471.3327501131072
    ],
    "radius": 10.000096578871497,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -90.56228656963042,
+    -981.1882150381693,
+    -475.7514845537204
+   ],
+   "radius": 8.894944725242159,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4632,12 +8542,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -81.10109547816607,
+    -981.452951006479,
+    -475.7514845537204
+   ],
+   "radius": 8.894944725242159,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -74.67751927130061,
     -976.8068437737941,
     -471.46472145225783
    ],
    "radius": 9.78014434695372,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -74.67751927130061,
+    -976.8068437737941,
+    -475.7514845537204
+   ],
+   "radius": 8.894944725242159,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4652,12 +8582,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -659.4032207262485,
+    -975.2068721242376,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -659.0765046635229,
     -965.2532351472672,
     -469.6335243335624
    ],
    "radius": 14.335678859038234,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -659.0765046635229,
+    -965.2532351472672,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4672,12 +8622,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -659.9175992503956,
+    -958.4269640412422,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -638.4753111038364,
     -981.5138743205721,
     -468.64100057909474
    ],
    "radius": 15.989885116484315,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -638.4753111038364,
+    -981.5138743205721,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4692,12 +8662,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -642.0730964672739,
+    -966.2894949838676,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -636.3773331944661,
     -958.693390992043,
     -467.42565771578643
    ],
    "radius": 18.015456555331433,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -636.3773331944661,
+    -958.693390992043,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4712,12 +8702,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -624.3114024880147,
+    -974.4051464415114,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -627.1710243224795,
     -966.6148354704073,
     -469.22096046383393
    ],
    "radius": 15.023285308585598,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -627.1710243224795,
+    -966.6148354704073,
+    -475.7489655220477
+   ],
+   "radius": 13.98355946402419,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4732,12 +8742,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -714.6769773159637,
+    -818.8170145301605,
+    -473.626896482265
+   ],
+   "radius": 11.63532603895347,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -698.680016857844,
     -827.8278258925167,
     -466.02334686596976
    ],
    "radius": 16.120086705367232,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -698.680016857844,
+    -827.8278258925167,
+    -473.626896482265
+   ],
+   "radius": 11.63532603895347,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4752,12 +8782,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -713.2630220038512,
+    -818.1659891928255,
+    -473.626896482265
+   ],
+   "radius": 11.63532603895347,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -703.9812272842966,
     -805.9215745548122,
     -468.65947925613534
    ],
    "radius": 11.726532721757929,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -703.9812272842966,
+    -805.9215745548122,
+    -473.626896482265
+   ],
+   "radius": 11.63532603895347,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4772,12 +8822,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -695.1537031938468,
+    -816.1844095738807,
+    -473.626896482265
+   ],
+   "radius": 11.63532603895347,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     273.08894021834936,
     -876.0267394751057,
     -465.14054895390797
    ],
    "radius": 17.454237796213864,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    273.08894021834936,
+    -876.0267394751057,
+    -472.99228558824507
+   ],
+   "radius": 14.742033994075646,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4792,12 +8862,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    271.16876281665174,
+    -866.5417916153087,
+    -472.99228558824507
+   ],
+   "radius": 14.742033994075646,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     287.67888786870833,
     -895.391904632683,
     -463.81064347730444
    ],
    "radius": 19.670746923886412,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    287.67888786870833,
+    -895.391904632683,
+    -472.99228558824507
+   ],
+   "radius": 14.742033994075646,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4812,12 +8902,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    287.975957717029,
+    -888.3805365842654,
+    -472.99228558824507
+   ],
+   "radius": 14.742033994075646,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     308.2413656522854,
     -873.1887071707871,
     -464.91349958655303
    ],
    "radius": 17.832653408472126,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    308.2413656522854,
+    -873.1887071707871,
+    -472.99228558824507
+   ],
+   "radius": 14.742033994075646,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4832,12 +8942,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -522.7011654582794,
+    -905.7540361746671,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -524.5227841020761,
     -889.2790700638988,
     -472.14098839211056
    ],
    "radius": 8.65766111738093,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -524.5227841020761,
+    -889.2790700638988,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4852,12 +8982,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -517.0712033690598,
+    -919.9956417692221,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -514.4792571559765,
     -897.8891702220909,
     -472.1888407578368
    ],
    "radius": 8.577907174503936,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -514.4792571559765,
+    -897.8891702220909,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4872,12 +9022,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -521.7553769071203,
+    -883.4145471151623,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -501.0209737723487,
     -908.066091059007,
     -472.07647844141934
    ],
    "radius": 8.765177701866333,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -501.0209737723487,
+    -908.066091059007,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4892,12 +9062,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -508.134865669771,
+    -900.1989340703202,
+    -475.8060617992336
+   ],
+   "radius": 8.603568356093774,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -410.9344733803625,
     -841.5405294709344,
     -471.7748888760023
    ],
    "radius": 10.571564401885366,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -410.9344733803625,
+    -841.5405294709344,
+    -476.6220664680257
+   ],
+   "radius": 8.413655901231468,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4912,12 +9102,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -393.05317721378435,
+    -850.6523779632215,
+    -476.6220664680257
+   ],
+   "radius": 8.413655901231468,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -397.1552874938678,
     -840.8626232594285,
     -472.79822851754557
    ],
    "radius": 8.865998332646603,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -397.1552874938678,
+    -840.8626232594285,
+    -476.6220664680257
+   ],
+   "radius": 8.413655901231468,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4932,12 +9142,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -398.92396208344377,
+    -832.9528332458798,
+    -476.6220664680257
+   ],
+   "radius": 8.413655901231468,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -392.24426056726026,
     -845.0357227134685,
     -471.27030337950885
    ],
    "radius": 11.412540229374464,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -392.24426056726026,
+    -845.0357227134685,
+    -476.6220664680257
+   ],
+   "radius": 8.413655901231468,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4952,12 +9182,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -204.37793791642818,
+    -788.7280383386808,
+    -475.2010396570419
+   ],
+   "radius": 13.460469349997394,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -214.85224612620846,
     -774.7720225324449,
     -466.8777699864202
    ],
    "radius": 17.860403332516945,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -214.85224612620846,
+    -774.7720225324449,
+    -475.2010396570419
+   ],
+   "radius": 13.460469349997394,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4972,12 +9222,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -205.57674659948543,
+    -774.5629967912384,
+    -475.2010396570419
+   ],
+   "radius": 13.460469349997394,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     -196.07627450498632,
     -762.9753407267809,
     -468.33534453888336
    ],
    "radius": 15.431112411745017,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    -196.07627450498632,
+    -762.9753407267809,
+    -475.2010396570419
+   ],
+   "radius": 13.460469349997394,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -4992,12 +9262,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    -198.86929175742023,
+    -753.7136954957197,
+    -475.2010396570419
+   ],
+   "radius": 13.460469349997394,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     175.67075584116319,
     -796.7273221348056,
     -471.69785756588476
    ],
    "radius": 9.729029768917155,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    175.67075584116319,
+    -796.7273221348056,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -5012,12 +9302,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    178.61548926612053,
+    -799.8035375704682,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     173.75424302765643,
     -787.9400555217783,
     -470.31381806055776
    ],
    "radius": 12.035762277795534,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    173.75424302765643,
+    -787.9400555217783,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -5032,12 +9342,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    190.48418689312584,
+    -799.0037374124814,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     182.73284455816318,
     -784.9132829662315,
     -471.0945079488819
    ],
    "radius": 10.734612463921936,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    182.73284455816318,
+    -784.9132829662315,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
   },
   {
    "what": "a quarrymen's cave",
@@ -5052,12 +9382,32 @@
   {
    "what": "a quarrymen's cave",
    "at": [
+    189.9503737333224,
+    -779.0871173425988,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
     195.06186551943227,
     -786.8246347436728,
     -469.70171557129515
    ],
    "radius": 13.055933093233188,
    "rough": 0.2
+  },
+  {
+   "what": "a quarrymen's cave",
+   "at": [
+    195.06186551943227,
+    -786.8246347436728,
+    -475.8836611489201
+   ],
+   "radius": 9.290330315521613,
+   "rough": 0.12
   }
  ],
  "blocks": [
