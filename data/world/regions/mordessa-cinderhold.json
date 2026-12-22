@@ -688,5 +688,20 @@
    ],
    "fov": 55
   }
+ ],
+ "falls": [
+  {
+   "name": "the Furnace Fall",
+   "from": [
+    6300,
+    6140
+   ],
+   "to": [
+    5990,
+    5840
+   ],
+   "width": 200,
+   "lava": true
+  }
  ]
 }
