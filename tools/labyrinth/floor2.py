@@ -118,7 +118,7 @@ for gx in range(NX0 + 18, NX1 - 10, 22):
         # dressed like a building, not a box: a stepped base, a cornice under the roof and a stepped roof (or a flat
         # one with a little lantern of stone on top); its own fixed choice, so the floor's other draws don't move
         style = (gx * 7 + gy * 13) % 3
-        F.add("blocks", {"what": "a tomb's base", "min": [gx - w / 2 - 0.6, gy - l / 2 - 0.6, nz - 1], "max": [gx + w / 2 + 0.6, gy + l / 2 + 0.6, nz + 0.5], "fill": True})
+        F.add("blocks", {"what": "a tomb's base", "min": [gx - w / 2 - 1.1, gy - l / 2 - 1.1, nz - 1], "max": [gx + w / 2 + 1.1, gy + l / 2 + 1.1, nz + 1.3], "fill": True})
         F.add("blocks", {"what": "a tomb's cornice", "min": [gx - w / 2 - 0.35, gy - l / 2 - 0.35, nz + h - 0.5], "max": [gx + w / 2 + 0.35, gy + l / 2 + 0.35, nz + h], "fill": True})
         if style < 2:
             for k in range(3):
@@ -141,7 +141,7 @@ for gx, gy, w, l, h in tombs:   # a doorway and a chamber inside each tomb
         F.d["coffins"].append([gx, gy, nz, rng.randint(0, 1)])
 # the Great Mausoleum
 gm = (10, 445)
-F.add("blocks", {"what": "the Great Mausoleum", "min": [gm[0] - 16, gm[1] - 13, nz - 1], "max": [gm[0] + 16, gm[1] + 13, nz + 20], "fill": True})
+F.add("blocks", {"what": "the Great Mausoleum", "min": [gm[0] - 16, gm[1] - 13, nz - 1], "max": [gm[0] + 16, gm[1] + 13, nz + 20], "fill": True, "built": True})
 F.add("blocks", {"what": "the Great Mausoleum's hall", "min": [gm[0] - 13, gm[1] - 10, nz], "max": [gm[0] + 13, gm[1] + 10, nz + 16]})
 F.add("blocks", {"what": "the Great Mausoleum's door", "min": [gm[0] - 2.5, gm[1] - 14, nz], "max": [gm[0] + 2.5, gm[1] - 9, nz + 7]})
 for dx in (-7, 7):
@@ -153,8 +153,12 @@ F.d["coffins"].append([gm[0], gm[1] + 4, nz, 1])
 F.d["arches"].append({"what": "the Great Mausoleum's door", "at": [gm[0], gm[1] - 13.2, nz], "facing": [0, -1], "width": 5, "height": 7})
 F.places.append((gm[0], gm[1], nz, 16, "the Great Mausoleum", "Necropolis"))
 F.places.append(((NX0 + NX1) / 2, (NY0 + NY1) / 2, nz, 100, "the Sunken Necropolis, a town of tombs", "Necropolis"))
-F.d["glows"].append([(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33, 0.45, 0.9, 0.55, 1800, 170])
-F.d["crystals"].append({"at": [(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33], "count": 14, "size": 3.0, "color": [0.45, 0.9, 0.55], "down": True})
+# the cavern's light: a cluster of pale green crystal in the roof, its light spread soft and wide from below it
+# (no hot white knot of light), and grave-lights at the foot of the stair so the way in isn't black
+F.d["glows"].append([(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 21, 0.45, 0.9, 0.55, 1000, 240, 0])
+F.d["crystals"].append({"at": [(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33], "count": 9, "size": 2.0, "color": [0.3, 0.68, 0.45], "down": True})
+F.d["glows"].append([0, NY0 + 14, nz + 9, 0.45, 0.9, 0.6, 70, 30, 0])
+F.d["braziers"] += [[-3.5, NY0 + 30, nz, 0.4, 1.0, 0.5], [3.5, NY0 + 30, nz, 0.4, 1.0, 0.5]]
 for k in range(60):   # green grave-lights along the lanes
     x = rng.uniform(NX0 + 10, NX1 - 10); y = rng.uniform(NY0 + 10, NY1 - 10)
     if all(not (abs(x - t[0]) < t[2] / 2 + 1 and abs(y - t[1]) < t[3] / 2 + 1) for t in tombs):

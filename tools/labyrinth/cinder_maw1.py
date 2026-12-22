@@ -25,10 +25,11 @@ F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace(" 
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
     F.d.setdefault(k, [])
-F.d["ambient"] = [0.24, 0.13, 0.09]
+F.d["ambient"] = [0.15, 0.12, 0.13]        # cool shadow, so the molten rock's orange stands out against it
 F.d["bounce"] = 0.8
-F.d["haze"] = [0.3, 0.14, 0.08, 0.0008]
-F.d["rock_tint"] = [0.52, 0.42, 0.38]      # dark basalt
+F.d["haze"] = [0.08, 0.07, 0.09, 0.0010]   # far rock sinks into a dark, cool smoke
+F.d["rock_style"] = "basalt"               # flat dark plates with deep cracks
+F.d["rock_tint"] = [0.44, 0.4, 0.42]       # dark basalt, cool where the fire's light doesn't reach
 F.d["stone_tint"] = [0.6, 0.44, 0.38]
 F.d["stone_scale"] = 1.4
 rng = F.rng
@@ -80,17 +81,19 @@ for k in range(41):
     RV.append((x, y))
 for (x0, y0), (x1, y1) in zip(RV, RV[1:]):
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    F.d["lava"].append({"what": "the Ember River", "center": [cx, cy, FL - 7.5], "size": [34, 22]})
+    F.d["lava"].append({"what": "the Ember River", "center": [cx, cy, FL - 5.2], "size": [40, 34]})
     F.d["glows"].append([cx, cy, FL - 4, *LAVA_GLOW, 260, 40])
-F.d["mist"].append({"what": "smoke over the Ember River", "center": [0, 0, FL + 20], "half": [640, 60, 14], "density": 0.006, "color": [0.5, 0.3, 0.25]})
+F.d["mist"].append({"what": "smoke over the Ember River", "center": [0, 0, FL + 20], "half": [640, 60, 14], "density": 0.004, "color": [0.34, 0.2, 0.17]})
 # the cavern the river runs through
 for x in range(-560, 581, 140):
     F.cave(x, 0, FL, 120, "the Ember River's cavern", "Ember River", rough=0.3, height=50)
-    F.d["glows"].append([x, 50, FL + 38, *EMBER, 1600, 150])
-    F.d["glows"].append([x + 70, -50, FL + 38, *EMBER, 1600, 150])
+    F.d["glows"].append([x, 50, FL + 38, *EMBER, 1150, 150])
+    F.d["glows"].append([x + 70, -50, FL + 38, *EMBER, 1150, 150])
 # the river's bed dug again (the caverns' floors filled it): a smooth winding channel, its banks sloping down to the
 # molten rock, not a box
 F.add("burrows", {"what": "the Ember River's bed", "points": [[round(x, 2), round(y, 2), FL - 1.5] for x, y in RV], "radius": 10.5, "rough": 0.12})
+# its banks sloping down to it, not a cut edge
+F.add("burrows", {"what": "the Ember River's banks", "points": [[round(x, 2), round(y, 2), FL + 22] for x, y in RV], "radius": 30, "rough": 0.06})
 for x, y in scatter(r2, (-600, -100, 600, 100), 50, 40):
     if min(math.dist((x, y), p) for p in RV) > 26:
         fire(x, y, FL)
@@ -99,17 +102,43 @@ for x, y in scatter(r2, (-600, -100, 600, 100), 50, 40):
 # and cracks where molten rock shows through the floor away from the river
 r3 = random.Random(66013)
 for k, (x, y) in enumerate(RV[1:-1]):
-    F.d["glows"].append([x, y, FL + 1, *LAVA_GLOW, 1500, 110])                   # light off the river onto the walls
+    F.d["glows"].append([x, y, FL + 1, *LAVA_GLOW, 1150, 110])                   # light off the river onto the walls
 off_river = lambda x, y, d: min(math.dist((x, y), p) for p in RV) > d
-for x, y in scatter(r3, (-600, -75, 600, 75), 70, 26):
+def roof_at(x, y):
+    """The cavern's roof over (x, y): lowest and highest it can be, its rock's roughness allowed for."""
+    lo = hi = None
+    for rm in F.d["rooms"]:
+        if rm.get("what") != "the Ember River's cavern":
+            continue
+        (cx, cy, cz), r, ro = rm["at"], rm["radius"], rm.get("rough", 0)
+        for rr, keep in ((r * (1 - ro), "lo"), (r * (1 + ro), "hi")):
+            d = math.dist((x, y), (cx, cy))
+            if d < rr:
+                z = cz + math.sqrt(rr * rr - d * d)
+                if keep == "lo":
+                    lo = z if lo is None else max(lo, z)
+                else:
+                    hi = z if hi is None else max(hi, z)
+    return lo, hi
+
+
+for x, y in scatter(r3, (-600, -75, 600, 75), 80, 26):      # great teeth of rock, rooted in the roof's rock
     if off_river(x, y, 16):
-        h = r3.uniform(8, 22)
-        F.d["spires"].append({"at": [x, y, FL + 50], "height": h, "radius": r3.uniform(1.8, 3.8), "down": True})
-for x, y in scatter(r3, (-600, -95, 600, 95), 36, 40):
-    if off_river(x, y, 22):
-        F.d["spires"].append({"at": [x, y, FL - 0.5], "height": r3.uniform(2.2, 4.5), "radius": r3.uniform(2.2, 3.4)})   # squat stumps, not spikes
+        lo, hi = roof_at(x, y)
+        if lo is None:
+            continue
+        top, show = hi + 3, r3.uniform(10, 26)
+        F.d["spires"].append({"at": [x, y, top], "height": top - lo + show, "radius": r3.uniform(3.2, 6.5), "down": True})
+for x, y in scatter(r3, (-600, -95, 600, 95), 40, 40):     # heaps of fallen rock, a big block and the bits round it
+    if off_river(x, y, 24):
+        big = r3.uniform(2.2, 4.2)
+        F.d["rocks"].append([x, y, FL - big * 0.35, big, 0.25])
+        for _ in range(r3.randint(3, 6)):
+            a, d = r3.uniform(0, 6.28), r3.uniform(big * 0.8, big * 2.2)
+            r = r3.uniform(0.5, 1.6)
+            F.d["rocks"].append([x + math.cos(a) * d, y + math.sin(a) * d, FL - r * 0.4, r, 0.3])
 for x, y in scatter(r3, (-610, -100, 610, 100), 60, 22):
-    if off_river(x, y, 16):
+    if off_river(x, y, 22):
         r = r3.uniform(1.2, 4.5)
         F.d["rocks"].append([x, y, FL - r * 0.45, r, 0.12])
 for x, y in scatter(r3, (-560, -90, 560, 90), 9, 120):
@@ -121,7 +150,21 @@ for x, y in scatter(r3, (-560, -90, 560, 90), 9, 120):
 F.places.append((0, 0, FL, 600, "the Ember River", "Ember River"))
 # the three bridges
 ib = RV[10]
-F.d["bridges"].append({"what": "the Iron Bridge", "from": [ib[0], ib[1] - 30, FL], "to": [ib[0], ib[1] + 30, FL], "width": 5})
+# the Iron Bridge: a deck of stone on two arched iron girders, an iron rail either side (drawn as plain shapes in
+# iron's colour, not a rope bridge, which showed as a dark smudge down in the glow)
+IRON = [0.15, 0.13, 0.13]
+F.add("blocks", {"what": "the Iron Bridge's deck", "min": [ib[0] - 2.6, ib[1] - 27, FL - 1.0], "max": [ib[0] + 2.6, ib[1] + 27, FL],
+                 "fill": True, "built": True})
+F.d.setdefault("trunks", [])
+for sx in (-1, 1):
+    F.d["trunks"].append({"what": "a girder of the Iron Bridge", "smooth": True, "bark": IRON, "flat": 0.65, "flat_axis": [1.0, 0.0, 0.0],
+                          "points": [[ib[0] + sx * 2.0, ib[1] + t, FL - 1.1 - 2.6 * (t / 30) ** 2, 0.85] for t in range(-32, 33, 4)]})
+    F.d["trunks"].append({"what": "a rail of the Iron Bridge", "smooth": True, "bark": IRON,
+                          "points": [[ib[0] + sx * 2.45, ib[1] + t, FL + 3.1, 0.11] for t in range(-26, 27, 4)]})
+    for t in range(-26, 27, 4):
+        F.d["trunks"].append({"what": "a post of the Iron Bridge's rail", "smooth": True, "bark": IRON,
+                              "points": [[ib[0] + sx * 2.45, ib[1] + t, FL - 0.2, 0.14], [ib[0] + sx * 2.45, ib[1] + t, FL + 1.5, 0.11],
+                                         [ib[0] + sx * 2.45, ib[1] + t, FL + 3.2, 0.12]]})
 for sy in (-1, 1):
     fire(ib[0] - 4, ib[1] + sy * 32, FL)
     fire(ib[0] + 4, ib[1] + sy * 32, FL)
@@ -129,26 +172,95 @@ bb = RV[20]
 # the Bone Bridge: the spine of something huge lying across the river, its back worn flat to walk on, its ribs arching
 # up either side and down into the molten rock, as if it sank there long ago
 BONE = [0.86, 0.8, 0.66]
+SOCKET = [0.1, 0.07, 0.06]
 F.d.setdefault("trunks", [])
-F.d["trunks"].append({"what": "the Bone Bridge's spine", "smooth": True, "bark": BONE,
-                      "points": [[bb[0] + math.sin(t / 9) * 1.5, bb[1] + t, FL - 1.6 + 1.0 * math.cos(t / 30 * math.pi / 2), 2.3 - abs(t) / 60] for t in range(-34, 35, 4)]})
-for t in range(-24, 25, 4):                                  # the vertebrae's spurs along its back
-    x0 = bb[0] + math.sin(t / 9) * 1.5
+rb = random.Random(66017)                                    # the bones' own stream, so nothing else moves
+
+
+def bone(what, pts, flat=0.0, axis=None, col=BONE):
+    t = {"what": what, "smooth": True, "bark": col, "points": [[round(v, 3) for v in q] for q in pts]}
+    if flat:
+        t["flat"] = flat
+        t["flat_axis"] = axis or [0.0, 0.0, 1.0]
+    F.d["trunks"].append(t)
+
+
+def spine_x(t):
+    return bb[0] + math.sin(t / 9) * 1.5
+
+
+def spine_z(t):                                              # lying across, its ends resting on the banks
+    return FL + 0.2 - max(0.0, (abs(t) - 22) / 12) * 0.6
+
+
+# the spine: one vertebra after another, each a broad flattened block with a gap to the next, its top worn flat where
+# people walk; a disc of bone below them all holds them together
+bone("the Bone Bridge's spine", [[spine_x(t), bb[1] + t, spine_z(t) - 0.6, 1.45] for t in range(-36, 37, 4)], 0.35)
+for t in range(-34, 35, 4):
+    r = 2.25 - abs(t) / 70 - max(0.0, abs(t) - 24) / 14 + rb.uniform(-0.1, 0.1)   # smaller toward its ends
+    x0, y0, z0 = spine_x(t), bb[1] + t, spine_z(t)
+    solid("the Bone Bridge's walkway", x0 - 1.0, y0 - 1.2, FL - 1.8, x0 + 1.0, y0 + 1.2, z0 + 0.5)
+    bone("a vertebra of the Bone Bridge", [[x0, y0 - 1.75, z0, r * 0.85], [x0, y0, z0, r], [x0, y0 + 1.75, z0, r * 0.85]], 0.15)
+    for sx in (-1, 1):                                       # its wings, sticking out either side
+        L = rb.uniform(1.1, 1.8)
+        bone("a wing of a vertebra", [[x0 + sx * 2.0, y0, z0 - 0.2, 0.62], [x0 + sx * (2.0 + L * 0.6), y0 + 0.2, z0 - 0.1, 0.42],
+                                     [x0 + sx * (2.0 + L), y0 + 0.4, z0 - 0.3, 0.16]], 0.5)
+# its ribs: flat blades that leave the spine, arch up and out and plunge down into the river or the bank, the
+# biggest in the middle, each a little different
+for t in range(-26, 27, 4):
+    x0 = spine_x(t)
+    span = max(0.15, 1.0 - (abs(t) / 30) ** 2)
+    z0 = spine_z(t)
     for sx in (-1, 1):
-        F.d["trunks"].append({"what": "a spur of the spine", "smooth": True, "bark": BONE,
-                              "points": [[x0 + sx * 1.6, bb[1] + t, FL - 0.4, 0.55], [x0 + sx * 2.6, bb[1] + t + 0.3, FL + 0.4, 0.3], [x0 + sx * 3.1, bb[1] + t + 0.5, FL + 0.6, 0.12]]})
-for t in range(-21, 22, 6):                                  # its ribs: up and out, then down into the river
-    x0 = bb[0] + math.sin(t / 9) * 1.5
-    span = 1.0 - abs(t) / 34
-    for sx in (-1, 1):
-        F.d["trunks"].append({"what": "a rib of the Bone Bridge", "smooth": True, "bark": BONE,
-                              "points": [[x0 + sx * 1.8, bb[1] + t, FL - 1.0, 0.75],
-                                         [x0 + sx * (4.5 + 2 * span), bb[1] + t + 0.6, FL + 3.0 + 4.5 * span, 0.62],
-                                         [x0 + sx * (8.0 + 3 * span), bb[1] + t + 1.4, FL + 1.0 + 3.0 * span, 0.48],
-                                         [x0 + sx * (9.5 + 3 * span), bb[1] + t + 1.8, FL - 9.0, 0.32]]})
-solid("the Bone Bridge's walkway", bb[0] - 2, bb[1] - 28, FL - 1.2, bb[0] + 2, bb[1] + 28, FL)
+        k = rb.uniform(0.75, 1.25)
+        lean = rb.uniform(0.4, 1.4)
+        droop = rb.uniform(0.0, 0.5) ** 2 * 2              # most stand, a few have sagged outward
+        hk, ok = k * (1 - 0.45 * droop), k * (1 + 0.35 * droop)
+        w = (0.55 + 0.45 * span) * rb.uniform(0.85, 1.15)
+        bone("a rib of the Bone Bridge", [[x0 + sx * 2.1, bb[1] + t, z0 - 0.3, 0.8 * w],
+                                          [x0 + sx * (4.2 + 2.2 * span) * ok, bb[1] + t + 0.4 * lean, z0 + 2.3 + 5.0 * span * hk, 0.72 * w],
+                                          [x0 + sx * (7.8 + 3.2 * span) * ok, bb[1] + t + 1.0 * lean, z0 + 1.3 + 3.5 * span * hk, 0.55 * w],
+                                          [x0 + sx * (10.0 + 3.4 * span) * ok, bb[1] + t + 1.5 * lean, FL - 3.0, 0.36 * w],
+                                          [x0 + sx * (10.6 + 3.4 * span) * ok, bb[1] + t + 1.7 * lean, FL - 13.0, 0.22 * w]],
+             0.58, [0.0, 1.0, 0.0])
+# its skull, fallen off the north end and lying on the bank beside the path, horns sweeping back, jaw half buried
+SK, ang = (bb[0] + 9.0, bb[1] + 43.0), -1.0              # its snout turned west, toward the path
+
+
+def sk(lx, ly, lz):
+    c, s_ = math.cos(ang), math.sin(ang)
+    return [SK[0] + lx * c + ly * s_, SK[1] - lx * s_ + ly * c, FL + lz]
+
+
+def skp(lx, ly, lz, r):
+    return sk(lx, ly, lz) + [r]
+
+
+SIDE = [math.cos(ang), -math.sin(ang), 0.0]                  # the skull's own left-right
+# the head: broad behind the eyes, long and narrowing to the snout, flatter than it is wide
+bone("the Bone Bridge's skull", [skp(0, -5.5, 1.4 - 1.1, 2.1), skp(0, -2.5, 1.9 - 1.1, 3.0), skp(0, 0.5, 2.0 - 1.1, 3.1), skp(0, 3.5, 1.7 - 1.1, 2.6),
+                                 skp(0, 6.5, 1.3 - 1.1, 1.95), skp(0, 9.5, 1.0 - 1.1, 1.55), skp(0, 12.0, 0.8 - 1.1, 1.2), skp(0, 13.2, 0.7 - 1.1, 0.75)], 0.38)
+for sx in (-1, 1):
+    bone("the skull's eye", [skp(sx * 2.75, 2.7, 2.4 - 1.1, 0.55), skp(sx * 2.85, 3.5, 2.45 - 1.1, 0.95), skp(sx * 2.7, 4.4, 2.35 - 1.1, 0.5)], 0.55,
+         SIDE, SOCKET)
+    bone("the skull's brow", [skp(sx * 1.1, 1.4, 3.15 - 1.1, 0.75), skp(sx * 2.2, 2.9, 3.05 - 1.1, 0.62), skp(sx * 2.7, 4.6, 2.8 - 1.1, 0.35)], 0.3)
+    bone("the skull's cheekbone", [skp(sx * 2.4, 5.0, 1.1 - 1.1, 0.5), skp(sx * 3.1, 2.2, 1.15 - 1.1, 0.62), skp(sx * 3.0, -1.5, 1.4 - 1.1, 0.55),
+                                   skp(sx * 2.4, -3.5, 1.5 - 1.1, 0.3)], 0.45, [0.0, 0.0, 1.0])
+    bone("the skull's nostril", [skp(sx * 0.55, 12.2, 1.35 - 1.1, 0.25), skp(sx * 0.6, 12.6, 1.38 - 1.1, 0.38), skp(sx * 0.55, 13.0, 1.3 - 1.1, 0.2)], 0.5,
+         None, SOCKET)
+    bone("the skull's jaw", [skp(sx * 2.3, -3.0, -0.2 - 1.1, 0.8), skp(sx * 1.9, 2.5, -0.6 - 1.1, 0.75), skp(sx * 1.3, 8.0, -0.5 - 1.1, 0.6),
+                             skp(sx * 0.75, 11.5, -0.2 - 1.1, 0.42)], 0.55, SIDE)
+    bone("the skull's horn", [skp(sx * 2.4, -2.0, 3.3 - 1.1, 1.05), skp(sx * 4.3, -5.0, 4.9 - 1.1, 0.8), skp(sx * 5.0, -8.8, 5.2 - 1.1, 0.5),
+                              skp(sx * 4.3, -12.0, 3.9 - 1.1, 0.22), skp(sx * 3.6, -13.0, 3.0 - 1.1, 0.06)], 0.2)
+    for k in range(6):                                       # teeth along the upper jaw, the front ones longest
+        ly = 5.0 + k * 1.3
+        tl = 0.7 + k * 0.12
+        lat = 1.95 - k * 0.15
+        bone("a tooth of the skull", [skp(sx * lat, ly, 0.35 - 1.1, 0.3), skp(sx * (lat - 0.05), ly + 0.1, 0.35 - tl * 0.55 - 1.1, 0.17),
+                                      skp(sx * (lat - 0.1), ly + 0.15, 0.35 - tl - 1.1, 0.04)])
+F.places.append((SK[0], SK[1], FL, 10, "the Bone Bridge's skull", "Ember River"))
 for sy in (-1, 1):
-    fire(bb[0] + 4, bb[1] + sy * 30, FL)
+    fire(bb[0] - 4, bb[1] + sy * 33, FL)
 cf = RV[31]
 for t in range(-22, 23, 4):                                  # the Chain Ford: stepping stones, chains to hold
     solid("a stone of the Chain Ford", cf[0] - 1.8, cf[1] + t - 1.8, FL - 12, cf[0] + 1.8, cf[1] + t + 1.8, FL - 0.2)
@@ -262,11 +374,17 @@ connect(F, (RV[16][0], RV[16][1] - 40, FL), (ES[0], ES[1] + 30, FL), carved=Fals
 connect(F, nearest(GH, (220, -560)), (ES[0] + 30, ES[1], FL), carved=True, radius=3.0)
 connect(F, nearest([(x, y, FL) for x, y in SC], (-420, -560))[:3], (ES[0] - 30, ES[1], FL), carved=False, radius=3.6)
 
+# the light is in the rock it falls on, not in floating balls of light
+F.d["glows"] = [g[:8] + [0] for g in F.d["glows"]]
+
 # ---------------- views for pictures ----------------
 F.d["views"].update({
     "maw": {"eye": [MW[0] + 4, MW[1] + 150, 4], "look": [MW[0], MW[1] - 60, FL + 4], "float": True},
     "ember-river": {"eye": [RV[12][0], RV[12][1] - 30, FL + 16], "look": [RV[19][0], RV[19][1], FL - 6], "float": True},
     "bone-bridge": {"eye": [bb[0] - 16, bb[1] - 34, FL + 6], "look": [bb[0], bb[1], FL - 2], "float": True},
+    "bone-skull": {"eye": [bb[0] - 14, bb[1] + 30, FL + 5], "look": [SK[0], SK[1] + 2, FL + 1.5], "float": True},
+    "iron-bridge": {"eye": [ib[0] - 30, ib[1] - 40, FL + 6], "look": [ib[0], ib[1], FL - 2], "float": True},
+    "river-roof": {"eye": [RV[5][0], RV[5][1] - 40, FL + 4], "look": [RV[9][0], RV[9][1] + 10, FL + 26], "float": True},
     "ash-dunes": {"eye": [AD[0] + 150, AD[1] - 60, FL + 4], "look": [AD[0], AD[1], FL + 6], "float": True},
     "glass-halls": {"eye": [GH[25][0], GH[25][1], FL + 1.7], "look": [GH[25][0], GH[25][1] + 30, FL + 3], "float": True},
     "furnace-gate": {"eye": [FG[0] - 70, FG[1] - 6, FL + 1.7], "look": [FG[0], FG[1], FL + 14]},

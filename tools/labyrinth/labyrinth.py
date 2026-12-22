@@ -68,7 +68,7 @@ class Floor:
         return self.add("blocks", blk)
 
     # ---- places ----
-    def cave(self, x, y, z, r, what, district, rough=0.25, level=True, height=None, jostle=0.9):
+    def cave(self, x, y, z, r, what, district, rough=0.25, level=True, height=None, jostle=0.55):
         """A natural cave with its floor at z: a rough ball dug out, its floor made level."""
         hgt = height or r * 1.1
         b = max(hgt * 0.55, 2.0)
@@ -89,11 +89,13 @@ class Floor:
                     if math.dist((px, py), (x, y)) > edge:
                         continue
                     qx, qy = px + (h(px, py, 1) - 0.5) * step * jostle, py + (h(px, py, 2) - 0.5) * step * jostle
-                    rb = b * (0.8 + 0.35 * h(px, py, 4))
-                    self.add("rooms", {"what": what, "at": [qx, qy, z + hgt * 0.45 - (b - rb) * 0.6], "radius": rb, "rough": rough})
+                    rb = b * (0.9 + 0.25 * h(px, py, 4))
+                    # the roughness kept to a few metres however big the ball: each ball's bumps are its own, and
+                    # where two big rough balls met they left thin fins of rock standing along the walls
+                    self.add("rooms", {"what": what, "at": [qx, qy, z + hgt * 0.45 - (b - rb) * 0.6], "radius": rb, "rough": round(min(rough, 3.0 / rb), 3)})
                     # a lower, smaller ball under each: the big ones are narrow where they meet the floor, and between
                     # three of them a thin column of rock was left standing from floor to roof like a needle
-                    self.add("rooms", {"what": what, "at": [qx, qy, z + hgt * 0.2], "radius": hgt * 0.45, "rough": rough * 0.6})
+                    self.add("rooms", {"what": what, "at": [qx, qy, z + hgt * 0.2], "radius": hgt * 0.45, "rough": round(min(rough * 0.6, 2.0 / (hgt * 0.45)), 3)})
         if level:
             # rock put back under the floor, as deep as the bowl the balls dug (no deeper: a passage may run below)
             deep = max(2.0, (max(r, b) if r <= b * 1.2 else b) - hgt * 0.45 + 1.0)
