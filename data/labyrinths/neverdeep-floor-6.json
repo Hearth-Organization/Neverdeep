@@ -42677,7 +42677,8 @@
    ],
    "door": "x+",
    "lit": true,
-   "seed": 10
+   "seed": 10,
+   "open": true
   },
   {
    "what": "a house",
@@ -42693,7 +42694,8 @@
    ],
    "door": "x+",
    "lit": true,
-   "seed": 17
+   "seed": 17,
+   "open": true
   },
   {
    "what": "a house",
@@ -42773,7 +42775,8 @@
    ],
    "door": "x+",
    "lit": false,
-   "seed": 52
+   "seed": 52,
+   "open": true
   },
   {
    "what": "a house",
@@ -42805,7 +42808,8 @@
    ],
    "door": "y+",
    "lit": true,
-   "seed": 66
+   "seed": 66,
+   "open": true
   },
   {
    "what": "a house",
@@ -43013,7 +43017,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 157
+   "seed": 157,
+   "open": true
   },
   {
    "what": "a house",
@@ -43109,7 +43114,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 199
+   "seed": 199,
+   "open": true
   },
   {
    "what": "a house",
@@ -43125,7 +43131,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 206
+   "seed": 206,
+   "open": true
   },
   {
    "what": "a house",
@@ -43173,7 +43180,8 @@
    ],
    "door": "y+",
    "lit": true,
-   "seed": 227
+   "seed": 227,
+   "open": true
   },
   {
    "what": "a house",
@@ -43189,7 +43197,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 234
+   "seed": 234,
+   "open": true
   },
   {
    "what": "a house",
@@ -43205,7 +43214,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 241
+   "seed": 241,
+   "open": true
   },
   {
    "what": "a house",
@@ -43237,7 +43247,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 255
+   "seed": 255,
+   "open": true
   },
   {
    "what": "a house",
@@ -43253,7 +43264,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 262
+   "seed": 262,
+   "open": true
   },
   {
    "what": "a house",
@@ -43285,7 +43297,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 276
+   "seed": 276,
+   "open": true
   },
   {
    "what": "a house",
@@ -43302,7 +43315,8 @@
    "door": "y-",
    "lit": true,
    "seed": 283,
-   "open": true
+   "open": true,
+   "door_open": true
   },
   {
    "what": "a house",
@@ -43318,7 +43332,8 @@
    ],
    "door": "y+",
    "lit": true,
-   "seed": 290
+   "seed": 290,
+   "open": true
   },
   {
    "what": "a house",
@@ -43334,7 +43349,8 @@
    ],
    "door": "y+",
    "lit": true,
-   "seed": 297
+   "seed": 297,
+   "open": true
   },
   {
    "what": "a house",
@@ -43350,7 +43366,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 304
+   "seed": 304,
+   "open": true
   },
   {
    "what": "a house",
@@ -43382,7 +43399,8 @@
    ],
    "door": "x-",
    "lit": true,
-   "seed": 318
+   "seed": 318,
+   "open": true
   },
   {
    "what": "a house",
@@ -43398,7 +43416,8 @@
    ],
    "door": "x+",
    "lit": true,
-   "seed": 325
+   "seed": 325,
+   "open": true
   },
   {
    "what": "a house",
@@ -43414,7 +43433,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 332
+   "seed": 332,
+   "open": true
   },
   {
    "what": "a house",
@@ -43430,7 +43450,8 @@
    ],
    "door": "y+",
    "lit": true,
-   "seed": 339
+   "seed": 339,
+   "open": true
   },
   {
    "what": "a house",
@@ -43446,7 +43467,8 @@
    ],
    "door": "y+",
    "lit": true,
-   "seed": 346
+   "seed": 346,
+   "open": true
   },
   {
    "what": "a house",
@@ -43494,7 +43516,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 367
+   "seed": 367,
+   "open": true
   },
   {
    "what": "a house",
@@ -43510,7 +43533,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 374
+   "seed": 374,
+   "open": true
   },
   {
    "what": "a house",
@@ -43574,7 +43598,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 402
+   "seed": 402,
+   "open": true
   },
   {
    "what": "a house",
@@ -43590,7 +43615,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 409
+   "seed": 409,
+   "open": true
   },
   {
    "what": "a house",
@@ -43606,7 +43632,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 416
+   "seed": 416,
+   "open": true
   },
   {
    "what": "a house",
@@ -43654,7 +43681,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 437
+   "seed": 437,
+   "open": true
   },
   {
    "what": "a house",
@@ -43670,7 +43698,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 444
+   "seed": 444,
+   "open": true
   },
   {
    "what": "a house",
@@ -43686,7 +43715,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 451
+   "seed": 451,
+   "open": true
   },
   {
    "what": "a house",
@@ -43702,7 +43732,8 @@
    ],
    "door": "y-",
    "lit": false,
-   "seed": 458
+   "seed": 458,
+   "open": true
   },
   {
    "what": "a house",
@@ -43718,7 +43749,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 465
+   "seed": 465,
+   "open": true
   },
   {
    "what": "a house",
@@ -43782,7 +43814,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 493
+   "seed": 493,
+   "open": true
   },
   {
    "what": "a house",
@@ -43830,7 +43863,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 514
+   "seed": 514,
+   "open": true
   },
   {
    "what": "a house",
@@ -43846,7 +43880,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 521
+   "seed": 521,
+   "open": true
   },
   {
    "what": "a house",
@@ -43862,7 +43897,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 528
+   "seed": 528,
+   "open": true
   },
   {
    "what": "a house",
@@ -43878,7 +43914,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 535
+   "seed": 535,
+   "open": true
   },
   {
    "what": "a house",
@@ -43910,7 +43947,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 549
+   "seed": 549,
+   "open": true
   },
   {
    "what": "a house",
@@ -43926,7 +43964,8 @@
    ],
    "door": "y-",
    "lit": false,
-   "seed": 556
+   "seed": 556,
+   "open": true
   },
   {
    "what": "a house",
@@ -43942,7 +43981,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 563
+   "seed": 563,
+   "open": true
   },
   {
    "what": "a house",
@@ -43958,7 +43998,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 570
+   "seed": 570,
+   "open": true
   },
   {
    "what": "a house",
@@ -43974,7 +44015,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 577
+   "seed": 577,
+   "open": true
   },
   {
    "what": "a house",
@@ -44006,7 +44048,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 591
+   "seed": 591,
+   "open": true
   },
   {
    "what": "a house",
@@ -44038,7 +44081,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 605
+   "seed": 605,
+   "open": true
   },
   {
    "what": "a house",
@@ -44054,7 +44098,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 612
+   "seed": 612,
+   "open": true
   },
   {
    "what": "a house",
@@ -44070,7 +44115,8 @@
    ],
    "door": "y-",
    "lit": false,
-   "seed": 619
+   "seed": 619,
+   "open": true
   },
   {
    "what": "a house",
@@ -44134,7 +44180,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 647
+   "seed": 647,
+   "open": true
   },
   {
    "what": "a house",
@@ -44166,7 +44213,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 661
+   "seed": 661,
+   "open": true
   },
   {
    "what": "a house",
@@ -44198,7 +44246,8 @@
    ],
    "door": "y-",
    "lit": false,
-   "seed": 675
+   "seed": 675,
+   "open": true
   },
   {
    "what": "a house",
@@ -44262,7 +44311,8 @@
    ],
    "door": "y-",
    "lit": false,
-   "seed": 703
+   "seed": 703,
+   "open": true
   },
   {
    "what": "a house",
@@ -44310,7 +44360,8 @@
    ],
    "door": "y-",
    "lit": true,
-   "seed": 724
+   "seed": 724,
+   "open": true
   },
   {
    "what": "a house",

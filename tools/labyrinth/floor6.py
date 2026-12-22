@@ -75,8 +75,14 @@ def house(x, y, w, l, h, door_side, lit=True, z=None, open=False):
     if w * 0.8 < 6 or l * 0.8 < 6:
         return False
     HOUSES.append({"what": "a house", "at": [x, y, Z + 1.0], "size": [w * 0.8, l * 0.8, min(h, 10.0)], "door": door_side, "lit": lit, "seed": len(HOUSES) * 7 + 3})
-    if open:   # rooms inside you can walk into: the door stands open, the windows are glass
+    # rooms inside you can walk into (glass windows, the door shut or ajar): most two-storey houses of a middling
+    # size, all but about one in seven, which stay locked
+    sw, sl = w * 0.8, l * 0.8
+    lockd = (int(x * 7.3 + y * 13.1) % 7) == 0
+    if open or (min(h, 10.0) >= 7.5 and 9.0 <= sw <= 14.5 and 9.0 <= sl <= 14.5 and not lockd):
         HOUSES[-1]["open"] = True
+    if open:   # the house shown first: its door stands open
+        HOUSES[-1]["door_open"] = True
     return True
 
 
