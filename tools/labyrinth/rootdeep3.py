@@ -104,13 +104,17 @@ for k in range(8):                              # its great feet spreading out u
         t = q / 8
         p0 = [(1 - t) ** 2 * pts[0][i] + 2 * (1 - t) * t * pts[1][i] + t * t * pts[2][i] for i in range(3)]
         feet.append([*p0, (7.0 + (2.5 - 7.0) * t) * 1.12 * (1.0 + 0.6 * (1 - t) ** 3)])
+    # its tip: on along the same way, thinning, diving under the shore so no cut end shows
+    for dist, dz, rr in ((7.0, -2.6, 1.7), (13.0, -4.2, 0.9), (17.0, -5.6, 0.35)):
+        feet.append([MR[0] + math.cos(a) * (95 + dist), MR[1] + math.sin(a) * (95 + dist), FL + dz, rr])
     F.d["trunks"].append({"what": "a foot of the Mother Root", "points": feet, "bark": [0.48, 0.37, 0.27]})
     for side in (-1, 1):                        # small roots running off each foot over the shore
         b = a + side * 0.18
         q0 = (MR[0] + math.cos(a) * 60 + math.cos(b + 1.57 * side) * 2, MR[1] + math.sin(a) * 60 + math.sin(b + 1.57 * side) * 2, FL - 0.2)
         q1 = (q0[0] + math.cos(b) * 22, q0[1] + math.sin(b) * 22, FL - 0.6)
         q2 = (q0[0] + math.cos(b + side * 0.4) * 40, q0[1] + math.sin(b + side * 0.4) * 40, FL - 1.0)
-        F.d["trunks"].append({"what": "a small root over the shore", "points": [[*q0, 1.3], [*q1, 0.9], [*q2, 0.45]], "bark": [0.48, 0.37, 0.27]})
+        q3 = (q2[0] + math.cos(b + side * 0.5) * 6, q2[1] + math.sin(b + side * 0.5) * 6, FL - 1.9)
+        F.d["trunks"].append({"what": "a small root over the shore", "points": [[*q0, 1.3], [*q1, 0.9], [*q2, 0.5], [*q3, 0.15]], "bark": [0.48, 0.37, 0.27]})
 F.d.setdefault("helices", []).append({"what": "the stair winding round the Mother Root's bark: wooden treads on brackets, a rope rail, lanterns",
                                      "center": [MR[0], MR[1]], "radius": 18.4, "from_z": FL + 1.5, "to_z": FL + MH - 18, "turns": 3, "width": 3.0})
 F.d.setdefault("cover", []).extend([      # the shore: moss, ferns and grass, glowing ferns here and there, pebbles
