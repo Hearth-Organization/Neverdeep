@@ -940,5 +940,20 @@
    "height": 50,
    "radius": 700
   }
+ ],
+ "falls": [
+  {
+   "name": "the Veil of Zarq",
+   "from": [
+    1660,
+    -1000
+   ],
+   "to": [
+    1330,
+    -1000
+   ],
+   "width": 80,
+   "lava": false
+  }
  ]
 }
