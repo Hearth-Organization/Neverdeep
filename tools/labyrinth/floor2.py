@@ -106,6 +106,8 @@ NX0, NY0, NX1, NY1 = -120, 330, 140, 560
 nz = -46.0
 F.add("blocks", {"what": "the Necropolis cavern", "min": [NX0, NY0, nz], "max": [NX1, NY1, nz + 34], "rough": 2.0})
 F.add("blocks", {"what": "the Necropolis's lanes, paved level", "min": [NX0 + 3, NY0 + 3, nz - 6], "max": [NX1 - 3, NY1 - 3, nz], "fill": True})
+# the lanes cleared flat over it (the cavern's broken rock left humps standing on the paving): flagstones underfoot
+F.add("blocks", {"what": "the Necropolis's lanes, cleared", "min": [NX0 + 6, NY0 + 6, nz], "max": [NX1 - 6, NY1 - 6, nz + 5]})
 tombs = []
 for gx in range(NX0 + 18, NX1 - 10, 22):
     for gy in range(NY0 + 18, NY1 - 10, 22):
@@ -113,6 +115,18 @@ for gx in range(NX0 + 18, NX1 - 10, 22):
             continue
         w, l, h = rng.uniform(8, 13), rng.uniform(8, 13), rng.uniform(6, 10)
         F.add("blocks", {"what": "a tomb", "min": [gx - w / 2, gy - l / 2, nz - 1], "max": [gx + w / 2, gy + l / 2, nz + h], "fill": True})
+        # dressed like a building, not a box: a stepped base, a cornice under the roof and a stepped roof (or a flat
+        # one with a little lantern of stone on top); its own fixed choice, so the floor's other draws don't move
+        style = (gx * 7 + gy * 13) % 3
+        F.add("blocks", {"what": "a tomb's base", "min": [gx - w / 2 - 0.6, gy - l / 2 - 0.6, nz - 1], "max": [gx + w / 2 + 0.6, gy + l / 2 + 0.6, nz + 0.5], "fill": True})
+        F.add("blocks", {"what": "a tomb's cornice", "min": [gx - w / 2 - 0.35, gy - l / 2 - 0.35, nz + h - 0.5], "max": [gx + w / 2 + 0.35, gy + l / 2 + 0.35, nz + h], "fill": True})
+        if style < 2:
+            for k in range(3):
+                inset = 0.9 + k * (min(w, l) * 0.16)
+                F.add("blocks", {"what": "a tomb's roof", "min": [gx - w / 2 + inset, gy - l / 2 + inset, nz + h + k * 0.7], "max": [gx + w / 2 - inset, gy + l / 2 - inset, nz + h + (k + 1) * 0.7], "fill": True})
+        else:
+            F.add("blocks", {"what": "a tomb's lantern of stone", "min": [gx - 1.1, gy - 1.1, nz + h], "max": [gx + 1.1, gy + 1.1, nz + h + 2.2], "fill": True})
+            F.add("blocks", {"what": "a tomb's lantern's cap", "min": [gx - 1.5, gy - 1.5, nz + h + 2.2], "max": [gx + 1.5, gy + 1.5, nz + h + 2.6], "fill": True})
         tombs.append((gx, gy, w, l, h))
 for gx, gy, w, l, h in tombs:   # a doorway and a chamber inside each tomb
     side = rng.choice(("n", "s", "e", "w"))
