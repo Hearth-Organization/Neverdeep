@@ -111,7 +111,7 @@ for x, y in scatter(r3, (-600, -95, 600, 95), 36, 40):
 for x, y in scatter(r3, (-610, -100, 610, 100), 60, 22):
     if off_river(x, y, 16):
         r = r3.uniform(1.2, 4.5)
-        F.d["rocks"].append([x, y, FL - r * 0.35, r, 0.3])
+        F.d["rocks"].append([x, y, FL - r * 0.45, r, 0.12])
 for x, y in scatter(r3, (-560, -90, 560, 90), 9, 120):
     if off_river(x, y, 40):
         w, l = r3.uniform(5, 9), r3.uniform(3, 5)
@@ -126,13 +126,26 @@ for sy in (-1, 1):
     fire(ib[0] - 4, ib[1] + sy * 32, FL)
     fire(ib[0] + 4, ib[1] + sy * 32, FL)
 bb = RV[20]
-for t in range(-26, 27, 2):                                  # the Bone Bridge: a giant spine, its ribs either side
-    F.d["rocks"].append([bb[0] + math.sin(t / 9) * 2, bb[1] + t, FL - 1.6, 2.4, 0.04])
-    if t % 6 == 0 and abs(t) < 22:
-        for sx in (-1, 1):
-            for j in range(6):
-                a = j * math.pi / 10
-                F.d["rocks"].append([bb[0] + sx * (3 + math.sin(a) * 9), bb[1] + t, FL + math.cos(a) * 9 - 6, 0.9, 0.04])
+# the Bone Bridge: the spine of something huge lying across the river, its back worn flat to walk on, its ribs arching
+# up either side and down into the molten rock, as if it sank there long ago
+BONE = [0.86, 0.8, 0.66]
+F.d.setdefault("trunks", [])
+F.d["trunks"].append({"what": "the Bone Bridge's spine", "smooth": True, "bark": BONE,
+                      "points": [[bb[0] + math.sin(t / 9) * 1.5, bb[1] + t, FL - 1.6 + 1.0 * math.cos(t / 30 * math.pi / 2), 2.3 - abs(t) / 60] for t in range(-34, 35, 4)]})
+for t in range(-24, 25, 4):                                  # the vertebrae's spurs along its back
+    x0 = bb[0] + math.sin(t / 9) * 1.5
+    for sx in (-1, 1):
+        F.d["trunks"].append({"what": "a spur of the spine", "smooth": True, "bark": BONE,
+                              "points": [[x0 + sx * 1.6, bb[1] + t, FL - 0.4, 0.55], [x0 + sx * 2.6, bb[1] + t + 0.3, FL + 0.4, 0.3], [x0 + sx * 3.1, bb[1] + t + 0.5, FL + 0.6, 0.12]]})
+for t in range(-21, 22, 6):                                  # its ribs: up and out, then down into the river
+    x0 = bb[0] + math.sin(t / 9) * 1.5
+    span = 1.0 - abs(t) / 34
+    for sx in (-1, 1):
+        F.d["trunks"].append({"what": "a rib of the Bone Bridge", "smooth": True, "bark": BONE,
+                              "points": [[x0 + sx * 1.8, bb[1] + t, FL - 1.0, 0.75],
+                                         [x0 + sx * (4.5 + 2 * span), bb[1] + t + 0.6, FL + 3.0 + 4.5 * span, 0.62],
+                                         [x0 + sx * (8.0 + 3 * span), bb[1] + t + 1.4, FL + 1.0 + 3.0 * span, 0.48],
+                                         [x0 + sx * (9.5 + 3 * span), bb[1] + t + 1.8, FL - 9.0, 0.32]]})
 solid("the Bone Bridge's walkway", bb[0] - 2, bb[1] - 28, FL - 1.2, bb[0] + 2, bb[1] + 28, FL)
 for sy in (-1, 1):
     fire(bb[0] + 4, bb[1] + sy * 30, FL)
