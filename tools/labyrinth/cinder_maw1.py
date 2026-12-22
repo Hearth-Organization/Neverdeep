@@ -107,7 +107,7 @@ for x, y in scatter(r3, (-600, -75, 600, 75), 70, 26):
         F.d["spires"].append({"at": [x, y, FL + 50], "height": h, "radius": r3.uniform(1.8, 3.8), "down": True})
 for x, y in scatter(r3, (-600, -95, 600, 95), 36, 40):
     if off_river(x, y, 22):
-        F.d["spires"].append({"at": [x, y, FL], "height": r3.uniform(3, 9), "radius": r3.uniform(1.6, 3.2)})
+        F.d["spires"].append({"at": [x, y, FL - 0.5], "height": r3.uniform(2.2, 4.5), "radius": r3.uniform(2.2, 3.4)})   # squat stumps, not spikes
 for x, y in scatter(r3, (-610, -100, 610, 100), 60, 22):
     if off_river(x, y, 16):
         r = r3.uniform(1.2, 4.5)
