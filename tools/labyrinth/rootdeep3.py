@@ -97,17 +97,22 @@ F.d.setdefault("trunks", []).append({"what": "the Mother Root's bark", "points":
 for k in range(8):                              # its great feet spreading out under the water and up the shore
     a = k / 8 * math.tau + 0.2
     pts = [(MR[0] + math.cos(a) * 6, MR[1] + math.sin(a) * 6, FL + 14), (MR[0] + math.cos(a) * 36, MR[1] + math.sin(a) * 36, FL + 1),
-           (MR[0] + math.cos(a) * 95, MR[1] + math.sin(a) * 95, FL - 1.5)]
-    root(pts, 7.0, 2.5, 0.12)
+           (MR[0] + math.cos(a) * 95, MR[1] + math.sin(a) * 95, FL - 3.0)]
+    root(pts, 7.0, 1.2, 0.12)
     feet = []
     for q in range(9):                          # the same curve for the bark over it
         t = q / 8
         p0 = [(1 - t) ** 2 * pts[0][i] + 2 * (1 - t) * t * pts[1][i] + t * t * pts[2][i] for i in range(3)]
-        feet.append([*p0, (7.0 + (2.5 - 7.0) * t) * 1.12 * (1.0 + 0.6 * (1 - t) ** 3)])
+        feet.append([*p0, (7.0 + (1.5 - 7.0) * t) * 1.12 * (1.0 + 0.6 * (1 - t) ** 3)])
     # its tip: on along the same way, thinning, diving under the shore so no cut end shows
-    for dist, dz, rr in ((7.0, -2.6, 1.7), (13.0, -4.2, 0.9), (17.0, -5.6, 0.35)):
+    for dist, dz, rr in ((6.0, -4.0, 1.1), (11.0, -5.2, 0.6), (15.0, -6.2, 0.25)):
         feet.append([MR[0] + math.cos(a) * (95 + dist), MR[1] + math.sin(a) * (95 + dist), FL + dz, rr])
     F.d["trunks"].append({"what": "a foot of the Mother Root", "points": feet, "bark": [0.48, 0.37, 0.27]})
+    # a web of root between this foot and the next, filling the fork where they part under the trunk
+    w = a + math.tau / 16
+    web = [(MR[0] + math.cos(w) * 10, MR[1] + math.sin(w) * 10, FL + 9), (MR[0] + math.cos(w) * 22, MR[1] + math.sin(w) * 22, FL + 2.5),
+           (MR[0] + math.cos(w) * 32, MR[1] + math.sin(w) * 32, FL - 2.5)]
+    F.d["trunks"].append({"what": "the web of root where two feet part", "points": [[*web[0], 9.0], [*web[1], 6.0], [*web[2], 2.5]], "bark": [0.48, 0.37, 0.27]})
     for side in (-1, 1):                        # small roots running off each foot over the shore
         b = a + side * 0.18
         q0 = (MR[0] + math.cos(a) * 60 + math.cos(b + 1.57 * side) * 2, MR[1] + math.sin(a) * 60 + math.sin(b + 1.57 * side) * 2, FL - 0.2)
