@@ -39,6 +39,27 @@ F.d.setdefault("burrows", []); F.d.setdefault("pools", []); F.d.setdefault("glow
 F.d.setdefault("rocks", []); F.d.setdefault("spires", []); F.d.setdefault("remains", []); F.d.setdefault("dropped", [])
 F.d.setdefault("mist", []); F.d.setdefault("arches", []); F.d.setdefault("pillars", [])
 
+# the Threshold halls dressed: the great hall's two rows of square-cut pillars, fire bowls at its ends, the roof
+# lifted out of the dark; the chasm's smoke thinned so its walls and fire read through it
+WARM_FIRE = [1.0, 0.55, 0.22]
+for y in range(-36, 37, 12):
+    for x in (-6.5, 6.5):
+        F.d["pillars"].append({"at": [x, y, -19.5], "radius": 1.1, "height": 0})
+F.d.setdefault("braziers", [])
+F.d["braziers"] += [[-3.5, -40, -20.5, *WARM_FIRE], [3.5, -40, -20.5, *WARM_FIRE], [-3.5, 40, -20.5, *WARM_FIRE], [3.5, 40, -20.5, *WARM_FIRE],
+                    [0, 0, -20.5, *WARM_FIRE]]
+for y in (-28, 0, 28):
+    F.d["glows"].append([0, y, -11, 1.0, 0.7, 0.45, 80, 36, 0])
+for m in F.d["mist"]:
+    if m["what"].startswith("smoke rising from the fire in the chasm"):
+        m["density"], m["color"] = 0.012, [0.55, 0.3, 0.2]
+for b in F.d["blocks"]:
+    if b["what"].startswith("the chasm across the Hollow"):
+        b["rough"] = 1.4                                     # big broken faces, not crumpled small ones
+for g in F.d["glows"]:
+    if len(g) == 6 and g[2] == -99:                          # the chasm fire's light: no balls hanging over it
+        g += [500, 90, 0]
+
 # where the hand-made halls open onto the rest of the floor
 GUARD_EAST = (91, 4, -20.3)
 CRYPT_WEST = (-79, 38, -20.3)

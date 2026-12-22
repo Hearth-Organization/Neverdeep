@@ -29,6 +29,7 @@ F.d["ambient"] = [0.15, 0.12, 0.13]        # cool shadow, so the molten rock's o
 F.d["bounce"] = 0.8
 F.d["haze"] = [0.08, 0.07, 0.09, 0.0010]   # far rock sinks into a dark, cool smoke
 F.d["rock_style"] = "basalt"               # flat dark plates with deep cracks
+F.d["fog_lamps"] = False                   # lit by the river's broad glow: lamps lighting the smoke hung pale balls in it
 F.d["rock_tint"] = [0.44, 0.4, 0.42]       # dark basalt, cool where the fire's light doesn't reach
 F.d["stone_tint"] = [0.6, 0.44, 0.38]
 F.d["stone_scale"] = 1.4
@@ -82,11 +83,24 @@ for k in range(41):
 for (x0, y0), (x1, y1) in zip(RV, RV[1:]):
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     F.d["lava"].append({"what": "the Ember River", "center": [cx, cy, FL - 5.2], "size": [40, 34]})
-    F.d["glows"].append([cx, cy, FL - 4, *LAVA_GLOW, 260, 40])
+    F.d["glows"].append([cx, cy, FL - 6, *LAVA_GLOW, 260, 40])   # under the molten rock's face: no glow in the smoke
 F.d["mist"].append({"what": "smoke over the Ember River", "center": [0, 0, FL + 20], "half": [640, 60, 14], "density": 0.004, "color": [0.34, 0.2, 0.17]})
 # the cavern the river runs through
+r5 = random.Random(66019)
 for x in range(-560, 581, 140):
+    n0 = len(F.d["rooms"])
     F.cave(x, 0, FL, 120, "the Ember River's cavern", "Ember River", rough=0.3, height=50)
+    # lumps round the big balls, so the cavern's side openings aren't clean round holes
+    for rm in F.d["rooms"][n0:]:
+        (cx, cy, cz), rr = rm["at"], rm["radius"]
+        if rr < 20:
+            continue
+        for _ in range(3):
+            a = r5.uniform(0, 6.28)
+            lr = rr * r5.uniform(0.28, 0.42)
+            F.add("rooms", {"what": "the Ember River's cavern", "at": [round(cx + math.cos(a) * rr * 0.62, 2), round(cy + math.sin(a) * rr * 0.62, 2),
+                                                                       round(max(FL + lr * 0.6, cz + r5.uniform(-0.35, 0.3) * rr), 2)],
+                            "radius": round(lr, 2), "rough": round(min(0.15, 1.2 / lr), 3)})
     F.d["glows"].append([x, 50, FL + 38, *EMBER, 1150, 150])
     F.d["glows"].append([x + 70, -50, FL + 38, *EMBER, 1150, 150])
 # the river's bed dug again (the caverns' floors filled it): a smooth winding channel, its banks sloping down to the
@@ -102,7 +116,7 @@ for x, y in scatter(r2, (-600, -100, 600, 100), 50, 40):
 # and cracks where molten rock shows through the floor away from the river
 r3 = random.Random(66013)
 for k, (x, y) in enumerate(RV[1:-1]):
-    F.d["glows"].append([x, y, FL + 1, *LAVA_GLOW, 1150, 110])                   # light off the river onto the walls
+    F.d["glows"].append([x, y, FL - 1, *LAVA_GLOW, 950, 110])                    # light off the river onto the walls
 off_river = lambda x, y, d: min(math.dist((x, y), p) for p in RV) > d
 def roof_at(x, y):
     """The cavern's roof over (x, y): lowest and highest it can be, its rock's roughness allowed for."""
@@ -172,7 +186,7 @@ bb = RV[20]
 # the Bone Bridge: the spine of something huge lying across the river, its back worn flat to walk on, its ribs arching
 # up either side and down into the molten rock, as if it sank there long ago
 BONE = [0.86, 0.8, 0.66]
-SOCKET = [0.1, 0.07, 0.06]
+SOCKET = [0.05, 0.04, 0.04]
 F.d.setdefault("trunks", [])
 rb = random.Random(66017)                                    # the bones' own stream, so nothing else moves
 
@@ -193,38 +207,49 @@ def spine_z(t):                                              # lying across, its
     return FL + 0.2 - max(0.0, (abs(t) - 22) / 12) * 0.6
 
 
-# the spine: one vertebra after another, each a broad flattened block with a gap to the next, its top worn flat where
-# people walk; a disc of bone below them all holds them together
-bone("the Bone Bridge's spine", [[spine_x(t), bb[1] + t, spine_z(t) - 0.6, 1.45] for t in range(-36, 37, 4)], 0.35)
-for t in range(-34, 35, 4):
-    r = 2.25 - abs(t) / 70 - max(0.0, abs(t) - 24) / 14 + rb.uniform(-0.1, 0.1)   # smaller toward its ends
+# the spine: short vertebrae one after another, each with wings out to the sides and a spike on top (the spikes broken
+# off to stubs where the delvers laid planks along its back to walk on, and standing tall where it lies on the banks)
+WOOD = [0.42, 0.29, 0.18]
+bone("the Bone Bridge's spine", [[spine_x(t), bb[1] + t, spine_z(t) - 0.5, 1.1] for t in range(-38, 39, 4)], 0.2)
+for t in range(-36, 37, 3):
+    end = max(0.0, (abs(t) - 26) / 10)                       # 0 across the river, up to 1 on the banks
+    r = 1.55 - max(0.0, abs(t) - 26) / 18 + rb.uniform(-0.08, 0.08)
     x0, y0, z0 = spine_x(t), bb[1] + t, spine_z(t)
-    solid("the Bone Bridge's walkway", x0 - 1.0, y0 - 1.2, FL - 1.8, x0 + 1.0, y0 + 1.2, z0 + 0.5)
-    bone("a vertebra of the Bone Bridge", [[x0, y0 - 1.75, z0, r * 0.85], [x0, y0, z0, r], [x0, y0 + 1.75, z0, r * 0.85]], 0.15)
-    for sx in (-1, 1):                                       # its wings, sticking out either side
-        L = rb.uniform(1.1, 1.8)
-        bone("a wing of a vertebra", [[x0 + sx * 2.0, y0, z0 - 0.2, 0.62], [x0 + sx * (2.0 + L * 0.6), y0 + 0.2, z0 - 0.1, 0.42],
-                                     [x0 + sx * (2.0 + L), y0 + 0.4, z0 - 0.3, 0.16]], 0.5)
-# its ribs: flat blades that leave the spine, arch up and out and plunge down into the river or the bank, the
-# biggest in the middle, each a little different
-for t in range(-26, 27, 4):
-    x0 = spine_x(t)
-    span = max(0.15, 1.0 - (abs(t) / 30) ** 2)
-    z0 = spine_z(t)
+    bone("a vertebra of the Bone Bridge", [[x0, y0 - 0.95, z0, r * 0.8], [x0, y0, z0, r], [x0, y0 + 0.95, z0, r * 0.8]], 0.2)
+    sh = 0.35 + end * rb.uniform(1.6, 2.6)                   # its spike: a stub, or tall on the banks
+    bone("a vertebra's spike", [[x0, y0, z0 + r * 0.7, 0.42], [x0, y0 - 0.15 * sh, z0 + r * 0.8 + sh * 0.6, 0.28],
+                                [x0, y0 - 0.35 * sh, z0 + r * 0.8 + sh, 0.04 + 0.12 * (1 - end)]], 0.5, [1.0, 0.0, 0.0])
     for sx in (-1, 1):
-        k = rb.uniform(0.75, 1.25)
-        lean = rb.uniform(0.4, 1.4)
-        droop = rb.uniform(0.0, 0.5) ** 2 * 2              # most stand, a few have sagged outward
-        hk, ok = k * (1 - 0.45 * droop), k * (1 + 0.35 * droop)
-        w = (0.55 + 0.45 * span) * rb.uniform(0.85, 1.15)
-        bone("a rib of the Bone Bridge", [[x0 + sx * 2.1, bb[1] + t, z0 - 0.3, 0.8 * w],
-                                          [x0 + sx * (4.2 + 2.2 * span) * ok, bb[1] + t + 0.4 * lean, z0 + 2.3 + 5.0 * span * hk, 0.72 * w],
-                                          [x0 + sx * (7.8 + 3.2 * span) * ok, bb[1] + t + 1.0 * lean, z0 + 1.3 + 3.5 * span * hk, 0.55 * w],
-                                          [x0 + sx * (10.0 + 3.4 * span) * ok, bb[1] + t + 1.5 * lean, FL - 3.0, 0.36 * w],
-                                          [x0 + sx * (10.6 + 3.4 * span) * ok, bb[1] + t + 1.7 * lean, FL - 13.0, 0.22 * w]],
-             0.58, [0.0, 1.0, 0.0])
-# its skull, fallen off the north end and lying on the bank beside the path, horns sweeping back, jaw half buried
-SK, ang = (bb[0] + 9.0, bb[1] + 43.0), -1.0              # its snout turned west, toward the path
+        L = rb.uniform(1.2, 1.9)
+        bone("a wing of a vertebra", [[x0 + sx * r * 0.8, y0, z0 + 0.1, 0.45], [x0 + sx * (r + L * 0.6), y0 + 0.15, z0 + 0.25, 0.3],
+                                     [x0 + sx * (r + L), y0 + 0.3, z0 + 0.1, 0.05]], 0.55)
+    if end == 0:
+        solid("the Bone Bridge's walkway", x0 - 0.9, y0 - 1.5, FL - 1.8, x0 + 0.9, y0 + 1.5, z0 + 0.4)
+# the planks the delvers laid along its back, lashed between the stubs: the way across
+for k in range(int(52 / 0.62)):
+    t = -26 + k * 0.62
+    x0, z = spine_x(t), spine_z(t) + 1.55 * 0.92 + 0.12
+    w = 1.05 + 0.08 * math.sin(k * 2.3)
+    F.d["trunks"].append({"what": "a plank laid on the Bone Bridge", "smooth": True, "bark": WOOD, "flat": 0.72, "flat_axis": [0.0, 0.0, 1.0],
+                          "points": [[round(x0 - w, 3), round(bb[1] + t, 3), round(z + 0.03 * math.sin(k), 3), 0.24],
+                                     [round(x0 + w, 3), round(bb[1] + t + 0.05 * math.sin(k * 1.7), 3), round(z, 3), 0.24]]})
+# its ribs: each leaves the spine, rises a little, curves out and down round where the body was and thins to a point
+# in the molten rock or the bank; longest over the river, shorter toward the neck and tail
+for t in range(-27, 28, 3):
+    x0, z0 = spine_x(t), spine_z(t)
+    span = max(0.2, 1.0 - (abs(t) / 32) ** 2)
+    for sx in (-1, 1):
+        k = span * rb.uniform(0.85, 1.12)
+        w = (0.35 + 0.3 * span) * rb.uniform(0.9, 1.1)
+        sweep = rb.uniform(0.6, 1.6)                         # ribs sweep back toward the tail
+        bone("a rib of the Bone Bridge", [[x0 + sx * 1.3, bb[1] + t, z0 + 0.5, w],
+                                          [x0 + sx * (1.3 + 2.6 * k), bb[1] + t - 0.3 * sweep, z0 + 0.9 + 1.4 * k, w * 0.95],
+                                          [x0 + sx * (1.3 + 5.6 * k), bb[1] + t - 0.8 * sweep, z0 + 0.2 + 1.0 * k, w * 0.8],
+                                          [x0 + sx * (1.3 + 7.6 * k), bb[1] + t - 1.3 * sweep, z0 - 2.5 * k, w * 0.55],
+                                          [x0 + sx * (1.3 + 8.3 * k), bb[1] + t - 1.6 * sweep, FL - 13.0 * k, 0.04]],
+             0.6, [0.0, 1.0, 0.0])
+# its skull, fallen off the north end and resting on its jaw on the bank beside the path, horns sweeping back
+SK, ang = (bb[0] + 9.0, bb[1] + 44.0), -1.0              # its snout turned west, toward the path
 
 
 def sk(lx, ly, lz):
@@ -232,32 +257,51 @@ def sk(lx, ly, lz):
     return [SK[0] + lx * c + ly * s_, SK[1] - lx * s_ + ly * c, FL + lz]
 
 
-def skp(lx, ly, lz, r):
-    return sk(lx, ly, lz) + [r]
+def skp(lx, ly, lz, r, up=0.55):
+    """A point of the skull and its radius; all but the lower jaw sit a little up, so its mouth hangs open."""
+    return sk(lx, ly, lz + up) + [r]
 
 
 SIDE = [math.cos(ang), -math.sin(ang), 0.0]                  # the skull's own left-right
-# the head: broad behind the eyes, long and narrowing to the snout, flatter than it is wide
-bone("the Bone Bridge's skull", [skp(0, -5.5, 1.4 - 1.1, 2.1), skp(0, -2.5, 1.9 - 1.1, 3.0), skp(0, 0.5, 2.0 - 1.1, 3.1), skp(0, 3.5, 1.7 - 1.1, 2.6),
-                                 skp(0, 6.5, 1.3 - 1.1, 1.95), skp(0, 9.5, 1.0 - 1.1, 1.55), skp(0, 12.0, 0.8 - 1.1, 1.2), skp(0, 13.2, 0.7 - 1.1, 0.75)], 0.38)
+# the braincase behind, the top of the snout running forward from it
+bone("the skull's braincase", [skp(0, -6.0, 3.0, 1.7), skp(0, -3.5, 3.5, 2.5), skp(0, -0.8, 3.4, 2.3), skp(0, 1.5, 3.0, 1.7)], 0.28)
+# the snout: one long wedge of bone, deep at the root and narrowing to the tip (not a bundle of tubes)
+bone("the skull's snout", [skp(0, 0.5, 2.65, 1.55), skp(0, 3.5, 2.45, 1.35), skp(0, 7.0, 2.2, 1.05), skp(0, 10.5, 1.95, 0.8),
+                           skp(0, 12.6, 1.8, 0.55), skp(0, 13.4, 1.75, 0.3)], 0.3, SIDE)
 for sx in (-1, 1):
-    bone("the skull's eye", [skp(sx * 2.75, 2.7, 2.4 - 1.1, 0.55), skp(sx * 2.85, 3.5, 2.45 - 1.1, 0.95), skp(sx * 2.7, 4.4, 2.35 - 1.1, 0.5)], 0.55,
-         SIDE, SOCKET)
-    bone("the skull's brow", [skp(sx * 1.1, 1.4, 3.15 - 1.1, 0.75), skp(sx * 2.2, 2.9, 3.05 - 1.1, 0.62), skp(sx * 2.7, 4.6, 2.8 - 1.1, 0.35)], 0.3)
-    bone("the skull's cheekbone", [skp(sx * 2.4, 5.0, 1.1 - 1.1, 0.5), skp(sx * 3.1, 2.2, 1.15 - 1.1, 0.62), skp(sx * 3.0, -1.5, 1.4 - 1.1, 0.55),
-                                   skp(sx * 2.4, -3.5, 1.5 - 1.1, 0.3)], 0.45, [0.0, 0.0, 1.0])
-    bone("the skull's nostril", [skp(sx * 0.55, 12.2, 1.35 - 1.1, 0.25), skp(sx * 0.6, 12.6, 1.38 - 1.1, 0.38), skp(sx * 0.55, 13.0, 1.3 - 1.1, 0.2)], 0.5,
-         None, SOCKET)
-    bone("the skull's jaw", [skp(sx * 2.3, -3.0, -0.2 - 1.1, 0.8), skp(sx * 1.9, 2.5, -0.6 - 1.1, 0.75), skp(sx * 1.3, 8.0, -0.5 - 1.1, 0.6),
-                             skp(sx * 0.75, 11.5, -0.2 - 1.1, 0.42)], 0.55, SIDE)
-    bone("the skull's horn", [skp(sx * 2.4, -2.0, 3.3 - 1.1, 1.05), skp(sx * 4.3, -5.0, 4.9 - 1.1, 0.8), skp(sx * 5.0, -8.8, 5.2 - 1.1, 0.5),
-                              skp(sx * 4.3, -12.0, 3.9 - 1.1, 0.22), skp(sx * 3.6, -13.0, 3.0 - 1.1, 0.06)], 0.2)
-    for k in range(6):                                       # teeth along the upper jaw, the front ones longest
-        ly = 5.0 + k * 1.3
-        tl = 0.7 + k * 0.12
-        lat = 1.95 - k * 0.15
-        bone("a tooth of the skull", [skp(sx * lat, ly, 0.35 - 1.1, 0.3), skp(sx * (lat - 0.05), ly + 0.1, 0.35 - tl * 0.55 - 1.1, 0.17),
-                                      skp(sx * (lat - 0.1), ly + 0.15, 0.35 - tl - 1.1, 0.04)])
+    # the snout's sides and the upper jaw's edge
+    bone("the skull's upper jaw", [skp(sx * 1.45, 0.5, 1.15, 0.42), skp(sx * 1.25, 4.5, 1.05, 0.38), skp(sx * 0.85, 8.5, 0.98, 0.32),
+                                   skp(sx * 0.35, 12.4, 0.95, 0.24)], 0.4, SIDE)
+    # the eye: a rim of bone round a deep, dark hollow; the brow heavier above it
+    ring = [skp(sx * (2.15 + 0.12 * math.sin(a)), 0.9 + 1.05 * math.cos(a), 3.0 + 0.9 * math.sin(a), 0.3)
+            for a in [k * math.pi / 6 for k in range(13)]]
+    bone("the rim of the skull's eye", ring)
+    bone("the hollow of the skull's eye", [skp(sx * 1.55, 0.1, 3.0, 0.55), skp(sx * 1.55, 0.9, 3.0, 0.9), skp(sx * 1.55, 1.7, 3.0, 0.55)],
+         0.4, SIDE, SOCKET)
+    bone("the skull's brow", [skp(sx * 1.2, -1.0, 3.85, 0.55), skp(sx * 2.15, 0.6, 4.0, 0.45), skp(sx * 2.2, 2.0, 3.75, 0.3)], 0.3)
+    bone("the skull's cheekbone", [skp(sx * 2.2, 0.2, 2.2, 0.38), skp(sx * 2.4, -1.8, 2.2, 0.45), skp(sx * 2.3, -3.8, 2.3, 0.38)],
+         0.45, [0.0, 0.0, 1.0])
+    # the nostril: a small rim round a dark hole at the snout's tip
+    nring = [skp(sx * 0.5, 12.25 + 0.38 * math.cos(a), 2.05 + 0.2 * math.sin(a), 0.1) for a in [k * math.pi / 5 for k in range(11)]]
+    bone("the rim of the skull's nostril", nring)
+    bone("the skull's nostril", [skp(sx * 0.36, 12.0, 2.03, 0.18), skp(sx * 0.36, 12.25, 2.03, 0.28), skp(sx * 0.36, 12.55, 2.03, 0.16)],
+         0.4, SIDE, SOCKET)
+    # the lower jaw, a little open, its hinge rising behind the cheek; it carries the skull's weight on the ground
+    bone("the skull's lower jaw", [skp(sx * 2.4, -3.9, 2.85, 0.45), skp(sx * 2.25, -4.0, 1.2, 0.5, 0), skp(sx * 2.0, -1.5, 0.45, 0.5, 0),
+                                   skp(sx * 1.5, 3.0, 0.4, 0.45, 0), skp(sx * 0.9, 8.0, 0.42, 0.38, 0), skp(sx * 0.35, 11.6, 0.48, 0.3, 0)],
+         0.5, SIDE)
+    for k in range(7):                                       # teeth: down from the upper jaw, up from the lower, between
+        ly = 1.6 + k * 1.45
+        lat = 1.4 - k * 0.15
+        tl = 0.55 + 0.06 * (6 - k) + (0.25 if k == 5 else 0.0)
+        bone("a tooth of the skull", [skp(sx * lat, ly, 0.95, 0.2), skp(sx * (lat - 0.04), ly + 0.08, 0.95 - tl * 0.5, 0.12),
+                                      skp(sx * (lat - 0.08), ly + 0.12, 0.95 - tl * 0.8, 0.02)])
+        ly2 = ly + 0.7
+        lat2 = 1.5 - k * 0.17
+        bone("a tooth of the skull's lower jaw", [skp(sx * lat2, ly2, 0.6, 0.17, 0), skp(sx * (lat2 - 0.03), ly2 + 0.06, 0.6 + tl * 0.45, 0.1, 0),
+                                                  skp(sx * (lat2 - 0.06), ly2 + 0.1, 0.6 + tl * 0.75, 0.02, 0)])
+    bone("the skull's horn", [skp(sx * 1.6, -4.5, 4.4, 0.85), skp(sx * 3.2, -7.5, 5.4, 0.65), skp(sx * 3.8, -11.0, 5.0, 0.4),
+                              skp(sx * 3.2, -13.5, 3.9, 0.14), skp(sx * 2.6, -14.3, 3.1, 0.03)], 0.2)
 F.places.append((SK[0], SK[1], FL, 10, "the Bone Bridge's skull", "Ember River"))
 for sy in (-1, 1):
     fire(bb[0] - 4, bb[1] + sy * 33, FL)
