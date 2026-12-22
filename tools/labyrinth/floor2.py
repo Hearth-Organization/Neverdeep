@@ -152,12 +152,18 @@ F.d["braziers"] += [[gm[0] - 3, gm[1] + 7, nz, 0.4, 1.0, 0.5], [gm[0] + 3, gm[1]
                     [gm[0] - 5, gm[1] - 17, nz, 0.4, 1.0, 0.5], [gm[0] + 5, gm[1] - 17, nz, 0.4, 1.0, 0.5]]
 F.d["coffins"].append([gm[0], gm[1] + 4, nz, 1])
 F.d["arches"].append({"what": "the Great Mausoleum's door", "at": [gm[0], gm[1] - 13.2, nz], "facing": [0, -1], "width": 5, "height": 7})
+# its front dressed: pilasters up it, a band of carving under its roof, and the grave-lights' glow washing its face
+for dx in (-14, -8, 8, 14):
+    F.add("blocks", {"what": "a pilaster of the Great Mausoleum", "min": [gm[0] + dx - 0.7, gm[1] - 13.7, nz - 1], "max": [gm[0] + dx + 0.7, gm[1] - 12.5, nz + 19.5], "fill": True, "built": True})
+F.add("blocks", {"what": "the Great Mausoleum's frieze", "min": [gm[0] - 16.6, gm[1] - 13.8, nz + 17.2], "max": [gm[0] + 16.6, gm[1] - 12.5, nz + 18.6], "fill": True, "built": True})
+F.add("blocks", {"what": "the Great Mausoleum's cornice", "min": [gm[0] - 17.2, gm[1] - 14.3, nz + 19.4], "max": [gm[0] + 17.2, gm[1] + 13.6, nz + 20.4], "fill": True, "built": True})
+F.d["glows"].append([gm[0], gm[1] - 22, nz + 6, 0.45, 0.9, 0.55, 160, 30, 0])
 F.places.append((gm[0], gm[1], nz, 16, "the Great Mausoleum", "Necropolis"))
 F.places.append(((NX0 + NX1) / 2, (NY0 + NY1) / 2, nz, 100, "the Sunken Necropolis, a town of tombs", "Necropolis"))
 # the cavern's light: a cluster of pale green crystal in the roof, its light spread soft and wide from below it
 # (no hot white knot of light), and grave-lights at the foot of the stair so the way in isn't black
 F.d["glows"].append([(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 18, 0.45, 0.9, 0.55, 900, 210, 0])
-F.d["crystals"].append({"at": [(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33], "count": 7, "size": 1.4, "color": [0.16, 0.38, 0.26], "down": True})
+F.d["crystals"].append({"at": [(NX0 + NX1) / 2, (NY0 + NY1) / 2, nz + 33], "count": 6, "size": 1.0, "color": [0.12, 0.3, 0.2], "down": True})
 F.d["braziers"] += [[-3.5, NY0 + 30, nz, 0.4, 1.0, 0.5], [3.5, NY0 + 30, nz, 0.4, 1.0, 0.5]]
 for k in range(60):   # green grave-lights along the lanes
     x = rng.uniform(NX0 + 10, NX1 - 10); y = rng.uniform(NY0 + 10, NY1 - 10)

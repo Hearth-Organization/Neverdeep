@@ -29,6 +29,7 @@ base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-1-threshold-halls.jso
 F = Floor("The Neverdeep, floor 1: the Threshold", 0.8, 101, base)
 F.d["bounce"] = 0.5
 F.d["ambient"] = [0.09, 0.08, 0.1]
+F.d["rock_style"] = "fine"                  # the rock's grain, not big quilted plates, on walls seen close up
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 rng = F.rng
 for r in F.d["rooms"]:
@@ -46,7 +47,7 @@ for y in range(-36, 37, 12):
     for x in (-6.5, 6.5):
         F.d["pillars"].append({"at": [x, y, -19.5], "radius": 1.1, "height": 0})
 F.d.setdefault("braziers", [])
-F.d["braziers"] += [[-3.5, -40, -20.5, *WARM_FIRE], [3.5, -40, -20.5, *WARM_FIRE], [-3.5, 40, -20.5, *WARM_FIRE], [3.5, 40, -20.5, *WARM_FIRE],
+F.d["braziers"] += [[-3.5, -40, -20.5, *WARM_FIRE], [3.5, -40, -20.5, *WARM_FIRE], [-3.5, 36, -20.5, *WARM_FIRE], [3.5, 36, -20.5, *WARM_FIRE],
                     [0, 0, -20.5, *WARM_FIRE]]
 for y in (-28, 0, 28):
     F.d["glows"].append([0, y, -11, 1.0, 0.7, 0.45, 80, 36, 0])
