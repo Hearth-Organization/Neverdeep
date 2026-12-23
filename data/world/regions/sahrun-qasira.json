@@ -76,11 +76,6 @@
   {"name": "village", "eye": [-2200, -5600, 6], "look": [-2900, -6600, 15], "fov": 58},
   {"name": "teeth", "eye": [7400, 5600, 40], "look": [12000, 12000, 200], "fov": 55},
   {"name": "over", "eye": [-12000, -14000, 2200], "look": [1600, 2400, 0], "fov": 52},
-  {"name": "new-vista", "eye": [2012.5, -4550.0, 90], "look": [3520.0, 1000, 232.5], "fov": 36},
-  {"name": "new-gate", "eye": [3330, -1460.5, 9], "look": [3410, -665.0, 60], "fov": 62},
-  {"name": "new-market", "eye": [3394, -816.3, 6.4], "look": [3410, -732.3, 14], "fov": 62},
-  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [3359.5, 695.0, 10], "look": [3610, 1250, 95], "fov": 66},
   {"name": "lair-1", "lair": "the Stinging Court", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-1-near", "lair": "the Stinging Court", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-2", "lair": "Dustfang Camp", "eye": [-54, -189, 48], "look": [0, 6, 5], "fov": 46},
@@ -92,6 +87,11 @@
   {"name": "egg-1", "lair": "the Broken Ring", "eye": [-86, -206, 90], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Sahrun", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Box in the Dunes", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [2012.5, -4550.0, 90], "look": [3520.0, 1000, 232.5], "fov": 36},
+  {"name": "new-gate", "eye": [3330, -1460.5, 9], "look": [3410, -665.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [3394, -816.3, 6.4], "look": [3410, -732.3, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [3359.5, 695.0, 10], "look": [3610, 1250, 95], "fov": 66},
   {"name": "known-1", "lair": "Dunstan Oakhide", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Bask the Champion", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
@@ -133,6 +133,6 @@
  ],
  "known": [
   {"name": "Dunstan Oakhide", "trade": "shield bearer", "by": "market", "off": [8, -8], "turn": 0, "says": ["They gave the others swords. I got a pot lid.", "You'd stand next to me? ...People don't, usually."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": true, "tall": 0.0, "colors": {"cloth": "#3a6a4a", "second": "#8a5a34", "hair": "#2a2624"}},
-  {"name": "Bask the Champion", "trade": "never lost, except that time", "by": "the Broken Ring", "off": [-14, 6], "turn": 40, "says": ["It broke because I sneezed. That's the truth. Ask anyone who lived.", "The board goes up to nine thousand nine hundred. I asked for a bigger board."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.1, "colors": {"cloth": "#c87a28", "second": "#4a2c6a", "hair": "#1c1a1e"}}
+  {"name": "Bask the Champion", "trade": "never lost, except that time", "by": "the Broken Ring", "off": [-14, -78], "turn": 0, "says": ["It broke because I sneezed. That's the truth. Ask anyone who lived.", "The board goes up to nine thousand nine hundred. I asked for a bigger board."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.1, "colors": {"cloth": "#c87a28", "second": "#4a2c6a", "hair": "#1c1a1e"}}
  ]
 }

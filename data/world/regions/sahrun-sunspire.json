@@ -63,11 +63,6 @@
   {"name": "well", "eye": [-7900, -9000, 15], "look": [-10400, -9600, 5], "fov": 60},
   {"name": "mesas", "eye": [4600, 7600, 40], "look": [11000, 12400, 200], "fov": 58},
   {"name": "over", "eye": [-9000, -14000, 3800], "look": [0, 1600, 0], "fov": 55},
-  {"name": "new-vista", "eye": [-11175.0, -9500.0, 90], "look": [-10200.0, -5600, 172.5], "fov": 36},
-  {"name": "new-gate", "eye": [-10270, -7329.0, 9], "look": [-10190, -6770.0, 60], "fov": 62},
-  {"name": "new-market", "eye": [-10206, -6889.4, 6.4], "look": [-10190, -6805.4, 14], "fov": 62},
-  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-10369.0, -5830.0, 10], "look": [-10190, -5440, 95], "fov": 66},
   {"name": "lair-1", "lair": "the Glass Sting", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-1-near", "lair": "the Glass Sting", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-2", "lair": "the Sunless Tomb", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
@@ -78,6 +73,11 @@
   {"name": "lair-4-near", "lair": "Sandjaw's Hoard", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Hill of Swords", "eye": [-52, -124, 35], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Lost Swordsman's Signs", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [-11175.0, -9500.0, 90], "look": [-10200.0, -5600, 172.5], "fov": 36},
+  {"name": "new-gate", "eye": [-10270, -7329.0, 9], "look": [-10190, -6770.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-10206, -6889.4, 6.4], "look": [-10190, -6805.4, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-10369.0, -5830.0, 10], "look": [-10190, -5440, 95], "fov": 66},
   {"name": "known-1", "lair": "Archer Vane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [

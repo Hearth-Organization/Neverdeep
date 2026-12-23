@@ -72,11 +72,6 @@
   {"name": "plain", "eye": [4400, -3000, 15], "look": [1200, 4400, 1600], "fov": 58},
   {"name": "aloft", "eye": [2300, 2900, 1850], "look": [1200, 4400, 1720], "fov": 62},
   {"name": "over", "eye": [-9000, -16000, 4200], "look": [0, 2000, 800], "fov": 55},
-  {"name": "new-vista", "eye": [-4612.5, -6450.0, 90], "look": [-3492.0, -2400, 352.5], "fov": 36},
-  {"name": "new-gate", "eye": [-3670, -4195.5, 9], "look": [-3590, -3615.0, 60], "fov": 62},
-  {"name": "new-market", "eye": [-3606, -3737.3, 6.4], "look": [-3590, -3653.3, 14], "fov": 62},
-  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-3595.5, -2685.0, 10], "look": [-3410, -2280, 95], "fov": 66},
   {"name": "lair-1", "lair": "the Harpies' Stair", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-1-near", "lair": "the Harpies' Stair", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-2", "lair": "the Fallen Skystone", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
@@ -88,6 +83,11 @@
   {"name": "egg-1", "lair": "the Hundred Floors", "eye": [-294, -700, 120], "look": [0, 0, 260], "fov": 48},
   {"name": "egg-2", "lair": "the Owls' Rest", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Long Fall", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [-4612.5, -6450.0, 90], "look": [-3492.0, -2400, 352.5], "fov": 36},
+  {"name": "new-gate", "eye": [-3670, -4195.5, 9], "look": [-3590, -3615.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-3606, -3737.3, 6.4], "look": [-3590, -3653.3, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-3595.5, -2685.0, 10], "look": [-3410, -2280, 95], "fov": 66},
   {"name": "known-1", "lair": "Kell Seventyfour", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [

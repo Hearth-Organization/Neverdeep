@@ -64,11 +64,6 @@
   {"name": "mouth", "eye": [6000, -16500, 440], "look": [1000, -9000, 400], "fov": 56},
   {"name": "peaks", "eye": [-2000, -12000, 2400], "look": [6000, 2000, 1800], "fov": 56},
   {"name": "over", "eye": [12000, -16000, 4500], "look": [-1500, 1000, 0], "fov": 52},
-  {"name": "new-vista", "eye": [-1725.0, 700.0, 90], "look": [-540.0, 5200, 180.0], "fov": 36},
-  {"name": "new-gate", "eye": [-670, 3205.0, 9], "look": [-590, 3850.0, 60], "fov": 62},
-  {"name": "new-market", "eye": [-606, 3719.0, 6.4], "look": [-590, 3803.0, 14], "fov": 62},
-  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-695.0, 5050.0, 10], "look": [-490, 5500, 95], "fov": 66},
   {"name": "lair-1", "lair": "the Broken Longship", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-1-near", "lair": "the Broken Longship", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-2", "lair": "Trollhaug", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
@@ -82,6 +77,11 @@
   {"name": "egg-1", "lair": "the Second Hole", "eye": [-86, -206, 40], "look": [0, 0, 25], "fov": 48},
   {"name": "egg-2", "lair": "the Snowed-In Box", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Way Everywhere", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [-1725.0, 700.0, 90], "look": [-540.0, 5200, 180.0], "fov": 36},
+  {"name": "new-gate", "eye": [-670, 3205.0, 9], "look": [-590, 3850.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-606, 3719.0, 6.4], "look": [-590, 3803.0, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-695.0, 5050.0, 10], "look": [-490, 5500, 95], "fov": 66},
   {"name": "known-1", "lair": "Hal Impossible", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [

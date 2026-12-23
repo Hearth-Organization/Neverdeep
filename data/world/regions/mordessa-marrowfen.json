@@ -32,13 +32,13 @@
  ],
  "farmland": [],
  "roads": [
-  {"name": "the Plank Way", "points": [[-3400, 1800], [-3600, 4200], [-3200, 7600], [-2400, 11400], [-1800, 15600]], "width": 10, "kind": "dirt"},
-  {"name": "Gutterholm Cross", "points": [[11857, 7849], [11796, 7697], [11790, 7534], [11756, 7374], [11719, 7215]], "width": 12, "kind": "dirt"},
-  {"name": "Gutterholm Lane", "points": [[11490, 7576], [11641, 7566], [11790, 7534], [11950, 7500], [12100, 7435]], "width": 12, "kind": "dirt"},
-  {"name": "Gutterholm Back Lane", "points": [[11674, 7792], [11619, 7571], [11593, 7344]], "width": 12, "kind": "dirt"}
+  {"name": "the Plank Way", "points": [[-3400, 738], [-3400, 550], [-3400, 150], [-3600, 4200], [-3200, 7600], [-2400, 11400], [-1800, 15600]], "width": 24, "kind": "paved"},
+  {"name": "Gutterholm Cross", "points": [[11857.0, 7849.0], [11796, 7697], [11790, 7534], [11756, 7374], [11719, 7215]], "width": 12, "kind": "dirt"},
+  {"name": "Gutterholm Lane", "points": [[11490.0, 7576.0], [11641, 7566], [11790, 7534], [11950, 7500], [12100, 7435]], "width": 12, "kind": "dirt"},
+  {"name": "Gutterholm Back Lane", "points": [[11674.0, 7792.0], [11619, 7571], [11593, 7344]], "width": 12, "kind": "dirt"}
  ],
  "towns": [
-  {"name": "Mirescale", "at": [-3400, 1800], "kind": "town", "radius": 850, "walls": false, "rings": 3, "seed": 801},
+  {"name": "Mirescale", "at": [-3400, 1800], "kind": "town", "radius": 1250, "walls": true, "rings": 5, "seed": 801, "crown": 210, "lean": [-60, 210], "order": "mire", "markets": [{"at": [-3400, 602], "size": [212, 100]}]},
   {"name": "Gutterholm", "at": [11800, 7600], "kind": "village", "radius": 380, "walls": false, "seed": 803}
  ],
  "things": [
@@ -48,8 +48,6 @@
  "views": [
   {"name": "fen", "eye": [600, 3400, 30], "look": [-3400, 1800, 10], "fov": 60},
   {"name": "pools", "eye": [2000, -3000, 24], "look": [4400, -9000, 0], "fov": 62},
-  {"name": "town", "eye": [-2500, 600, 14], "look": [-3400, 1800, 16], "fov": 58},
-  {"name": "street", "eye": [-3400, 1620, 6], "look": [-3400, 2100, 12], "fov": 62},
   {"name": "shrine", "eye": [5700, -2600, 10], "look": [6200, -1800, 25], "fov": 58},
   {"name": "spire", "eye": [-7900, -4500, 10], "look": [-8600, -5600, 90], "fov": 58},
   {"name": "bonewood", "eye": [-9400, -1000, 14], "look": [-12000, -4000, 30], "fov": 60},
@@ -64,6 +62,11 @@
   {"name": "lair-4-near", "lair": "the Tar Mothers", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Bog Bench", "eye": [-20, -48, 14], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Fen House", "eye": [-32, -76, 14], "look": [0, 0, 18], "fov": 48},
+  {"name": "new-vista", "eye": [-4337.5, -1950.0, 90], "look": [-3436.0, 1800, 157.5], "fov": 36},
+  {"name": "new-gate", "eye": [-3470, 137.5, 9], "look": [-3390, 675.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-3406, 558.5, 6.4], "look": [-3390, 642.5, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-3622.5, 1635.0, 10], "look": [-3450, 2010, 95], "fov": 66},
   {"name": "known-1", "lair": "Mira Dewdrop", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "lairs": [
@@ -83,6 +86,18 @@
   {"name": "the Fen House", "kind": "egg:walking-house", "at": [-4200, 9800], "size": 0.179, "facing": 0, "seed": 2, "folk": []}
  ],
  "known": [
-  {"name": "Mira Dewdrop", "trade": "mayor of everybody", "by": "the Bog Bench", "off": [6, -6], "turn": 0, "says": ["Goblins on the left, wolves on the right, orcs in the kitchen. We all get along. Try the cake.", "I'm small, blue and in charge. It suits me."], "people": "demon", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.9, "colors": {"cloth": "#4a90c8", "second": "#e8e8f0", "hair": "#a8d0e8", "eyes": "#e0b840"}}
+  {"name": "Mira Dewdrop", "trade": "mayor of everybody", "by": "market", "off": [16, 14], "turn": 0, "says": ["Goblins on the left, wolves on the right, orcs in the kitchen. We all get along. Try the cake.", "I'm small, blue and in charge. It suits me."], "people": "demon", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.9, "colors": {"cloth": "#4a90c8", "second": "#e8e8f0", "hair": "#a8d0e8", "eyes": "#e0b840"}}
+ ],
+ "roads_before": [
+  {"name": "the Plank Way", "points": [[-3400, 1800], [-3600, 4200], [-3200, 7600], [-2400, 11400], [-1800, 15600]], "width": 10, "kind": "dirt"},
+  {"name": "Gutterholm Cross", "points": [[11857, 7849], [11796, 7697], [11790, 7534], [11756, 7374], [11719, 7215]], "width": 12, "kind": "dirt"},
+  {"name": "Gutterholm Lane", "points": [[11490, 7576], [11641, 7566], [11790, 7534], [11950, 7500], [12100, 7435]], "width": 12, "kind": "dirt"},
+  {"name": "Gutterholm Back Lane", "points": [[11674, 7792], [11619, 7571], [11593, 7344]], "width": 12, "kind": "dirt"}
+ ],
+ "views_before": ["fen", "pools", "town", "street", "shrine", "spire", "bonewood", "over", "lair-1", "lair-1-near", "lair-2", "lair-2-near", "lair-3", "lair-3-near", "lair-4", "lair-4-near", "egg-1", "egg-2", "known-1"],
+ "castles_before": [],
+ "tints": {"PaleStone": [0.92, 0.86, 0.7], "Slate": [0.42, 0.85, 0.62]},
+ "castles": [
+  {"name": "the Marrow Court", "at": [-3460, 2010], "size": 1.02, "facing": 0, "order": "mire", "seed": 804}
  ]
 }

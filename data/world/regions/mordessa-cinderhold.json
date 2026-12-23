@@ -61,11 +61,6 @@
   {"name": "gap", "eye": [600, -11000, 60], "look": [1400, -3000, 200], "fov": 60},
   {"name": "slag", "eye": [-1200, -7600, 25], "look": [1200, -10000, 0], "fov": 60},
   {"name": "over", "eye": [-4000, -15000, 5000], "look": [0, 2000, 0], "fov": 55},
-  {"name": "new-vista", "eye": [-4275.0, -4200.0, 90], "look": [-3000.0, 900, 322.5], "fov": 36},
-  {"name": "new-gate", "eye": [-3070, -1361.0, 9], "look": [-2990, -630.0, 60], "fov": 62},
-  {"name": "new-market", "eye": [-3006, -772.5999999999999, 6.4], "look": [-2990, -688.5999999999999, 14], "fov": 62},
-  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-3221.0, 640.0, 10], "look": [-2990, 1150, 95], "fov": 66},
   {"name": "lair-1", "lair": "the Brimstone Stair", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-1-near", "lair": "the Brimstone Stair", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-2", "lair": "the Slag Nest", "eye": [-57, -198, 50], "look": [0, 6, 5], "fov": 46},
@@ -77,6 +72,11 @@
   {"name": "egg-1", "lair": "the Ember Baths", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Mordessa", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Iron Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [-4275.0, -4200.0, 90], "look": [-3000.0, 900, 322.5], "fov": 36},
+  {"name": "new-gate", "eye": [-3070, -1361.0, 9], "look": [-2990, -630.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-3006, -772.5999999999999, 6.4], "look": [-2990, -688.5999999999999, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-3221.0, 640.0, 10], "look": [-2990, 1150, 95], "fov": 66},
   {"name": "known-1", "lair": "Great Lady Vermil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "falls": [

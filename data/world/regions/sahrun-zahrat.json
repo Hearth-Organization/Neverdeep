@@ -53,11 +53,6 @@
   {"name": "temple", "eye": [-905, -5600, 120], "look": [186, -4500, 20], "fov": 58},
   {"name": "mesa", "eye": [-4114, -9000, 15], "look": [-863, -4000, -100], "fov": 58},
   {"name": "over", "eye": [0, -19500, 4500], "look": [0, 0, 0], "fov": 55},
-  {"name": "new-vista", "eye": [-1381.5, -1350.0, 90], "look": [-594.0, 1800, 247.5], "fov": 36},
-  {"name": "new-gate", "eye": [-664, 403.5, 9], "look": [-584, 855.0, 60], "fov": 62},
-  {"name": "new-market", "eye": [-600, 750.1, 6.4], "look": [-584, 834.1, 14], "fov": 62},
-  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-730.5, 1645.0, 10], "look": [-584, 1960, 95], "fov": 66},
   {"name": "lair-1", "lair": "the Red Canyon Diggings", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-1-near", "lair": "the Red Canyon Diggings", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-2", "lair": "the Oasis Below", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
@@ -68,6 +63,11 @@
   {"name": "lair-4-near", "lair": "the Buried Library", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Swords in the Red Sand", "eye": [-52, -124, 35], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Canyon Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [-1381.5, -1350.0, 90], "look": [-594.0, 1800, 247.5], "fov": 36},
+  {"name": "new-gate", "eye": [-664, 403.5, 9], "look": [-584, 855.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-600, 750.1, 6.4], "look": [-584, 834.1, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-730.5, 1645.0, 10], "look": [-584, 1960, 95], "fov": 66},
   {"name": "known-1", "lair": "Dr. Lumen Ash", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "hills": [

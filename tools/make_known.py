@@ -73,7 +73,7 @@ LAND = {
 ],
 "sahrun-qasira": [
     p("Dunstan Oakhide", "shield bearer", "market", (8, -8), ["They gave the others swords. I got a pot lid.", "You'd stand next to me? ...People don't, usually."], man=True, role="guard", cloak=True, cloth="#3a6a4a", second="#8a5a34", hair="#2a2624"),
-    p("Bask the Champion", "never lost, except that time", "the Broken Ring", (-14, 6), ["It broke because I sneezed. That's the truth. Ask anyone who lived.", "The board goes up to nine thousand nine hundred. I asked for a bigger board."], man=True, tall=1.1, cloth="#c87a28", second="#4a2c6a", hair="#1c1a1e", turn=40),
+    p("Bask the Champion", "never lost, except that time", "the Broken Ring", (-14, -78), ["It broke because I sneezed. That's the truth. Ask anyone who lived.", "The board goes up to nine thousand nine hundred. I asked for a bigger board."], man=True, tall=1.1, cloth="#c87a28", second="#4a2c6a", hair="#1c1a1e"),
 ],
 "sahrun-sunspire": [
     p("Archer Vane", "remembers every sword", "the Hill of Swords", (0, -34), ["I've held every one of them. None of them was mine.", "Copies, all of them. Good copies."], man=True, cloak=True, cloth="#a83034", second="#1e1c20", hair="#d8d4d0", skin="#a07048"),
@@ -98,7 +98,7 @@ LAND = {
     p("Demiter Coil", "keeper, planning", "the Black Mausoleum", (16, -52), ["Just as the master planned. I'm sure he planned it. He must have.", "I have forty-one plans. In the first forty he is very pleased with me."], people="demon", man=True, role="court", tall=1.05, cloth="#c85a28", second="#2a2024", hair="#241e24"),
 ],
 "mordessa-marrowfen": [
-    p("Mira Dewdrop", "mayor of everybody", "the Bog Bench", (6, -6), ["Goblins on the left, wolves on the right, orcs in the kitchen. We all get along. Try the cake.", "I'm small, blue and in charge. It suits me."], people="demon", tall=0.9, cloth="#4a90c8", second="#e8e8f0", hair="#a8d0e8", eyes="#e0b840"),
+    p("Mira Dewdrop", "mayor of everybody", "market", (16, 14), ["Goblins on the left, wolves on the right, orcs in the kitchen. We all get along. Try the cake.", "I'm small, blue and in charge. It suits me."], people="demon", tall=0.9, cloth="#4a90c8", second="#e8e8f0", hair="#a8d0e8", eyes="#e0b840"),
 ],
 }
 

@@ -21,6 +21,7 @@ CITIES = {
  'kaelthos-corallis': dict(order='coral', r=1500, crown=300, lean=[180, 330], harbor=True, palace='the Coral Keep', stone=[1.08, 0.92, 0.84], roof=[0.42, 2.20, 2.30]),
  'kaelthos-saltreach': dict(order='salt', r=1300, crown=210, lean=[-160, 260], harbor=True, palace='the Salt Throne', stone=[0.80, 0.76, 0.70], roof=[1.20, 1.00, 0.90]),
  'mordessa-cinderhold': dict(order='ember', r=1700, crown=430, lean=[0, 250], palace='the Ember Throne', stone=[0.24, 0.20, 0.22], roof=[1.30, 0.26, 0.20]),
+ 'mordessa-marrowfen': dict(order='mire', r=1250, crown=210, lean=[-60, 210], palace='the Marrow Court', stone=[0.92, 0.86, 0.70], roof=[0.42, 0.85, 0.62]),
  'mordessa-nyxmoor': dict(order='nyx', r=2000, crown=520, lean=[-250, 200], palace='the Throne of Nyxmoor', stone=[0.30, 0.27, 0.40], roof=[0.60, 0.42, 1.10]),
  'sahrun-qasira': dict(order='sun', r=1850, crown=310, lean=[200, 250], palace='the Sun Palace', stone=[1.10, 0.95, 0.72], roof=[3.40, 2.10, 0.55]),
  'sahrun-sunspire': dict(order='dune', r=1300, crown=230, lean=[0, 160], palace="the Warden's Fort", stone=[1.00, 0.80, 0.56], roof=[1.60, 0.90, 0.50]),
