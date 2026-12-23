@@ -90,7 +90,10 @@
   {"name": "lair-3", "lair": "Croakholm", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "Croakholm", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Coilstone", "eye": [-37, -129, 33], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Coilstone", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Coilstone", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Lamplit Baths", "eye": [-55, -130, 34], "look": [0, 0, 32], "fov": 48},
+  {"name": "egg-2", "lair": "the Marble of Kaelthos", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Island Hat", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Shell Road", "points": [[2200, 500], [0, -400], [-4000, -1800], [-8500, -3200], [-13200, -2400]], "width": 16, "kind": "dirt"},
@@ -120,5 +123,10 @@
   {"at": [-12200, 200], "radius": 1000, "folk": [["Shore Crab", 7]]},
   {"at": [1200, 7000], "radius": 900, "folk": [["Bee", 6], ["Dragonfly", 5]]},
   {"at": [9800, -4600], "radius": 700, "folk": [["Crab", 6]]}
+ ],
+ "eggs": [
+  {"name": "the Lamplit Baths", "kind": "egg:bath-house", "at": [-3800, 5200], "size": 0.532, "facing": 0, "seed": 1, "folk": [["Lantern Spirit", 3], ["Frogman", 2]]},
+  {"name": "the Marble of Kaelthos", "kind": "egg:star-marble", "at": [11600, 9800], "size": 0.023, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Island Hat", "kind": "egg:sun-hat", "at": [800, 10200], "size": 0.014, "facing": 0, "seed": 2, "folk": []}
  ]
 }

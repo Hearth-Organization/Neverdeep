@@ -107,7 +107,11 @@
   {"name": "lair-4", "lair": "Mossback Glen", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "Mossback Glen", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-5", "lair": "the Rabbit King's Knoll", "eye": [-35, -121, 31], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-5-near", "lair": "the Rabbit King's Knoll", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-5-near", "lair": "the Rabbit King's Knoll", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Hat on the Post", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Humming Box", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Harbor Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Shut Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Coast Road", "points": [[-17000, -6400], [-13000, -5800], [-9000, -4200], [-6000, -1600], [-3300, -800], [-1000, -600], [1400, -500], [4200, -300], [7000, -600], [11000, -200], [15000, -2000], [17000, -2600]], "width": 22, "kind": "paved"},
@@ -142,5 +146,11 @@
   {"at": [3400, 9600], "radius": 1400, "folk": [["Slime", 7], ["Twin Slime", 4]]},
   {"at": [10600, 11600], "radius": 1500, "folk": [["Grey Wolf", 5]]},
   {"at": [-2600, 13200], "radius": 1500, "folk": [["Beetle", 5], ["Bumblebee", 6]]}
+ ],
+ "eggs": [
+  {"name": "the Hat on the Post", "kind": "egg:sun-hat", "at": [-5200, -1600], "size": 0.014, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Humming Box", "kind": "egg:glowing-box", "at": [8200, 4200], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Harbor Noodles", "kind": "egg:noodle-cart", "at": [-3600, 5400], "size": 0.031, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Shut Door", "kind": "egg:lone-door", "at": [11800, 8600], "size": 0.023, "facing": 30, "seed": 2, "folk": []}
  ]
 }

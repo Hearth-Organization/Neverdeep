@@ -78,7 +78,10 @@
   {"name": "lair-4", "lair": "the Quarrymen", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "the Quarrymen", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-5", "lair": "the Coalbat Den", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-5-near", "lair": "the Coalbat Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-5-near", "lair": "the Coalbat Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Beaten Posts", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Dwarves' Dip", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Hold Road", "points": [[0, 8400], [200, 6400], [400, 4500], [1000, 1600], [800, -1800], [1600, -6000], [900, -10400], [1400, -13800], [1000, -17500]], "width": 22, "kind": "paved"},
@@ -106,5 +109,10 @@
   {"at": [-12400, 1400], "radius": 1500, "folk": [["Ram Hare", 6], ["Crag Horn", 2]]},
   {"at": [12400, 200], "radius": 1500, "folk": [["Dire Wolf", 5]]},
   {"at": [3600, 11600], "radius": 1300, "folk": [["Clockwork Mouse", 5], ["Clockwork Spider", 3]]}
+ ],
+ "eggs": [
+  {"name": "the Slab", "kind": "egg:great-slab", "at": [-11600, 11200], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Beaten Posts", "kind": "egg:training-post", "at": [6800, 9800], "size": 0.035, "facing": 20, "seed": 2, "folk": []},
+  {"name": "the Dwarves' Dip", "kind": "egg:hot-spring", "at": [11200, 9600], "size": 0.109, "facing": 0, "seed": 3, "folk": []}
  ]
 }

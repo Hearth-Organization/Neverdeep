@@ -89,7 +89,11 @@
   {"name": "lair-5", "lair": "Foxbarrow", "eye": [-35, -121, 31], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-5-near", "lair": "Foxbarrow", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-6", "lair": "the Silver Hive", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-6-near", "lair": "the Silver Hive", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-6-near", "lair": "the Silver Hive", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Silver Baths", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Upended Cart", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Fallen Knight's Mark", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Late Cart", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Shore Road", "points": [[-16500, 3200], [-11000, 3400], [-6500, 3200], [-4200, 3500], [-1000, 3200], [2100, 2600], [5000, 3300], [9000, 3200], [16500, 3400]], "width": 14, "kind": "dirt"},
@@ -124,5 +128,11 @@
   {"at": [6800, 11200], "radius": 1500, "folk": [["Horned Rabbit", 8], ["Snow Hare", 4]]},
   {"at": [-12600, 200], "radius": 1500, "folk": [["Pack Wolf", 6]]},
   {"at": [2600, -13000], "radius": 1300, "folk": [["Moth", 5], ["Firefly", 6]]}
+ ],
+ "eggs": [
+  {"name": "the Silver Baths", "kind": "egg:hot-spring", "at": [6400, -5600], "size": 0.109, "facing": 0, "seed": 1, "folk": [["Slime", 3], ["Bubble Slime", 1]]},
+  {"name": "the Upended Cart", "kind": "egg:cabbages", "at": [-5600, 4200], "size": 0.035, "facing": -40, "seed": 2, "folk": []},
+  {"name": "the Fallen Knight's Mark", "kind": "egg:fallen-one", "at": [-9800, -1800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Late Cart", "kind": "egg:noodle-cart", "at": [4600, 7600], "size": 0.031, "facing": 15, "seed": 1, "folk": []}
  ]
 }

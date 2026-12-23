@@ -88,7 +88,10 @@
   {"name": "lair-3", "lair": "the Tomb of the Ninth King", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "the Tomb of the Ninth King", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Whispering Pillars", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Whispering Pillars", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Whispering Pillars", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Broken Ring", "eye": [-86, -206, 90], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Marble of Sahrun", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Box in the Dunes", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the River Road", "points": [[1900, -17500], [2400, -12000], [1500, -7000], [2100, -2600], [3400, 1000], [2400, 6200], [1600, 9800], [1200, 17500]], "width": 26, "kind": "paved"},
@@ -120,5 +123,10 @@
   {"at": [11800, 600], "radius": 1700, "folk": [["Snake", 5], ["Monitor Lizard", 5]]},
   {"at": [3200, -12800], "radius": 1700, "folk": [["Spine Cactus", 2], ["Cactus Guard", 4]]},
   {"at": [-13000, -1600], "radius": 1600, "folk": [["Locust", 7], ["Locust Swarm", 2]]}
+ ],
+ "eggs": [
+  {"name": "the Broken Ring", "kind": "egg:arena", "at": [6200, 11600], "size": 1.329, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Marble of Sahrun", "kind": "egg:star-marble", "at": [-12600, -12400], "size": 0.023, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Box in the Dunes", "kind": "egg:glowing-box", "at": [-11800, 11800], "size": 0.023, "facing": 0, "seed": 3, "folk": []}
  ]
 }

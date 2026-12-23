@@ -61,7 +61,9 @@
   {"name": "lair-3", "lair": "the Fever Ring", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "the Fever Ring", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Tar Mothers", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Tar Mothers", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Tar Mothers", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Bog Bench", "eye": [-20, -48, 14], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Fen House", "eye": [-32, -76, 14], "look": [0, 0, 18], "fov": 48}
  ],
  "lairs": [
   {"name": "Mudgullet", "kind": "reeds", "at": [-6800, 5600], "size": 1.1, "facing": 20, "folk": [["Bullfrog", 3], ["Lizardman Warrior", 7], ["Lizardman Spearmaster", 3], ["Swamp Champion", 2]]},
@@ -74,5 +76,9 @@
   {"at": [-11800, 800], "radius": 1500, "folk": [["Firefly Swarm", 3], ["Gnat Cloud", 3]]},
   {"at": [11600, 600], "radius": 1500, "folk": [["Pit Viper", 5], ["Giant Centipede", 2]]},
   {"at": [1200, -11200], "radius": 1500, "folk": [["Plague Rat", 7], ["Rot Rat", 3]]}
+ ],
+ "eggs": [
+  {"name": "the Bog Bench", "kind": "egg:leaf-stop", "at": [4600, 3800], "size": 0.073, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Fen House", "kind": "egg:walking-house", "at": [-4200, 9800], "size": 0.179, "facing": 0, "seed": 2, "folk": []}
  ]
 }

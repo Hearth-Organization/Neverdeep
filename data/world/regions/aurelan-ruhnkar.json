@@ -92,7 +92,10 @@
   {"name": "lair-3", "lair": "Longtooth Den", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "Longtooth Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Grass Hives", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Grass Hives", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Grass Hives", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Two Kings", "eye": [-99, -235, 45], "look": [0, 0, 48], "fov": 48},
+  {"name": "egg-2", "lair": "the Marble of Aurelan", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Steppe Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Sky Road", "points": [[-17500, -1800], [-9000, -1600], [-4800, -1300], [0, -1000], [4600, -600], [9000, 2600], [17500, 2000]], "width": 24, "kind": "dirt"},
@@ -122,5 +125,10 @@
   {"at": [-12600, 4600], "radius": 1800, "folk": [["Spike Hare", 6], ["Jackalope", 5]]},
   {"at": [3200, -9200], "radius": 1800, "folk": [["Horned Charger", 5]]},
   {"at": [12800, 12000], "radius": 1600, "folk": [["Harpy Fledgling", 4], ["Harpy", 4], ["Wind Harpy", 1]]}
+ ],
+ "eggs": [
+  {"name": "the Two Kings", "kind": "egg:twin-kings", "at": [-7600, 7600], "size": 1.736, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Marble of Aurelan", "kind": "egg:star-marble", "at": [12600, -12200], "size": 0.023, "facing": 0, "seed": 5, "folk": []},
+  {"name": "the Steppe Noodles", "kind": "egg:noodle-cart", "at": [5600, 2600], "size": 0.031, "facing": 0, "seed": 4, "folk": []}
  ]
 }

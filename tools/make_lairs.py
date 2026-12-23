@@ -147,26 +147,30 @@ LAND = {
 ], [((2200, 10400), 1500, "Swamp Frog 6, Poison Frog 5"), ((-11800, 800), 1500, "Gnat Cloud 3, Firefly Swarm 3"), ((11600, 600), 1500, "Pit Viper 5, Giant Centipede 2"), ((1200, -11200), 1500, "Plague Rat 7, Rot Rat 3")]),
 }
 
-total = kinds = 0
-seen = set()
-for name, (lairs, wilds) in LAND.items():
-    p = ROOT / f"data/world/regions/{name}.json"
-    d = json.loads(p.read_text())
-    d["lairs"] = [{"name": n, "kind": k, "at": list(at), "size": s, "facing": f, "folk": folk(w)} for n, k, at, s, f, w in lairs]
-    d["wilds"] = [{"at": list(at), "radius": r, "folk": folk(w)} for at, r, w in wilds]
-    views = [v for v in d["views"] if not v["name"].startswith("lair-")]
-    for i, l in enumerate(d["lairs"], 1):
-        far = 1.6 if l["kind"] in ("warcamp", "hoard") else 1.15
-        far *= l["size"] ** 0.5
-        views.append({"name": f"lair-{i}", "lair": l["name"], "eye": [round(-34 * far), round(-118 * far), round(30 * far)], "look": [0, 6, 5], "fov": 46})
-        views.append({"name": f"lair-{i}-near", "lair": l["name"], "eye": [-5, -29, 7.5] if l["kind"] == "ruin" else [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58})
-    d["views"] = views
-    p.write_text(written(d))
-    for w in d["lairs"] + d["wilds"]:
-        for n, c in w["folk"]:
-            total += c
-            seen.add(n)
-missing = {q.stem for q in (ROOT / "data/world/regions").glob("*.json")} - set(LAND)
-if missing:
-    sys.exit(f"no lairs for {sorted(missing)}")
-print(f"{sum(len(v[0]) for v in LAND.values())} lairs, {sum(len(v[1]) for v in LAND.values())} herds and packs, {total} monsters of {len(seen)} forms in {len(LAND)} regions")
+def main():
+    total = kinds = 0
+    seen = set()
+    for name, (lairs, wilds) in LAND.items():
+        p = ROOT / f"data/world/regions/{name}.json"
+        d = json.loads(p.read_text())
+        d["lairs"] = [{"name": n, "kind": k, "at": list(at), "size": s, "facing": f, "folk": folk(w)} for n, k, at, s, f, w in lairs]
+        d["wilds"] = [{"at": list(at), "radius": r, "folk": folk(w)} for at, r, w in wilds]
+        views = [v for v in d["views"] if not v["name"].startswith("lair-")]
+        for i, l in enumerate(d["lairs"], 1):
+            far = 1.6 if l["kind"] in ("warcamp", "hoard") else 1.15
+            far *= l["size"] ** 0.5
+            views.append({"name": f"lair-{i}", "lair": l["name"], "eye": [round(-34 * far), round(-118 * far), round(30 * far)], "look": [0, 6, 5], "fov": 46})
+            views.append({"name": f"lair-{i}-near", "lair": l["name"], "eye": [-5, -29, 7.5] if l["kind"] == "ruin" else [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58})
+        d["views"] = views
+        p.write_text(written(d))
+        for w in d["lairs"] + d["wilds"]:
+            for n, c in w["folk"]:
+                total += c
+                seen.add(n)
+    missing = {q.stem for q in (ROOT / "data/world/regions").glob("*.json")} - set(LAND)
+    if missing:
+        sys.exit(f"no lairs for {sorted(missing)}")
+    print(f"{sum(len(v[0]) for v in LAND.values())} lairs, {sum(len(v[1]) for v in LAND.values())} herds and packs, {total} monsters of {len(seen)} forms in {len(LAND)} regions")
+
+if __name__ == "__main__":
+    main()

@@ -118,7 +118,15 @@
   {"name": "lair-6", "lair": "the Dripping Pools", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-6-near", "lair": "the Dripping Pools", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-7", "lair": "the Webwood", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-7-near", "lair": "the Webwood", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-7-near", "lair": "the Webwood", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Sleeping House", "eye": [-32, -76, 14], "look": [0, 0, 18], "fov": 48},
+  {"name": "egg-2", "lair": "the Corded Shrine", "eye": [-26, -63, 18], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Tomb Below", "eye": [-70, -166, 34], "look": [0, 0, 20], "fov": 48},
+  {"name": "egg-4", "lair": "the Marble of Valdmere", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-5", "lair": "the Spilled Cart", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-6", "lair": "the Lone Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-7", "lair": "the Three Posts", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-8", "lair": "the Owl Post", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48}
  ],
  "falls": [],
  "lairs": [
@@ -136,5 +144,15 @@
   {"at": [-12200, 1200], "radius": 1600, "folk": [["Horned Rabbit", 6], ["Grey Wolf", 5]]},
   {"at": [1500, 9600], "radius": 1500, "folk": [["Bee", 5], ["Sprout", 4], ["Honey Bee", 5]]},
   {"at": [6000, 12000], "radius": 1500, "folk": [["Spike Hare", 6], ["Horned Charger", 4]]}
+ ],
+ "eggs": [
+  {"name": "the Sleeping House", "kind": "egg:walking-house", "at": [9200, -6900], "size": 0.179, "facing": 20, "seed": 1, "folk": []},
+  {"name": "the Corded Shrine", "kind": "egg:cord-shrine", "at": [-6400, 9600], "size": 0.125, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Tomb Below", "kind": "egg:mausoleum", "at": [12200, 11200], "size": 0.864, "facing": 30, "seed": 1, "folk": [["Bone Knight", 2], ["Specter", 1]]},
+  {"name": "the Marble of Valdmere", "kind": "egg:star-marble", "at": [-12400, -12200], "size": 0.023, "facing": 0, "seed": 0, "folk": []},
+  {"name": "the Spilled Cart", "kind": "egg:cabbages", "at": [2500, -6200], "size": 0.035, "facing": 60, "seed": 1, "folk": []},
+  {"name": "the Lone Door", "kind": "egg:lone-door", "at": [5200, 11600], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Three Posts", "kind": "egg:training-post", "at": [-5600, -11800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Owl Post", "kind": "egg:owl-post", "at": [-2400, 7800], "size": 0.014, "facing": 0, "seed": 1, "folk": []}
  ]
 }

@@ -73,7 +73,10 @@
   {"name": "lair-3", "lair": "Cinderjaw Warcamp", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "Cinderjaw Warcamp", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Boiling Pools", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Boiling Pools", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Boiling Pools", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Ember Baths", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Marble of Mordessa", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Iron Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
  ],
  "falls": [
   {"name": "the Furnace Fall", "from": [6300, 6140], "to": [5990, 5840], "width": 200, "lava": true}
@@ -104,5 +107,10 @@
   {"at": [-12400, 1800], "radius": 1500, "folk": [["Shadow Wolf", 5]]},
   {"at": [1400, -8600], "radius": 1500, "folk": [["Ember", 6], ["Spark", 5]]},
   {"at": [12400, 10200], "radius": 1500, "folk": [["Fire Ant", 7], ["Bulldog Ant", 3]]}
+ ],
+ "eggs": [
+  {"name": "the Ember Baths", "kind": "egg:hot-spring", "at": [-6200, 3800], "size": 0.109, "facing": 0, "seed": 5, "folk": [["Fire Newt", 3]]},
+  {"name": "the Marble of Mordessa", "kind": "egg:star-marble", "at": [12600, -12200], "size": 0.023, "facing": 0, "seed": 6, "folk": []},
+  {"name": "the Iron Slab", "kind": "egg:great-slab", "at": [6200, 11800], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
  ]
 }

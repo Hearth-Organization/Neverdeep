@@ -75,7 +75,9 @@
   {"name": "lair-3", "lair": "the Hooded Steps", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "the Hooded Steps", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "Sandjaw's Hoard", "eye": [-54, -189, 48], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "Sandjaw's Hoard", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "Sandjaw's Hoard", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Hill of Swords", "eye": [-52, -124, 35], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Lost Swordsman's Signs", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Caravan Way", "points": [[-10200, -5600], [-7200, -3600], [-4000, -1600], [-1600, 200], [0, 1200]], "width": 14, "kind": "dirt"},
@@ -101,5 +103,9 @@
   {"at": [-12800, 600], "radius": 1700, "folk": [["Spined Lizard", 5], ["Monitor Lizard", 3]]},
   {"at": [12800, 1200], "radius": 1600, "folk": [["Snake", 6], ["Viper", 3]]},
   {"at": [-2600, -12600], "radius": 1500, "folk": [["Spine Cactus", 3], ["Cactus Guard", 3]]}
+ ],
+ "eggs": [
+  {"name": "the Hill of Swords", "kind": "egg:sword-field", "at": [6200, -6400], "size": 0.482, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Lost Swordsman's Signs", "kind": "egg:lost-signs", "at": [-6200, 4600], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
  ]
 }

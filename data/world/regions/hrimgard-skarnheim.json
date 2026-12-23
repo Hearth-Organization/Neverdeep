@@ -78,7 +78,10 @@
   {"name": "lair-4", "lair": "Hel's Doorstep", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "Hel's Doorstep", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-5", "lair": "the Icewives' Ring", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-5-near", "lair": "the Icewives' Ring", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-5-near", "lair": "the Icewives' Ring", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Second Hole", "eye": [-86, -206, 40], "look": [0, 0, 25], "fov": 48},
+  {"name": "egg-2", "lair": "the Snowed-In Box", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Way Everywhere", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
  ],
  "roads_before": [
   {"name": "the Shore Road", "points": [[-600, 5200], [0, 1500], [1400, -3000], [3600, -7600], [6600, -11000]], "width": 16, "kind": "dirt"},
@@ -106,5 +109,10 @@
   {"at": [-13000, 2600], "radius": 1500, "folk": [["Hunting Wolf", 5]]},
   {"at": [1800, 12600], "radius": 1500, "folk": [["Horned Beast", 4], ["Behemoth Calf", 1]]},
   {"at": [4200, -7600], "radius": 1300, "folk": [["Harpy Chick", 4], ["Harpy", 3]]}
+ ],
+ "eggs": [
+  {"name": "the Second Hole", "kind": "egg:kicked-wall", "at": [-6200, 4200], "size": 1.329, "facing": -30, "seed": 2, "folk": []},
+  {"name": "the Snowed-In Box", "kind": "egg:glowing-box", "at": [11200, 8600], "size": 0.023, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Way Everywhere", "kind": "egg:lost-signs", "at": [-5200, -8800], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
  ]
 }

@@ -89,7 +89,10 @@
   {"name": "lair-3", "lair": "Snapjaw Reeds", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "Snapjaw Reeds", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Parrot-Feather Stockade", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Parrot-Feather Stockade", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Parrot-Feather Stockade", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Overgrown Guardian", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Beach Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Jungle Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48}
  ],
  "stacks": [
   {"name": "the Teeth", "at": [-1800, -9900], "radius": 160, "height": 190},
@@ -125,5 +128,10 @@
   {"at": [-10400, -1200], "radius": 900, "folk": [["Crab", 7]]},
   {"at": [-3200, 9600], "radius": 1300, "folk": [["Beetle", 4], ["Dragonfly", 6]]},
   {"at": [-11000, -11600], "radius": 700, "folk": [["Shore Crab", 6]]}
+ ],
+ "eggs": [
+  {"name": "the Overgrown Guardian", "kind": "egg:guardian", "at": [5200, 5600], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Beach Noodles", "kind": "egg:noodle-cart", "at": [-6400, 1800], "size": 0.031, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Jungle Door", "kind": "egg:lone-door", "at": [-8600, 4600], "size": 0.023, "facing": 0, "seed": 3, "folk": []}
  ]
 }
