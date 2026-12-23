@@ -54,7 +54,7 @@ LAND = {
 ],
 "hrimgard-frostgate": [
     ("the Kicked Wall", "kicked-wall", (6200, 9800), 0, 1, ""),
-    ("the Marble of Hrimgard", "star-marble", (12600, 12600), 0, 2, ""),
+    ("the Marble of Hrimgard", "star-marble", (10400, 1800), 0, 2, ""),
     ("the Red Scarf", "red-scarf", (-4600, -5200), 0, 1, ""),
     ("the Steaming Hollow", "hot-spring", (-8200, 9600), 0, 4, "Snow Hare 3"),
 ],
