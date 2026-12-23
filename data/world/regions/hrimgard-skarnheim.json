@@ -81,7 +81,8 @@
   {"name": "lair-5-near", "lair": "the Icewives' Ring", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Second Hole", "eye": [-86, -206, 40], "look": [0, 0, 25], "fov": 48},
   {"name": "egg-2", "lair": "the Snowed-In Box", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Way Everywhere", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Way Everywhere", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Hal Impossible", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Shore Road", "points": [[-600, 5200], [0, 1500], [1400, -3000], [3600, -7600], [6600, -11000]], "width": 16, "kind": "dirt"},
@@ -114,5 +115,8 @@
   {"name": "the Second Hole", "kind": "egg:kicked-wall", "at": [-6200, 4200], "size": 1.329, "facing": -30, "seed": 2, "folk": []},
   {"name": "the Snowed-In Box", "kind": "egg:glowing-box", "at": [11200, 8600], "size": 0.023, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Way Everywhere", "kind": "egg:lost-signs", "at": [-5200, -8800], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
+ ],
+ "known": [
+  {"name": "Hal Impossible", "trade": "watches fights", "by": "market", "off": [0, -8], "turn": 0, "says": ["Impossible! Nobody walks up to a man like that!", "That stance! That boot size! Who ARE you?"], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#7a8a9a", "hair": "#c8a058"}}
  ]
 }

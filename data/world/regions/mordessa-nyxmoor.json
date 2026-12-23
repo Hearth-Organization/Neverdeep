@@ -93,7 +93,9 @@
   {"name": "lair-5-near", "lair": "Gnawbone", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Black Mausoleum", "eye": [-70, -166, 34], "look": [0, 0, 20], "fov": 48},
   {"name": "egg-2", "lair": "the Scarf on the Moor", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Night Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Night Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Alba of the First Floor", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Demiter Coil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Road of Chains", "points": [[-17000, 2400], [-12000, 1600], [-8600, 1900], [-6000, 1700], [-2600, 2300], [1200, 2600], [2600, 3100]], "width": 30, "kind": "paved"},
@@ -132,5 +134,9 @@
   {"name": "the Black Mausoleum", "kind": "egg:mausoleum", "at": [5600, -5800], "size": 0.864, "facing": 0, "seed": 2, "folk": [["Bone Knight", 2], ["Death Knight", 1]]},
   {"name": "the Scarf on the Moor", "kind": "egg:red-scarf", "at": [-5600, 9800], "size": 0.014, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Night Door", "kind": "egg:lone-door", "at": [7600, 2800], "size": 0.023, "facing": 0, "seed": 4, "folk": []}
+ ],
+ "known": [
+  {"name": "Alba of the First Floor", "trade": "keeper, waiting", "by": "the Black Mausoleum", "off": [10, -52], "turn": 0, "says": ["The master is away. The floors are swept every day, in case it's today.", "You may go in. You may not be able to come out. Wipe your feet."], "people": "demon", "man": false, "old": false, "role": "court", "cloak": false, "tall": 1.04, "colors": {"cloth": "#e8e4e0", "second": "#c8a848", "hair": "#1a181e", "eyes": "#d8b040"}},
+  {"name": "Demiter Coil", "trade": "keeper, planning", "by": "the Black Mausoleum", "off": [16, -52], "turn": 0, "says": ["Just as the master planned. I'm sure he planned it. He must have.", "I have forty-one plans. In the first forty he is very pleased with me."], "people": "demon", "man": true, "old": false, "role": "court", "cloak": false, "tall": 1.05, "colors": {"cloth": "#c85a28", "second": "#2a2024", "hair": "#241e24"}}
  ]
 }

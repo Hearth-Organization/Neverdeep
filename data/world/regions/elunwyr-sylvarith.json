@@ -88,7 +88,10 @@
   {"name": "egg-1", "lair": "the Waiting Bench", "eye": [-20, -48, 14], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Elunwyr", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Kind Stone", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-4", "lair": "the Crossed Signs", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-4", "lair": "the Crossed Signs", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Ysel Fernwhile", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Rask Nowhere", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Mei Underleaf", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Silver Way", "points": [[0, 0], [-700, 2600], [500, 4600], [800, 5000]], "width": 26, "kind": "paved"},
@@ -126,5 +129,10 @@
   {"name": "the Marble of Elunwyr", "kind": "egg:star-marble", "at": [12600, 12400], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Kind Stone", "kind": "egg:guardian", "at": [3800, 12200], "size": 0.035, "facing": 0, "seed": 1, "folk": [["Moon Rabbit", 3]]},
   {"name": "the Crossed Signs", "kind": "egg:lost-signs", "at": [7400, 3800], "size": 0.035, "facing": 0, "seed": 1, "folk": []}
+ ],
+ "known": [
+  {"name": "Ysel Fernwhile", "trade": "collector of small spells", "by": "the Crossed Signs", "off": [-7, -4], "turn": 0, "says": ["This one turns sweet grapes sour. It only took me eleven years to find.", "I travelled with some people once. It was only ten years. I think about it all the time."], "people": "elf", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.94, "colors": {"cloth": "#e8e4dc", "second": "#7a8ac0", "hair": "#dcd4e4", "eyes": "#5aa890"}},
+  {"name": "Rask Nowhere", "trade": "knows the way", "by": "the Crossed Signs", "off": [6, -5], "turn": 0, "says": ["North is whichever way I'm walking. Isn't it?", "I left the tavern to find the privy. That was in spring. In another country."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#3a6a4a", "second": "#2a2620", "hair": "#4a8a5a"}},
+  {"name": "Mei Underleaf", "trade": "waits for the late one", "by": "the Waiting Bench", "off": [0, -4], "turn": 0, "says": ["He comes when it rains. You'll hear him before you see him.", "He took my umbrella and left me a leaf. I think it was a fair trade."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d8a03a", "second": "#4a6a8a", "hair": "#3a2a20"}}
  ]
 }

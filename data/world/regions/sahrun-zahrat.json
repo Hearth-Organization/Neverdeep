@@ -67,7 +67,8 @@
   {"name": "lair-4", "lair": "the Buried Library", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "the Buried Library", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Swords in the Red Sand", "eye": [-52, -124, 35], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-2", "lair": "the Canyon Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-2", "lair": "the Canyon Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Dr. Lumen Ash", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "hills": [
   {"name": "the Crown Mound", "at": [1669, 3000], "height": 50, "radius": 700}
@@ -104,5 +105,8 @@
  "eggs": [
   {"name": "the Swords in the Red Sand", "kind": "egg:sword-field", "at": [5600, 6200], "size": 0.482, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Canyon Slab", "kind": "egg:great-slab", "at": [-6800, -4600], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
+ ],
+ "known": [
+  {"name": "Dr. Lumen Ash", "trade": "does sums about everything", "by": "market", "off": [-6, -8], "turn": 0, "says": ["It isn't magic. It's vinegar, chalk and patience. Ten billion parts patience.", "Give me sand and fire and I'll give you eyes that see the moon. I'm serious."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d8d0b0", "second": "#7a5a30", "hair": "#a8c890", "eyes": "#c83a3a"}}
  ]
 }

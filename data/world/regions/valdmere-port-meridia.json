@@ -111,7 +111,12 @@
   {"name": "egg-1", "lair": "the Hat on the Post", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Humming Box", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Harbor Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-4", "lair": "the Shut Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-4", "lair": "the Shut Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Alder Fennick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Rosa Fennick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Old Wen Harrow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Tully Marsh", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Ness Copperlid", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Coast Road", "points": [[-17000, -6400], [-13000, -5800], [-9000, -4200], [-6000, -1600], [-3300, -800], [-1000, -600], [1400, -500], [4200, -300], [7000, -600], [11000, -200], [15000, -2000], [17000, -2600]], "width": 22, "kind": "paved"},
@@ -152,5 +157,12 @@
   {"name": "the Humming Box", "kind": "egg:glowing-box", "at": [8200, 4200], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Harbor Noodles", "kind": "egg:noodle-cart", "at": [-3600, 5400], "size": 0.031, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Shut Door", "kind": "egg:lone-door", "at": [11800, 8600], "size": 0.023, "facing": 30, "seed": 2, "folk": []}
+ ],
+ "known": [
+  {"name": "Alder Fennick", "trade": "a perfectly ordinary husband", "by": "market", "off": [-3, -8], "turn": 0, "says": ["We're a perfectly ordinary family. Why? Who's asking?", "I'm a doctor for the mind. That is my job. That is my only job."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.06, "colors": {"cloth": "#3a5a4a", "second": "#c8c0b0", "hair": "#d8c078"}},
+  {"name": "Rosa Fennick", "trade": "a perfectly ordinary wife", "by": "market", "off": [0, -8], "turn": 0, "says": ["Perfectly ordinary. Would you like some soup? He's never finished it.", "Oh, that? A letter opener. A long one."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#a82c3a", "second": "#2a2428", "hair": "#241e26", "eyes": "#b8303a"}},
+  {"name": "Old Wen Harrow", "trade": "harbor master", "by": "the Hat on the Post", "off": [4, -4], "turn": 0, "says": ["Touch the hat and you'll swim home. He said he'd come back for it.", "Nineteen years it's hung there. I oil the nail."], "people": "human", "man": true, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#2c4a6a", "second": "#c8b890"}},
+  {"name": "Tully Marsh", "trade": "noodle cook", "by": "the Harbor Noodles", "off": [0, 5], "turn": 0, "says": ["Extra broth for anybody who's been chased today.", "The secret's in the pot. I've never washed the pot."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d8d0c0", "second": "#2c5a7a", "hair": "#b85a30"}},
+  {"name": "Ness Copperlid", "trade": "keeps the humming box", "by": "the Humming Box", "off": [5, -5], "turn": 0, "says": ["It hums louder when you say thank you. Go on.", "One copper, one bottle. It fell out of the sky and it's never once been rude."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"hair": "#7a9ac0", "cloth": "#c87a3a"}}
  ]
 }

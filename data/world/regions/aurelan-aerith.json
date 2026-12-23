@@ -87,7 +87,8 @@
   {"name": "lair-4-near", "lair": "the Pilgrims' Bones", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Hundred Floors", "eye": [-294, -700, 120], "look": [0, 0, 260], "fov": 48},
   {"name": "egg-2", "lair": "the Owls' Rest", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Long Fall", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Long Fall", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Kell Seventyfour", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Pilgrim Road", "points": [[-17500, -4000], [-12000, -3600], [-7600, -2800], [-3600, -2400], [-1800, -400]], "width": 14, "kind": "dirt"},
@@ -121,5 +122,8 @@
   {"name": "the Hundred Floors", "kind": "egg:hundred-floors", "at": [6200, -7400], "size": 0.864, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Owls' Rest", "kind": "egg:owl-post", "at": [-6400, -4600], "size": 0.014, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Long Fall", "kind": "egg:fallen-one", "at": [4800, 4800], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
+ ],
+ "known": [
+  {"name": "Kell Seventyfour", "trade": "nearly there", "by": "the Hundred Floors", "off": [12, -64], "turn": 0, "says": ["Seventy-five's the one. Everybody says so just before they go up.", "I carry two swords. In case the first one gets shy."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": true, "tall": 0.0, "colors": {"cloth": "#1e1c24", "second": "#3a3a48", "hair": "#1a181e"}}
  ]
 }

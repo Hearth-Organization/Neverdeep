@@ -93,7 +93,9 @@
   {"name": "lair-4-near", "lair": "the Coilstone", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Lamplit Baths", "eye": [-55, -130, 34], "look": [0, 0, 32], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Kaelthos", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Island Hat", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Island Hat", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Azhrak the Unending", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Yuba Lantern", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Shell Road", "points": [[2200, 500], [0, -400], [-4000, -1800], [-8500, -3200], [-13200, -2400]], "width": 16, "kind": "dirt"},
@@ -126,7 +128,11 @@
  ],
  "eggs": [
   {"name": "the Lamplit Baths", "kind": "egg:bath-house", "at": [-3800, 5200], "size": 0.532, "facing": 0, "seed": 1, "folk": [["Lantern Spirit", 3], ["Frogman", 2]]},
-  {"name": "the Marble of Kaelthos", "kind": "egg:star-marble", "at": [11600, 9800], "size": 0.023, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Marble of Kaelthos", "kind": "egg:star-marble", "at": [12600, 8000], "size": 0.023, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Island Hat", "kind": "egg:sun-hat", "at": [800, 10200], "size": 0.014, "facing": 0, "seed": 2, "folk": []}
+ ],
+ "known": [
+  {"name": "Azhrak the Unending", "trade": "fries things", "by": "market", "off": [-6, -8], "turn": 0, "says": ["I have conquered eleven kingdoms. Do you want the large or the small?", "Employee of the month. Look. There is a ribbon."], "people": "demon", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.08, "colors": {"cloth": "#c83a30", "second": "#f0e8d8", "hair": "#2a2030", "skin": "#c8987c"}},
+  {"name": "Yuba Lantern", "trade": "of the bath house", "by": "the Lamplit Baths", "off": [14, -62], "turn": 0, "says": ["Tell me your name. No, not all of it. Keep some back.", "Payment in work, not gold. The last one with gold ate half the staff."], "people": "human", "man": false, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#3a4a9a", "second": "#d8b040"}}
  ]
 }

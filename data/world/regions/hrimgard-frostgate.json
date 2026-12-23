@@ -81,7 +81,10 @@
   {"name": "egg-1", "lair": "the Kicked Wall", "eye": [-86, -206, 40], "look": [0, 0, 25], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Hrimgard", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Red Scarf", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-4", "lair": "the Steaming Hollow", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-4", "lair": "the Steaming Hollow", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Sigrun Red-Scarf", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Captain Rolf Ande", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Berrin Kettle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Gate Road", "points": [[200, 17500], [400, 13600], [300, 10600], [600, 7600], [3400, 4800], [4200, 1400], [3400, -2800], [2400, -6000], [1600, -10000], [800, -13600], [400, -17500]], "width": 18, "kind": "dirt"},
@@ -116,5 +119,10 @@
   {"name": "the Marble of Hrimgard", "kind": "egg:star-marble", "at": [12600, 12600], "size": 0.023, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Red Scarf", "kind": "egg:red-scarf", "at": [-4600, -5200], "size": 0.014, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Steaming Hollow", "kind": "egg:hot-spring", "at": [-8200, 9600], "size": 0.109, "facing": 0, "seed": 4, "folk": [["Snow Hare", 3]]}
+ ],
+ "known": [
+  {"name": "Sigrun Red-Scarf", "trade": "keeps a promise", "by": "the Red Scarf", "off": [4, -4], "turn": 0, "says": ["Somebody tied it round my neck when I was cold. I'll tie it back round his.", "The world's not kind. It's still rather beautiful."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#5a4a3a", "second": "#c83a34", "hair": "#1e1a20"}},
+  {"name": "Captain Rolf Ande", "trade": "cleans things", "by": "the Kicked Wall", "off": [30, -40], "turn": 0, "says": ["Whoever did this left mud all over the wall. Mud.", "It was sixty feet tall. I stood on its neck. My boots have never been the same."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": true, "tall": 0.92, "colors": {"cloth": "#3a5a44", "second": "#e0d8c8", "hair": "#1e1c22"}},
+  {"name": "Berrin Kettle", "trade": "cooks what you kill", "by": "the Steaming Hollow", "off": [-26, -14], "turn": 0, "says": ["Slime: rinse twice, salt it, dry it in the sun. Don't make that face.", "A mimic's just a crab with furniture. Butter and garlic."], "people": "dwarf", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#6a5a3a", "second": "#d8d0b8", "hair": "#4a3a30"}}
  ]
 }

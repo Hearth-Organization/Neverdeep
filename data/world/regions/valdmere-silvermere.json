@@ -93,7 +93,12 @@
   {"name": "egg-1", "lair": "the Silver Baths", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Upended Cart", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Fallen Knight's Mark", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-4", "lair": "the Late Cart", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-4", "lair": "the Late Cart", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Dame Brisa Holt", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Pipra Quench", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Cobb Lucklow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Bren Oxley", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Jory Ladle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Shore Road", "points": [[-16500, 3200], [-11000, 3400], [-6500, 3200], [-4200, 3500], [-1000, 3200], [2100, 2600], [5000, 3300], [9000, 3200], [16500, 3400]], "width": 14, "kind": "dirt"},
@@ -134,5 +139,12 @@
   {"name": "the Upended Cart", "kind": "egg:cabbages", "at": [-5600, 4200], "size": 0.035, "facing": -40, "seed": 2, "folk": []},
   {"name": "the Fallen Knight's Mark", "kind": "egg:fallen-one", "at": [-9800, -1800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Late Cart", "kind": "egg:noodle-cart", "at": [4600, 7600], "size": 0.031, "facing": 15, "seed": 1, "folk": []}
+ ],
+ "known": [
+  {"name": "Dame Brisa Holt", "trade": "knight of the front line", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Stand behind me! No, further. I want all of it to hit me.", "Eleven arrows yesterday. It was a wonderful day."], "people": "human", "man": false, "old": false, "role": "guard", "cloak": false, "tall": 1.05, "colors": {"cloth": "#c8a040", "second": "#7a2c3a", "hair": "#e0c070"}},
+  {"name": "Pipra Quench", "trade": "mage of the one spell", "by": "market", "off": [-4, -9], "turn": 0, "says": ["I know one spell. You may use it once a day. Stand well back. Further. No, the next county.", "After it I have to be carried. Somebody has to carry me."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#8a2430", "second": "#2c2430", "hair": "#3a2420", "eyes": "#d83a30"}},
+  {"name": "Cobb Lucklow", "trade": "treasure hunter", "by": "market", "off": [2, -8], "turn": 0, "says": ["Fourteen chests this month. Eleven of them bit me.", "We share a room above the stable. The horse complains about us."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#3a7a4a", "second": "#8a5a30", "hair": "#6a4428"}},
+  {"name": "Bren Oxley", "trade": "carter", "by": "the Upended Cart", "off": [-9, -5], "turn": 0, "says": ["Not again. Please, not again.", "It's the same cart. It's always the same cart."], "people": "human", "man": true, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#6a7a3a"}},
+  {"name": "Jory Ladle", "trade": "noodle cook", "by": "the Late Cart", "off": [0, 5], "turn": 0, "says": ["Eat it quickly and you'll feel like you could walk all night.", "Thirteen bowls. One customer. She paid in river stones."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#e8e0d0", "second": "#b03a30"}}
  ]
 }

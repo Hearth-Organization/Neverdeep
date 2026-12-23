@@ -126,7 +126,13 @@
   {"name": "egg-5", "lair": "the Spilled Cart", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-6", "lair": "the Lone Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-7", "lair": "the Three Posts", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-8", "lair": "the Owl Post", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-8", "lair": "the Owl Post", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Tam Barrow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Gray Harl", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Marta Stone", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Pell Loudly", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Ged of the Three Posts", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-6", "lair": "Kelda Fairpaw", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "falls": [],
  "lairs": [
@@ -154,5 +160,13 @@
   {"name": "the Lone Door", "kind": "egg:lone-door", "at": [5200, 11600], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Three Posts", "kind": "egg:training-post", "at": [-5600, -11800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Owl Post", "kind": "egg:owl-post", "at": [-2400, 7800], "size": 0.014, "facing": 0, "seed": 1, "folk": []}
+ ],
+ "known": [
+  {"name": "Tam Barrow", "trade": "out shopping", "by": "market", "off": [-10, -7], "turn": 0, "says": ["One hit. It's always just the one hit. And now the turnip sale's over.", "Dragon? Oh, the dragon. Yes, it's behind the mill. Most of it."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#d8b430", "second": "#b03a30", "hair": "#2a2420"}},
+  {"name": "Gray Harl", "trade": "goblin work only", "by": "market", "off": [12, -8], "turn": 0, "says": ["Dragon? No. Demon lord? No. Is there a goblin in it?", "They dig a second way out. Always look for the second way out."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#6a7078", "second": "#4a4038"}},
+  {"name": "Marta Stone", "trade": "innkeeper", "by": "market", "off": [30, -7], "turn": 0, "says": ["House rule: nobody arm-wrestles me twice.", "The last fellow's hand is fine. He writes with the other one."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 1.08, "colors": {"cloth": "#8a3a2c", "second": "#e0d4bc", "hair": "#a4522c"}},
+  {"name": "Pell Loudly", "trade": "tells what happens next", "by": "market", "off": [-28, -8], "turn": 0, "says": ["Next time: a stranger comes to town! Do they buy bread? Don't miss it!", "Last time you walked over here. It was a slow one. We used some of it twice."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#5a3a8a", "second": "#e0b040", "hair": "#d8a040"}},
+  {"name": "Ged of the Three Posts", "trade": "training", "by": "the Three Posts", "off": [1, -9], "turn": 0, "says": ["Nine thousand, nine hundred and... what? Now I've got to start again.", "The weights? I take them off for special occasions."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d86a28", "second": "#2c3a6a", "hair": "#1c1a20"}},
+  {"name": "Kelda Fairpaw", "trade": "minds the owls", "by": "the Owl Post", "off": [4, -6], "turn": 0, "says": ["There's one letter here nobody's come for. Eleven years late. Says something about a school.", "The white owl's called Biscuit. The brown one won't say."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"hair": "#c8b48c", "cloth": "#4a6a5a"}}
  ]
 }

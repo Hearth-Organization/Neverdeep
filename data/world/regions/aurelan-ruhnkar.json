@@ -95,7 +95,11 @@
   {"name": "lair-4-near", "lair": "the Grass Hives", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Two Kings", "eye": [-99, -235, 45], "look": [0, 0, 48], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Aurelan", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Steppe Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Steppe Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Sella Applemane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Joss Penny", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Brother Ostrin", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Oona Broth", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Sky Road", "points": [[-17500, -1800], [-9000, -1600], [-4800, -1300], [0, -1000], [4600, -600], [9000, 2600], [17500, 2000]], "width": 24, "kind": "dirt"},
@@ -130,5 +134,11 @@
   {"name": "the Two Kings", "kind": "egg:twin-kings", "at": [-7600, 7600], "size": 1.736, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Marble of Aurelan", "kind": "egg:star-marble", "at": [12600, -12200], "size": 0.023, "facing": 0, "seed": 5, "folk": []},
   {"name": "the Steppe Noodles", "kind": "egg:noodle-cart", "at": [5600, 2600], "size": 0.031, "facing": 0, "seed": 4, "folk": []}
+ ],
+ "known": [
+  {"name": "Sella Applemane", "trade": "wise merchant", "by": "market", "off": [-5, -8], "turn": 0, "says": ["Apples keep, wheat sells, and men who haggle badly pay for dinner.", "I was in charge of a harvest once. Several hundred of them."], "people": "beastfolk", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#8a4a3a", "second": "#c8b088", "hair": "#a4623a", "eyes": "#c04a30"}},
+  {"name": "Joss Penny", "trade": "peddler", "by": "market", "off": [-1, -8], "turn": 0, "says": ["I had a good year until she started eating.", "She's never been wrong about a price. She mentions it often."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#5a6a7a", "second": "#a89878", "hair": "#a8a090"}},
+  {"name": "Brother Ostrin", "trade": "walks", "by": "the Two Kings", "off": [0, -30], "turn": 0, "says": ["Eighty-four thousand and six miles. You?", "The second king is waving back. It took me three visits to notice."], "people": "human", "man": true, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#b8743a", "second": "#7a3a2a"}},
+  {"name": "Oona Broth", "trade": "noodle cook", "by": "the Steppe Noodles", "off": [0, 5], "turn": 0, "says": ["Next village is nine days. Have two bowls."], "people": "beastfolk", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#e0d4c0", "second": "#a84a30"}}
  ]
 }

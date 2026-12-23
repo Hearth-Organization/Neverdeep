@@ -81,7 +81,17 @@
   {"name": "lair-5-near", "lair": "the Coalbat Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Beaten Posts", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Dwarves' Dip", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Dwarves' Dip", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Hedda Tinsel", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Orrin Tinsel", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Suna Vale", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Brand Cinder", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Ilka Gale", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-6", "lair": "Dorrin Clap", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-7", "lair": "Petra Hollow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-8", "lair": "Wisp Aldane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-9", "lair": "Coral Finch", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-10", "lair": "Odo Sting", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the Hold Road", "points": [[0, 8400], [200, 6400], [400, 4500], [1000, 1600], [800, -1800], [1600, -6000], [900, -10400], [1400, -13800], [1000, -17500]], "width": 22, "kind": "paved"},
@@ -114,5 +124,17 @@
   {"name": "the Slab", "kind": "egg:great-slab", "at": [-11600, 11200], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Beaten Posts", "kind": "egg:training-post", "at": [6800, 9800], "size": 0.035, "facing": 20, "seed": 2, "folk": []},
   {"name": "the Dwarves' Dip", "kind": "egg:hot-spring", "at": [11200, 9600], "size": 0.109, "facing": 0, "seed": 3, "folk": []}
+ ],
+ "known": [
+  {"name": "Hedda Tinsel", "trade": "smith", "by": "market", "off": [-8, -8], "turn": 0, "says": ["Knock on his armor. Go on. He likes it when people knock.", "We made one mistake once, the two of us. We've been putting things right ever since."], "people": "dwarf", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#a83a30", "second": "#2a2628", "hair": "#d8a848"}},
+  {"name": "Orrin Tinsel", "trade": "smith's brother", "by": "market", "off": [-3, -8], "turn": 0, "says": ["There's plenty of room in here. I keep a cat in the left leg.", "She's the short one. Don't tell her I said so."], "people": "dwarf", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 1.24, "colors": {"cloth": "#8a94a0", "second": "#7a2c30"}},
+  {"name": "Suna Vale", "trade": "breathes like still water", "by": "the Beaten Posts", "off": [-14, -8], "turn": 0, "says": ["Breathe in. Now be a pond.", "Again! From the first breath!"], "people": "human", "man": false, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#2c5a9a", "hair": "#1c2438"}},
+  {"name": "Brand Cinder", "trade": "breathes like a bonfire", "by": "the Beaten Posts", "off": [-9, -12], "turn": 0, "says": ["Set your heart on fire! Metaphorically!", "Again! From the first breath!"], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d8582c", "hair": "#e8a838"}},
+  {"name": "Ilka Gale", "trade": "breathes like a gale", "by": "the Beaten Posts", "off": [-3, -14], "turn": 0, "says": ["Too slow. The wind's already gone.", "Again! From the first breath!"], "people": "human", "man": false, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#4a8a5a", "hair": "#d8d8d0"}},
+  {"name": "Dorrin Clap", "trade": "breathes like a thunderclap", "by": "the Beaten Posts", "off": [4, -14], "turn": 0, "says": ["I'm only good at one thing, so I do it very, very fast.", "Again! From the first breath!"], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d8b830", "hair": "#d8a030"}},
+  {"name": "Petra Hollow", "trade": "breathes like a mountain", "by": "the Beaten Posts", "off": [10, -12], "turn": 0, "says": ["I haven't moved since Tuesday.", "Again! From the first breath!"], "people": "human", "man": false, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#7a7468", "hair": "#3a3430"}},
+  {"name": "Wisp Aldane", "trade": "breathes like mist", "by": "the Beaten Posts", "off": [15, -8], "turn": 0, "says": ["What were we doing? Oh. Clouds.", "Again! From the first breath!"], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#8ab0b8", "hair": "#7ac0b8"}},
+  {"name": "Coral Finch", "trade": "breathes like a flower", "by": "the Beaten Posts", "off": [17, -3], "turn": 0, "says": ["Softly. It hurts more when it's soft.", "Again! From the first breath!"], "people": "human", "man": false, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d87a9a", "hair": "#3a2434"}},
+  {"name": "Odo Sting", "trade": "breathes like an insect", "by": "the Beaten Posts", "off": [-16, -3], "turn": 0, "says": ["A very small cut in a very good place.", "Again! From the first breath!"], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#6a4a8a", "hair": "#2a2430"}}
  ]
 }

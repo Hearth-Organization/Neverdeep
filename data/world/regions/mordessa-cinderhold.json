@@ -76,7 +76,8 @@
   {"name": "lair-4-near", "lair": "the Boiling Pools", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Ember Baths", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Mordessa", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Iron Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Iron Slab", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Great Lady Vermil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "falls": [
   {"name": "the Furnace Fall", "from": [6300, 6140], "to": [5990, 5840], "width": 200, "lava": true}
@@ -112,5 +113,8 @@
   {"name": "the Ember Baths", "kind": "egg:hot-spring", "at": [-6200, 3800], "size": 0.109, "facing": 0, "seed": 5, "folk": [["Fire Newt", 3]]},
   {"name": "the Marble of Mordessa", "kind": "egg:star-marble", "at": [12600, -12200], "size": 0.023, "facing": 0, "seed": 6, "folk": []},
   {"name": "the Iron Slab", "kind": "egg:great-slab", "at": [6200, 11800], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+ ],
+ "known": [
+  {"name": "Great Lady Vermil", "trade": "retired calamity", "by": "the Ember Baths", "off": [-24, -12], "turn": 0, "says": ["I burned a continent once. Now my knees hurt. Mind the step.", "The water's perfect. It was a lake before I got in."], "people": "demon", "man": false, "old": false, "role": "court", "cloak": false, "tall": 1.06, "colors": {"cloth": "#a82430", "second": "#d8a040", "hair": "#d8404a"}}
  ]
 }

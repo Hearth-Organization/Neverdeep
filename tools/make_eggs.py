@@ -65,7 +65,7 @@ LAND = {
 ],
 "kaelthos-corallis": [
     ("the Lamplit Baths", "bath-house", (-3800, 5200), 0, 1, "Lantern Spirit 3, Frogman 2"),
-    ("the Marble of Kaelthos", "star-marble", (11600, 9800), 0, 3, ""),
+    ("the Marble of Kaelthos", "star-marble", (12600, 8000), 0, 3, ""),
     ("the Island Hat", "sun-hat", (800, 10200), 0, 2, ""),
 ],
 "kaelthos-saltreach": [

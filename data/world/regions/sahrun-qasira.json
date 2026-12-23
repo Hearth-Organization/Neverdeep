@@ -91,7 +91,9 @@
   {"name": "lair-4-near", "lair": "the Whispering Pillars", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Broken Ring", "eye": [-86, -206, 90], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Marble of Sahrun", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
-  {"name": "egg-3", "lair": "the Box in the Dunes", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48}
+  {"name": "egg-3", "lair": "the Box in the Dunes", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Dunstan Oakhide", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Bask the Champion", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
  ],
  "roads_before": [
   {"name": "the River Road", "points": [[1900, -17500], [2400, -12000], [1500, -7000], [2100, -2600], [3400, 1000], [2400, 6200], [1600, 9800], [1200, 17500]], "width": 26, "kind": "paved"},
@@ -128,5 +130,9 @@
   {"name": "the Broken Ring", "kind": "egg:arena", "at": [6200, 11600], "size": 1.329, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Marble of Sahrun", "kind": "egg:star-marble", "at": [-12600, -12400], "size": 0.023, "facing": 0, "seed": 4, "folk": []},
   {"name": "the Box in the Dunes", "kind": "egg:glowing-box", "at": [-11800, 11800], "size": 0.023, "facing": 0, "seed": 3, "folk": []}
+ ],
+ "known": [
+  {"name": "Dunstan Oakhide", "trade": "shield bearer", "by": "market", "off": [8, -8], "turn": 0, "says": ["They gave the others swords. I got a pot lid.", "You'd stand next to me? ...People don't, usually."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": true, "tall": 0.0, "colors": {"cloth": "#3a6a4a", "second": "#8a5a34", "hair": "#2a2624"}},
+  {"name": "Bask the Champion", "trade": "never lost, except that time", "by": "the Broken Ring", "off": [-14, 6], "turn": 40, "says": ["It broke because I sneezed. That's the truth. Ask anyone who lived.", "The board goes up to nine thousand nine hundred. I asked for a bigger board."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.1, "colors": {"cloth": "#c87a28", "second": "#4a2c6a", "hair": "#1c1a1e"}}
  ]
 }
