@@ -67,7 +67,15 @@
   {"name": "new-gate", "eye": [-10270, -7329.0, 9], "look": [-10190, -6770.0, 60], "fov": 62},
   {"name": "new-market", "eye": [-10206, -6889.4, 6.4], "look": [-10190, -6805.4, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-10369.0, -5830.0, 10], "look": [-10190, -5440, 95], "fov": 66}
+  {"name": "new-palace", "eye": [-10369.0, -5830.0, 10], "look": [-10190, -5440, 95], "fov": 66},
+  {"name": "lair-1", "lair": "the Glass Sting", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Glass Sting", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Sunless Tomb", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Sunless Tomb", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "the Hooded Steps", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "the Hooded Steps", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "Sandjaw's Hoard", "eye": [-54, -189, 48], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "Sandjaw's Hoard", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "roads_before": [
   {"name": "the Caravan Way", "points": [[-10200, -5600], [-7200, -3600], [-4000, -1600], [-1600, 200], [0, 1200]], "width": 14, "kind": "dirt"},
@@ -81,5 +89,17 @@
  "castles_before": [
   {"name": "the Warden's Fort", "at": [-8200, -3400], "size": 0.55, "facing": 40, "seed": 511}
  ],
- "tints": {"PaleStone": [1.0, 0.8, 0.56], "Slate": [1.6, 0.9, 0.5]}
+ "tints": {"PaleStone": [1.0, 0.8, 0.56], "Slate": [1.6, 0.9, 0.5]},
+ "lairs": [
+  {"name": "the Glass Sting", "kind": "hive", "at": [9200, 6600], "size": 1.0, "facing": -30, "folk": [["Fire Ant", 9], ["Bulldog Ant", 5], ["Ant Sergeant", 2], ["Ant General", 1]]},
+  {"name": "the Sunless Tomb", "kind": "graves", "at": [-9600, 8200], "size": 1.1, "facing": 30, "folk": [["Rattling Bones", 6], ["Skeleton Knight", 2], ["Ghoul", 4], ["Specter", 1], ["Lich Apprentice", 1]]},
+  {"name": "the Hooded Steps", "kind": "ruin", "at": [-8800, -8600], "size": 1.0, "facing": 0, "folk": [["Cobra", 6], ["King Cobra", 1], ["Pit Viper", 4], ["Hooded Serpent", 2]]},
+  {"name": "Sandjaw's Hoard", "kind": "hoard", "at": [10800, -9200], "size": 1.0, "facing": -20, "folk": [["Fire Drake", 1], ["Little Drake", 3], ["Wyrmling", 3], ["Rock Lizard", 4]]}
+ ],
+ "wilds": [
+  {"at": [3800, 11800], "radius": 1700, "folk": [["Sand Scorpion", 5], ["Scorpion", 5]]},
+  {"at": [-12800, 600], "radius": 1700, "folk": [["Spined Lizard", 5], ["Monitor Lizard", 3]]},
+  {"at": [12800, 1200], "radius": 1600, "folk": [["Snake", 6], ["Viper", 3]]},
+  {"at": [-2600, -12600], "radius": 1500, "folk": [["Spine Cactus", 3], ["Cactus Guard", 3]]}
+ ]
 }

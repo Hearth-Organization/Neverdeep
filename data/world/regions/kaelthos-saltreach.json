@@ -81,7 +81,15 @@
   {"name": "new-market", "eye": [-6, -389.39999999999986, 6.4], "look": [10, -305.39999999999986, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [-329.0, 770.0, 10], "look": [-150, 1160, 95], "fov": 66},
-  {"name": "new-basin", "eye": [-909.9999999999999, -1076.0, 30], "look": [325.0, 184.9999999999999, 100], "fov": 58}
+  {"name": "new-basin", "eye": [-909.9999999999999, -1076.0, 30], "look": [325.0, 184.9999999999999, 100], "fov": 58},
+  {"name": "lair-1", "lair": "Deadman's Berth", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "Deadman's Berth", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Tangle's Heart", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Tangle's Heart", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "Snapjaw Reeds", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "Snapjaw Reeds", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Parrot-Feather Stockade", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Parrot-Feather Stockade", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "stacks": [
   {"name": "the Teeth", "at": [-1800, -9900], "radius": 160, "height": 190},
@@ -105,5 +113,17 @@
  "castles_before": [
   {"name": "Gallows Fort", "at": [-7500, -5300], "size": 0.55, "facing": 150, "seed": 711}
  ],
- "tints": {"PaleStone": [0.8, 0.76, 0.7], "Slate": [1.2, 1.0, 0.9]}
+ "tints": {"PaleStone": [0.8, 0.76, 0.7], "Slate": [1.2, 1.0, 0.9]},
+ "lairs": [
+  {"name": "Deadman's Berth", "kind": "wreck", "at": [6800, -1400], "size": 1.0, "facing": 0, "folk": [["Skeleton", 6], ["Rattling Bones", 4], ["Skeleton Guard", 3], ["Rock Crab", 4], ["Phantom Lancer", 1]]},
+  {"name": "the Tangle's Heart", "kind": "web", "at": [7600, 8600], "size": 1.1, "facing": -30, "folk": [["Wolf Spider", 6], ["Jumping Spider", 4], ["Black Widow", 1], ["Trapdoor Spider", 2]]},
+  {"name": "Snapjaw Reeds", "kind": "reeds", "at": [-7200, 7800], "size": 1.0, "facing": 20, "folk": [["Lizardman Hunter", 7], ["Lizardman Spearmaster", 2], ["Swamp Champion", 1], ["Lizardman Warrior", 4]]},
+  {"name": "the Parrot-Feather Stockade", "kind": "stockade", "at": [2600, 11400], "size": 1.0, "facing": 0, "folk": [["Goblin", 7], ["Goblin Raider", 5], ["Goblin Hexer", 2], ["Goblin Lord", 1]]}
+ ],
+ "wilds": [
+  {"at": [9800, 3600], "radius": 1300, "folk": [["Gecko", 6], ["Chameleon", 3], ["Poison Frog", 4]]},
+  {"at": [-10400, -1200], "radius": 900, "folk": [["Crab", 7]]},
+  {"at": [-3200, 9600], "radius": 1300, "folk": [["Dragonfly", 6], ["Beetle", 4]]},
+  {"at": [-11000, -11600], "radius": 700, "folk": [["Shore Crab", 6]]}
+ ]
 }

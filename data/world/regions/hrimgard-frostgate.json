@@ -67,7 +67,17 @@
   {"name": "new-gate", "eye": [530, 5538.0, 9], "look": [610, 6140.0, 60], "fov": 62},
   {"name": "new-market", "eye": [594, 6014.8, 6.4], "look": [610, 6098.8, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [478.0, 7310.0, 10], "look": [670, 7730, 95], "fov": 66}
+  {"name": "new-palace", "eye": [478.0, 7310.0, 10], "look": [670, 7730, 95], "fov": 66},
+  {"name": "lair-1", "lair": "Hrothgar's Boast", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "Hrothgar's Boast", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the White Den", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the White Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "the Snowblind Barrow", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "the Snowblind Barrow", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Rime Ring", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Rime Ring", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "Drakefall", "eye": [-54, -189, 48], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "Drakefall", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "roads_before": [
   {"name": "the Gate Road", "points": [[200, 17500], [400, 13600], [300, 10600], [600, 7600], [3400, 4800], [4200, 1400], [3400, -2800], [2400, -6000], [1600, -10000], [800, -13600], [400, -17500]], "width": 18, "kind": "dirt"},
@@ -83,5 +93,18 @@
  "castles_before": [
   {"name": "the Gate Hold", "at": [300, 10500], "size": 1.1, "facing": 0, "seed": 811}
  ],
- "tints": {"PaleStone": [0.8, 0.9, 1.08], "Slate": [0.8, 1.1, 1.6]}
+ "tints": {"PaleStone": [0.8, 0.9, 1.08], "Slate": [0.8, 1.1, 1.6]},
+ "lairs": [
+  {"name": "Hrothgar's Boast", "kind": "warcamp", "at": [-9200, 4600], "size": 1.2, "facing": 40, "folk": [["Orc Warrior", 7], ["Orc Raider", 5], ["Frost Giant", 1], ["Orc Berserker", 3], ["Orc Captain", 1]]},
+  {"name": "the White Den", "kind": "den", "at": [8800, -3600], "size": 1.1, "facing": -60, "folk": [["Dire Wolf", 5], ["Thunder Wolf", 3], ["Storm Fang", 1], ["Wolf Pup", 3]]},
+  {"name": "the Snowblind Barrow", "kind": "graves", "at": [-6800, -9600], "size": 1.0, "facing": 10, "folk": [["Skeleton Soldier", 6], ["Skeleton Warrior", 3], ["Cold Ghost", 3], ["Bone Hound", 3], ["Frost Lich", 1]]},
+  {"name": "the Rime Ring", "kind": "ruin", "at": [9800, -11200], "size": 1.0, "facing": 0, "folk": [["Frost Mote", 6], ["Snowflake Spirit", 5], ["Ice Spirit", 2], ["Frost Elemental", 1]]},
+  {"name": "Drakefall", "kind": "hoard", "at": [-11800, 11400], "size": 1.0, "facing": 30, "folk": [["Sky Wyvern", 1], ["Wyrmling", 4], ["Little Drake", 2], ["Kobold Dragon-Priest", 1], ["Kobold", 4]]}
+ ],
+ "wilds": [
+  {"at": [4600, -5400], "radius": 1600, "folk": [["Snow Hare", 8], ["Frost Hare", 5]]},
+  {"at": [-12600, -3200], "radius": 1600, "folk": [["Dire Wolf", 5]]},
+  {"at": [12600, 5200], "radius": 1500, "folk": [["Horned Beast", 4], ["Crag Horn", 2]]},
+  {"at": [-2600, -13200], "radius": 1500, "folk": [["Snow Hare", 6], ["Young Wolf", 3]]}
+ ]
 }

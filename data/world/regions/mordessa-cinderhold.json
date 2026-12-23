@@ -65,7 +65,15 @@
   {"name": "new-gate", "eye": [-3070, -1361.0, 9], "look": [-2990, -630.0, 60], "fov": 62},
   {"name": "new-market", "eye": [-3006, -772.5999999999999, 6.4], "look": [-2990, -688.5999999999999, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
-  {"name": "new-palace", "eye": [-3221.0, 640.0, 10], "look": [-2990, 1150, 95], "fov": 66}
+  {"name": "new-palace", "eye": [-3221.0, 640.0, 10], "look": [-2990, 1150, 95], "fov": 66},
+  {"name": "lair-1", "lair": "the Brimstone Stair", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Brimstone Stair", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Slag Nest", "eye": [-57, -198, 50], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Slag Nest", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "Cinderjaw Warcamp", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "Cinderjaw Warcamp", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Boiling Pools", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Boiling Pools", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "falls": [
   {"name": "the Furnace Fall", "from": [6300, 6140], "to": [5990, 5840], "width": 200, "lava": true}
@@ -84,5 +92,17 @@
  "castles_before": [
   {"name": "the Ember Throne", "at": [-2400, 4700], "size": 0.8, "facing": 180, "seed": 411}
  ],
- "tints": {"PaleStone": [0.24, 0.2, 0.22], "Slate": [1.3, 0.26, 0.2]}
+ "tints": {"PaleStone": [0.24, 0.2, 0.22], "Slate": [1.3, 0.26, 0.2]},
+ "lairs": [
+  {"name": "the Brimstone Stair", "kind": "pit", "at": [8200, 5600], "size": 1.2, "facing": -40, "folk": [["Imp", 7], ["Fire Imp", 5], ["Lesser Demon", 3], ["Hell Scout", 2], ["Brimstone Knight", 1]]},
+  {"name": "the Slag Nest", "kind": "hoard", "at": [-10200, 8600], "size": 1.1, "facing": 30, "folk": [["Magma Drake", 1], ["Lava Newt", 5], ["Magma Salamander", 3], ["Fire Newt", 4]]},
+  {"name": "Cinderjaw Warcamp", "kind": "warcamp", "at": [9800, -4200], "size": 1.2, "facing": -70, "folk": [["Orc Berserker", 5], ["Orc Warrior", 6], ["Red Oni", 1], ["Blood Shaman", 2], ["Orc High Warlord", 1]]},
+  {"name": "the Boiling Pools", "kind": "pool", "at": [-9600, -7200], "size": 1.0, "facing": 0, "folk": [["Bile Slime", 6], ["Corrosive Slime", 4], ["Ember", 6], ["Flame Sprite", 3], ["Glutton Slime", 1]]}
+ ],
+ "wilds": [
+  {"at": [3600, 9800], "radius": 1600, "folk": [["Fire Newt", 6], ["Ember Newt", 4]]},
+  {"at": [-12400, 1800], "radius": 1500, "folk": [["Shadow Wolf", 5]]},
+  {"at": [1400, -8600], "radius": 1500, "folk": [["Ember", 6], ["Spark", 5]]},
+  {"at": [12400, 10200], "radius": 1500, "folk": [["Fire Ant", 7], ["Bulldog Ant", 3]]}
+ ]
 }
