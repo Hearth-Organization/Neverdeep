@@ -1,6 +1,9 @@
 //! Neverdeep. For now the game starts where every run will: making your hero in the character creator (Hearth
 //! Engine's, the same one Hearth Forge uses). `neverdeep [--base character.vrm]`.
 
+// (the outfits and their finds: read by the loot, which comes next)
+#[allow(dead_code)]
+mod clothes;
 mod monsters;
 
 use std::path::{Path, PathBuf};
