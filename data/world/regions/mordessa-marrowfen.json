@@ -64,14 +64,14 @@
   {"name": "lair-4-near", "lair": "the Tar Mothers", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "lairs": [
-  {"name": "Mudgullet", "kind": "reeds", "at": [-6800, 5600], "size": 1.1, "facing": 20, "folk": [["Lizardman Warrior", 7], ["Swamp Champion", 2], ["Lizardman Spearmaster", 3], ["Bullfrog", 3]]},
-  {"name": "the Rot Garden", "kind": "graves", "at": [7800, 6400], "size": 1.1, "facing": -30, "folk": [["Zombie", 7], ["Bloated Zombie", 4], ["Plague Zombie", 3], ["Corpse Brute", 1], ["Ghoul", 4]]},
-  {"name": "the Fever Ring", "kind": "grove", "at": [-7600, -7800], "size": 1.1, "facing": 0, "folk": [["Mold Crawler", 5], ["Spore Walker", 4], ["Rotwood", 2], ["Fungal Lord", 1], ["Pitcher Maw", 2]]},
-  {"name": "the Tar Mothers", "kind": "pool", "at": [8200, -7600], "size": 1.0, "facing": 0, "folk": [["Tar Slime", 6], ["Gloom Slime", 4], ["Night Gel", 3], ["Trap Ooze", 2], ["Void Slime", 1]]}
+  {"name": "Mudgullet", "kind": "reeds", "at": [-6800, 5600], "size": 1.1, "facing": 20, "folk": [["Bullfrog", 3], ["Lizardman Warrior", 7], ["Lizardman Spearmaster", 3], ["Swamp Champion", 2]]},
+  {"name": "the Rot Garden", "kind": "graves", "at": [7800, 6400], "size": 1.1, "facing": -30, "folk": [["Ghoul", 4], ["Zombie", 7], ["Night Walker", 2], ["Bloated Zombie", 4], ["Plague Zombie", 3], ["Corpse Brute", 1]]},
+  {"name": "the Fever Ring", "kind": "grove", "at": [-7600, -7800], "size": 1.1, "facing": 0, "folk": [["Spore Walker", 4], ["Mold Crawler", 5], ["Pitcher Maw", 2], ["Fungal Lord", 1], ["Rotwood", 2]]},
+  {"name": "the Tar Mothers", "kind": "pool", "at": [8200, -7600], "size": 1.0, "facing": 0, "folk": [["Gloom Slime", 4], ["Trap Ooze", 2], ["Tar Slime", 6], ["Night Gel", 3], ["Void Slime", 1]]}
  ],
  "wilds": [
   {"at": [2200, 10400], "radius": 1500, "folk": [["Swamp Frog", 6], ["Poison Frog", 5]]},
-  {"at": [-11800, 800], "radius": 1500, "folk": [["Gnat Cloud", 3], ["Firefly Swarm", 3]]},
+  {"at": [-11800, 800], "radius": 1500, "folk": [["Firefly Swarm", 3], ["Gnat Cloud", 3]]},
   {"at": [11600, 600], "radius": 1500, "folk": [["Pit Viper", 5], ["Giant Centipede", 2]]},
   {"at": [1200, -11200], "radius": 1500, "folk": [["Plague Rat", 7], ["Rot Rat", 3]]}
  ]

@@ -78,7 +78,7 @@
   {"name": "lair-4", "lair": "Hel's Doorstep", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "Hel's Doorstep", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-5", "lair": "the Icewives' Ring", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-5-near", "lair": "the Icewives' Ring", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-5-near", "lair": "the Icewives' Ring", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "roads_before": [
   {"name": "the Shore Road", "points": [[-600, 5200], [0, 1500], [1400, -3000], [3600, -7600], [6600, -11000]], "width": 16, "kind": "dirt"},
@@ -95,11 +95,11 @@
  ],
  "tints": {"PaleStone": [0.72, 0.72, 0.76], "Slate": [1.9, 0.75, 0.48]},
  "lairs": [
-  {"name": "the Broken Longship", "kind": "wreck", "at": [8600, 3400], "size": 1.0, "facing": -20, "folk": [["Iron Crab", 4], ["Rock Crab", 5], ["Shore Crab", 4], ["Boulder Crab", 1]]},
-  {"name": "Trollhaug", "kind": "warcamp", "at": [-9600, 8800], "size": 1.2, "facing": 30, "folk": [["Troll", 4], ["Cave Troll", 2], ["Stone Troll", 1], ["Goblin Raider", 6], ["Goblin Scrapper", 5]]},
-  {"name": "the Wolfwood Den", "kind": "den", "at": [-10800, -5600], "size": 1.0, "facing": 70, "folk": [["Hunting Wolf", 6], ["Howler", 2], ["Gale Runner", 1], ["Wolf Pup", 3]]},
-  {"name": "Hel's Doorstep", "kind": "graves", "at": [7200, 11600], "size": 1.1, "facing": 0, "folk": [["Bone Knight", 3], ["Skeleton Guard", 5], ["Wraith", 2], ["Banshee", 1], ["Bone Wolf", 3], ["Death Knight", 1]]},
-  {"name": "the Icewives' Ring", "kind": "ruin", "at": [-3400, -12400], "size": 1.0, "facing": 0, "folk": [["Ice Spirit", 4], ["Snowflake Spirit", 6], ["Glacier Spirit", 1], ["Blizzard Spirit", 1]]}
+  {"name": "the Broken Longship", "kind": "wreck", "at": [8600, 3400], "size": 1.0, "facing": -20, "folk": [["Shore Crab", 4], ["Rock Crab", 5], ["Iron Crab", 4], ["Boulder Crab", 1]]},
+  {"name": "Trollhaug", "kind": "warcamp", "at": [-9600, 8800], "size": 1.2, "facing": 30, "folk": [["Goblin Scrapper", 5], ["Goblin Raider", 6], ["Cave Troll", 2], ["Troll", 4], ["Stone Troll", 1]]},
+  {"name": "the Wolfwood Den", "kind": "den", "at": [-10800, -5600], "size": 1.0, "facing": 70, "folk": [["Wolf Pup", 3], ["Hunting Wolf", 6], ["Howler", 2], ["Gale Runner", 1]]},
+  {"name": "Hel's Doorstep", "kind": "graves", "at": [7200, 11600], "size": 1.1, "facing": 0, "folk": [["Bone Wolf", 3], ["Bone Knight", 3], ["Banshee", 1], ["Skeleton Guard", 5], ["Wraith", 2], ["Death Knight", 1]]},
+  {"name": "the Icewives' Ring", "kind": "ruin", "at": [-3400, -12400], "size": 1.0, "facing": 0, "folk": [["Snowflake Spirit", 6], ["Ice Spirit", 4], ["Frost Queen", 1], ["Blizzard Spirit", 1], ["Glacier Spirit", 1], ["Snow Maiden", 3], ["Ice Witch", 2]]}
  ],
  "wilds": [
   {"at": [11800, -5200], "radius": 1500, "folk": [["Snow Hare", 8], ["Red Fox", 3]]},

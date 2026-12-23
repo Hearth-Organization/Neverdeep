@@ -87,8 +87,10 @@
   {"name": "lair-2-near", "lair": "the Eyeless Pit", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-3", "lair": "the Widow's Parlor", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "the Widow's Parlor", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
-  {"name": "lair-4", "lair": "Gnawbone", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "Gnawbone", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4", "lair": "the Crimson Court", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Crimson Court", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "Gnawbone", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "Gnawbone", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "roads_before": [
   {"name": "the Road of Chains", "points": [[-17000, 2400], [-12000, 1600], [-8600, 1900], [-6000, 1700], [-2600, 2300], [1200, 2600], [2600, 3100]], "width": 30, "kind": "paved"},
@@ -111,15 +113,16 @@
  ],
  "tints": {"PaleStone": [0.3, 0.27, 0.4], "Slate": [0.6, 0.42, 1.1]},
  "lairs": [
-  {"name": "the Court of Rust", "kind": "graves", "at": [-9200, 5800], "size": 1.2, "facing": 40, "folk": [["Rusted Armor", 4], ["Haunted Armor", 3], ["Dullahan", 1], ["Shade", 4], ["Banshee", 1]]},
-  {"name": "the Eyeless Pit", "kind": "pit", "at": [9400, 7200], "size": 1.1, "facing": -30, "folk": [["Evil Eye", 3], ["Watcher Eye", 4], ["Peeper", 5], ["Gazer", 1], ["Imp", 4]]},
-  {"name": "the Widow's Parlor", "kind": "web", "at": [-10400, -6800], "size": 1.2, "facing": 60, "folk": [["Widow Spider", 5], ["Black Widow", 2], ["Widow Matriarch", 1], ["Spider", 6]]},
-  {"name": "Gnawbone", "kind": "warren", "at": [8800, -9400], "size": 1.1, "facing": -20, "folk": [["Ratkin", 6], ["Ratkin Thief", 4], ["Ratkin Plaguebearer", 2], ["Plague Rat", 6], ["Ratkin Lord", 1]]}
+  {"name": "the Court of Rust", "kind": "graves", "at": [-9200, 5800], "size": 1.2, "facing": 40, "folk": [["Shade", 4], ["Banshee", 1], ["Rusted Armor", 4], ["Dullahan", 1], ["Haunted Armor", 3]]},
+  {"name": "the Eyeless Pit", "kind": "pit", "at": [9400, 7200], "size": 1.1, "facing": -30, "folk": [["Peeper", 5], ["Imp", 4], ["Watcher Eye", 4], ["Evil Eye", 3], ["Gazer", 1]]},
+  {"name": "the Widow's Parlor", "kind": "web", "at": [-10400, -6800], "size": 1.2, "facing": 60, "folk": [["Spider", 6], ["Dark Elf", 3], ["Dark Elf Scout", 2], ["Spider Knight", 1], ["Black Widow", 2], ["Widow Spider", 5], ["Widow Matriarch", 1]]},
+  {"name": "the Crimson Court", "kind": "ruin", "at": [12000, -2600], "size": 1.2, "facing": 0, "folk": [["Fledgling Vampire", 3], ["Vampire Knight", 2], ["Vampire Duke", 1], ["Vampire Noble", 2], ["Vampire Baron", 1], ["Vampire", 3]]},
+  {"name": "Gnawbone", "kind": "warren", "at": [8800, -9400], "size": 1.1, "facing": -20, "folk": [["Plague Rat", 6], ["Ratkin", 6], ["Ratkin Thief", 4], ["Ratkin Plaguebearer", 2], ["Ratkin Lord", 1]]}
  ],
  "wilds": [
   {"at": [3400, 11200], "radius": 1500, "folk": [["Shadow Wolf", 5], ["Dusk Stalker", 1]]},
   {"at": [-3200, -11800], "radius": 1500, "folk": [["Night Moth", 5], ["Ghost Moth", 3]]},
   {"at": [12800, 400], "radius": 1500, "folk": [["Shadow", 5], ["Long Shadow", 3]]},
-  {"at": [-13000, 11400], "radius": 1300, "folk": [["Giant Bat", 5], ["Vampire Bat", 5]]}
+  {"at": [-13000, 11400], "radius": 1300, "folk": [["Vampire Bat", 5], ["Giant Bat", 5]]}
  ]
 }

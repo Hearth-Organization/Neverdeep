@@ -73,7 +73,7 @@
   {"name": "lair-2", "lair": "the Sunless Tomb", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-2-near", "lair": "the Sunless Tomb", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-3", "lair": "the Hooded Steps", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-3-near", "lair": "the Hooded Steps", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3-near", "lair": "the Hooded Steps", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "Sandjaw's Hoard", "eye": [-54, -189, 48], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "Sandjaw's Hoard", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
@@ -92,12 +92,12 @@
  "tints": {"PaleStone": [1.0, 0.8, 0.56], "Slate": [1.6, 0.9, 0.5]},
  "lairs": [
   {"name": "the Glass Sting", "kind": "hive", "at": [9200, 6600], "size": 1.0, "facing": -30, "folk": [["Fire Ant", 9], ["Bulldog Ant", 5], ["Ant Sergeant", 2], ["Ant General", 1]]},
-  {"name": "the Sunless Tomb", "kind": "graves", "at": [-9600, 8200], "size": 1.1, "facing": 30, "folk": [["Rattling Bones", 6], ["Skeleton Knight", 2], ["Ghoul", 4], ["Specter", 1], ["Lich Apprentice", 1]]},
-  {"name": "the Hooded Steps", "kind": "ruin", "at": [-8800, -8600], "size": 1.0, "facing": 0, "folk": [["Cobra", 6], ["King Cobra", 1], ["Pit Viper", 4], ["Hooded Serpent", 2]]},
-  {"name": "Sandjaw's Hoard", "kind": "hoard", "at": [10800, -9200], "size": 1.0, "facing": -20, "folk": [["Fire Drake", 1], ["Little Drake", 3], ["Wyrmling", 3], ["Rock Lizard", 4]]}
+  {"name": "the Sunless Tomb", "kind": "graves", "at": [-9600, 8200], "size": 1.1, "facing": 30, "folk": [["Ghoul", 4], ["Rattling Bones", 6], ["Lich Apprentice", 1], ["Skeleton Knight", 2], ["Specter", 1]]},
+  {"name": "the Hooded Steps", "kind": "ruin", "at": [-8800, -8600], "size": 1.0, "facing": 0, "folk": [["Pit Viper", 4], ["Hooded Serpent", 2], ["Cobra", 6], ["King Cobra", 1]]},
+  {"name": "Sandjaw's Hoard", "kind": "hoard", "at": [10800, -9200], "size": 1.0, "facing": -20, "folk": [["Wyrmling", 3], ["Rock Lizard", 4], ["Little Drake", 3], ["Fire Drake", 1]]}
  ],
  "wilds": [
-  {"at": [3800, 11800], "radius": 1700, "folk": [["Sand Scorpion", 5], ["Scorpion", 5]]},
+  {"at": [3800, 11800], "radius": 1700, "folk": [["Scorpion", 5], ["Sand Scorpion", 5]]},
   {"at": [-12800, 600], "radius": 1700, "folk": [["Spined Lizard", 5], ["Monitor Lizard", 3]]},
   {"at": [12800, 1200], "radius": 1600, "folk": [["Snake", 6], ["Viper", 3]]},
   {"at": [-2600, -12600], "radius": 1500, "folk": [["Spine Cactus", 3], ["Cactus Guard", 3]]}

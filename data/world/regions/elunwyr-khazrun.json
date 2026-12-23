@@ -76,7 +76,7 @@
   {"name": "lair-3", "lair": "Grumblestone", "eye": [-57, -198, 50], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "Grumblestone", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Quarrymen", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Quarrymen", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4-near", "lair": "the Quarrymen", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-5", "lair": "the Coalbat Den", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-5-near", "lair": "the Coalbat Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
@@ -95,11 +95,11 @@
  "castles_before": [],
  "tints": {"PaleStone": [0.62, 0.6, 0.62], "Slate": [1.0, 0.9, 0.9]},
  "lairs": [
-  {"name": "Tallowdeep", "kind": "diggings", "at": [-7600, 6800], "size": 1.2, "facing": 30, "folk": [["Kobold", 8], ["Kobold Miner", 6], ["Kobold Digger", 4], ["Kobold Trapper", 2], ["Mine Warden", 1]]},
-  {"name": "the Ironback Pit", "kind": "hive", "at": [8600, 5200], "size": 1.1, "facing": -30, "folk": [["Iron Beetle", 5], ["Stag Beetle", 4], ["Rhino Beetle", 4], ["Goliath Beetle", 1]]},
-  {"name": "Grumblestone", "kind": "warcamp", "at": [-9800, -9600], "size": 1.1, "facing": 45, "folk": [["Ogre", 4], ["Ogre Brute", 2], ["Troll", 3], ["Orc Brawler", 6], ["Stone Troll", 1]]},
+  {"name": "Tallowdeep", "kind": "diggings", "at": [-7600, 6800], "size": 1.2, "facing": 30, "folk": [["Kobold", 8], ["Kobold Digger", 4], ["Kobold Miner", 6], ["Mine Warden", 1], ["Kobold Trapper", 2]]},
+  {"name": "the Ironback Pit", "kind": "hive", "at": [8600, 5200], "size": 1.1, "facing": -30, "folk": [["Rhino Beetle", 4], ["Stag Beetle", 4], ["Iron Beetle", 5], ["Goliath Beetle", 1]]},
+  {"name": "Grumblestone", "kind": "warcamp", "at": [-9800, -9600], "size": 1.1, "facing": 45, "folk": [["Orc Brawler", 6], ["Ogre", 4], ["Ogre Brute", 2], ["Troll", 3], ["Stone Troll", 1]]},
   {"name": "the Quarrymen", "kind": "ruin", "at": [9400, -8200], "size": 1.0, "facing": 0, "folk": [["Pebble", 6], ["Rock Sprite", 4], ["Boulder", 2], ["Stone Golem", 2], ["Granite Golem", 1]]},
-  {"name": "the Coalbat Den", "kind": "den", "at": [-3800, -13200], "size": 1.0, "facing": 20, "folk": [["Cave Bat", 7], ["Giant Bat", 3], ["Fang Bat", 4], ["Storm Bat", 1]]}
+  {"name": "the Coalbat Den", "kind": "den", "at": [-3800, -13200], "size": 1.0, "facing": 20, "folk": [["Cave Bat", 7], ["Fang Bat", 4], ["Giant Bat", 3], ["Storm Bat", 1]]}
  ],
  "wilds": [
   {"at": [5200, -3800], "radius": 1500, "folk": [["Rock Lizard", 6], ["Monitor Lizard", 3]]},

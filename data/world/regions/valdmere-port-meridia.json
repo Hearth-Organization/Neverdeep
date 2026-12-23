@@ -103,7 +103,7 @@
   {"name": "lair-2", "lair": "Cutpurse Hollow", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-2-near", "lair": "Cutpurse Hollow", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-3", "lair": "the Lantern Stones", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-3-near", "lair": "the Lantern Stones", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3-near", "lair": "the Lantern Stones", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "Mossback Glen", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "Mossback Glen", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-5", "lair": "the Rabbit King's Knoll", "eye": [-35, -121, 31], "look": [0, 6, 5], "fov": 46},
@@ -132,10 +132,10 @@
  "tints": {"PaleStone": [1.0, 1.0, 1.05], "Slate": [0.42, 1.75, 1.7]},
  "lairs": [
   {"name": "the Salt Widow", "kind": "wreck", "at": [-9400, -1200], "size": 1.0, "facing": 0, "folk": [["Shore Crab", 7], ["Rock Crab", 4], ["Hermit Crab", 3], ["Giant Crab", 1]]},
-  {"name": "Cutpurse Hollow", "kind": "stockade", "at": [9600, 7600], "size": 1.0, "facing": -35, "folk": [["Goblin Sneak", 7], ["Goblin Cutthroat", 5], ["Goblin", 5], ["Goblin Assassin", 1], ["Goblin Chief", 1]]},
+  {"name": "Cutpurse Hollow", "kind": "stockade", "at": [9600, 7600], "size": 1.0, "facing": -35, "folk": [["Goblin", 5], ["Goblin Sneak", 7], ["Goblin Cutthroat", 5], ["Goblin Assassin", 1], ["Goblin Chief", 1]]},
   {"name": "the Lantern Stones", "kind": "ruin", "at": [-7800, 10400], "size": 1.0, "facing": 20, "folk": [["Lantern Spirit", 6], ["Candle Spirit", 4], ["Haunted Armor", 3], ["Iron Sentinel", 1]]},
-  {"name": "Mossback Glen", "kind": "grove", "at": [6200, 12200], "size": 1.0, "facing": 0, "folk": [["Mandrake", 5], ["Sprout", 6], ["Snapper Plant", 3], ["Venus Trap", 2]]},
-  {"name": "the Rabbit King's Knoll", "kind": "den", "at": [12200, 1400], "size": 0.8, "facing": 70, "folk": [["Horned Rabbit", 9], ["Spike Hare", 5], ["Jackalope", 2], ["Al-miraj", 1]]}
+  {"name": "Mossback Glen", "kind": "grove", "at": [6200, 12200], "size": 1.0, "facing": 0, "folk": [["Mandrake", 5], ["Sprout", 6], ["Venus Trap", 2], ["Snapper Plant", 3]]},
+  {"name": "the Rabbit King's Knoll", "kind": "den", "at": [12200, 1400], "size": 0.8, "facing": 70, "folk": [["Horned Rabbit", 9], ["Spike Hare", 5], ["Jackalope", 2], ["Al-miraj", 1], ["Bunnykin", 3], ["Bunnykin Duelist", 2], ["Moon Dancer", 1]]}
  ],
  "wilds": [
   {"at": [-11200, 5200], "radius": 1500, "folk": [["Horned Rabbit", 7], ["Red Fox", 3]]},

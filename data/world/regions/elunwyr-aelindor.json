@@ -84,7 +84,7 @@
   {"name": "lair-2", "lair": "the Pearl Wreck", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-2-near", "lair": "the Pearl Wreck", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-3", "lair": "the Listening Stones", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-3-near", "lair": "the Listening Stones", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3-near", "lair": "the Listening Stones", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "Briarhold", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "Briarhold", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
  ],
@@ -102,15 +102,15 @@
  ],
  "tints": {"PaleStone": [1.0, 0.98, 1.08], "Slate": [1.6, 1.5, 2.5]},
  "lairs": [
-  {"name": "the Hollow Pines Web", "kind": "web", "at": [-9200, -4200], "size": 1.0, "facing": 40, "folk": [["Orb Weaver", 5], ["Jumping Spider", 5], ["Blink Weaver", 2], ["Half-Spider", 1]]},
-  {"name": "the Pearl Wreck", "kind": "wreck", "at": [9600, 2200], "size": 1.0, "facing": 0, "folk": [["Pearl Spirit", 3], ["Hermit Crab", 5], ["Spider Crab", 4], ["Iron Crab", 1]]},
-  {"name": "the Listening Stones", "kind": "ruin", "at": [-10600, 11200], "size": 1.0, "facing": 0, "folk": [["Song Spirit", 4], ["Guiding Light", 5], ["Granite Golem", 2], ["Rune Golem", 1]]},
+  {"name": "the Hollow Pines Web", "kind": "web", "at": [-9200, -4200], "size": 1.0, "facing": 40, "folk": [["Jumping Spider", 5], ["Orb Weaver", 5], ["Blink Weaver", 2], ["Half-Spider", 1]]},
+  {"name": "the Pearl Wreck", "kind": "wreck", "at": [9600, 2200], "size": 1.0, "facing": 0, "folk": [["Hermit Crab", 5], ["Spider Crab", 4], ["Iron Crab", 1], ["Pearl Spirit", 3]]},
+  {"name": "the Listening Stones", "kind": "ruin", "at": [-10600, 11200], "size": 1.0, "facing": 0, "folk": [["Guiding Light", 5], ["Song Spirit", 4], ["Dryad", 3], ["Forest Lady", 1], ["Grove Keeper", 2], ["Granite Golem", 2], ["Rune Golem", 1]]},
   {"name": "Briarhold", "kind": "grove", "at": [10800, 11600], "size": 1.1, "facing": -20, "folk": [["Briar", 5], ["Briar Beast", 4], ["Thorn Wolf", 3], ["Cactus Guard", 2], ["Thorn Warden", 1]]}
  ],
  "wilds": [
   {"at": [-13000, 1400], "radius": 1500, "folk": [["Moon Rabbit", 8]]},
   {"at": [6400, 12800], "radius": 1500, "folk": [["Shrine Fox", 3], ["Ember Fox", 3]]},
-  {"at": [-5200, 12600], "radius": 1500, "folk": [["Moon Moth", 4], ["Bee", 6]]},
+  {"at": [-5200, 12600], "radius": 1500, "folk": [["Bee", 6], ["Moon Moth", 4]]},
   {"at": [12800, 3400], "radius": 1200, "folk": [["Crab", 6], ["Shore Crab", 5]]}
  ]
 }

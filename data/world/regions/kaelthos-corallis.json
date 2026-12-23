@@ -90,7 +90,7 @@
   {"name": "lair-3", "lair": "Croakholm", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "Croakholm", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Coilstone", "eye": [-37, -129, 33], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Coilstone", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Coilstone", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "roads_before": [
   {"name": "the Shell Road", "points": [[2200, 500], [0, -400], [-4000, -1800], [-8500, -3200], [-13200, -2400]], "width": 16, "kind": "dirt"},
@@ -110,10 +110,10 @@
  ],
  "tints": {"PaleStone": [1.08, 0.92, 0.84], "Slate": [0.42, 2.2, 2.3]},
  "lairs": [
-  {"name": "the Smugglers' Bones", "kind": "wreck", "at": [-9200, -4600], "size": 1.0, "facing": 0, "folk": [["Crab", 6], ["Spider Crab", 4], ["Hermit Crab", 4], ["Giant Crab", 1]]},
-  {"name": "the Greenmaw", "kind": "grove", "at": [6200, 5200], "size": 1.1, "facing": -20, "folk": [["Snapper Plant", 5], ["Venus Trap", 3], ["Pitcher Maw", 1], ["Poison Frog", 5], ["Mandrake", 3]]},
-  {"name": "Croakholm", "kind": "reeds", "at": [-1200, 8600], "size": 1.0, "facing": 0, "folk": [["Frogman", 6], ["Frog Warrior", 5], ["Frog Ranger", 2], ["Giant Frog", 3], ["Frog Sage", 1]]},
-  {"name": "the Coilstone", "kind": "ruin", "at": [5800, -3600], "size": 0.9, "facing": 30, "folk": [["Viper", 5], ["Cobra", 4], ["Hooded Serpent", 2], ["Naga Warrior", 1]]}
+  {"name": "the Smugglers' Bones", "kind": "wreck", "at": [12400, 8800], "size": 1.0, "facing": 0, "folk": [["Crab", 6], ["Hermit Crab", 4], ["Spider Crab", 4], ["Mermaid", 2], ["Siren", 1], ["Giant Crab", 1]]},
+  {"name": "the Greenmaw", "kind": "grove", "at": [-5400, 1800], "size": 1.1, "facing": -20, "folk": [["Mandrake", 3], ["Poison Frog", 5], ["Pitcher Maw", 1], ["Venus Trap", 3], ["Snapper Plant", 5]]},
+  {"name": "Croakholm", "kind": "reeds", "at": [-1200, 8600], "size": 1.0, "facing": 0, "folk": [["Giant Frog", 3], ["Frog Warrior", 5], ["Frog Ranger", 2], ["Frog Sage", 1], ["Frogman", 6]]},
+  {"name": "the Coilstone", "kind": "ruin", "at": [-1700, -15300], "size": 0.9, "facing": 30, "folk": [["Viper", 5], ["Hooded Serpent", 2], ["Naga Warrior", 1], ["Cobra", 4]]}
  ],
  "wilds": [
   {"at": [3600, 4200], "radius": 1200, "folk": [["Gecko", 6], ["Chameleon", 4]]},

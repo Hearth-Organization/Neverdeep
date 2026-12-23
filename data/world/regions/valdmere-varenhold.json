@@ -122,19 +122,19 @@
  ],
  "falls": [],
  "lairs": [
-  {"name": "Crooktooth Stockade", "kind": "stockade", "at": [-9800, -5200], "size": 1.2, "facing": 25, "folk": [["Goblin", 9], ["Goblin Scrapper", 5], ["Goblin Raider", 4], ["Goblin Shaman", 1], ["Goblin Boss", 1], ["Pack Wolf", 3]]},
-  {"name": "the Tusk of Gorram", "kind": "warcamp", "at": [10400, 6800], "size": 1.3, "facing": -40, "folk": [["Orc Brawler", 8], ["Orc Warrior", 7], ["Orc Raider", 5], ["Orc Berserker", 2], ["Orc Shaman", 1], ["Orc Captain", 1], ["Ogre", 2]]},
-  {"name": "Greyfang Den", "kind": "den", "at": [-11200, 7600], "size": 1.0, "facing": 60, "folk": [["Grey Wolf", 6], ["Young Wolf", 3], ["Wolf Pup", 4], ["Alpha Wolf", 1]]},
-  {"name": "the Toadstool Ring", "kind": "grove", "at": [7600, -9800], "size": 1.0, "facing": 0, "folk": [["Mushroom Folk", 7], ["Puffball", 5], ["Glowcap", 5], ["Spore Walker", 2], ["Fungal Knight", 1]]},
-  {"name": "Saint Orlan's Rest", "kind": "graves", "at": [-4200, 11200], "size": 1.0, "facing": 10, "folk": [["Skeleton", 6], ["Rattling Bones", 4], ["Zombie", 4], ["Ghost", 2], ["Skeleton Knight", 1]]},
-  {"name": "the Dripping Pools", "kind": "pool", "at": [3200, -12200], "size": 1.0, "facing": 0, "folk": [["Slime", 7], ["Soft Slime", 4], ["Acid Slime", 3], ["Bubble Slime", 3], ["King Slime", 1]]},
+  {"name": "Crooktooth Stockade", "kind": "stockade", "at": [-9800, -5200], "size": 1.2, "facing": 25, "folk": [["Goblin", 9], ["Goblin Shaman", 1], ["Goblin Scrapper", 5], ["Goblin Raider", 4], ["Goblin Boss", 1], ["Pack Wolf", 3]]},
+  {"name": "the Tusk of Gorram", "kind": "warcamp", "at": [10400, 6800], "size": 1.3, "facing": -40, "folk": [["Orc Brawler", 8], ["Orc Raider", 5], ["Orc Shaman", 1], ["Orc Warrior", 7], ["Orc Berserker", 2], ["Orc Captain", 1], ["Ogre", 2]]},
+  {"name": "Greyfang Den", "kind": "den", "at": [-11200, 7600], "size": 1.0, "facing": 60, "folk": [["Wolf Pup", 4], ["Young Wolf", 3], ["Grey Wolf", 6], ["Alpha Wolf", 1]]},
+  {"name": "the Toadstool Ring", "kind": "grove", "at": [7600, -9800], "size": 1.0, "facing": 0, "folk": [["Glowcap", 5], ["Spore Walker", 2], ["Puffball", 5], ["Mushroom Folk", 7], ["Fungal Knight", 1]]},
+  {"name": "Saint Orlan's Rest", "kind": "graves", "at": [-4200, 11200], "size": 1.0, "facing": 10, "folk": [["Ghost", 2], ["Skeleton", 6], ["Zombie", 4], ["Rattling Bones", 4], ["Skeleton Knight", 1]]},
+  {"name": "the Dripping Pools", "kind": "pool", "at": [3200, -12200], "size": 1.0, "facing": 0, "folk": [["Slime", 7], ["Acid Slime", 3], ["Soft Slime", 4], ["Bubble Slime", 3], ["Slime Maiden", 1], ["Slime Dancer", 1], ["King Slime", 1]]},
   {"name": "the Webwood", "kind": "web", "at": [12600, -3600], "size": 1.0, "facing": 90, "folk": [["Spider", 6], ["Web Spinner", 4], ["Orb Weaver", 2], ["Weaver Spider", 1]]}
  ],
  "wilds": [
   {"at": [-7000, -9000], "radius": 1500, "folk": [["Horned Rabbit", 9], ["Red Fox", 3]]},
   {"at": [8600, 1800], "radius": 1400, "folk": [["Slime", 8], ["Soft Slime", 4]]},
-  {"at": [-12200, 1200], "radius": 1600, "folk": [["Grey Wolf", 5], ["Horned Rabbit", 6]]},
-  {"at": [1500, 9600], "radius": 1500, "folk": [["Bee", 5], ["Honey Bee", 5], ["Sprout", 4]]},
-  {"at": [6000, 12000], "radius": 1500, "folk": [["Horned Charger", 4], ["Spike Hare", 6]]}
+  {"at": [-12200, 1200], "radius": 1600, "folk": [["Horned Rabbit", 6], ["Grey Wolf", 5]]},
+  {"at": [1500, 9600], "radius": 1500, "folk": [["Bee", 5], ["Sprout", 4], ["Honey Bee", 5]]},
+  {"at": [6000, 12000], "radius": 1500, "folk": [["Spike Hare", 6], ["Horned Charger", 4]]}
  ]
 }

@@ -88,7 +88,7 @@
   {"name": "lair-3", "lair": "the Tomb of the Ninth King", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-3-near", "lair": "the Tomb of the Ninth King", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Whispering Pillars", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-4-near", "lair": "the Whispering Pillars", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58}
+  {"name": "lair-4-near", "lair": "the Whispering Pillars", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58}
  ],
  "roads_before": [
   {"name": "the River Road", "points": [[1900, -17500], [2400, -12000], [1500, -7000], [2100, -2600], [3400, 1000], [2400, 6200], [1600, 9800], [1200, 17500]], "width": 26, "kind": "paved"},
@@ -111,14 +111,14 @@
  "tints": {"PaleStone": [1.1, 0.95, 0.72], "Slate": [3.4, 2.1, 0.55]},
  "lairs": [
   {"name": "the Stinging Court", "kind": "den", "at": [-9400, 6200], "size": 1.0, "facing": 40, "folk": [["Sand Scorpion", 6], ["Rock Scorpion", 4], ["Armored Scorpion", 2], ["Deathstalker", 1]]},
-  {"name": "Dustfang Camp", "kind": "warcamp", "at": [9600, 7800], "size": 1.0, "facing": -40, "folk": [["Hobgoblin", 7], ["Hob Soldier", 5], ["Bugbear", 2], ["Hobgoblin Warlord", 1], ["Hell Scout", 2]]},
-  {"name": "the Tomb of the Ninth King", "kind": "graves", "at": [-10200, -8200], "size": 1.2, "facing": 20, "folk": [["Skeleton Warrior", 5], ["Skeleton Mage", 3], ["Shambler", 4], ["Grave Wraith", 2], ["Bone Necromancer", 1]]},
-  {"name": "the Whispering Pillars", "kind": "ruin", "at": [8400, -9600], "size": 1.1, "facing": 0, "folk": [["Mud Golem", 3], ["Brick Golem", 2], ["Gust", 5], ["Wind Sprite", 3], ["Whirlwind", 1]]}
+  {"name": "Dustfang Camp", "kind": "warcamp", "at": [9600, 7800], "size": 1.0, "facing": -40, "folk": [["Hobgoblin", 7], ["Hell Scout", 2], ["Hob Soldier", 5], ["Bugbear", 2], ["Hobgoblin Warlord", 1]]},
+  {"name": "the Tomb of the Ninth King", "kind": "graves", "at": [-10200, -8200], "size": 1.2, "facing": 20, "folk": [["Skeleton Mage", 3], ["Shambler", 4], ["Skeleton Warrior", 5], ["Bone Necromancer", 1], ["Grave Wraith", 2]]},
+  {"name": "the Whispering Pillars", "kind": "ruin", "at": [8400, -9600], "size": 1.1, "facing": 0, "folk": [["Gust", 5], ["Wind Sprite", 3], ["Mud Golem", 3], ["Whirlwind", 1], ["Brick Golem", 2]]}
  ],
  "wilds": [
   {"at": [-5200, 11200], "radius": 1700, "folk": [["Sand Scorpion", 6], ["Spined Lizard", 4]]},
-  {"at": [11800, 600], "radius": 1700, "folk": [["Monitor Lizard", 5], ["Snake", 5]]},
-  {"at": [3200, -12800], "radius": 1700, "folk": [["Cactus Guard", 4], ["Spine Cactus", 2]]},
+  {"at": [11800, 600], "radius": 1700, "folk": [["Snake", 5], ["Monitor Lizard", 5]]},
+  {"at": [3200, -12800], "radius": 1700, "folk": [["Spine Cactus", 2], ["Cactus Guard", 4]]},
   {"at": [-13000, -1600], "radius": 1600, "folk": [["Locust", 7], ["Locust Swarm", 2]]}
  ]
 }
