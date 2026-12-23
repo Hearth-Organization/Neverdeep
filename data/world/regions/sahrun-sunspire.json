@@ -2,761 +2,84 @@
  "name": "Sunspire and the Buried Empire",
  "continent": "Sahrun",
  "look": "sahrun",
- "place": [
-  62.0,
-  -30.0
- ],
+ "place": [62.0, -30.0],
  "half": 15840,
  "base": 900,
  "rolling": 20,
  "time": "day",
  "ridges": [
-  {
-   "name": "the Anvil Mesas",
-   "points": [
-    [
-     7600,
-     11200
-    ],
-    [
-     10800,
-     13600
-    ],
-    [
-     13600,
-     12400
-    ],
-    [
-     17500,
-     15000
-    ]
-   ],
-   "height": 520,
-   "width": 3000,
-   "sharp": 0.0,
-   "mesa": true,
-   "label": [
-    12000,
-    10600
-   ]
-  },
-  {
-   "name": "the Pillars of Asht",
-   "points": [
-    [
-     12600,
-     2600
-    ],
-    [
-     14600,
-     4800
-    ],
-    [
-     17500,
-     4400
-    ]
-   ],
-   "height": 380,
-   "width": 2000,
-   "sharp": 0.0,
-   "mesa": true,
-   "label": [
-    14200,
-    1800
-   ]
-  },
-  {
-   "name": "the Burnt Hills (far)",
-   "points": [
-    [
-     -90000,
-     50000
-    ],
-    [
-     -30000,
-     46000
-    ],
-    [
-     30000,
-     54000
-    ],
-    [
-     90000,
-     48000
-    ]
-   ],
-   "height": 2800,
-   "width": 24000,
-   "sharp": 0.6
-  },
-  {
-   "name": "the Glass Mesas (far)",
-   "points": [
-    [
-     -60000,
-     -40000
-    ],
-    [
-     -30000,
-     -55000
-    ]
-   ],
-   "height": 1500,
-   "width": 16000,
-   "sharp": 0.3,
-   "mesa": true
-  }
+  {"name": "the Anvil Mesas", "points": [[7600, 11200], [10800, 13600], [13600, 12400], [17500, 15000]], "height": 520, "width": 3000, "sharp": 0.0, "mesa": true, "label": [12000, 10600]},
+  {"name": "the Pillars of Asht", "points": [[12600, 2600], [14600, 4800], [17500, 4400]], "height": 380, "width": 2000, "sharp": 0.0, "mesa": true, "label": [14200, 1800]},
+  {"name": "the Burnt Hills (far)", "points": [[-90000, 50000], [-30000, 46000], [30000, 54000], [90000, 48000]], "height": 2800, "width": 24000, "sharp": 0.6},
+  {"name": "the Glass Mesas (far)", "points": [[-60000, -40000], [-30000, -55000]], "height": 1500, "width": 16000, "sharp": 0.3, "mesa": true}
  ],
  "hills": [],
  "lakes": [
-  {
-   "name": "the Well of Dunehold",
-   "outline": [
-    [
-     -11400,
-     -8400
-    ],
-    [
-     -9800,
-     -7800
-    ],
-    [
-     -8600,
-     -8800
-    ],
-    [
-     -9000,
-     -10600
-    ],
-    [
-     -10600,
-     -11200
-    ],
-    [
-     -11800,
-     -10000
-    ]
-   ],
-   "level": 1,
-   "depth": 14
-  }
+  {"name": "the Well of Dunehold", "outline": [[-11400, -8400], [-9800, -7800], [-8600, -8800], [-9000, -10600], [-10600, -11200], [-11800, -10000]], "level": 1, "depth": 14}
  ],
  "dunes": [
-  {
-   "name": "the Western Sea",
-   "outline": [
-    [
-     -17500,
-     -4200
-    ],
-    [
-     -7400,
-     -4600
-    ],
-    [
-     -6200,
-     -2000
-    ],
-    [
-     -5800,
-     3000
-    ],
-    [
-     -6400,
-     8000
-    ],
-    [
-     -6800,
-     17500
-    ],
-    [
-     -17500,
-     17500
-    ]
-   ],
-   "label": [
-    -12000,
-    5000
-   ],
-   "height": 170,
-   "spacing": 950,
-   "angle": 24
-  },
-  {
-   "name": "the Southern Sea",
-   "outline": [
-    [
-     -6200,
-     -17500
-    ],
-    [
-     17500,
-     -17500
-    ],
-    [
-     17500,
-     -6400
-    ],
-    [
-     9000,
-     -6200
-    ],
-    [
-     5600,
-     -5200
-    ],
-    [
-     0,
-     -5800
-    ],
-    [
-     -4800,
-     -5200
-    ],
-    [
-     -5600,
-     -9000
-    ],
-    [
-     -7000,
-     -13400
-    ],
-    [
-     -6600,
-     -17500
-    ]
-   ],
-   "label": [
-    4000,
-    -12000
-   ],
-   "height": 170,
-   "spacing": 950,
-   "angle": 24
-  },
-  {
-   "name": "the Eastern Sea",
-   "outline": [
-    [
-     6200,
-     -5000
-    ],
-    [
-     17500,
-     -6000
-    ],
-    [
-     17500,
-     1200
-    ],
-    [
-     11000,
-     1400
-    ],
-    [
-     8600,
-     6000
-    ],
-    [
-     6400,
-     8200
-    ],
-    [
-     5800,
-     3000
-    ]
-   ],
-   "label": "none",
-   "height": 170,
-   "spacing": 950,
-   "angle": 24
-  },
-  {
-   "name": "the Northern Sea",
-   "outline": [
-    [
-     -6000,
-     8400
-    ],
-    [
-     6000,
-     8600
-    ],
-    [
-     6400,
-     10000
-    ],
-    [
-     7000,
-     17500
-    ],
-    [
-     -6800,
-     17500
-    ]
-   ],
-   "label": [
-    0,
-    13000
-   ],
-   "height": 170,
-   "spacing": 950,
-   "angle": 24
-  }
+  {"name": "the Western Sea", "outline": [[-17500, -4200], [-7400, -4600], [-6200, -2000], [-5800, 3000], [-6400, 8000], [-6800, 17500], [-17500, 17500]], "label": [-12000, 5000], "height": 170, "spacing": 950, "angle": 24},
+  {"name": "the Southern Sea", "outline": [[-6200, -17500], [17500, -17500], [17500, -6400], [9000, -6200], [5600, -5200], [0, -5800], [-4800, -5200], [-5600, -9000], [-7000, -13400], [-6600, -17500]], "label": [4000, -12000], "height": 170, "spacing": 950, "angle": 24},
+  {"name": "the Eastern Sea", "outline": [[6200, -5000], [17500, -6000], [17500, 1200], [11000, 1400], [8600, 6000], [6400, 8200], [5800, 3000]], "label": "none", "height": 170, "spacing": 950, "angle": 24},
+  {"name": "the Northern Sea", "outline": [[-6000, 8400], [6000, 8600], [6400, 10000], [7000, 17500], [-6800, 17500]], "label": [0, 13000], "height": 170, "spacing": 950, "angle": 24}
  ],
  "woods": [
-  {
-   "name": "the Well Palms",
-   "outline": [
-    [
-     -12400,
-     -7000
-    ],
-    [
-     -8200,
-     -6800
-    ],
-    [
-     -7400,
-     -9400
-    ],
-    [
-     -8600,
-     -11800
-    ],
-    [
-     -12200,
-     -12000
-    ],
-    [
-     -12800,
-     -9600
-    ]
-   ],
-   "kind": "palm",
-   "density": 0.45,
-   "label": "none"
-  }
+  {"name": "the Well Palms", "outline": [[-12400, -7000], [-8200, -6800], [-7400, -9400], [-8600, -11800], [-12200, -12000], [-12800, -9600]], "kind": "palm", "density": 0.45, "label": "none"}
  ],
  "farmland": [
-  {
-   "name": "the Well Gardens",
-   "outline": [
-    [
-     -15800,
-     -6000
-    ],
-    [
-     -12600,
-     -6200
-    ],
-    [
-     -13200,
-     -10200
-    ],
-    [
-     -15800,
-     -10400
-    ]
-   ],
-   "kind": "green",
-   "density": 300,
-   "angle": 10
-  }
+  {"name": "the Well Gardens", "outline": [[-15800, -6000], [-12600, -6200], [-13200, -10200], [-15800, -10400]], "kind": "green", "density": 300, "angle": 10}
  ],
  "roads": [
-  {
-   "name": "the Caravan Way",
-   "points": [
-    [
-     -10200,
-     -5600
-    ],
-    [
-     -7200,
-     -3600
-    ],
-    [
-     -4000,
-     -1600
-    ],
-    [
-     -1600,
-     200
-    ],
-    [
-     0,
-     1200
-    ]
-   ],
-   "width": 14,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Salt Track",
-   "points": [
-    [
-     0,
-     1200
-    ],
-    [
-     3400,
-     600
-    ],
-    [
-     7200,
-     -1400
-    ],
-    [
-     11800,
-     -3000
-    ],
-    [
-     17500,
-     -4600
-    ]
-   ],
-   "width": 10,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Well Road",
-   "points": [
-    [
-     -17500,
-     -8600
-    ],
-    [
-     -13600,
-     -7400
-    ],
-    [
-     -10200,
-     -5600
-    ]
-   ],
-   "width": 14,
-   "kind": "dirt"
-  },
-  {
-   "name": "Qarn Well Cross",
-   "points": [
-    [
-     11529,
-     -3389
-    ],
-    [
-     11362,
-     -3321
-    ],
-    [
-     11190,
-     -3266
-    ],
-    [
-     11018,
-     -3211
-    ],
-    [
-     10842,
-     -3171
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Qarn Well Track",
-   "points": [
-    [
-     11327,
-     -2835
-    ],
-    [
-     11196,
-     -3098
-    ],
-    [
-     11190,
-     -3266
-    ],
-    [
-     11135,
-     -3438
-    ],
-    [
-     11063,
-     -3604
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Qarn Well Back Lane",
-   "points": [
-    [
-     11375,
-     -3516
-    ],
-    [
-     11131,
-     -3450
-    ],
-    [
-     10882,
-     -3416
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  }
+  {"name": "the Caravan Way", "points": [[-9285.0, -4990.0], [-7200, -3600], [-4000, -1600], [-1600, 200], [0, 1200]], "width": 14, "kind": "paved"},
+  {"name": "the Salt Track", "points": [[0.0, 1200.0], [3400, 600], [7200, -1400], [11800, -3000], [17500, -4600]], "width": 10, "kind": "dirt"},
+  {"name": "the Well Road", "points": [[-17500.0, -8600.0], [-13600, -7400], [-10200, -7316], [-10200, -6900], [-10200, -6705]], "width": 24, "kind": "paved"},
+  {"name": "Qarn Well Cross", "points": [[11529.0, -3389.0], [11362, -3321], [11190, -3266], [11018, -3211], [10842, -3171]], "width": 12, "kind": "dirt"},
+  {"name": "Qarn Well Track", "points": [[11327.0, -2835.0], [11196, -3098], [11190, -3266], [11135, -3438], [11063, -3604]], "width": 12, "kind": "dirt"},
+  {"name": "Qarn Well Back Lane", "points": [[11375.0, -3516.0], [11131, -3450], [10882, -3416]], "width": 12, "kind": "dirt"}
  ],
  "towns": [
-  {
-   "name": "Dunehold",
-   "at": [
-    -10200,
-    -5600
-   ],
-   "kind": "capital",
-   "radius": 1200,
-   "walls": true,
-   "rings": 3,
-   "seed": 501
-  },
-  {
-   "name": "Qarn Well",
-   "at": [
-    11200,
-    -3200
-   ],
-   "kind": "village",
-   "radius": 420,
-   "walls": false,
-   "seed": 503
-  }
+  {"name": "Dunehold", "at": [-10200, -5600], "kind": "capital", "radius": 1300, "walls": true, "rings": 5, "seed": 501, "crown": 230, "lean": [0, 160], "order": "dune", "markets": [{"at": [-10200, -6845], "size": [212, 100]}]},
+  {"name": "Qarn Well", "at": [11200, -3200], "kind": "village", "radius": 420, "walls": false, "seed": 503}
  ],
  "castles": [
-  {
-   "name": "the Warden's Fort",
-   "at": [
-    -8200,
-    -3400
-   ],
-   "size": 0.55,
-   "facing": 40,
-   "seed": 511
-  }
+  {"name": "the Warden's Fort", "at": [-10200, -5440], "size": 1.07, "facing": 0, "order": "dune", "seed": 504}
  ],
  "things": [
-  {
-   "name": "the Sunspire",
-   "at": [
-    0,
-    1600
-   ],
-   "kind": "spire",
-   "facing": 15,
-   "seed": 521
-  },
-  {
-   "name": "the Hall of Kings",
-   "at": [
-    -1800,
-    -800
-   ],
-   "kind": "ruins",
-   "facing": 15,
-   "seed": 522
-  },
-  {
-   "name": "the Drowned Colonnade",
-   "at": [
-    2600,
-    4000
-   ],
-   "kind": "ruins",
-   "facing": 105,
-   "seed": 523
-  },
-  {
-   "name": "the Gate of Asht",
-   "at": [
-    -2600,
-    2800
-   ],
-   "kind": "ruins",
-   "facing": 60,
-   "seed": 524
-  },
-  {
-   "name": "the Sunk Market",
-   "at": [
-    2600,
-    -900
-   ],
-   "kind": "ruins",
-   "facing": 200,
-   "seed": 525
-  },
-  {
-   "name": "the Outer Ruins",
-   "at": [
-    -5200,
-    5200
-   ],
-   "kind": "ruins",
-   "facing": 330,
-   "seed": 526
-  },
-  {
-   "name": "the Pilgrims' Shrine",
-   "at": [
-    -4200,
-    -1800
-   ],
-   "kind": "temple",
-   "facing": 45,
-   "seed": 527
-  },
-  {
-   "name": "farm",
-   "at": [
-    -14400,
-    -11800
-   ],
-   "kind": "farm",
-   "facing": 20,
-   "seed": 531
-  }
+  {"name": "the Sunspire", "at": [0, 1600], "kind": "spire", "facing": 15, "seed": 521},
+  {"name": "the Hall of Kings", "at": [-1800, -800], "kind": "ruins", "facing": 15, "seed": 522},
+  {"name": "the Drowned Colonnade", "at": [2600, 4000], "kind": "ruins", "facing": 105, "seed": 523},
+  {"name": "the Gate of Asht", "at": [-2600, 2800], "kind": "ruins", "facing": 60, "seed": 524},
+  {"name": "the Sunk Market", "at": [2600, -900], "kind": "ruins", "facing": 200, "seed": 525},
+  {"name": "the Outer Ruins", "at": [-5200, 5200], "kind": "ruins", "facing": 330, "seed": 526},
+  {"name": "the Pilgrims' Shrine", "at": [-4200, -1800], "kind": "temple", "facing": 45, "seed": 527},
+  {"name": "farm", "at": [-14400, -11800], "kind": "farm", "facing": 20, "seed": 531}
  ],
  "views": [
-  {
-   "name": "spire",
-   "eye": [
-    -1500,
-    -1600,
-    15
-   ],
-   "look": [
-    0,
-    1600,
-    300
-   ],
-   "fov": 60
-  },
-  {
-   "name": "foot",
-   "eye": [
-    -700,
-    -300,
-    8
-   ],
-   "look": [
-    0,
-    1600,
-    260
-   ],
-   "fov": 64
-  },
-  {
-   "name": "colonnade",
-   "eye": [
-    -1500,
-    -1000,
-    8
-   ],
-   "look": [
-    0,
-    1600,
-    120
-   ],
-   "fov": 62
-  },
-  {
-   "name": "dunes",
-   "eye": [
-    -5600,
-    8400,
-    200
-   ],
-   "look": [
-    0,
-    1600,
-    250
-   ],
-   "fov": 58
-  },
-  {
-   "name": "approach",
-   "eye": [
-    -4600,
-    -3800,
-    15
-   ],
-   "look": [
-    0,
-    1600,
-    140
-   ],
-   "fov": 56
-  },
-  {
-   "name": "town",
-   "eye": [
-    -7800,
-    -3800,
-    60
-   ],
-   "look": [
-    -10200,
-    -5800,
-    10
-   ],
-   "fov": 60
-  },
-  {
-   "name": "well",
-   "eye": [
-    -7900,
-    -9000,
-    15
-   ],
-   "look": [
-    -10400,
-    -9600,
-    5
-   ],
-   "fov": 60
-  },
-  {
-   "name": "mesas",
-   "eye": [
-    4600,
-    7600,
-    40
-   ],
-   "look": [
-    11000,
-    12400,
-    200
-   ],
-   "fov": 58
-  },
-  {
-   "name": "over",
-   "eye": [
-    -9000,
-    -14000,
-    3800
-   ],
-   "look": [
-    0,
-    1600,
-    0
-   ],
-   "fov": 55
-  }
- ]
+  {"name": "spire", "eye": [-1500, -1600, 15], "look": [0, 1600, 300], "fov": 60},
+  {"name": "foot", "eye": [-700, -300, 8], "look": [0, 1600, 260], "fov": 64},
+  {"name": "colonnade", "eye": [-1500, -1000, 8], "look": [0, 1600, 120], "fov": 62},
+  {"name": "dunes", "eye": [-5600, 8400, 200], "look": [0, 1600, 250], "fov": 58},
+  {"name": "approach", "eye": [-4600, -3800, 15], "look": [0, 1600, 140], "fov": 56},
+  {"name": "well", "eye": [-7900, -9000, 15], "look": [-10400, -9600, 5], "fov": 60},
+  {"name": "mesas", "eye": [4600, 7600, 40], "look": [11000, 12400, 200], "fov": 58},
+  {"name": "over", "eye": [-9000, -14000, 3800], "look": [0, 1600, 0], "fov": 55},
+  {"name": "new-vista", "eye": [-11175.0, -9500.0, 90], "look": [-10200.0, -5600, 172.5], "fov": 36},
+  {"name": "new-gate", "eye": [-10270, -7329.0, 9], "look": [-10190, -6770.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-10206, -6889.4, 6.4], "look": [-10190, -6805.4, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-10369.0, -5830.0, 10], "look": [-10190, -5440, 95], "fov": 66}
+ ],
+ "roads_before": [
+  {"name": "the Caravan Way", "points": [[-10200, -5600], [-7200, -3600], [-4000, -1600], [-1600, 200], [0, 1200]], "width": 14, "kind": "dirt"},
+  {"name": "the Salt Track", "points": [[0, 1200], [3400, 600], [7200, -1400], [11800, -3000], [17500, -4600]], "width": 10, "kind": "dirt"},
+  {"name": "the Well Road", "points": [[-17500, -8600], [-13600, -7400], [-10200, -5600]], "width": 14, "kind": "dirt"},
+  {"name": "Qarn Well Cross", "points": [[11529, -3389], [11362, -3321], [11190, -3266], [11018, -3211], [10842, -3171]], "width": 12, "kind": "dirt"},
+  {"name": "Qarn Well Track", "points": [[11327, -2835], [11196, -3098], [11190, -3266], [11135, -3438], [11063, -3604]], "width": 12, "kind": "dirt"},
+  {"name": "Qarn Well Back Lane", "points": [[11375, -3516], [11131, -3450], [10882, -3416]], "width": 12, "kind": "dirt"}
+ ],
+ "views_before": ["spire", "foot", "colonnade", "dunes", "approach", "town", "well", "mesas", "over"],
+ "castles_before": [
+  {"name": "the Warden's Fort", "at": [-8200, -3400], "size": 0.55, "facing": 40, "seed": 511}
+ ],
+ "tints": {"PaleStone": [1.0, 0.8, 0.56], "Slate": [1.6, 0.9, 0.5]}
 }

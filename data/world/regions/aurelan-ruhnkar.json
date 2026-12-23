@@ -2,844 +2,105 @@
  "name": "Ruhn Kar and the Sky Stones",
  "continent": "Aurelan",
  "look": "aurelan",
- "place": [
-  -74.0,
-  -44.0
- ],
+ "place": [-74.0, -44.0],
  "half": 15840,
  "base": 6200,
  "rolling": 90,
  "time": "day",
  "ridges": [
-  {
-   "name": "the Khagan Hills",
-   "points": [
-    [
-     -17500,
-     -12000
-    ],
-    [
-     -9000,
-     -14500
-    ],
-    [
-     -2000,
-     -13200
-    ],
-    [
-     4000,
-     -15500
-    ]
-   ],
-   "height": 900,
-   "width": 5000,
-   "sharp": 0.4
-  },
-  {
-   "name": "the Roof of the World (far)",
-   "points": [
-    [
-     -90000,
-     50000
-    ],
-    [
-     -30000,
-     38000
-    ],
-    [
-     30000,
-     46000
-    ],
-    [
-     90000,
-     40000
-    ]
-   ],
-   "height": 13000,
-   "width": 30000,
-   "sharp": 1.0
-  },
-  {
-   "name": "the Red Tablelands (far)",
-   "points": [
-    [
-     50000,
-     -30000
-    ],
-    [
-     70000,
-     -10000
-    ]
-   ],
-   "height": 2400,
-   "width": 16000,
-   "sharp": 0.0,
-   "mesa": true
-  }
+  {"name": "the Khagan Hills", "points": [[-17500, -12000], [-9000, -14500], [-2000, -13200], [4000, -15500]], "height": 900, "width": 5000, "sharp": 0.4},
+  {"name": "the Roof of the World (far)", "points": [[-90000, 50000], [-30000, 38000], [30000, 46000], [90000, 40000]], "height": 13000, "width": 30000, "sharp": 1.0},
+  {"name": "the Red Tablelands (far)", "points": [[50000, -30000], [70000, -10000]], "height": 2400, "width": 16000, "sharp": 0.0, "mesa": true}
  ],
  "hills": [
-  {
-   "name": "the Court Mound",
-   "at": [
-    -1600,
-    -4800
-   ],
-   "height": 130,
-   "radius": 1300
-  },
-  {
-   "name": "the Watcher",
-   "at": [
-    9600,
-    9000
-   ],
-   "height": 320,
-   "radius": 2200
-  }
+  {"name": "the Court Mound", "at": [-1600, -4800], "height": 130, "radius": 1300},
+  {"name": "the Watcher", "at": [9600, 9000], "height": 320, "radius": 2200}
  ],
  "rivers": [
-  {
-   "name": "the Khal",
-   "points": [
-    [
-     -17500,
-     6000
-    ],
-    [
-     -10000,
-     4200
-    ],
-    [
-     -6000,
-     6400
-    ],
-    [
-     -2000,
-     3000
-    ],
-    [
-     2400,
-     4200
-    ],
-    [
-     6000,
-     1200
-    ],
-    [
-     10000,
-     2600
-    ],
-    [
-     17500,
-     600
-    ]
-   ],
-   "width": [
-    110,
-    160
-   ],
-   "level": -24,
-   "depth": 10,
-   "plain": 500,
-   "lava": false
-  }
+  {"name": "the Khal", "points": [[-17500, 6000], [-10000, 4200], [-6000, 6400], [-2000, 3000], [2400, 4200], [6000, 1200], [10000, 2600], [17500, 600]], "width": [110, 160], "level": -24, "depth": 10, "plain": 500, "lava": false}
  ],
  "lakes": [
-  {
-   "name": "the Mirror of Heaven",
-   "outline": [
-    [
-     6000,
-     -8000
-    ],
-    [
-     9000,
-     -7200
-    ],
-    [
-     10400,
-     -9200
-    ],
-    [
-     8600,
-     -11000
-    ],
-    [
-     5600,
-     -10400
-    ]
-   ],
-   "level": -14,
-   "depth": 24
-  }
+  {"name": "the Mirror of Heaven", "outline": [[6000, -8000], [9000, -7200], [10400, -9200], [8600, -11000], [5600, -10400]], "level": -14, "depth": 24}
  ],
  "woods": [
-  {
-   "name": "the Silver Copse",
-   "outline": [
-    [
-     -9200,
-     2600
-    ],
-    [
-     -6000,
-     2800
-    ],
-    [
-     -5800,
-     4800
-    ],
-    [
-     -9400,
-     4800
-    ]
-   ],
-   "kind": "broadleaf",
-   "density": 0.5
-  },
-  {
-   "name": "the Lakeside Birches",
-   "outline": [
-    [
-     10600,
-     -8200
-    ],
-    [
-     12400,
-     -8000
-    ],
-    [
-     12000,
-     -10400
-    ],
-    [
-     10400,
-     -10600
-    ]
-   ],
-   "kind": "broadleaf",
-   "density": 0.45,
-   "label": "none"
-  }
+  {"name": "the Silver Copse", "outline": [[-9200, 2600], [-6000, 2800], [-5800, 4800], [-9400, 4800]], "kind": "broadleaf", "density": 0.5},
+  {"name": "the Lakeside Birches", "outline": [[10600, -8200], [12400, -8000], [12000, -10400], [10400, -10600]], "kind": "broadleaf", "density": 0.45, "label": "none"}
  ],
  "farmland": [],
  "roads": [
-  {
-   "name": "the Sky Road",
-   "points": [
-    [
-     -17500,
-     -1800
-    ],
-    [
-     -9000,
-     -1600
-    ],
-    [
-     -4800,
-     -1300
-    ],
-    [
-     0,
-     -1000
-    ],
-    [
-     4600,
-     -600
-    ],
-    [
-     9000,
-     2600
-    ],
-    [
-     17500,
-     2000
-    ]
-   ],
-   "width": 24,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Court Way",
-   "points": [
-    [
-     0,
-     -1000
-    ],
-    [
-     -800,
-     -3000
-    ],
-    [
-     -1600,
-     -4300
-    ]
-   ],
-   "width": 22,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Ford Track",
-   "points": [
-    [
-     -4800,
-     -1300
-    ],
-    [
-     -5400,
-     2400
-    ],
-    [
-     -6000,
-     6200
-    ]
-   ],
-   "width": 14,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Lake Track",
-   "points": [
-    [
-     4600,
-     -600
-    ],
-    [
-     5600,
-     -5400
-    ],
-    [
-     6400,
-     -12000
-    ]
-   ],
-   "width": 14,
-   "kind": "dirt"
-  },
-  {
-   "name": "Sarukai Cross",
-   "points": [
-    [
-     9216,
-     2151
-    ],
-    [
-     9122,
-     2353
-    ],
-    [
-     8990,
-     2534
-    ],
-    [
-     8858,
-     2715
-    ],
-    [
-     8733,
-     2900
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Sarukai Back Lane",
-   "points": [
-    [
-     8968,
-     2133
-    ],
-    [
-     8797,
-     2393
-    ],
-    [
-     8593,
-     2630
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Altun Ford Cross",
-   "points": [
-    [
-     -5623,
-     6213
-    ],
-    [
-     -5815,
-     6165
-    ],
-    [
-     -6010,
-     6134
-    ],
-    [
-     -6205,
-     6103
-    ],
-    [
-     -6387,
-     6026
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Altun Ford Back Lane",
-   "points": [
-    [
-     -5716,
-     6015
-    ],
-    [
-     -5977,
-     5925
-    ],
-    [
-     -6252,
-     5908
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Khorem Cross",
-   "points": [
-    [
-     5996,
-     -12088
-    ],
-    [
-     6194,
-     -12090
-    ],
-    [
-     6390,
-     -12066
-    ],
-    [
-     6586,
-     -12042
-    ],
-    [
-     6782,
-     -12013
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Khorem Back Lane",
-   "points": [
-    [
-     6141,
-     -12309
-    ],
-    [
-     6415,
-     -12276
-    ],
-    [
-     6683,
-     -12208
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  }
+  {"name": "the Sky Road", "points": [[-17500.0, -1800.0], [-9000, -1600], [-4800, -1300], [-1440.0, -1090.0]], "width": 24, "kind": "paved"},
+  {"name": "the Sky Road (beyond)", "points": [[1426.0, -876.0], [4600, -600], [9000, 2600], [17500, 2000]], "width": 24, "kind": "paved"},
+  {"name": "the Court Way", "points": [[0, -2445], [0, -2700], [0, -3244], [-1600, -4300]], "width": 24, "kind": "paved"},
+  {"name": "the Ford Track", "points": [[-4800.0, -1300.0], [-5400, 2400], [-6000, 6200]], "width": 14, "kind": "dirt"},
+  {"name": "the Lake Track", "points": [[4600.0, -600.0], [5600, -5400], [6400, -12000]], "width": 14, "kind": "dirt"},
+  {"name": "Sarukai Cross", "points": [[9216.0, 2151.0], [9122, 2353], [8990, 2534], [8858, 2715], [8733, 2900]], "width": 12, "kind": "dirt"},
+  {"name": "Sarukai Back Lane", "points": [[8968.0, 2133.0], [8797, 2393], [8593, 2630]], "width": 12, "kind": "dirt"},
+  {"name": "Altun Ford Cross", "points": [[-5623.0, 6213.0], [-5815, 6165], [-6010, 6134], [-6205, 6103], [-6387, 6026]], "width": 12, "kind": "dirt"},
+  {"name": "Altun Ford Back Lane", "points": [[-5716.0, 6015.0], [-5977, 5925], [-6252, 5908]], "width": 12, "kind": "dirt"},
+  {"name": "Khorem Cross", "points": [[5996.0, -12088.0], [6194, -12090], [6390, -12066], [6586, -12042], [6782, -12013]], "width": 12, "kind": "dirt"},
+  {"name": "Khorem Back Lane", "points": [[6141.0, -12309.0], [6415, -12276], [6683, -12208]], "width": 12, "kind": "dirt"}
  ],
  "towns": [
-  {
-   "name": "Ruhn Kar",
-   "at": [
-    0,
-    -1000
-   ],
-   "kind": "capital",
-   "radius": 1700,
-   "walls": true,
-   "rings": 3,
-   "seed": 221
-  },
-  {
-   "name": "Sarukai",
-   "at": [
-    9000,
-    2600
-   ],
-   "kind": "village",
-   "radius": 520,
-   "walls": false,
-   "seed": 223
-  },
-  {
-   "name": "Altun Ford",
-   "at": [
-    -6000,
-    6200
-   ],
-   "kind": "village",
-   "radius": 460,
-   "walls": false,
-   "seed": 225
-  },
-  {
-   "name": "Khorem",
-   "at": [
-    6400,
-    -12000
-   ],
-   "kind": "village",
-   "radius": 460,
-   "walls": false,
-   "seed": 227
-  }
+  {"name": "Ruhn Kar", "at": [0, -1000], "kind": "capital", "radius": 1700, "walls": true, "rings": 5, "seed": 221, "crown": 180, "lean": [0, 160], "order": "khan", "markets": [{"at": [0, -2629], "size": [212, 100]}]},
+  {"name": "Sarukai", "at": [9000, 2600], "kind": "village", "radius": 520, "walls": false, "seed": 223},
+  {"name": "Altun Ford", "at": [-6000, 6200], "kind": "village", "radius": 460, "walls": false, "seed": 225},
+  {"name": "Khorem", "at": [6400, -12000], "kind": "village", "radius": 460, "walls": false, "seed": 227}
  ],
  "castles": [
-  {
-   "name": "the Khan's Court",
-   "at": [
-    -1600,
-    -4800
-   ],
-   "size": 1.0,
-   "facing": 20,
-   "seed": 231
-  }
+  {"name": "the Khan's Court", "at": [0, -840], "size": 1.39, "facing": 0, "order": "khan", "seed": 224}
  ],
  "things": [
-  {
-   "name": "the Stone Ring of Ruhn",
-   "at": [
-    -4800,
-    -2600
-   ],
-   "kind": "temple",
-   "facing": 0,
-   "seed": 241
-  },
-  {
-   "name": "camp",
-   "at": [
-    -11000,
-    -3600
-   ],
-   "kind": "farm",
-   "facing": 40,
-   "seed": 242
-  },
-  {
-   "name": "camp",
-   "at": [
-    13000,
-    -3000
-   ],
-   "kind": "farm",
-   "facing": 200,
-   "seed": 243
-  },
-  {
-   "name": "camp",
-   "at": [
-    2000,
-    10600
-   ],
-   "kind": "farm",
-   "facing": 120,
-   "seed": 244
-  }
+  {"name": "the Stone Ring of Ruhn", "at": [-4800, -2600], "kind": "temple", "facing": 0, "seed": 241},
+  {"name": "camp", "at": [-11000, -3600], "kind": "farm", "facing": 40, "seed": 242},
+  {"name": "camp", "at": [13000, -3000], "kind": "farm", "facing": 200, "seed": 243},
+  {"name": "camp", "at": [2000, 10600], "kind": "farm", "facing": 120, "seed": 244}
  ],
  "floating": [
-  {
-   "name": "the Anvil",
-   "at": [
-    3000,
-    6000
-   ],
-   "size": 900,
-   "height": 1400,
-   "shrine": true,
-   "seed": 251
-  },
-  {
-   "name": "the Hanging Isles",
-   "at": [
-    5200,
-    7400
-   ],
-   "size": 380,
-   "height": 1900,
-   "seed": 252
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    1600,
-    7800
-   ],
-   "size": 220,
-   "height": 1100,
-   "seed": 253
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    6600,
-    4800
-   ],
-   "size": 300,
-   "height": 900,
-   "seed": 254
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -3000,
-    9600
-   ],
-   "size": 520,
-   "height": 2200,
-   "seed": 255
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -8000,
-    11000
-   ],
-   "size": 700,
-   "height": 1600,
-   "shrine": true,
-   "seed": 256
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -11000,
-    7600
-   ],
-   "size": 260,
-   "height": 800,
-   "seed": 257
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    11000,
-    12400
-   ],
-   "size": 640,
-   "height": 2600,
-   "seed": 258
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    13600,
-    5000
-   ],
-   "size": 240,
-   "height": 1200,
-   "seed": 259
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -6000,
-    -8000
-   ],
-   "size": 420,
-   "height": 1500,
-   "seed": 260
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    9000,
-    -4000
-   ],
-   "size": 300,
-   "height": 700,
-   "seed": 261
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -13000,
-    -9000
-   ],
-   "size": 800,
-   "height": 2800,
-   "seed": 262
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    500,
-    12800
-   ],
-   "size": 180,
-   "height": 600,
-   "seed": 263
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    4200,
-    9800
-   ],
-   "size": 160,
-   "height": 2400,
-   "seed": 264
-  }
+  {"name": "the Anvil", "at": [3000, 6000], "size": 900, "height": 1400, "shrine": true, "seed": 251},
+  {"name": "the Hanging Isles", "at": [5200, 7400], "size": 380, "height": 1900, "seed": 252},
+  {"name": "sky stone", "at": [1600, 7800], "size": 220, "height": 1100, "seed": 253},
+  {"name": "sky stone", "at": [6600, 4800], "size": 300, "height": 900, "seed": 254},
+  {"name": "sky stone", "at": [-3000, 9600], "size": 520, "height": 2200, "seed": 255},
+  {"name": "sky stone", "at": [-8000, 11000], "size": 700, "height": 1600, "shrine": true, "seed": 256},
+  {"name": "sky stone", "at": [-11000, 7600], "size": 260, "height": 800, "seed": 257},
+  {"name": "sky stone", "at": [11000, 12400], "size": 640, "height": 2600, "seed": 258},
+  {"name": "sky stone", "at": [13600, 5000], "size": 240, "height": 1200, "seed": 259},
+  {"name": "sky stone", "at": [-6000, -8000], "size": 420, "height": 1500, "seed": 260},
+  {"name": "sky stone", "at": [9000, -4000], "size": 300, "height": 700, "seed": 261},
+  {"name": "sky stone", "at": [-13000, -9000], "size": 800, "height": 2800, "seed": 262},
+  {"name": "sky stone", "at": [500, 12800], "size": 180, "height": 600, "seed": 263},
+  {"name": "sky stone", "at": [4200, 9800], "size": 160, "height": 2400, "seed": 264}
  ],
  "views": [
-  {
-   "name": "stones",
-   "eye": [
-    2300,
-    4100,
-    12
-   ],
-   "look": [
-    3000,
-    6000,
-    1500
-   ],
-   "fov": 64
-  },
-  {
-   "name": "city",
-   "eye": [
-    -2600,
-    -1250,
-    14
-   ],
-   "look": [
-    0,
-    -1000,
-    50
-   ],
-   "fov": 56
-  },
-  {
-   "name": "tents",
-   "eye": [
-    -560,
-    -2400,
-    10
-   ],
-   "look": [
-    0,
-    -1000,
-    20
-   ],
-   "fov": 60
-  },
-  {
-   "name": "court",
-   "eye": [
-    -1600,
-    -4150,
-    40
-   ],
-   "look": [
-    -1600,
-    -4800,
-    30
-   ],
-   "fov": 58
-  },
-  {
-   "name": "river",
-   "eye": [
-    -2000,
-    3200,
-    14
-   ],
-   "look": [
-    2400,
-    4300,
-    20
-   ],
-   "fov": 60
-  },
-  {
-   "name": "steppe",
-   "eye": [
-    -9000,
-    -6000,
-    14
-   ],
-   "look": [
-    -14000,
-    -4000,
-    120
-   ],
-   "fov": 62
-  },
-  {
-   "name": "ring",
-   "eye": [
-    -4700,
-    -2420,
-    8
-   ],
-   "look": [
-    -4800,
-    -2600,
-    20
-   ],
-   "fov": 60
-  },
-  {
-   "name": "lake",
-   "eye": [
-    4800,
-    -7600,
-    40
-   ],
-   "look": [
-    8000,
-    -9200,
-    10
-   ],
-   "fov": 58
-  },
-  {
-   "name": "anvil",
-   "eye": [
-    1800,
-    4400,
-    1550
-   ],
-   "look": [
-    3000,
-    6000,
-    1400
-   ],
-   "fov": 58
-  },
-  {
-   "name": "over",
-   "eye": [
-    -14000,
-    -16000,
-    4500
-   ],
-   "look": [
-    0,
-    2000,
-    1000
-   ],
-   "fov": 54
-  }
- ]
+  {"name": "stones", "eye": [2300, 4100, 12], "look": [3000, 6000, 1500], "fov": 64},
+  {"name": "tents", "eye": [-560, -2400, 10], "look": [0, -1000, 20], "fov": 60},
+  {"name": "river", "eye": [-2000, 3200, 14], "look": [2400, 4300, 20], "fov": 60},
+  {"name": "steppe", "eye": [-9000, -6000, 14], "look": [-14000, -4000, 120], "fov": 62},
+  {"name": "ring", "eye": [-4700, -2420, 8], "look": [-4800, -2600, 20], "fov": 60},
+  {"name": "lake", "eye": [4800, -7600, 40], "look": [8000, -9200, 10], "fov": 58},
+  {"name": "anvil", "eye": [1800, 4400, 1550], "look": [3000, 6000, 1400], "fov": 58},
+  {"name": "over", "eye": [-14000, -16000, 4500], "look": [0, 2000, 1000], "fov": 54},
+  {"name": "new-vista", "eye": [-1275.0, -6100.0, 90], "look": [0.0, -1000, 135.0], "fov": 36},
+  {"name": "new-gate", "eye": [-70, -3261.0, 9], "look": [10, -2530.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-6, -2672.6, 6.4], "look": [10, -2588.6, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-221.0, -1350.0, 10], "look": [10, -840, 95], "fov": 66}
+ ],
+ "roads_before": [
+  {"name": "the Sky Road", "points": [[-17500, -1800], [-9000, -1600], [-4800, -1300], [0, -1000], [4600, -600], [9000, 2600], [17500, 2000]], "width": 24, "kind": "dirt"},
+  {"name": "the Court Way", "points": [[0, -1000], [-800, -3000], [-1600, -4300]], "width": 22, "kind": "dirt"},
+  {"name": "the Ford Track", "points": [[-4800, -1300], [-5400, 2400], [-6000, 6200]], "width": 14, "kind": "dirt"},
+  {"name": "the Lake Track", "points": [[4600, -600], [5600, -5400], [6400, -12000]], "width": 14, "kind": "dirt"},
+  {"name": "Sarukai Cross", "points": [[9216, 2151], [9122, 2353], [8990, 2534], [8858, 2715], [8733, 2900]], "width": 12, "kind": "dirt"},
+  {"name": "Sarukai Back Lane", "points": [[8968, 2133], [8797, 2393], [8593, 2630]], "width": 12, "kind": "dirt"},
+  {"name": "Altun Ford Cross", "points": [[-5623, 6213], [-5815, 6165], [-6010, 6134], [-6205, 6103], [-6387, 6026]], "width": 12, "kind": "dirt"},
+  {"name": "Altun Ford Back Lane", "points": [[-5716, 6015], [-5977, 5925], [-6252, 5908]], "width": 12, "kind": "dirt"},
+  {"name": "Khorem Cross", "points": [[5996, -12088], [6194, -12090], [6390, -12066], [6586, -12042], [6782, -12013]], "width": 12, "kind": "dirt"},
+  {"name": "Khorem Back Lane", "points": [[6141, -12309], [6415, -12276], [6683, -12208]], "width": 12, "kind": "dirt"}
+ ],
+ "views_before": ["stones", "city", "tents", "court", "river", "steppe", "ring", "lake", "anvil", "over"],
+ "castles_before": [
+  {"name": "the Khan's Court", "at": [-1600, -4800], "size": 1.0, "facing": 20, "seed": 231}
+ ],
+ "tints": {"PaleStone": [1.0, 0.9, 0.72], "Slate": [3.0, 1.6, 0.42]}
 }

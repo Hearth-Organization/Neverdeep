@@ -2,776 +2,96 @@
  "name": "Aerith, the Sky Temple",
  "continent": "Aurelan",
  "look": "aurelan",
- "place": [
-  -60.0,
-  -60.0
- ],
+ "place": [-60.0, -60.0],
  "half": 15840,
  "base": 9000,
  "rolling": 70,
  "time": "day",
  "ridges": [
-  {
-   "name": "the Red Tables",
-   "points": [
-    [
-     9000,
-     -16000
-    ],
-    [
-     12600,
-     -11000
-    ],
-    [
-     17500,
-     -9600
-    ]
-   ],
-   "height": 600,
-   "width": 3000,
-   "sharp": 0.0,
-   "mesa": true,
-   "label": [
-    13000,
-    -13600
-   ]
-  },
-  {
-   "name": "the Windcut Mesas",
-   "points": [
-    [
-     -17500,
-     9000
-    ],
-    [
-     -13600,
-     12800
-    ],
-    [
-     -10400,
-     17500
-    ]
-   ],
-   "height": 520,
-   "width": 2800,
-   "sharp": 0.0,
-   "mesa": true,
-   "label": [
-    -14000,
-    9800
-   ]
-  },
-  {
-   "name": "the Roof of the World (far)",
-   "points": [
-    [
-     -90000,
-     60000
-    ],
-    [
-     -30000,
-     52000
-    ],
-    [
-     30000,
-     58000
-    ],
-    [
-     90000,
-     50000
-    ]
-   ],
-   "height": 14000,
-   "width": 30000,
-   "sharp": 1.0
-  }
+  {"name": "the Red Tables", "points": [[9000, -16000], [12600, -11000], [17500, -9600]], "height": 600, "width": 3000, "sharp": 0.0, "mesa": true, "label": [13000, -13600]},
+  {"name": "the Windcut Mesas", "points": [[-17500, 9000], [-13600, 12800], [-10400, 17500]], "height": 520, "width": 2800, "sharp": 0.0, "mesa": true, "label": [-14000, 9800]},
+  {"name": "the Roof of the World (far)", "points": [[-90000, 60000], [-30000, 52000], [30000, 58000], [90000, 50000]], "height": 14000, "width": 30000, "sharp": 1.0}
  ],
  "lakes": [
-  {
-   "name": "the Sky Pool",
-   "outline": [
-    [
-     -400,
-     3000
-    ],
-    [
-     2200,
-     2600
-    ],
-    [
-     3600,
-     4200
-    ],
-    [
-     2800,
-     6200
-    ],
-    [
-     400,
-     6400
-    ],
-    [
-     -800,
-     4800
-    ]
-   ],
-   "level": -8,
-   "depth": 18
-  }
+  {"name": "the Sky Pool", "outline": [[-400, 3000], [2200, 2600], [3600, 4200], [2800, 6200], [400, 6400], [-800, 4800]], "level": -8, "depth": 18}
  ],
  "rivers": [
-  {
-   "name": "the Thread",
-   "points": [
-    [
-     1400,
-     2700
-    ],
-    [
-     2600,
-     200
-    ],
-    [
-     2200,
-     -4200
-    ],
-    [
-     3800,
-     -9000
-    ],
-    [
-     3200,
-     -13400
-    ],
-    [
-     4200,
-     -17500
-    ]
-   ],
-   "width": [
-    40,
-    80
-   ],
-   "level": -10,
-   "depth": 6,
-   "plain": 160,
-   "lava": false
-  }
+  {"name": "the Thread", "points": [[1400, 2700], [2600, 200], [2200, -4200], [3800, -9000], [3200, -13400], [4200, -17500]], "width": [40, 80], "level": -10, "depth": 6, "plain": 160, "lava": false}
  ],
  "woods": [
-  {
-   "name": "the Pilgrims' Birches",
-   "outline": [
-    [
-     -1600,
-     7200
-    ],
-    [
-     1800,
-     7400
-    ],
-    [
-     2600,
-     9400
-    ],
-    [
-     -600,
-     10200
-    ],
-    [
-     -2400,
-     9000
-    ]
-   ],
-   "kind": "broadleaf",
-   "density": 0.55
-  }
+  {"name": "the Pilgrims' Birches", "outline": [[-1600, 7200], [1800, 7400], [2600, 9400], [-600, 10200], [-2400, 9000]], "kind": "broadleaf", "density": 0.55}
  ],
  "roads": [
-  {
-   "name": "the Pilgrim Road",
-   "points": [
-    [
-     -17500,
-     -4000
-    ],
-    [
-     -12000,
-     -3600
-    ],
-    [
-     -7600,
-     -2800
-    ],
-    [
-     -3600,
-     -2400
-    ],
-    [
-     -1800,
-     -400
-    ]
-   ],
-   "width": 14,
-   "kind": "dirt"
-  },
-  {
-   "name": "the South Track",
-   "points": [
-    [
-     -3600,
-     -2400
-    ],
-    [
-     -2600,
-     -7600
-    ],
-    [
-     -1200,
-     -12400
-    ],
-    [
-     -600,
-     -17500
-    ]
-   ],
-   "width": 10,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Shore Way",
-   "points": [
-    [
-     -1800,
-     -400
-    ],
-    [
-     -1200,
-     2400
-    ],
-    [
-     -1000,
-     3800
-    ]
-   ],
-   "width": 10,
-   "kind": "dirt"
-  },
-  {
-   "name": "Tengri Camp Cross",
-   "points": [
-    [
-     8289,
-     -3893
-    ],
-    [
-     8197,
-     -4068
-    ],
-    [
-     8190,
-     -4266
-    ],
-    [
-     8119,
-     -4450
-    ],
-    [
-     8056,
-     -4638
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Tengri Camp Lane",
-   "points": [
-    [
-     7837,
-     -4169
-    ],
-    [
-     8018,
-     -4200
-    ],
-    [
-     8190,
-     -4266
-    ],
-    [
-     8374,
-     -4337
-    ],
-    [
-     8547,
-     -4434
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Tengri Camp Back Lane",
-   "points": [
-    [
-     8088,
-     -3931
-    ],
-    [
-     7993,
-     -4190
-    ],
-    [
-     7931,
-     -4459
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Ulaan Camp Cross",
-   "points": [
-    [
-     -1838,
-     -12002
-    ],
-    [
-     -1938,
-     -11841
-    ],
-    [
-     -2010,
-     -11666
-    ],
-    [
-     -2082,
-     -11491
-    ],
-    [
-     -2122,
-     -11306
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Ulaan Camp Track",
-   "points": [
-    [
-     -1478,
-     -11448
-    ],
-    [
-     -1835,
-     -11648
-    ],
-    [
-     -2010,
-     -11666
-    ],
-    [
-     -2185,
-     -11738
-    ],
-    [
-     -2348,
-     -11833
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Ulaan Camp Back Lane",
-   "points": [
-    [
-     -2137,
-     -12000
-    ],
-    [
-     -2197,
-     -11743
-    ],
-    [
-     -2289,
-     -11495
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  }
+  {"name": "the Pilgrim Road", "points": [[-17500.0, -4000.0], [-12000, -3600], [-7600, -2800], [-4740.0, -2514.0]], "width": 14, "kind": "paved"},
+  {"name": "the Pilgrim Road (beyond)", "points": [[-2835.0, -1550.0], [-1800, -400]], "width": 14, "kind": "paved"},
+  {"name": "the South Track", "points": [[-3600, -3548], [-3600, -3750], [-3600, -4182], [-2600, -7600], [-1200, -12400], [-600, -17500]], "width": 24, "kind": "paved"},
+  {"name": "the Shore Way", "points": [[-1800.0, -400.0], [-1200, 2400], [-1000, 3800]], "width": 10, "kind": "dirt"},
+  {"name": "Tengri Camp Cross", "points": [[8289.0, -3893.0], [8197, -4068], [8190, -4266], [8119, -4450], [8056, -4638]], "width": 12, "kind": "dirt"},
+  {"name": "Tengri Camp Lane", "points": [[7837.0, -4169.0], [8018, -4200], [8190, -4266], [8374, -4337], [8547, -4434]], "width": 12, "kind": "dirt"},
+  {"name": "Tengri Camp Back Lane", "points": [[8088.0, -3931.0], [7993, -4190], [7931, -4459]], "width": 12, "kind": "dirt"},
+  {"name": "Ulaan Camp Cross", "points": [[-1838.0, -12002.0], [-1938, -11841], [-2010, -11666], [-2082, -11491], [-2122, -11306]], "width": 12, "kind": "dirt"},
+  {"name": "Ulaan Camp Track", "points": [[-1478.0, -11448.0], [-1835, -11648], [-2010, -11666], [-2185, -11738], [-2348, -11833]], "width": 12, "kind": "dirt"},
+  {"name": "Ulaan Camp Back Lane", "points": [[-2137.0, -12000.0], [-2197, -11743], [-2289, -11495]], "width": 12, "kind": "dirt"}
  ],
  "towns": [
-  {
-   "name": "Windholt",
-   "at": [
-    -3600,
-    -2400
-   ],
-   "kind": "capital",
-   "radius": 1300,
-   "walls": true,
-   "rings": 3,
-   "seed": 941
-  },
-  {
-   "name": "Tengri Camp",
-   "at": [
-    8200,
-    -4200
-   ],
-   "kind": "village",
-   "radius": 460,
-   "walls": false,
-   "seed": 943
-  },
-  {
-   "name": "Ulaan Camp",
-   "at": [
-    -2000,
-    -11600
-   ],
-   "kind": "village",
-   "radius": 440,
-   "walls": false,
-   "seed": 945
-  }
+  {"name": "Windholt", "at": [-3600, -2400], "kind": "capital", "radius": 1350, "walls": true, "rings": 5, "seed": 941, "crown": 470, "lean": [180, 120], "order": "wind", "markets": [{"at": [-3600, -3693], "size": [212, 100]}]},
+  {"name": "Tengri Camp", "at": [8200, -4200], "kind": "village", "radius": 460, "walls": false, "seed": 943},
+  {"name": "Ulaan Camp", "at": [-2000, -11600], "kind": "village", "radius": 440, "walls": false, "seed": 945}
  ],
  "castles": [
-  {
-   "name": "the Wind Court",
-   "at": [
-    -6400,
-    -4600
-   ],
-   "size": 0.7,
-   "facing": 40,
-   "seed": 951
-  }
+  {"name": "the Wind Court", "at": [-3420, -2280], "size": 1.11, "facing": 0, "order": "wind", "seed": 944}
  ],
  "floating": [
-  {
-   "name": "Aerith",
-   "at": [
-    1200,
-    4400
-   ],
-   "size": 1700,
-   "height": 1700,
-   "temple": true,
-   "seed": 901
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -793,
-    397
-   ],
-   "size": 150,
-   "height": 236,
-   "seed": 910
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -805,
-    1056
-   ],
-   "size": 162,
-   "height": 373,
-   "seed": 911
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -852,
-    1551
-   ],
-   "size": 174,
-   "height": 509,
-   "seed": 912
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -855,
-    1899
-   ],
-   "size": 186,
-   "height": 645,
-   "seed": 913
-  },
-  {
-   "name": "the Sky Stair",
-   "at": [
-    -758,
-    2153
-   ],
-   "size": 198,
-   "height": 782,
-   "seed": 914
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -540,
-    2377
-   ],
-   "size": 210,
-   "height": 918,
-   "seed": 915
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    -218,
-    2636
-   ],
-   "size": 222,
-   "height": 1055,
-   "seed": 916
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    168,
-    2970
-   ],
-   "size": 234,
-   "height": 1191,
-   "seed": 917
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    562,
-    3392
-   ],
-   "size": 246,
-   "height": 1327,
-   "seed": 918
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    916,
-    3883
-   ],
-   "size": 258,
-   "height": 1464,
-   "seed": 919
-  },
-  {
-   "name": "the Watcher's Rock",
-   "at": [
-    -7000,
-    6000
-   ],
-   "size": 700,
-   "height": 2400,
-   "shrine": true,
-   "seed": 930
-  },
-  {
-   "name": "the Twins",
-   "at": [
-    7600,
-    8200
-   ],
-   "size": 520,
-   "height": 2000,
-   "shrine": false,
-   "seed": 931
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    9800,
-    -2600
-   ],
-   "size": 380,
-   "height": 1200,
-   "shrine": false,
-   "seed": 932
-  },
-  {
-   "name": "the Old Shrine",
-   "at": [
-    -9800,
-    -6800
-   ],
-   "size": 600,
-   "height": 1500,
-   "shrine": true,
-   "seed": 933
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    5200,
-    -7400
-   ],
-   "size": 300,
-   "height": 900,
-   "shrine": false,
-   "seed": 934
-  },
-  {
-   "name": "the High Isle",
-   "at": [
-    -4200,
-    11200
-   ],
-   "size": 440,
-   "height": 2800,
-   "shrine": false,
-   "seed": 935
-  },
-  {
-   "name": "sky stone",
-   "at": [
-    12600,
-    5200
-   ],
-   "size": 260,
-   "height": 1600,
-   "shrine": false,
-   "seed": 936
-  }
+  {"name": "Aerith", "at": [1200, 4400], "size": 1700, "height": 1700, "temple": true, "seed": 901},
+  {"name": "sky stone", "at": [-793, 397], "size": 150, "height": 236, "seed": 910},
+  {"name": "sky stone", "at": [-805, 1056], "size": 162, "height": 373, "seed": 911},
+  {"name": "sky stone", "at": [-852, 1551], "size": 174, "height": 509, "seed": 912},
+  {"name": "sky stone", "at": [-855, 1899], "size": 186, "height": 645, "seed": 913},
+  {"name": "the Sky Stair", "at": [-758, 2153], "size": 198, "height": 782, "seed": 914},
+  {"name": "sky stone", "at": [-540, 2377], "size": 210, "height": 918, "seed": 915},
+  {"name": "sky stone", "at": [-218, 2636], "size": 222, "height": 1055, "seed": 916},
+  {"name": "sky stone", "at": [168, 2970], "size": 234, "height": 1191, "seed": 917},
+  {"name": "sky stone", "at": [562, 3392], "size": 246, "height": 1327, "seed": 918},
+  {"name": "sky stone", "at": [916, 3883], "size": 258, "height": 1464, "seed": 919},
+  {"name": "the Watcher's Rock", "at": [-7000, 6000], "size": 700, "height": 2400, "shrine": true, "seed": 930},
+  {"name": "the Twins", "at": [7600, 8200], "size": 520, "height": 2000, "shrine": false, "seed": 931},
+  {"name": "sky stone", "at": [9800, -2600], "size": 380, "height": 1200, "shrine": false, "seed": 932},
+  {"name": "the Old Shrine", "at": [-9800, -6800], "size": 600, "height": 1500, "shrine": true, "seed": 933},
+  {"name": "sky stone", "at": [5200, -7400], "size": 300, "height": 900, "shrine": false, "seed": 934},
+  {"name": "the High Isle", "at": [-4200, 11200], "size": 440, "height": 2800, "shrine": false, "seed": 935},
+  {"name": "sky stone", "at": [12600, 5200], "size": 260, "height": 1600, "shrine": false, "seed": 936}
  ],
  "things": [
-  {
-   "name": "the Stair Foot",
-   "at": [
-    -1900,
-    -700
-   ],
-   "kind": "temple",
-   "facing": 30,
-   "seed": 961
-  },
-  {
-   "name": "farm",
-   "at": [
-    5600,
-    -10400
-   ],
-   "kind": "farm",
-   "facing": 20,
-   "seed": 962
-  },
-  {
-   "name": "farm",
-   "at": [
-    -9600,
-    -9200
-   ],
-   "kind": "farm",
-   "facing": 70,
-   "seed": 963
-  }
+  {"name": "the Stair Foot", "at": [-1900, -700], "kind": "temple", "facing": 30, "seed": 961},
+  {"name": "farm", "at": [5600, -10400], "kind": "farm", "facing": 20, "seed": 962},
+  {"name": "farm", "at": [-9600, -9200], "kind": "farm", "facing": 70, "seed": 963}
  ],
  "views": [
-  {
-   "name": "temple",
-   "eye": [
-    -1400,
-    -1000,
-    300
-   ],
-   "look": [
-    1200,
-    4400,
-    1750
-   ],
-   "fov": 58
-  },
-  {
-   "name": "pool",
-   "eye": [
-    -1200,
-    1400,
-    12
-   ],
-   "look": [
-    1300,
-    4400,
-    1500
-   ],
-   "fov": 62
-  },
-  {
-   "name": "town",
-   "eye": [
-    -1600,
-    -4200,
-    120
-   ],
-   "look": [
-    -3600,
-    -2400,
-    20
-   ],
-   "fov": 58
-  },
-  {
-   "name": "court",
-   "eye": [
-    -5000,
-    -5800,
-    40
-   ],
-   "look": [
-    -6400,
-    -4600,
-    60
-   ],
-   "fov": 58
-  },
-  {
-   "name": "plain",
-   "eye": [
-    4400,
-    -3000,
-    15
-   ],
-   "look": [
-    1200,
-    4400,
-    1600
-   ],
-   "fov": 58
-  },
-  {
-   "name": "aloft",
-   "eye": [
-    2300,
-    2900,
-    1850
-   ],
-   "look": [
-    1200,
-    4400,
-    1720
-   ],
-   "fov": 62
-  },
-  {
-   "name": "over",
-   "eye": [
-    -9000,
-    -16000,
-    4200
-   ],
-   "look": [
-    0,
-    2000,
-    800
-   ],
-   "fov": 55
-  }
- ]
+  {"name": "temple", "eye": [-1400, -1000, 300], "look": [1200, 4400, 1750], "fov": 58},
+  {"name": "pool", "eye": [-1200, 1400, 12], "look": [1300, 4400, 1500], "fov": 62},
+  {"name": "plain", "eye": [4400, -3000, 15], "look": [1200, 4400, 1600], "fov": 58},
+  {"name": "aloft", "eye": [2300, 2900, 1850], "look": [1200, 4400, 1720], "fov": 62},
+  {"name": "over", "eye": [-9000, -16000, 4200], "look": [0, 2000, 800], "fov": 55},
+  {"name": "new-vista", "eye": [-4612.5, -6450.0, 90], "look": [-3492.0, -2400, 352.5], "fov": 36},
+  {"name": "new-gate", "eye": [-3670, -4195.5, 9], "look": [-3590, -3615.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-3606, -3737.3, 6.4], "look": [-3590, -3653.3, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-3595.5, -2685.0, 10], "look": [-3410, -2280, 95], "fov": 66}
+ ],
+ "roads_before": [
+  {"name": "the Pilgrim Road", "points": [[-17500, -4000], [-12000, -3600], [-7600, -2800], [-3600, -2400], [-1800, -400]], "width": 14, "kind": "dirt"},
+  {"name": "the South Track", "points": [[-3600, -2400], [-2600, -7600], [-1200, -12400], [-600, -17500]], "width": 10, "kind": "dirt"},
+  {"name": "the Shore Way", "points": [[-1800, -400], [-1200, 2400], [-1000, 3800]], "width": 10, "kind": "dirt"},
+  {"name": "Tengri Camp Cross", "points": [[8289, -3893], [8197, -4068], [8190, -4266], [8119, -4450], [8056, -4638]], "width": 12, "kind": "dirt"},
+  {"name": "Tengri Camp Lane", "points": [[7837, -4169], [8018, -4200], [8190, -4266], [8374, -4337], [8547, -4434]], "width": 12, "kind": "dirt"},
+  {"name": "Tengri Camp Back Lane", "points": [[8088, -3931], [7993, -4190], [7931, -4459]], "width": 12, "kind": "dirt"},
+  {"name": "Ulaan Camp Cross", "points": [[-1838, -12002], [-1938, -11841], [-2010, -11666], [-2082, -11491], [-2122, -11306]], "width": 12, "kind": "dirt"},
+  {"name": "Ulaan Camp Track", "points": [[-1478, -11448], [-1835, -11648], [-2010, -11666], [-2185, -11738], [-2348, -11833]], "width": 12, "kind": "dirt"},
+  {"name": "Ulaan Camp Back Lane", "points": [[-2137, -12000], [-2197, -11743], [-2289, -11495]], "width": 12, "kind": "dirt"}
+ ],
+ "views_before": ["temple", "pool", "town", "court", "plain", "aloft", "over"],
+ "castles_before": [
+  {"name": "the Wind Court", "at": [-6400, -4600], "size": 0.7, "facing": 40, "seed": 951}
+ ],
+ "tints": {"PaleStone": [1.05, 1.02, 0.95], "Slate": [0.45, 1.7, 1.0]}
 }

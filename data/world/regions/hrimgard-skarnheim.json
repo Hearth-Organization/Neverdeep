@@ -2,763 +2,86 @@
  "name": "Skarnheim and the Hrimfjord",
  "continent": "Hrimgard",
  "look": "hrimgard",
- "place": [
-  40.0,
-  74.0
- ],
+ "place": [40.0, 74.0],
  "half": 15840,
  "base": 60,
  "rolling": 40,
  "time": "day",
  "ridges": [
-  {
-   "name": "the Frostwall",
-   "points": [
-    [
-     -17500,
-     -6000
-    ],
-    [
-     -9500,
-     -4500
-    ],
-    [
-     -8200,
-     3500
-    ],
-    [
-     -9800,
-     11500
-    ],
-    [
-     -12000,
-     17500
-    ]
-   ],
-   "height": 3200,
-   "width": 6200,
-   "sharp": 1.0
-  },
-  {
-   "name": "the Ironbacks",
-   "points": [
-    [
-     6800,
-     -8000
-    ],
-    [
-     8200,
-     0
-    ],
-    [
-     12000,
-     6000
-    ],
-    [
-     17500,
-     8000
-    ]
-   ],
-   "height": 3600,
-   "width": 6600,
-   "sharp": 1.0
-  },
-  {
-   "name": "the White Crowns (far)",
-   "points": [
-    [
-     -80000,
-     40000
-    ],
-    [
-     -30000,
-     34000
-    ],
-    [
-     20000,
-     42000
-    ],
-    [
-     80000,
-     36000
-    ]
-   ],
-   "height": 9500,
-   "width": 28000,
-   "sharp": 1.0
-  },
-  {
-   "name": "the Ice Coast (far)",
-   "points": [
-    [
-     -90000,
-     -10000
-    ],
-    [
-     -50000,
-     0
-    ]
-   ],
-   "height": 4000,
-   "width": 20000,
-   "sharp": 1.0
-  }
+  {"name": "the Frostwall", "points": [[-17500, -6000], [-9500, -4500], [-8200, 3500], [-9800, 11500], [-12000, 17500]], "height": 3200, "width": 6200, "sharp": 1.0},
+  {"name": "the Ironbacks", "points": [[6800, -8000], [8200, 0], [12000, 6000], [17500, 8000]], "height": 3600, "width": 6600, "sharp": 1.0},
+  {"name": "the White Crowns (far)", "points": [[-80000, 40000], [-30000, 34000], [20000, 42000], [80000, 36000]], "height": 9500, "width": 28000, "sharp": 1.0},
+  {"name": "the Ice Coast (far)", "points": [[-90000, -10000], [-50000, 0]], "height": 4000, "width": 20000, "sharp": 1.0}
  ],
  "hills": [
-  {
-   "name": "Jarl's Knoll",
-   "at": [
-    1600,
-    7800
-   ],
-   "height": 160,
-   "radius": 1400
-  }
+  {"name": "Jarl's Knoll", "at": [1600, 7800], "height": 160, "radius": 1400}
  ],
  "rivers": [
-  {
-   "name": "the Skarn",
-   "points": [
-    [
-     -2600,
-     17500
-    ],
-    [
-     -1800,
-     12000
-    ],
-    [
-     -2600,
-     8200
-    ],
-    [
-     -3000,
-     3400
-    ]
-   ],
-   "width": [
-    60,
-    110
-   ],
-   "level": -30,
-   "depth": 8,
-   "plain": 180,
-   "lava": false
-  }
+  {"name": "the Skarn", "points": [[-2600, 17500], [-1800, 12000], [-2600, 8200], [-3000, 3400]], "width": [60, 110], "level": -30, "depth": 8, "plain": 180, "lava": false}
  ],
- "coast": {
-  "name": "Hrimgard",
-  "outline": [
-   [
-    -17500,
-    -17500
-   ],
-   [
-    2000,
-    -17500
-   ],
-   [
-    1200,
-    -12000
-   ],
-   [
-    -1200,
-    -7000
-   ],
-   [
-    -3400,
-    -2500
-   ],
-   [
-    -4200,
-    1500
-   ],
-   [
-    -3000,
-    3800
-   ],
-   [
-    -1600,
-    3000
-   ],
-   [
-    -1200,
-    -1000
-   ],
-   [
-    1200,
-    -5800
-   ],
-   [
-    3600,
-    -10500
-   ],
-   [
-    6200,
-    -14000
-   ],
-   [
-    10000,
-    -12500
-   ],
-   [
-    14000,
-    -13600
-   ],
-   [
-    17500,
-    -11800
-   ],
-   [
-    17500,
-    17500
-   ],
-   [
-    -17500,
-    17500
-   ]
-  ],
-  "level": -40,
-  "depth": 400,
-  "reef": 0,
-  "shore": 300,
-  "label": "none"
- },
+ "coast": {"name": "Hrimgard", "outline": [[-17500, -17500], [2000, -17500], [1200, -12000], [-1200, -7000], [-3400, -2500], [-4200, 1500], [-3000, 3800], [-1600, 3000], [-1200, -1000], [1200, -5800], [3600, -10500], [6200, -14000], [10000, -12500], [14000, -13600], [17500, -11800], [17500, 17500], [-17500, 17500]], "level": -40, "depth": 400, "reef": 0, "shore": 300, "label": "none"},
  "woods": [
-  {
-   "name": "the Blackpines",
-   "outline": [
-    [
-     -7600,
-     -12000
-    ],
-    [
-     -3400,
-     -12400
-    ],
-    [
-     -4000,
-     -7000
-    ],
-    [
-     -6200,
-     -1000
-    ],
-    [
-     -8000,
-     -6000
-    ]
-   ],
-   "kind": "pine",
-   "density": 0.7
-  },
-  {
-   "name": "the Shore Pines",
-   "outline": [
-    [
-     2400,
-     -3600
-    ],
-    [
-     5200,
-     -6800
-    ],
-    [
-     6200,
-     1600
-    ],
-    [
-     3400,
-     2600
-    ],
-    [
-     1600,
-     600
-    ]
-   ],
-   "kind": "pine",
-   "density": 0.65
-  },
-  {
-   "name": "the Wolfwood",
-   "outline": [
-    [
-     -6000,
-     9600
-    ],
-    [
-     400,
-     10400
-    ],
-    [
-     4200,
-     15800
-    ],
-    [
-     -6400,
-     16600
-    ]
-   ],
-   "kind": "pine",
-   "density": 0.6
-  }
+  {"name": "the Blackpines", "outline": [[-7600, -12000], [-3400, -12400], [-4000, -7000], [-6200, -1000], [-8000, -6000]], "kind": "pine", "density": 0.7},
+  {"name": "the Shore Pines", "outline": [[2400, -3600], [5200, -6800], [6200, 1600], [3400, 2600], [1600, 600]], "kind": "pine", "density": 0.65},
+  {"name": "the Wolfwood", "outline": [[-6000, 9600], [400, 10400], [4200, 15800], [-6400, 16600]], "kind": "pine", "density": 0.6}
  ],
  "farmland": [],
  "roads": [
-  {
-   "name": "the Shore Road",
-   "points": [
-    [
-     -600,
-     5200
-    ],
-    [
-     0,
-     1500
-    ],
-    [
-     1400,
-     -3000
-    ],
-    [
-     3600,
-     -7600
-    ],
-    [
-     6600,
-     -11000
-    ]
-   ],
-   "width": 16,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Jarl's Road",
-   "points": [
-    [
-     -600,
-     5200
-    ],
-    [
-     600,
-     6600
-    ],
-    [
-     1600,
-     7700
-    ]
-   ],
-   "width": 18,
-   "kind": "dirt"
-  },
-  {
-   "name": "the Fjord Head Road",
-   "points": [
-    [
-     -600,
-     5200
-    ],
-    [
-     -2400,
-     6000
-    ],
-    [
-     -4800,
-     4400
-    ],
-    [
-     -5600,
-     800
-    ],
-    [
-     -4800,
-     -2200
-    ]
-   ],
-   "width": 14,
-   "kind": "dirt"
-  },
-  {
-   "name": "Ulfsby Cross",
-   "points": [
-    [
-     -5181,
-     -2331
-    ],
-    [
-     -4993,
-     -2315
-    ],
-    [
-     -4810,
-     -2266
-    ],
-    [
-     -4627,
-     -2217
-    ],
-    [
-     -4444,
-     -2172
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Ulfsby Back Lane",
-   "points": [
-    [
-     -5015,
-     -2521
-    ],
-    [
-     -4758,
-     -2462
-    ],
-    [
-     -4510,
-     -2370
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Kalvvik Cross",
-   "points": [
-    [
-     6308,
-     -11342
-    ],
-    [
-     6442,
-     -11197
-    ],
-    [
-     6590,
-     -11066
-    ],
-    [
-     6787,
-     -11045
-    ],
-    [
-     6962,
-     -10953
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  },
-  {
-   "name": "Kalvvik Back Lane",
-   "points": [
-    [
-     6561,
-     -11443
-    ],
-    [
-     6730,
-     -11225
-    ],
-    [
-     6952,
-     -11060
-    ]
-   ],
-   "width": 12,
-   "kind": "dirt"
-  }
+  {"name": "the Shore Road", "points": [[-600, 3925], [-600, 3700], [-600, 3220], [0, 1500], [1400, -3000], [3600, -7600], [6600, -11000]], "width": 24, "kind": "paved"},
+  {"name": "the Jarl's Road", "points": [[228.0, 6166.0], [600, 6600], [1600, 7700]], "width": 18, "kind": "paved"},
+  {"name": "the Fjord Head Road", "points": [[-1761.0, 5716.0], [-2400, 6000], [-4800, 4400], [-5600, 800], [-4800, -2200]], "width": 14, "kind": "paved"},
+  {"name": "Ulfsby Cross", "points": [[-5181.0, -2331.0], [-4993, -2315], [-4810, -2266], [-4627, -2217], [-4444, -2172]], "width": 12, "kind": "dirt"},
+  {"name": "Ulfsby Back Lane", "points": [[-5015.0, -2521.0], [-4758, -2462], [-4510, -2370]], "width": 12, "kind": "dirt"},
+  {"name": "Kalvvik Cross", "points": [[6308.0, -11342.0], [6442, -11197], [6590, -11066], [6787, -11045], [6962, -10953]], "width": 12, "kind": "dirt"},
+  {"name": "Kalvvik Back Lane", "points": [[6561.0, -11443.0], [6730, -11225], [6952, -11060]], "width": 12, "kind": "dirt"}
  ],
  "towns": [
-  {
-   "name": "Skarnheim",
-   "at": [
-    -600,
-    5200
-   ],
-   "kind": "capital",
-   "radius": 1400,
-   "walls": true,
-   "rings": 3,
-   "seed": 171
-  },
-  {
-   "name": "Ulfsby",
-   "at": [
-    -4800,
-    -2200
-   ],
-   "kind": "village",
-   "radius": 440,
-   "walls": false,
-   "seed": 173
-  },
-  {
-   "name": "Kalvvik",
-   "at": [
-    6600,
-    -11000
-   ],
-   "kind": "village",
-   "radius": 460,
-   "walls": false,
-   "seed": 175
-  }
+  {"name": "Skarnheim", "at": [-600, 5200], "kind": "capital", "radius": 1500, "walls": true, "rings": 5, "seed": 171, "crown": 240, "lean": [100, 300], "order": "jarl", "markets": [{"at": [-600, 3763], "size": [212, 100]}]},
+  {"name": "Ulfsby", "at": [-4800, -2200], "kind": "village", "radius": 440, "walls": false, "seed": 173},
+  {"name": "Kalvvik", "at": [6600, -11000], "kind": "village", "radius": 460, "walls": false, "seed": 175}
  ],
  "castles": [
-  {
-   "name": "the Jarl's Hall",
-   "at": [
-    1700,
-    7900
-   ],
-   "size": 1.0,
-   "facing": 210,
-   "seed": 181
-  }
+  {"name": "the Jarl's Hall", "at": [-500, 5500], "size": 1.23, "facing": 0, "order": "jarl", "seed": 174}
  ],
  "things": [
-  {
-   "name": "pier",
-   "at": [
-    -1700,
-    3300
-   ],
-   "kind": "pier",
-   "facing": 230,
-   "seed": 191
-  },
-  {
-   "name": "boat",
-   "at": [
-    -2500,
-    1500
-   ],
-   "kind": "boat",
-   "facing": 300,
-   "seed": 192
-  },
-  {
-   "name": "boat",
-   "at": [
-    -1900,
-    -1600
-   ],
-   "kind": "boat",
-   "facing": 120,
-   "seed": 193
-  },
-  {
-   "name": "boat",
-   "at": [
-    -300,
-    -5200
-   ],
-   "kind": "boat",
-   "facing": 300,
-   "seed": 194
-  },
-  {
-   "name": "boat",
-   "at": [
-    5600,
-    -12400
-   ],
-   "kind": "boat",
-   "facing": 200,
-   "seed": 195
-  },
-  {
-   "name": "iceberg",
-   "at": [
-    4000,
-    -15600
-   ],
-   "kind": "iceberg",
-   "facing": 0,
-   "seed": 201
-  },
-  {
-   "name": "iceberg",
-   "at": [
-    8600,
-    -14800
-   ],
-   "kind": "iceberg",
-   "facing": 40,
-   "seed": 202
-  },
-  {
-   "name": "iceberg",
-   "at": [
-    600,
-    -10200
-   ],
-   "kind": "iceberg",
-   "facing": 80,
-   "seed": 203
-  },
-  {
-   "name": "iceberg",
-   "at": [
-    12000,
-    -15600
-   ],
-   "kind": "iceberg",
-   "facing": 120,
-   "seed": 204
-  },
-  {
-   "name": "iceberg",
-   "at": [
-    -600,
-    -8000
-   ],
-   "kind": "iceberg",
-   "facing": 200,
-   "seed": 205
-  },
-  {
-   "name": "iceberg",
-   "at": [
-    15400,
-    -14800
-   ],
-   "kind": "iceberg",
-   "facing": 300,
-   "seed": 206
-  },
-  {
-   "name": "farm",
-   "at": [
-    -6200,
-    -4200
-   ],
-   "kind": "farm",
-   "facing": 70,
-   "seed": 211
-  },
-  {
-   "name": "farm",
-   "at": [
-    4600,
-    -9400
-   ],
-   "kind": "farm",
-   "facing": 300,
-   "seed": 212
-  },
-  {
-   "name": "farm",
-   "at": [
-    600,
-    11800
-   ],
-   "kind": "farm",
-   "facing": 180,
-   "seed": 213
-  }
+  {"name": "pier", "at": [-1700, 3300], "kind": "pier", "facing": 230, "seed": 191},
+  {"name": "boat", "at": [-2500, 1500], "kind": "boat", "facing": 300, "seed": 192},
+  {"name": "boat", "at": [-1900, -1600], "kind": "boat", "facing": 120, "seed": 193},
+  {"name": "boat", "at": [-300, -5200], "kind": "boat", "facing": 300, "seed": 194},
+  {"name": "boat", "at": [5600, -12400], "kind": "boat", "facing": 200, "seed": 195},
+  {"name": "iceberg", "at": [4000, -15600], "kind": "iceberg", "facing": 0, "seed": 201},
+  {"name": "iceberg", "at": [8600, -14800], "kind": "iceberg", "facing": 40, "seed": 202},
+  {"name": "iceberg", "at": [600, -10200], "kind": "iceberg", "facing": 80, "seed": 203},
+  {"name": "iceberg", "at": [12000, -15600], "kind": "iceberg", "facing": 120, "seed": 204},
+  {"name": "iceberg", "at": [-600, -8000], "kind": "iceberg", "facing": 200, "seed": 205},
+  {"name": "iceberg", "at": [15400, -14800], "kind": "iceberg", "facing": 300, "seed": 206},
+  {"name": "farm", "at": [-6200, -4200], "kind": "farm", "facing": 70, "seed": 211},
+  {"name": "farm", "at": [4600, -9400], "kind": "farm", "facing": 300, "seed": 212},
+  {"name": "farm", "at": [600, 11800], "kind": "farm", "facing": 180, "seed": 213}
  ],
  "views": [
-  {
-   "name": "fjord",
-   "eye": [
-    -600,
-    -5200,
-    430
-   ],
-   "look": [
-    -2600,
-    3000,
-    300
-   ],
-   "fov": 56
-  },
-  {
-   "name": "town",
-   "eye": [
-    -2700,
-    3100,
-    560
-   ],
-   "look": [
-    -600,
-    5200,
-    30
-   ],
-   "fov": 56
-  },
-  {
-   "name": "hall",
-   "eye": [
-    1700,
-    7050,
-    150
-   ],
-   "look": [
-    1700,
-    7900,
-    20
-   ],
-   "fov": 58
-  },
-  {
-   "name": "mouth",
-   "eye": [
-    6000,
-    -16500,
-    440
-   ],
-   "look": [
-    1000,
-    -9000,
-    400
-   ],
-   "fov": 56
-  },
-  {
-   "name": "street",
-   "eye": [
-    -520,
-    4707,
-    6
-   ],
-   "look": [
-    -600,
-    5200,
-    24
-   ],
-   "fov": 60
-  },
-  {
-   "name": "peaks",
-   "eye": [
-    -2000,
-    -12000,
-    2400
-   ],
-   "look": [
-    6000,
-    2000,
-    1800
-   ],
-   "fov": 56
-  },
-  {
-   "name": "over",
-   "eye": [
-    12000,
-    -16000,
-    4500
-   ],
-   "look": [
-    -1500,
-    1000,
-    0
-   ],
-   "fov": 52
-  }
- ]
+  {"name": "fjord", "eye": [-600, -5200, 430], "look": [-2600, 3000, 300], "fov": 56},
+  {"name": "mouth", "eye": [6000, -16500, 440], "look": [1000, -9000, 400], "fov": 56},
+  {"name": "peaks", "eye": [-2000, -12000, 2400], "look": [6000, 2000, 1800], "fov": 56},
+  {"name": "over", "eye": [12000, -16000, 4500], "look": [-1500, 1000, 0], "fov": 52},
+  {"name": "new-vista", "eye": [-1725.0, 700.0, 90], "look": [-540.0, 5200, 180.0], "fov": 36},
+  {"name": "new-gate", "eye": [-670, 3205.0, 9], "look": [-590, 3850.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-606, 3719.0, 6.4], "look": [-590, 3803.0, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-695.0, 5050.0, 10], "look": [-490, 5500, 95], "fov": 66}
+ ],
+ "roads_before": [
+  {"name": "the Shore Road", "points": [[-600, 5200], [0, 1500], [1400, -3000], [3600, -7600], [6600, -11000]], "width": 16, "kind": "dirt"},
+  {"name": "the Jarl's Road", "points": [[-600, 5200], [600, 6600], [1600, 7700]], "width": 18, "kind": "dirt"},
+  {"name": "the Fjord Head Road", "points": [[-600, 5200], [-2400, 6000], [-4800, 4400], [-5600, 800], [-4800, -2200]], "width": 14, "kind": "dirt"},
+  {"name": "Ulfsby Cross", "points": [[-5181, -2331], [-4993, -2315], [-4810, -2266], [-4627, -2217], [-4444, -2172]], "width": 12, "kind": "dirt"},
+  {"name": "Ulfsby Back Lane", "points": [[-5015, -2521], [-4758, -2462], [-4510, -2370]], "width": 12, "kind": "dirt"},
+  {"name": "Kalvvik Cross", "points": [[6308, -11342], [6442, -11197], [6590, -11066], [6787, -11045], [6962, -10953]], "width": 12, "kind": "dirt"},
+  {"name": "Kalvvik Back Lane", "points": [[6561, -11443], [6730, -11225], [6952, -11060]], "width": 12, "kind": "dirt"}
+ ],
+ "views_before": ["fjord", "town", "hall", "mouth", "street", "peaks", "over"],
+ "castles_before": [
+  {"name": "the Jarl's Hall", "at": [1700, 7900], "size": 1.0, "facing": 210, "seed": 181}
+ ],
+ "tints": {"PaleStone": [0.72, 0.72, 0.76], "Slate": [1.9, 0.75, 0.48]}
 }
