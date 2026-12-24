@@ -27,6 +27,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-1-threshold-halls.json"))
 F = Floor("The Neverdeep, floor 1: the Threshold", 0.8, 101, base)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["bounce"] = 0.5
 F.d["ambient"] = [0.09, 0.08, 0.1]
 F.d["rock_style"] = "fine"                  # the rock's grain, not big quilted plates, on walls seen close up
@@ -495,6 +496,116 @@ F.d["views"].update({
     "root-tunnels": {"eye": [RG[0][0] + RG[0][3] * 0.7, RG[0][1], RG[0][2] + 1.7], "look": [RG[0][0] - RG[0][3], RG[0][1], RG[0][2] + 2.5]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-1.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"elementals": ["Earth"], "oddities": ["Gaze"], "plants": ["Thorn", "Wood"]}
+G.facing_in = 90
+START = (0, -98, -8.0)
+G.exit(sx, sy + 116, sz - 30, "the Great Stair's foot, the way to floor 2", "floor 2, the Ossuary", facing=90)
+G.d["open_sky"] += [[0, -112, 24], [bt[0], bt[1], 30], [wh[0], wh[1], 14], [sk[0], sk[1], 16], [hs[0], hs[1], 20]]
+G.d["unreached"] += [{"box": [ld[0] - 6, ld[1] - 6, ld[0] + 6, ld[1] + 6], "below": ld[2] - 3, "why": "the Long Drop: a deadly shaft to floor 2"},
+                     {"box": [WB[0] - 60, WB[1] - 60, WB[2] + 60, WB[3] + 60], "below": top - 3, "why": "the Wells: deadly shafts"},
+                     {"box": [20, 66, 100, 84], "below": -53, "why": "the Hollow's fire chasm"}]
+# the quarry's ramps were cut in open air and never stood: built up now, terrace to terrace, against alternate walls
+F.d["stairs"] = [s for s in F.d["stairs"] if s.get("what") != "a ramp down the quarry's terraces"]
+for k in range(5):
+    i = 30 + k * 14; hi, lo = top - 4.5 * k, top - 4.5 * (k + 1)
+    if k % 2 == 0: G.steps((QX0 + i + 2, QY0 + i + 20, hi), (QX0 + i + 2, QY0 + i + 30, lo), 4, lo, "a stair down the quarry's terraces")
+    else: G.steps((QX1 - i - 2, QY1 - i - 20, hi), (QX1 - i - 2, QY1 - i - 30, lo), 4, lo, "a stair down the quarry's terraces")
+G.dig(sx - 3.6, sy + 47, sz + 0.75, sx + 3.6, sy + 51, sz + 8, "a step down behind the altar to the Great Stair")
+# the mine, the catacombs and the Stone Forest bent out of their straight grids and rounds
+go = G.bend([(-900, -140, -460, 580, 14, 170), (GX0 - 10, GY0 - 10, GX0 + 9 * S + 10, GY0 + 10 * S + 10, 8, 120), (-960, 600, -90, 1410, 24, 270)],
+            hold=[(hs[0], hs[1], 18), (ch[0], ch[1], 18), (gcol[0], gcol[1], 45)])
+
+# ---- the Sundered Deep (south-west): a cavern split end to end. From the mine's side you see a camp fire burning on the
+# far lip, and the bridge to it broken; the way over is a rope bridge lower down, off a stair nobody marks.
+G.district("the Sundered Deep", "a long cavern of grey stone split by a black chasm, a broken bridge reaching out over it", "dark; one fire, far off",
+           "the Broken Bridge", (-660, -480, -44, 30, "the Sundered Deep"), ("beasts", "spirits"))
+SD = -44.0
+G.cavern(SD, [(-812, -480, 58, 27), (-742, -436, 60, 31), (-588, -452, 62, 31), (-520, -506, 50, 26)], "the Sundered Deep", rough=0.16)
+G.chasm(-684, -570, -640, -326, SD, 74, "the Sundering", glow=[0.3, 0.45, 0.8], roof=11, mist=[0.45, 0.55, 0.75])
+G.stone_bridge((-694, -452), (-671, -452), SD, 6, "the Broken Bridge, west half")
+G.stone_bridge((-653, -452), (-630, -452), SD, 6, "the Broken Bridge, east half")
+G.ground(-812, -480, 58, SD, 3, 10, 9, 9); G.ground(-742, -436, 60, SD, 4, 8, 6, 11); G.ground(-588, -452, 62, SD, 5, 9, 6, 10); G.ground(-520, -506, 50, SD, 6, 8, 6, 8)
+G.way([(-742, -396, SD), (-752, -362, -52), (-732, -336, -61), (-706, -334, -62), (-688, -338, -62)], "the unmarked stair down to the rope bridge", cut=True, width=2.6)
+G.rope_bridge((-685, -338, -62), (-639, -338, -62), 2.0, "the low rope bridge over the Sundering")
+G.way([(-636, -338, -62), (-612, -334, -60), (-590, -356, -50), (-588, -398, SD)], "the stair up to the far lip", cut=True, width=2.6)
+G.way([go(nearest(M1, (-710, -120))), (-738, -200, -41), (-790, -300, -43), (-806, -400, SD), (-808, -440, SD)], "the miners' way to the Sundered Deep", r=2.3)
+G.way([(-486, -508, SD), (-450, -490, -42), (-404, -474, VZ), (-380, -470, VZ)], "the way from the far lip to the Swallowed Village", r=2.4)
+G.camp(-560, -478, SD, "the Far Lip camp: the fire seen from across the Sundering")
+G.vista((-690, -462, SD + 1.7), (-560, -478, SD + 1), "the camp fire on the far lip, a mile's walk away")
+G.lair(-812, -480, SD, 40, "beasts", "Howler", "a pack of shadow wolves denned among the fallen stone")
+G.nook([(-770, -520, SD), (-762, -556, -45), (-732, -590, -46), (-742, -622, -47)], "the bridge-builders' last tool chest, their drawings of the bridge still in it")
+
+# ---- the Hall of First Names (south-east): the largest carved hall of the floor, where everyone who came down first signed
+G.district("the Hall of First Names", "a carved hall 500 ft long under a stepped vault, names cut in every column", "dim; fire bowls down its aisles",
+           "the Hall of First Names", None, ("constructs", "undead"))
+HN = (640, -500, -44.0)
+G.vaulted(HN[0], HN[1], HN[2], 48, 156, 28, "the Hall of First Names", bay=12, label=True)
+z_ = G.dais(HN[0], HN[1] - 62, HN[2], 26, 18, 4, "the dais of the Hall of First Names")
+G.put("coffins", [HN[0], HN[1] - 62, z_, 0]); G.put("braziers", [HN[0] - 9, HN[1] - 62, z_ - 0.4, *BLUE]); G.put("braziers", [HN[0] + 9, HN[1] - 62, z_ - 0.4, *BLUE])
+q = nearest(RT, (520, -480))
+G.way([(q[0], q[1], q[2]), ((q[0] + 612) / 2, (q[1] - 500) / 2 + 14, -41), (614, -500, HN[2]), (622, -500, HN[2])], "the way from the Root Tunnels to the Hall of First Names", r=2.4)
+q = nearest(WS, (600, -140))
+G.way([(HN[0], -424, HN[2]), (HN[0], -396, HN[2]), (HN[0] + 14, -330, -42), (q[0] + 20, q[1] - 70, -39), (q[0], q[1] - 20, q[2])], "the processional way north to the Wells", cut=True, width=4, hgt=5, lamps=FIRE, gap=40)
+for e, what in ((-1, "a clerk's cell: a ledger of who went down, and who came back"), (1, "a burial cell with a good sword laid in it")):
+    G.hall(HN[0] + e * 34, -548, HN[2], 9, 8, 5, "a side cell of the Hall of First Names")
+    G.way([(HN[0] + e * 22, -548, HN[2]), (HN[0] + e * 33, -548, HN[2])], "a low door off the Hall of First Names", cut=True, width=2.2, hgt=2.8)
+    G.reward(HN[0] + e * 36, -548, HN[2], what)
+G.lair(HN[0], -470, HN[2], 30, "constructs", "Rusted Armor", "empty armor standing in two rows; not all of it is empty")
+
+# ---- the Whispering Cut (north): a chasm beside the Long Gallery, seen through its windows
+G.district("the Whispering Cut", "a narrow chasm beside the Long Gallery; whispers cross it that nobody spoke", "dark, a cold glow far down", "the Seven Windows", None, ("spirits",))
+GX_ = cv[0] + 30
+G.dig(88, 652, -36, 122, 846, -14, "the Whispering Cut", 1.5)
+G.fill(86, 650, -39, 124, 848, -36, "the Whispering Cut: its floor")
+G.place(105, 750, -36, 16, "the Whispering Cut", 20, label=True)
+G.chasm(93, 645, 113, 853, -36, 62, "the Whispering Cut's deep", glow=[0.35, 0.7, 0.8], roof=16, rough=1.3, mist=[0.4, 0.65, 0.7])
+for k in range(7):   # the Seven Windows, from the gallery to the chasm's edge
+    y = 668 + k * 26
+    G.way([(GX_ + 2, y, -36), (91, y, -36)], "one of the Seven Windows", cut=True, width=3.4 if k != 3 else 5, hgt=4.6)
+G.rope_bridge((92.5, 746, -36), (114.5, 746, -36), 2.0, "the Whisperers' bridge")
+G.way([(118, 838, -36), (134, 846, -36), (150, 880, -36), (nearest(DC, (154, 898))[0], nearest(DC, (154, 898))[1], nearest(DC, (154, 898))[2])], "the ledge way to the delvers' caves", r=2.1)
+G.nook([(118, 662, -36), (136, 650, -38), (150, 668, -39)], "a whisper kept in a stoppered bottle", GREEN)
+G.vista((GX_ + 2, 668, -34.3), (118, 838, -35), "a ledge with a way out, across the drop")
+
+# ---- who lives where, what the dead ends hold, the ways home
+G.dist = "Threshold"
+G.district("the Buried Shrine", "a carved temple, its nave lit by fire bowls", "dim", "the altar and the Great Stair behind it", None, ("constructs",))
+G.guardian(sx, sy + 20, sz, 24, "the Shrine Warden, a Cursed Armor that has kept this altar since before the town above had a name", "constructs", "the Buried Shrine's nave: the Great Stair is behind its altar")
+G.district("the Warrens", "rough burrows and little caves", "dark", "the Wind Hole", (-250, 110, -30, 60, "the Warrens"), ("goblin-kin", "beasts"))
+G.lair(*W[5], 6, "goblin-kin", "Goblin Chief", "a goblin den, its loot in heaps")
+G.lair(*W[20], 6, "beasts", "Ratkin Thief", "a rat town in the walls")
+G.district("the Old Mine", "mine tunnels on two levels, wound about each other", "mostly dark, a miner's torch here and there", "the Headframe Shaft", None, ("goblin-kin", "crawlers"))
+p = go(nearest(M2, (-560, 60))); G.lair(*p, 8, "goblin-kin", "Kobold Chief", "kobolds still working a seam the miners left")
+G.district("the Drowned Catacombs", "carved galleries, the low ones under black water", "dark", "the Drowned Chapel", None, ("undead", "ooze"))
+G.lair(ch[0], ch[1] + 4, ch[2], 10, "undead", "Bone Caller", "the chapel's dead, who answer when the water moves", 6)
+G.district("the Stone Forest", "caverns thick with stone columns, pale moss on them", "dim green", "the Great Column", None, ("crawlers", "beasts"))
+G.lair(*go(cav[0][:3]), 30, "crawlers", "Cave Crawler", "webs from column to column")
+G.district("the Old Quarry", "a mined hall and a stepped pit", "firelit rings", "the Skylight", ((QX0 + QX1) / 2, (QY0 + QY1) / 2 - 90, top, 40, "the Old Quarry"), ("constructs", "elementals"))
+G.lair(265, 60, top - 22.5, 20, "constructs", "Granite Golem", "half-cut blocks that stand up")
+G.district("the Wells", "a cavern floor full of round shafts", "grey light", "the Bottomless Well", None, ("oddities",))
+G.lair(*WS[0], 20, "oddities", "Gazer", "something that watches from the wells")
+G.district("the Swallowed Village", "a village the ground took, half sunk in earth", "daylight at its middle, dark at its edges", "the Sunken Belltower", None, ("spirits",))
+G.lair(SV[0] - 70, SV[1] - 40, VZ, 20, "spirits", "Wandering Ghost", "the villagers, still at their doors")
+G.district("the Root Tunnels", "burrows full of roots, a few glowing", "dark", "the glowing roots", None, ("plants", "ooze"))
+G.lair(*RT[4][:3], 6, "plants", "Strangler Fig", "roots that close behind you")
+G.district("the Delvers' Camp", "a great cavern round an old expedition's fire", "bright", "the Ring of Names", None)
+G.put("camps", {"what": "the Delvers' Camp", "at": [cpx, cpy, cpz], "district": "the Delvers' Camp"})
+G.put("shortcuts", {"what": "the shrine's back way home, behind a rolling stone door", "from": [sx - 37, sy - 30, sz], "to": list(LANDING_NORTH), "opens": "rolled aside from the shrine's side"})
+G.put("rewards", {"what": "a quarryman's strongbox at the end of a gallery", "at": [260, QY0 - 28, top], "district": "the Old Quarry"})
+G.put("rewards", {"what": "a seam of blue crystal nobody cut", "at": [QX1 + 20, -40, top], "district": "the Old Quarry"})
+G.nook([(cv[0] + 30, cv[1] - 30, cv[2]), (cv[0] + 62, cv[1] - 52, -43), (cv[0] + 80, cv[1] - 40, -44)], "a crystal that rings when danger is near", [0.6, 0.55, 1.0])
+G.rename({"Shrine": "the Buried Shrine", "Warrens": "the Warrens", "Old Mine": "the Old Mine", "Catacombs": "the Drowned Catacombs", "Stone Forest": "the Stone Forest",
+          "Quarry": "the Old Quarry", "Wells": "the Wells", "Swallowed Village": "the Swallowed Village", "Root Tunnels": "the Root Tunnels", "Delvers' Camp": "the Delvers' Camp"})
+G.d["joins"] += [["the Whispering Cut", "the Delvers' Camp"]]
+G.view("sundered-deep", (-697.7, -454.7, SD + 1.9), (-560, -470, SD + 2), "torch")
+G.view("sundering-low-bridge", (-683, -339, -60.3), (-640, -430, -58), None, True)
+G.view("first-names", (HN[0], -428, HN[2] + 1.7), (HN[0], -560, HN[2] + 8))
+G.view("seven-windows", (90.3, 728.5, -34.1), (118, 800, -36), None, True)
+G.finish("neverdeep-floor-1", START)
 F.save(out)
 xs = [p[0] for p in F.places]; ys = [p[1] for p in F.places]
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)},

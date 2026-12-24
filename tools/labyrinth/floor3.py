@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, nearest, connect  # noqa:
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-3-glowroot-caverns.json"))
 F = Floor("The Neverdeep, floor 3: the Glowroot Caverns", 0.75, 303, base)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 rng = F.rng
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "remains", "mist", "mushrooms", "roots", "falls", "halls", "blocks", "rooms"):
@@ -265,5 +266,99 @@ F.d["views"].update({
     "fallen-giant": {"eye": [70, GY - 20, gz + 3], "look": [100, GY + 4, gz - 8], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-3.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"elementals": ["Water"], "sea": ["Swamp", "Shell", "Current"], "reptiles": ["Tide", "Serpent"], "beasts": ["Moonhop"], "plants": ["Spore", "Maw"]}
+G.facing_in, G.came_from = 90, "neverdeep-floor-2"
+START = (-6, -21, -58.0)
+G.d["open_sky"] += [[-6, -26, 14]]
+G.d["unreached"] += [{"box": [mr[0] - 12, mr[1] - 12, mr[0] + 12, mr[1] + 12], "below": mr[2] - 3, "why": "the Sinkhole: a drop to floor 4"},
+                     {"box": [GX0 - 6, GY - 30, GX1 + 6, GY + 30], "below": gz - 12, "why": "the Gorge: embers at its bottom"},
+                     {"box": [68, 20, 90, 44], "below": -63, "why": "the hole the river pours down to floor 4"}]
+G.d["unreached"].append({"box": [-45, -45, 95, 55], "above": -40, "why": "ledges high on the Great Glowroot's walls"})
+# the canyon's ledge path: each stretch of the canyon was dug through the end of the ledge before it; laid again after
+F.d["blocks"] += [dict(b) for b in F.d["blocks"] if b.get("what") == "the ledge path along the canyon"]
+go = G.bend([(-1015, -400, -430, 460, 24, 265)], hold=[(mc[0], mc[1], 45)])
+TEAL, GOLD = [0.3, 0.9, 0.85], [0.95, 0.8, 0.4]
+
+# ---- the Spore Rift (west of the Spore Forest): a cavern split by a cleft that breathes glowing spores
+G.district("the Spore Rift", "a cavern split by a cleft, glowing spores rising out of it like slow snow falling upward", "dim green, brightest over the cleft", "the Cleft",
+           (-300, 306, -62, 36, "the Spore Rift"), ("plants", "insects"))
+SR = -62.0
+G.cavern(SR, [(-404, 330, 44, 27), (-344, 300, 50, 33), (-246, 296, 52, 33), (-196, 336, 38, 26)], "the Spore Rift", rough=0.17)
+G.chasm(-314, 214, -280, 392, SR, 58, "the Cleft", glow=[0.4, 1.0, 0.55], roof=14, mist=[0.4, 1.0, 0.6])
+G.rope_bridge((-316, 330, SR), (-278, 330, SR), 1.9, "the spore-gatherers' bridge")
+G.caps(-344, 300, SR, 40, 13, [0.4, 1.0, 0.6], 9); G.caps(-246, 296, SR, 42, 14, TEAL, 11, 5); G.caps(-404, 330, SR, 34, 9, [0.4, 1.0, 0.6], 5, 7); G.caps(-196, 336, SR, 28, 8, TEAL, 6, 8)
+G.ground(-344, 300, 50, SR, 3, 7, 0); G.ground(-246, 296, 52, SR, 4, 7, 0)
+q = go(nearest(DG, (-600, 370)))
+G.way([(q[0] + 50, q[1], q[2]), (q[0] + 90, q[1] - 10, -65), ((q[0] + 90 - 446) / 2, 352, -64), (-450, 338, SR), (-430, 334, SR)], "the way from the Drowned Grove to the Spore Rift", r=2.4)
+G.way([(-176, 326, SR), (-150, 306, SR), (-122, 284, SR), (-104, 274, SR)], "the way from the Rift into the Spore Forest", r=2.6)
+G.lair(-404, 326, SR, 30, "insects", "Ghost Moth", "moths that come up the Cleft at night to drink the spores")
+G.nook([(-220, 364, SR), (-232, 388, -62), (-214, 408, -63), (-222, 424, -63)], "a jar of spores that show the way home", [0.4, 1.0, 0.6])
+G.vista((-326, 318, SR + 1.7), (-246, 296, SR + 5), "the taller caps on the far side, and the gatherers' bridge to them")
+
+# ---- the Lantern Mere (east): the floor's greatest cavern, a lake with an island, and what keeps the island
+G.district("the Lantern Mere", "a cavern over 900 ft long round a lit lake, caps as tall as houses along its shore, an island in its middle", "bright from the water", "the island of the Mind",
+           (590, -60, -62, 60, "the Lantern Mere"), ("plants", "sea"))
+LM = -62.0
+G.cavern(LM, [(508, 70, 56, 36), (566, -6, 80, 44), (618, -84, 86, 47), (574, -178, 70, 40), (660, -196, 52, 32)], "the Lantern Mere", rough=0.13)
+G.lake(536, -124, 650, 2, LM, "the Lantern Mere", [0.12, 0.55, 0.55], deep=2.2)
+G.fill(580, -78, LM - 3, 616, -40, LM + 0.5, "the Mind's island", built=False); G.fill(588, -86, LM - 3, 608, -32, LM + 0.5, "the Mind's island: its floor", built=False)
+for k in range(17):   # a crooked causeway of stones to it from the north shore
+    G.fill(594 + 3 * math.sin(k * 0.8) - 1.7, 8 - k * 2.6 - 1.7, LM - 3, 594 + 3 * math.sin(k * 0.8) + 1.7, 8 - k * 2.6 + 1.7, LM + 0.2 + 0.1 * (k % 2), "a causeway stone", built=True)
+G.put("mushrooms", [598, -60, LM + 0.5, 26, 12, 0.35, 0.95, 0.9])   # the Mind itself, its cap over the island
+for a in range(0, 360, 40):
+    x, y = 598 + math.cos(math.radians(a)) * 14, -60 + math.sin(math.radians(a)) * 15
+    G.put("mushrooms", [x, y, LM + 0.5, 2.2 + 1.4 * (a % 3), 1.2, 0.35, 0.95, 0.9])
+G.caps(508, 70, LM, 46, 14, GOLD, 12); G.caps(574, -178, LM, 58, 16, TEAL, 14, 6); G.caps(660, -196, LM, 42, 10, GOLD, 8, 8)
+for x, y in ((566, -6), (640, -60), (590, -120), (508, 70), (574, -178)):
+    G.roof_light(x, y, LM + 33, [0.4, 0.9, 0.85], 900, 120)
+G.guardian(598, -48, LM + 0.5, 30, "the Drowned Mind, a Mycelium Mind whose threads run under the whole floor", "plants", "the island in the Lantern Mere")
+q = nearest(R, (385, 20)); G.way([q, (420, 40, -61), (450, 60, LM), (476, 72, LM)], "the way from the Root Halls to the Lantern Mere", r=2.6)
+q = nearest(MP, (640, 460)); G.way([(520, 112, LM), (540, 170, -61), (590, 290, -60), (640, 400, -60), q[:3]], "the long way up to the Moonpool Caverns", r=2.5)
+q = nearest(FG, (480, -560)); G.way([(560, -236, LM), (548, -290, -63), (510, -420, -64), q[:3]], "the way south to the Gorge", r=2.5)
+# the hidden stair: past the far shore, behind a fall of roots, a crack that looks like shadow
+G.way([(700, -204, LM), (720, -210, LM), (736, -196, LM), (744, -170, LM)], "a crack behind the hanging roots", r=1.5)
+G.put("roots", [706, -204, LM + 12, 4, 26, 0.9, 0.85, 0.4, 11])
+G.way([(744, -170, LM), (744, -160, LM), (744, -108, LM - 28), (744, -98, LM - 28)], "the hidden stair down to floor 4", cut=True, width=3.4)
+G.hall(744, -90, LM - 28, 14, 16, 7, "the landing under the hidden stair")
+G.exit(744, -88, LM - 28, "the hidden stair behind the roots, the way to floor 4", "floor 4, the Drowned Colonnade", facing=90)
+
+# ---- the Quiet Cellar (between the Mire and the Root Halls): somebody's dry store, long ago; safe
+G.district("the Quiet Cellar", "a dry, low cavern with shelves cut in its walls", "firelit", "the camp fire", None)
+G.cavern(-63, [(176, -352, 26, 13), (206, -338, 20, 11)], "the Quiet Cellar", label=False)
+G.camp(180, -350, -63, "the Quiet Cellar, a safe camp")
+G.way([(mr[0] + 88, mr[1] - 20, mr[2]), (70, -290, -64), (120, -330, -63), (156, -350, -63)], "the way from the Mire to the Quiet Cellar", r=2.3)
+q = min(R, key=lambda p: p[1]); G.way([(214, -326, -63), (232, -290, -62), ((q[0] + 232) / 2, (q[1] - 290) / 2, -61), q], "the way from the Quiet Cellar up to the Root Halls", r=2.2)
+G.shortcut([(196, -372, -63), (204, -420, -64), (150, -500, -65), nearest(FG, (110, GY + 80))[:3]], "a dry drain from the Gorge back to the Quiet Cellar", "its grate swings one way, from the Gorge", r=2.0)
+
+# ---- who lives where
+G.district("the Great Glowroot", "the first cavern: a root as thick as a tower, glowing", "bright", "the Great Glowroot", (0, 0, -60, 20, "the Great Glowroot"), ("plants",))
+G.district("the River Canyons", "a river in a deep narrow canyon, a ledge path along it", "dim", "the Veil", None, ("sea", "reptiles"))
+G.lair(path[8][0], path[8][1] + 4, bed + 3, 14, "sea", "Giant Crab", "claws under the ledge path")
+G.district("the Spore Forest", "a forest of giant glowing mushrooms", "bright", "the Elder Cap", None, ("plants", "insects"))
+G.lair(sf[0] - 50, sf[1] + 30, sf[2], 30, "plants", "Fungal Knight", "the Elder Cap's guard, rooted until you're close")
+G.district("the Mire", "a low wet cavern, mist over shallow pools", "dim", "the Sinkhole", (mr[0], mr[1] + 30, mr[2], 40, "the Mire"), ("sea", "ooze"))
+G.lair(mr[0] + 45, mr[1] + 40, mr[2], 20, "sea", "Giant Frog", "frogs as big as ponies, and very patient")
+G.district("the Drowned Grove", "giant mushrooms standing in lit water", "bright from the water", "the Mother Cap", None, ("plants", "sea"))
+G.lair(*go(DG[0][:3]), 40, "sea", "Man o' War", "drifters under the caps")
+G.district("the Hive", "round chambers on three levels", "amber", "the Queen's Chamber", None, ("insects",))
+G.lair(qc[0], qc[1], qc[2], 22, "insects", "Hive Queen", "the Queen and all her court", 6)
+G.district("the Moonpool Caverns", "caves of still white pools", "pale", "the Moonpool", None, ("elementals", "beasts"))
+G.lair(*MP[2][:3], 8, "elementals", "Water Elemental", "a pool that stands up")
+G.district("the Gorge", "a gorge with embers in it, a dead giant of a mushroom fallen across", "ember-lit", "the Fallen Giant", None, ("crawlers",))
+G.lair(*FG[3], 8, "crawlers", "Giant Centipede", "it lives in the Fallen Giant's hollow heart")
+a_, b_, c_ = nearest(FG, (150, -700)), nearest(FG, (283, -698)), nearest(FG, (473, -695))
+G.way([a_, ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2 - 8, gz), b_], "a crawl between the caves south of the Gorge", r=2.0)
+G.way([b_, ((b_[0] + c_[0]) / 2, (b_[1] + c_[1]) / 2 - 10, gz), c_], "a crawl between the caves south of the Gorge", r=2.0)
+q = nearest(MP, (760, 900)); G.dist = "the Moonpool Caverns"; G.reward(q[0], q[1] + 2, q[2], "a moon-white pearl the size of a fist, in the farthest cave", WHITE)
+G.rename({"Canyons": "the River Canyons", "Spore Forest": "the Spore Forest", "Mire": "the Mire", "Root Halls": "the Root Halls", "Sporewell": "the Sporewell", "Drowned Grove": "the Drowned Grove",
+          "Hive": "the Hive", "Moonpool Caverns": "the Moonpool Caverns", "Gorge": "the Gorge"})
+G.view("spore-rift", (-338, 292, SR + 1.7), (-240, 300, SR + 6))
+G.view("lantern-mere", (540, 40, LM + 1.7), (600, -70, LM + 12))
+G.view("minds-island", (594, 8, LM + 2), (598, -60, LM + 11), None, True)
+G.finish("neverdeep-floor-3", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

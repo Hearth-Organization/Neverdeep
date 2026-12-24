@@ -20,6 +20,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("Rootdeep, floor 1: the Rootways", 0.8, 6001)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "lichen", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -279,5 +280,91 @@ F.d["views"].update({
     "hollow-stair": {"eye": [HS[0] - 4, HS[1] + 13, FL + 5], "look": [HS[0] + 2, HS[1] - 6, FL + 2], "float": True},
 })
 out = f"{REPO}/data/labyrinths/rootdeep-floor-1.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"plants": ["Wood", "Bloom", "Grove", "Thorn", "Spore"], "beasts": ["Tails", "Shrine", "Horn"], "elementals": ["Earth", "Water"], "insects": ["Silk", "Dust", "Horn", "Hive"]}
+START = (4, 672, FL)
+G.campers = [("gardener", "elf"), ("weaver", "elf"), ("lamplighter", "beastfolk")]
+G.d["open_sky"] += [[10, 820, 45]]
+G.d["unreached"] += [{"box": [HC[0] - 125, HC[1] - 125, HC[0] + 125, HC[1] + 125], "above": HZ + 9, "why": "the backs of the Heartroot's great flares"}]
+G.d["unreached"] += [{"box": [x - r - 6, y - r - 6, x + r + 6, y + r + 6], "above": z + 5, "why": "the backs of the Warren's arching roots"} for x, y, z, r in WR]
+AMBER, TEALB, MOSSG = SAP, BULB, MOSS
+
+# ---- the Split Grove (south-west of the Heartroot): a cleft one root tore open, and the root still lying across it
+G.district("the Split Grove", "a cavern of pale saplings that never saw the sun, torn in two by a cleft", "dim green", "the Laid Root", (-262, -226, -62, 30, "the Split Grove"), ("plants", "beasts"))
+SGv = -62.0
+G.cavern(SGv, [(-272, -232, 46, 30), (-196, -216, 54, 34), (-104, -236, 52, 32), (-62, -206, 34, 22)], "the Split Grove", rough=0.16)
+G.chasm(-172, -306, -146, -140, SGv, 62, "the Cleft", glow=AMBER, roof=16, mist=[0.9, 0.7, 0.4])
+G.stone_bridge((-184, -212), (-134, -212), SGv, 3.4, "the Laid Root's back", rail=False, thick=2.6)
+G.put("trunks", {"what": "the Laid Root", "points": [[-204, -215, SGv - 3, 2.6], [-184, -213, SGv - 1.7, 2.5], [-159, -212, SGv - 2.0, 2.3], [-134, -212, SGv - 1.8, 2.1], [-112, -210, SGv - 3, 1.6]], "bark": [0.5, 0.38, 0.27]})
+G.put("trunks", {"what": "a root hanging broken in the Cleft", "points": [[-160, -262, SGv + 20, 2.0], [-160, -264, SGv + 6, 1.6], [-157, -266, SGv - 8, 1.1], [-156, -268, SGv - 18, 0.4]], "bark": [0.42, 0.32, 0.23]})
+for x, y, n in ((-272, -232, 9), (-196, -230, 8), (-104, -236, 9), (-62, -206, 5)):   # the saplings
+    for k in range(n):
+        a = k * 2.4 + x; q = 10 + (k * 11) % 26; px, py = x + math.cos(a) * q, y + math.sin(a) * q
+        if not -190 < px < -128: G.put("trunks", {"what": "a pale sapling", "points": [[px + math.sin(k) * 1.6, py, SGv + 11 + k % 4, 0.12], [px + 0.5, py, SGv + 6, 0.3], [px, py, SGv - 0.6, 0.5]], "bark": [0.72, 0.7, 0.6]})
+    G.roof_light(x, y, SGv + 26, MOSSG, 700, 90); G.caps(x, y, SGv, 34, 7, MOSSG, 2.4, 5)
+G.ground(-272, -232, 46, SGv, 3, 8, 0); G.ground(-104, -236, 52, SGv, 4, 8, 0)
+G.way([(-316, -240, SGv), (-370, -262, -61), G.on(-430, -270, FL)], "the grove-keepers' way to the Weave", r=2.4)
+G.way([(-120, -284, SGv), (-128, -320, -62), G.on(-140, -350, FL)], "a way down to the spring road", r=2.3)
+G.way([(-34, -196, SGv), (0, -170, -63), G.on(30, -140, -66)], "a crack through to the Heartroot's southern way", r=2.3)
+G.vista((-186, -250, SGv + 1.7), (-104, -236, SGv + 7), "the far half of the grove, a lamp in it, over a drop with amber light at the bottom")
+G.lair(-272, -240, SGv, 34, "plants", "Thorn Wolf", "a pack grown, not born")
+G.nook([(-52, -236, SGv), (-46, -262, -63), (-66, -286, -64), (-58, -306, -64)], "a seed that is warm to hold", AMBER)
+
+# ---- the Hollow Moot (south-east): the guardian, under a tree that died standing
+G.district("the Hollow Moot", "a cavern 1,000 ft long round a dead tree as wide as a house, doors cut in its bark", "amber and green", "the Standing Dead", (212, -634, -62, 30, "the Hollow Moot"), ("plants", "spirits"))
+HM = -62.0
+G.cavern(HM, [(204, -640, 54, 32), (300, -632, 76, 44), (408, -664, 66, 38), (470, -636, 40, 26)], "the Hollow Moot", rough=0.14)
+for r0, z1 in ((11, 44),):   # the Standing Dead: a hollow trunk of real rock, its bark drawn over it, a door north and a door south
+    for k in range(16):
+        a = k / 16 * 6.283
+        if k in (4, 12): continue
+        G.fill(306 + math.cos(a) * 9.4 - 2.1, -632 + math.sin(a) * 9.4 - 2.1, HM - 2, 306 + math.cos(a) * 9.4 + 2.1, -632 + math.sin(a) * 9.4 + 2.1, HM + z1, "the Standing Dead", built=False)
+for k in range(9):
+    a = k / 9 * 6.283 + 0.17
+    if min(abs(a - 1.57), abs(a - 4.71)) < 0.3: continue
+    G.put("trunks", {"what": "a root of the Standing Dead", "points": [[306 + math.cos(a) * 9, -632 + math.sin(a) * 9, HM + 40, 2.2], [306 + math.cos(a) * 10, -632 + math.sin(a) * 10, HM + 20, 2.6], [306 + math.cos(a) * 12, -632 + math.sin(a) * 12, HM + 6, 2.8], [306 + math.cos(a) * 20, -632 + math.sin(a) * 20, HM + 0.6, 1.7], [306 + math.cos(a + 0.2) * 31, -632 + math.sin(a + 0.2) * 31, HM - 1.0, 0.8]], "bark": [0.46, 0.38, 0.3], "flare": 0.2})
+G.put("glows", [306, -632, HM + 3.5, *AMBER, 420, 30, 0]); G.put("braziers", [306, -632, HM, *AMBER])
+for x, y in ((204, -640), (300, -590), (408, -664), (470, -636), (300, -676)): G.roof_light(x, y, HM + 30, AMBER if x == 300 else MOSSG, 850, 105)
+for x, y, r in ((204, -640, 38), (408, -664, 46), (470, -636, 28)): G.caps(x, y, HM, r, 10, MOSSG, 4, int(x) % 7)
+G.ground(204, -640, 54, HM, 3, 9, 0); G.ground(408, -664, 66, HM, 4, 10, 0)
+G.guardian(300, -600, HM, 32, "Old Withern, a Gallows Tree that walked out of the Standing Dead when it fell silent", "plants", "the Hollow Moot, before the Standing Dead")
+G.way([(154, -630, HM), (100, -622, -61), (52, -616, FL), (18, -612, FL)], "the root-choked way to the Hollow Stair", r=2.5)
+G.way([(496, -608, HM), (512, -560, -61), (516, -500, FL), (516, -480, FL)], "the seed-bearers' way up to the Seed Vault", cut=True, width=3.6, hgt=4.6, lamps=LAMP, gap=30)
+G.exit(HS[0], HS[1] - 56, FL - 36, "the Hollow Stair, the way to floor 2", "floor 2", ("the heart-knot inside the Standing Dead: the bark over the Hollow Stair parts when it's turned", (306, -628, HM)), facing=270)
+G.shortcut([(276, -566, HM), (240, -500, -62), (160, -430, -61), (110, -390, FL)], "the sap-drinkers' run back to the Sap Spring", "its curtain of roots opens from the Moot", r=2.1)
+
+# ---- the Bulbkeepers' Rest (east), a camp
+G.district("the Bulbkeepers' Rest", "a snug cave of woven roots, hammocks slung in it", "lamp-lit", "the camp fire", None)
+G.cavern(FL, [(258, -296, 26, 13), (282, -282, 18, 10)], "the Bulbkeepers' Rest", label=False); G.camp(258, -296, FL, "the Bulbkeepers' Rest, a safe camp")
+G.way([(260, -212, FL), (264, -244, FL), (260, -272, FL)], "the way from the side hollow to the Rest", r=2.2)
+q = G.on(300, -410, FL); G.way([(262, -320, FL), (276, -360, FL), q], "the way from the Rest to the elves' road", r=2.2)
+q = nearest(LB, (430, -60)); G.way([(298, -276, FL), (350, -230, FL), ((q[0] + 350) / 2 + 8, (q[1] - 230) / 2, FL), q[:3]], "the bulb-keepers' path", r=2.4)
+
+# ---- who lives where
+G.district("the Root Gate", "a hollow under a great tree's roots", "daylight, failing", "the daylight behind you", (0, 652, FL, 24, "the Root Gate"), ("beasts",))
+G.lair(-14, 662, FL, 14, "beasts", "Red Fox", "foxes who have seen plenty of heroes go down")
+G.district("the Heartroot", "a cavern 800 ft across, one root as thick as a tower down its middle", "green and amber", "the Heartroot", (0, 40, HZ, 50, "the Heartroot"), ("plants", "insects"))
+G.lair(60, 60, HZ, 30, "plants", "Forest Druid", "it tends the root, and thinks you're a pest")
+G.district("the Warren", "root-hollows joined by burrows", "dim", "the hollow with the red roots", None, ("beasts", "insects"))
+G.lair(*WR[6][:3], 12, "beasts", "Spirit Fox", "it leads you round in a ring")
+G.district("the Lantern Bulbs", "caves where glowing bulbs hang on long strands", "teal, bright", "the bulbs", None, ("insects", "plants"))
+G.lair(*LB[4][:3], 16, "insects", "Silk Guardian", "the bulbs' light draws moths; the moths draw this")
+G.district("the Weave", "burrows crossed by roots at every height", "dark", "the knots", None, ("insects", "plants"))
+G.lair(*WV[8][:3], 7, "plants", "Briar", "the roots here move when you've stopped looking")
+G.district("the Seed Vault", "a hall the elves cut to keep seeds", "lamp-lit", "the thousand niches", (SV[0], SV[1], FL, 16, "the Seed Vault"), ("constructs",))
+G.lair(SV[0] + 20, SV[1], FL, 10, "constructs", "Clay Golem", "the vault's keepers, still counting", 0)
+G.district("the Sap Spring", "a pool of amber sap that glows", "amber", "the pool", (SS[0], SS[1], FL, 24, "the Sap Spring"), ("insects",))
+G.lair(SS[0] - 26, SS[1] + 14, FL - 2, 10, "insects", "Rhino Beetle", "beetles drunk on sap")
+G.district("the Hollow Stair", "a stair inside a hollow root", "dim", "the stair", None, ())
+G.reward(-150, 386, FL, "an elf-made lamp, still lit"); G.reward(220, 376, FL, "a bundle of arrows fletched with moth wing", MOSSG)
+G.d["joins"] += [["the Heartroot", "the Split Grove"], ["the Heartroot", "the Bulbkeepers' Rest"]]   # an old side hollow opens into each
+G.rename({"Root Gate": "the Root Gate", "Heartroot": "the Heartroot", "Warren": "the Warren", "Lantern Bulbs": "the Lantern Bulbs", "Weave": "the Weave", "Seed Vault": "the Seed Vault", "Sap Spring": "the Sap Spring", "Hollow Stair": "the Hollow Stair", "Rootways": "the Heartroot"})
+G.view("split-grove", (-206, -240, SGv + 1.7), (-110, -226, SGv + 3))
+G.view("hollow-moot", (205.6, -588.3, HM + 1.9), (306, -632, HM + 15))
+G.view("bulbkeepers-rest", (276, -284, FL + 1.7), (256, -297, FL + 1))
+G.finish("rootdeep-floor-1", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Coral Vault, floor 1: the Tidegate", 0.8, 7001)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -291,5 +292,101 @@ F.d["views"].update({
     "drowned-stair": {"eye": [DS[0] + 3, DS[1] + 14, FL + 3], "look": [DS[0], DS[1] - 10, FL - 2], "float": True},
 })
 out = f"{REPO}/data/labyrinths/coral-vault-floor-1.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"elementals": ["Water"], "sea": ["Shell", "Current", "Drift", "Song", "Reef"], "plants": ["Maw"], "undead": ["Bone", "Rot"], "spirits": ["Noise", "Haunt"]}
+G.campers = [("fishmonger", "human"), ("rope maker", "beastfolk"), ("ferryman", "human")]
+START = (4, 672, FL)
+G.d["open_sky"] += [[-20, 820, 45]]
+G.fill(-32, 23, FL - 34, 32, 44, FL - 3, "rock under the Nave's apse: its floor")   # a hollow nobody could reach
+go = G.bend([(290, -770, 550, -508, 9, 120), (-625, 130, -412, 352, 19, 210)])
+PINK, VIOLET, SEAG = [1.0, 0.5, 0.6], [0.7, 0.5, 1.0], [0.08, 0.42, 0.5]
+
+# ---- the Abyssal Shelf (south-west): where the floor ends and the deep sea begins
+G.district("the Abyssal Shelf", "a cavern whose floor breaks off into black water, coral lights going down and down", "dim blue", "the Edge", (-540, -650, -62, 30, "the Abyssal Shelf"), ("sea",))
+AS = -62.0
+G.cavern(AS, [(-556, -628, 56, 32), (-476, -668, 66, 38), (-352, -668, 62, 36), (-282, -630, 46, 28)], "the Abyssal Shelf", rough=0.14)
+G.chasm(-428, -764, -394, -580, AS, 70, "the Edge", glow=[0.25, 0.6, 0.9], water=[0.04, 0.2, 0.3], roof=16, mist=[0.35, 0.6, 0.7])
+G.stone_bridge((-438, -628), (-384, -628), AS, 3.4, "the Coral Span", rail=False, thick=3)
+G.stone_bridge((-438, -700), (-417, -700), AS, 6, "the broken sea-road"); G.stone_bridge((-405, -700), (-384, -700), AS, 6, "the broken sea-road")
+for k in range(16):   # coral down both walls of the Edge, smaller and bluer the deeper it goes
+    y, d, e = -752 + k * 11, (k * 7) % 44, 1 if k % 2 else -1
+    G.put("crystals", {"at": [-411 + e * 15.5, y, AS - 4 - d], "count": 6, "size": 2.2 - d * 0.03, "color": [PINK, VIOLET, [0.4, 1.0, 0.8]][k % 3]})
+for x, y, r in ((-556, -628, 40), (-476, -668, 48), (-352, -668, 46), (-282, -630, 32)):
+    G.roof_light(x, y, AS + 30, SEA, 900, 110); G.caps(x, y, AS, r, 9, [PINK, VIOLET, [1.0, 0.62, 0.32]][int(-x) % 3], 7, int(-y) % 9)
+G.ground(-556, -628, 56, AS, 3, 9, 0); G.ground(-282, -630, 46, AS, 4, 7, 0)
+G.way([(WH[0] - 10, WH[1] - 62, FL - 2), (-500, -510, -62), (-530, -556, AS), (-540, -588, AS)], "the wreckers' path down to the Shelf", r=2.6)
+q = nearest(TP, (-240, -560)); G.way([(-250, -612, AS), ((q[0] - 250) / 2, (q[1] - 612) / 2, -61), q[:3]], "a tide-worn crawl to the Tide Pools", r=2.2)
+G.vista((-440, -700, AS + 1.7), (-330, -668, AS + 10), "the far shelf, its coral taller, and the sea-road that used to go there")
+G.lair(-352, -668, AS, 44, "sea", "Siphon Drifter", "drifters that rise out of the Edge at slack water")
+G.nook([(-584, -668, AS), (-606, -690, -63), (-600, -716, -64), (-622, -730, -64)], "a diver's pearl lamp, still lit", PINK)
+
+# ---- the Bell of the Deep (west of the Nave)
+G.district("the Bell of the Deep", "a round cavern, and hung in it a bronze bell as big as a house, half in the water", "dim gold", "the Bell", (-318, 118, -60, 30, "the Bell of the Deep"), ("sea", "spirits"))
+BD = FL
+G.cavern(BD, [(-300, 104, 62, 38), (-226, 92, 40, 26)], "the Bell of the Deep", rough=0.12, label=False)
+G.lake(-324, 80, -276, 128, BD, "the Bell's pool", SEAG, deep=1.5)
+for k in range(11):   # the bell: rings of stone, wide at the lip, narrowing, hollow under
+    r_ = [9.5, 9.0, 8.4, 8.0, 7.7, 7.4, 7.1, 6.7, 6.0, 4.6, 2.6][k]; z0 = BD + 2.4 + k * 1.5
+    G.fill(-300 - r_, 104 - r_ * 0.42, z0, -300 + r_, 104 + r_ * 0.42, z0 + 1.5, "the Bell of the Deep", built=True)
+    G.fill(-300 - r_ * 0.42, 104 - r_, z0, -300 + r_ * 0.42, 104 + r_, z0 + 1.5, "the Bell of the Deep", built=True)
+    G.fill(-300 - r_ * 0.76, 104 - r_ * 0.76, z0, -300 + r_ * 0.76, 104 + r_ * 0.76, z0 + 1.5, "the Bell of the Deep", built=True)
+G.dig(-305, 99, BD + 1, -295, 109, BD + 13, "inside the Bell")
+for a in (0.4, 1.7, 2.9, 4.2, 5.5): G.put("ropes", {"top": [-300 + math.cos(a) * 3, 104 + math.sin(a) * 3, BD + 33], "length": 14})
+G.put("glows", [-300, 104, BD + 4, 1.0, 0.8, 0.45, 520, 34, 0]); G.roof_light(-300, 104, BD + 35, [1.0, 0.85, 0.55], 1000, 90)
+for a in range(0, 360, 45): fire(-300 + math.cos(math.radians(a)) * 34, 104 + math.sin(math.radians(a)) * 34, BD)
+G.way([(-330, 226, FL), (-326, 196, FL), (-316, 160, BD)], "the ringers' door off the West Cloister", cut=True, width=4, hgt=6, lamps=LAMP, gap=16)
+G.way([(-352, 96, BD), (-420, 70, -61), G.on(-505, 40, FL)], "the ringers' path to the Wreck road", r=2.4)
+G.way([(-196, 78, BD), (-160, 40, FL), G.on(-140, 0, FL)], "the ringers' back way to the Apse", r=2.4)
+G.lair(-226, 92, BD, 26, "spirits", "Shrieker", "ringers whose hands went through the rope")
+
+# ---- the Tide Court (south, by the Drowned Stair): the guardian's hall
+G.district("the Tide Court", "a carved hall 430 ft long, its floor a hand deep in moving water", "blue, lamp-lit", "the coral throne", None, ("sea",))
+TCt = (-150, -778, FL)
+G.vaulted(TCt[0], TCt[1], FL, 130, 46, 26, "the Tide Court", along="x", bay=11, lamps=LAMP, label=True)
+G.dig(TCt[0] - 56, TCt[1] - 9, FL - 0.6, TCt[0] + 56, TCt[1] + 9, FL + 1, "the Tide Court's channel")
+G.put("pools", {"what": "the tide in the Tide Court", "center": [TCt[0], TCt[1], FL - 0.2], "size": [112, 18], "color": SEAG, "flow": [0.4, 0.0]})
+z_ = G.dais(TCt[0] - 54, TCt[1], FL, 16, 24, 3, "the coral throne's dais")
+G.fill(TCt[0] - 60, TCt[1] - 3, z_, TCt[0] - 56, TCt[1] + 3, z_ + 4, "the coral throne", built=True)
+for e in (-1, 1):
+    for k in range(3): G.put("crystals", {"at": [TCt[0] - 57 + k * 3, TCt[1] + e * (5 + k * 2), z_], "count": 9, "size": 3.4 - k * 0.7, "color": [PINK, VIOLET, [1.0, 0.62, 0.32]][k]})
+G.guardian(TCt[0] - 36, TCt[1], FL, 24, "the Reef Regent, a Sea Witch who holds the stair for a queen long gone", "sea", "the Tide Court")
+G.way([(TCt[0] + 62, TCt[1] + 4, FL), (-64, -772, FL), (-28, -766, FL), (-14, -762, FL)], "the way from the Tide Court to the Drowned Stair", cut=True, width=5, hgt=6, lamps=LAMP, gap=18)
+G.way([(-296, -668, AS), (-270, -716, AS), (-240, -752, -61), (-222, -768, FL), (-210, -772, FL)], "the sea-road from the Shelf to the Tide Court", cut=True, width=5, hgt=6, lamps=LAMP, gap=30)
+G.exit(0, -822, FL - 36, "the Drowned Stair, the way to floor 2", "floor 2, the Drowned Court", ("the bell-rope behind the coral throne: until it's pulled the stair is under water", (TCt[0] - 44, TCt[1] + 16, FL)), facing=270)
+
+# ---- a dry camp, and a loop east
+G.district("the Drying Loft", "a dry cave where fishers hung their nets", "firelit", "the camp fire", None)
+G.cavern(-59, [(150, 40, 24, 12), (170, 26, 18, 10)], "the Drying Loft", label=False); G.camp(150, 40, -59, "the Drying Loft, a safe camp")
+G.way([(NV[0] + NW / 2 - 1, 52, FL), (70, 48, FL), (128, 42, -59)], "the fishers' door off the Nave", cut=True, width=3.4, hgt=4.6)
+q = G.on(230, -100, FL); G.way([(178, 14, -59), (200, -30, -59), q], "the net-menders' way to the Kelp Halls", r=2.2)
+G.shortcut([(168, 58, -59), (220, 130, -59), (300, 196, FL), (318, 206, FL)], "the net-hoist back to the East Cloister", "its hatch opens from the Loft", r=2.0)
+
+# ---- who lives where
+G.district("the Tidegate", "a sea cave, the tide washing in", "daylight, failing", "the Tidegate's arch", (0, 650, FL, 20, "the Tidegate"), ("sea",))
+G.lair(-20, 650, FL, 10, "sea", "Rock Crab", "crabs in the tide-line")
+G.district("the Flooded Nave", "a hall 980 ft long, knee deep but for one causeway", "blue, jellyfish-lit", "the Nave itself", (0, 170, FL, 40, "the Flooded Nave"), ("sea",))
+G.lair(2.4, 120, FL, 30, "sea", "Spark Eel", "a light in the water that is not a lamp", 2)
+G.district("the Coral Garden", "coral taller than houses", "bright, every colour", "the coral trees", (CG[0], CG[1], FL, 50, "the Coral Garden"), ("sea", "plants"))
+G.lair(CG[0] + 30, CG[1] - 20, FL, 40, "sea", "Reef Swarm", "a cloud of small bright teeth")
+G.district("the Blowholes", "caves where the sea bursts up through the floor", "dim", "the biggest blowhole", None, ("elementals",))
+G.lair(*BH[3][:3], 14, "elementals", "Stream Sprite", "spray with a will of its own")
+G.district("the Pearl Chambers", "small domed rooms, a pearl in some", "pearl-lit", "the great pearls", None, ("sea",))
+G.lair(*go(PC[40]), 6, "sea", "Pearl Spirit", "a pearl that hums")
+G.district("the Wreck Hall", "a ship of stone stranded in black water", "dim, a lantern on deck", "the wreck", (WH[0], WH[1] + 34, FL, 30, "the Wreck Hall"), ("undead", "sea"))
+G.lair(WH[0], WH[1] + 30, FL - 2, 24, "undead", "Skeleton Soldier", "her crew, still standing watches", 8)
+G.district("the Kelp Halls", "flooded caves hung with glowing kelp", "green", "the kelp curtains", None, ("plants", "sea"))
+G.lair(*KH[4][:3], 16, "sea", "Mermaid Singer", "a voice behind the curtain")
+G.district("the Tide Pools", "low caves, each with its own pool", "dim", "the pools", None, ("sea",))
+G.lair(*TP[2][:3], 8, "sea", "Giant Frog", "it is not a boulder")
+G.reward(*[(p[0], p[1], p[2] + 0.4) for p in ((-230, 470, FL), (250, 450, FL))][0], "a mermaid's comb by a still pool, off the garden road")
+G.reward(250, 458, FL + 0.2, "a net full of old silver", WHITE)
+G.rename({"Tidegate": "the Tidegate", "Flooded Nave": "the Flooded Nave", "Coral Garden": "the Coral Garden", "Blowholes": "the Blowholes", "Pearl Chambers": "the Pearl Chambers", "Wreck Hall": "the Wreck Hall", "Kelp Halls": "the Kelp Halls", "Tide Pools": "the Tide Pools", "Drowned Stair": "the Drowned Stair"})
+G.view("abyssal-shelf", (-452, -650, AS + 1.7), (-350, -680, AS + 4))
+G.view("bell-of-the-deep", (-268, 146, BD + 1.7), (-300, 104, BD + 11))
+G.view("tide-court", (TCt[0] + 56, TCt[1] + 12, FL + 1.7), (TCt[0] - 58, TCt[1], FL + 6))
+G.finish("coral-vault-floor-1", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

@@ -28,6 +28,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-6-lanternhold-market.json"))
 F = Floor("The Neverdeep, floor 6: Lanternhold", 0.65, 606, base)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 rng = F.rng
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "remains", "mist", "arches", "pillars", "braziers", "stairs",
@@ -483,5 +484,103 @@ for k in range(14):
 F.d["ambient"] = [0.05, 0.065, 0.1]
 F.d["rock_tint"] = [0.8, 0.74, 0.68]
 F.d["haze"] = [0.07, 0.08, 0.12, 0.004]
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.facing_in, G.came_from = 0, "neverdeep-floor-5"
+START = (386, 35, -135.4)
+go = G.bend([(925, -320, 1056, 400, 9, 125), (475, -990, 800, -730, 9, 140)], hold=[(dg[0], dg[1], 46), (pp[0], pp[1], 46), (650, -742, 10)])
+# the High Town's stairs were cut in open air and never stood: built up now, terrace to terrace
+F.d["stairs"] = [s for s in F.d["stairs"] if s.get("what") != "a stair between terraces"]
+for k in range(4):
+    for x in range(TX0 + 40, TX1 - 20, 90):
+        y1, z = TY0 + k * 70 + 70, FL + k * 6.0
+        G.steps((x, y1, z + 6), (x, y1 - 11, z), 4, z, "a stair between terraces", landing=1.0)
+# the Dockers' Walks: a ledge down each side of the chasm at the town's level, and the ladders hung from them
+F.d["ladders"] = []
+F.d["door_stones"][-1]["rolled"] = True   # the Deep Gate's stone, standing open beside it
+for e in (-1, 1):
+    G.dig(CDX + e * 27.5, CDY0 + 4, FL, CDX + e * 33.5, CDY1 - 4, FL + 7, "the Dockers' Walk")
+    G.fill(CDX + e * 27.5, CDY0 + 4, FL - 2.5, CDX + e * 34, CDY1 - 4, FL, "the Dockers' Walk", built=True)
+for k, y in enumerate(range(CDY0 + 40, CDY1 - 30, 110)):
+    e = 1 if k % 2 else -1
+    G.put("ladders", {"what": "a ladder down to a dock", "top": [CDX + e * 26.6, y, FL], "depth": 47.5, "toward": [e, 0]})
+    fire(CDX + e * 31, y + 2.5, FL)
+
+G.d["unreached"].append({"box": [OT[0] - 240, OT[1] - 240, OT[0] + 240, OT[1] + 240], "above": FL + 4.5, "why": "the tops of the Old Town's ruins and rock-falls"})
+
+# ---- the Moth Garden (north of the Undercity): the town's one wood, all of it fungus, white moths in it
+G.district("the Moth Garden", "a cavern of tall pale caps and paths between them, white moths round every lamp", "soft, bright", "the Moth Lamp", (1080, 610, -150, 40, "the Moth Garden"))
+MG = FL
+G.cavern(MG, [(994, 548, 46, 27), (1072, 604, 66, 36), (1112, 706, 48, 28), (1150, 560, 40, 24)], "the Moth Garden", rough=0.12)
+for x, y, r, n in ((994, 548, 36, 12), (1072, 604, 54, 22), (1112, 706, 38, 13), (1150, 560, 30, 9)): G.caps(x, y, MG, r, n, [0.85, 0.85, 1.0], 10, int(x) % 7)
+G.put("pillars", {"at": [1072, 604, MG + 1], "radius": 1.0, "height": 8}); G.put("crystals", {"at": [1072, 604, MG + 9], "count": 10, "size": 1.8, "color": [1.0, 0.92, 0.7]})
+G.put("glows", [1072, 604, MG + 11, 1.0, 0.9, 0.7, 900, 90, 0])
+for x, y in ((994, 548), (1112, 706), (1150, 560)): G.roof_light(x, y, MG + 22, [0.7, 0.75, 1.0], 420, 80)
+G.note_camp(1072, 596, MG, "the benches under the Moth Lamp")
+G.way([(888, 622, FL + 12), (918, 610, -142), (940, 580, -147), (956, 562, MG)], "the garden stair from the High Town", cut=True, width=4, hgt=5, lamps=FIRE, gap=22)
+q = go((UX0 + 2 * S, UY0 + 22 * S, FL)); G.way([q, (992, 420, FL), (990, 470, FL), (992, 510, MG)], "the way from the Undercity to the Moth Garden", r=2.3)
+G.way([(1178, 540, MG), (1204, 500, FL), (1214, 440, FL), (1222, 408, FL), (1230, 402, FL)], "the river window: a way that comes out over the chasm", cut=True, width=3.6, hgt=4.6)
+G.vista((1230, 404, FL + 1.7), (1260, 47, FL + 2), "the Great Bridge lit from end to end, a fifth of a mile down the chasm")
+
+# ---- the Ferrymen's Hall (south, between the Guild Quarter and the orchards)
+G.district("the Ferrymen's Hall", "a carved hall 560 ft long where boats were built, hulls of stone still on the slips", "firelit", "the stone hulls", None)
+FH = (1112, -640, FL)
+G.vaulted(FH[0], FH[1], FL, 170, 50, 24, "the Ferrymen's Hall", along="x", bay=12, label=True)
+for k, x in enumerate((-56, -18, 20)):   # three hulls on the slips, cut from the rock and never finished
+    for s in range(9):
+        t = (s - 4) / 4.0; w = 3.6 * (1 - t * t * 0.86)
+        G.fill(FH[0] + x + s * 2.6 - 11.7, FH[1] - w, FL - 0.4, FH[0] + x + s * 2.6 - 9.0, FH[1] + w, FL + 1.6 + 1.3 * t * t, "a stone hull", built=True)
+        if k: G.dig(FH[0] + x + s * 2.6 - 11.7, FH[1] - w + 0.9, FL + 0.8, FH[0] + x + s * 2.6 - 9.0, FH[1] + w - 0.9, FL + 4, "inside a stone hull") if abs(t) < 0.8 else None
+G.way([(pp[0] + 34, pp[1] + 12, FL), (900, -730, FL), (970, -690, FL), (1010, -652, FL), (1030, -645, FL)], "the boatbuilders' road from the Proving Pit", cut=True, width=5, hgt=6, lamps=FIRE, gap=34)
+G.way([(1186, -622, FL), (1212, -590, FL), (1228, -480, FL), (1230, -370, FL), (1230, -330, FL), (1230, -312, FL)], "the haulers' road to the river", cut=True, width=5, hgt=6, lamps=FIRE, gap=34)
+q = nearest(MO, (1452, -689)); G.way([(1190, -650, FL), (1240, -672, FL), (1340, -690, FL), ((q[0] + 1340) / 2, (q[1] - 690) / 2 + 6, FL), q[:3]], "the pickers' road to the Mushroom Orchards", r=2.9)
+G.nook([(1112, -664, FL), (1114, -690, FL), (1130, -716, FL - 1), (1120, -738, FL - 1)], "a ferryman's strongbox, and the tide-tables of a river that has no tides")
+
+# ---- the parts of the town
+G.guardian(dg[0] - 12, dg[1], FL, 6, "the Gatewarden, a Warden Armor the town sets at the Deep Gate: it only asks where you're going, and whether anyone will look for you", "constructs", "the Deep Gate")
+G.d["guardian"]["friendly"] = True   # no monsters come here
+G.exit(dg[0] + 26, dg[1], FL, "the Deep Gate, the way down to floor 7", "floor 7")
+G.district("the Market", "a market street, terraces of houses, a well", "lantern-lit", "the well", (440, 35, FL, 30, "the Market"))
+G.district("the Lantern Ward", "streets of houses, lanterns strung across them", "lantern-lit", "the Great Lantern", (650, 35, FL, 20, "the Lantern Ward"))
+G.note_camp(650, 28, FL, "the Lantern Square: inns, stalls, no monsters")
+G.district("the Lantern Lake", "a still lake, piers, paper lanterns afloat", "lantern-lit", "the Lamp Isle", (640, 270, FL, 40, "the Lantern Lake"))
+G.district("the Hold", "the town's keep", "firelit", "the Undying Fire", (850, 60, FL, 30, "the Hold"))
+G.district("the Glow Farms", "fields of small glowing mushrooms", "bright as an overcast day", "the False Sun", (650, -232, FL, 50, "the Glow Farms"))
+G.district("the Undercity", "old passages round the town's edge", "dark", "the Deep Gate", (990, 100, FL, 30, "the Undercity"))
+G.reward(*go((UX0, UY0 + 23 * S, FL)), "a founder's key, at the far end of a passage nobody sweeps") if (UX0, UY0 + 23 * S, FL) in U else None
+G.district("the High Town", "houses on five terraces", "lantern-lit", "the Temple of the Lamp", (680, 600, FL, 40, "the High Town"))
+G.district("the Guild Quarter", "workshop lanes", "firelit", "the Proving Pit", (630, -860, FL, 40, "the Guild Quarter"))
+G.district("the Chasm Docks", "a river 160 ft down, docks, ladders", "dim", "the Great Bridge", (1260, 120, FL, 20, "the Chasm Docks"))
+G.district("the Far Bank", "the Lamplighters' Road", "a lamp every 85 ft", "the watch post", (1500, 160, FL, 20, "the Lamplighters' Road"))
+G.district("the Old Town", "the first Lanternhold, ruined and dark, one lit cross of streets", "dark off the Lamp Walk", "the Founders' Lamp", (OT[0], OT[1], FL, 60, "the Old Town"))
+G.district("the Mushroom Orchards", "caves of tended mushrooms in rows", "warm, dim", "the Cold Spring", (1700, -540, FL, 40, "the Mushroom Orchards"))
+G.rename({"High Town": "the High Town", "Guild Quarter": "the Guild Quarter", "Chasm Docks": "the Chasm Docks", "Old Town": "the Old Town", "Mushroom Orchards": "the Mushroom Orchards", "Undercity": "the Undercity"})
+TOWN = [  # who you meet where: (district, x, y, z, [(trade, people), ...])
+    ("the Market", 430, 35, FL, [("trader", "human"), ("baker", "human"), ("fishmonger", "beastfolk"), ("porter", "beastfolk"), ("of the watch", "dwarf")]),
+    ("the Market", 470, 34, FL, [("cobbler", "human"), ("cooper", "dwarf"), ("weaver", "elf"), ("trader", "demon")]),
+    ("the Lantern Ward", 650, 22, FL, [("innkeeper", "human"), ("lamplighter", "human"), ("minstrel", "elf"), ("trader", "dwarf"), ("washer", "human"), ("messenger", "beastfolk")]),
+    ("the Lantern Ward", 600, 26, FL, [("tailor", "human"), ("scribe", "elf"), ("candle maker", "human"), ("of the watch", "human")]),
+    ("the Lantern Ward", 700, 26, FL, [("apothecary", "elf"), ("bookbinder", "human"), ("clerk", "dwarf")]),
+    ("the Lantern Lake", 640, 192, FL, [("ferryman", "beastfolk"), ("fishmonger", "human"), ("rope maker", "human"), ("lamplighter", "human")]),
+    ("the Hold", 850, 50, FL + 3, [("elder", "dwarf"), ("elder", "human"), ("of the castle", "human"), ("clerk", "human"), ("of the watch", "dwarf"), ("of the watch", "beastfolk")]),
+    ("the Glow Farms", 650, -190, FL, [("gardener", "human"), ("gardener", "beastfolk"), ("carter", "human"), ("gardener", "elf")]),
+    ("the High Town", 640, 470, FL, [("weaver", "human"), ("dyer", "human"), ("potter", "dwarf")]),
+    ("the High Town", 680, 744, FL + 24, [("elder", "elf"), ("candle maker", "human"), ("lamplighter", "human")]),
+    ("the Guild Quarter", 650, -760, FL, [("smith's hand", "dwarf"), ("mason", "dwarf"), ("carpenter", "human"), ("glassblower", "demon"), ("tanner", "beastfolk")]),
+    ("the Proving Pit", 790, -750, FL, [("of the watch", "human"), ("trader", "beastfolk"), ("brewer", "dwarf")]),
+    ("the Chasm Docks", 1229, 55, FL, [("porter", "beastfolk"), ("ferryman", "human"), ("rope maker", "dwarf")]),
+    ("the Ferrymen's Hall", 1130, -628, FL, [("ferryman", "human"), ("carpenter", "dwarf"), ("cooper", "human")]),
+    ("the Far Bank", 1400, 50, FL, [("of the watch", "dwarf"), ("lamplighter", "human"), ("lamplighter", "beastfolk")]),
+    ("the Old Town", OT[0] + 17, OT[1] - 22, FL + 1, [("lamplighter", "human"), ("scribe", "elf")]),
+    ("the Mushroom Orchards", cs[0] + 14, cs[1], cs[2], [("gardener", "human"), ("gardener", "dwarf"), ("carter", "beastfolk")]),
+    ("the Undercity", dg[0] - 22, dg[1], FL, [("of the watch", "dwarf"), ("clerk", "human")])]
+for dist_, x_, y_, z_, who_ in TOWN:
+    G.dist = dist_; G.folk(x_, y_, z_, who_)
+G.view("moth-garden", (1006, 566, MG + 1.7), (1072, 604, MG + 9))
+G.view("river-window", (1229, 400, FL + 1.7), (1260, 60, FL - 6), None, True)
+G.view("ferrymens-hall", (FH[0] - 80, FH[1] + 10, FL + 1.7), (FH[0] + 30, FH[1], FL + 6))
+G.finish("neverdeep-floor-6", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

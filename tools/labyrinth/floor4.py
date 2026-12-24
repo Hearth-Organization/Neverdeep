@@ -18,6 +18,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-4-drowned-colonnade.json"))
 F = Floor("The Neverdeep, floor 4: the Drowned Colonnade", 0.7, 404, base)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 rng = F.rng
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "remains", "mist", "arches", "pillars", "braziers", "stairs", "halls", "blocks", "rooms"):
@@ -283,5 +284,122 @@ F.d["views"].update({
     "great-bath": {"eye": [gb[0] - 34, gb[1] - 22, BZ + 2.2], "look": [gb[0] + 10, gb[1] + 6, BZ]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-4.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G_SALT = list(G)   # the salt grottos (this maker called them G)
+G = Works(F)
+G.kinds = {"elementals": ["Water", "Earth"], "sea": ["Shell", "Current", "Drift", "Reef"], "undead": ["Rot", "Bone", "Gravemage"], "oddities": ["Page"], "constructs": ["Steel", "Gears"]}
+G.facing_in, G.came_from = 0, "neverdeep-floor-3"
+START = (92, 35, -138.0)
+G.d["unreached"] += [{"box": [sq[0] - 12, sq[1] - 12, sq[0] + 12, sq[1] + 12], "below": FL - 3, "why": "the Whirlpool: a drain to floor 5"}]
+for k, y in enumerate(range(LBY0 + 14, LBY1 - 8, 9)):   # the library's reading walks stood 6 ft over the flood with no way up: steps at both ends
+    if k % 3 == 0:
+        for e, x in ((1, LBX0 + 4), (-1, LBX1 - 4)):
+            for t in range(3):
+                G.fill(x - e * 1.0 * (t + 1) - 0.6, y + 2, FL - 3, x - e * 1.0 * t + 0.1, y + 5, FL - 0.5 * (t + 1), "steps up to a reading walk", built=True)
+go = G.bend([(AX0 - 8, AY0 + 30, AX0 + 15 * S + 20, AY0 + 9 * S + 4, 9, 125), (-430, -990, 10, -660, 17, 200)], hold=[(gb[0], gb[1], 56), (127, 196, 22), (-60, AY0 + 9 * S, 10)])
+G.fill(127.4, 189, FL + 3.4, 133, 198, FL + 4.6, "a slab over the old channel where it passes under the north way: its floor", built=True)
+DEEP, PALE = [0.06, 0.32, 0.42], [0.5, 0.8, 1.0]
+
+# ---- the Hundred Weirs (east): water coming down a cavern in steps, wall to wall, and the noise of it
+G.district("the Hundred Weirs", "a cavern 850 ft long where water comes down in broad steps, pale lamps behind the falls", "pale blue", "the Weir Stair",
+           (440, 60, -140, 50, "the Hundred Weirs"), ("sea", "elementals"))
+HW = FL
+G.cavern(HW, [(330, 96, 58, 34), (404, 58, 76, 46), (494, 66, 84, 50), (578, 104, 60, 38)], "the Hundred Weirs", rough=0.12)
+for k in range(7):   # the weirs: broad steps of stone rising north under the falls, a pool behind each lip
+    y0 = 74 + k * 7.5; t = HW + 0.6 * (k + 1); a, b = 402 + k * 5, 560 - k * 6
+    G.fill(a, y0, HW - 3, b, y0 + 7.5 if k < 6 else 140, t, "a weir", built=True)
+    G.dig(a + 8, y0 + 1.6, t - 0.5, b - 8, y0 + 6.4, t + 3, "a weir's pool")
+    G.put("pools", {"what": "water standing behind a weir", "center": [(a + b) / 2, y0 + 4, t - 0.12], "size": [b - a - 16, 4.8], "color": DEEP, "flow": [0.0, -0.4]})
+for x, w in ((432, 7), (458, 9), (486, 12), (514, 8), (536, 6)):
+    G.put("falls", {"top": [x, 128, HW + 36], "bottom": HW + 4.4, "width": w}); G.put("glows", [x, 131, HW + 12, *PALE, 260, 40, 0])
+G.lake(404, 22, 556, 66, HW, "the Weirs' pool", DEEP, deep=1.2)
+G.put("mist", {"what": "spray off the Hundred Weirs", "center": [486, 100, HW + 6], "half": [70, 34, 5], "density": 0.012, "color": [0.6, 0.78, 0.88]})
+for x in (330, 404, 494, 578): G.roof_light(x, 60, HW + 34, PALE, 900, 120)
+for x in range(410, 560, 24): blue_fire(x, 18, HW)
+G.ground(330, 96, 58, HW, 3, 9, 6, 8); G.ground(578, 104, 60, HW, 4, 9, 6, 8)
+G.lair(578, 96, HW, 36, "elementals", "Tide Spirit", "what comes up when somebody drinks from the Weirs")
+
+# ---- the Spillway (south of the Weirs): where all of it goes. Two bridges; one of them holds
+G.district("the Spillway", "a chasm the Weirs' water falls into, two aqueducts over it, the near one broken", "dim, light far below", "the two aqueducts", None, ("sea", "constructs"))
+G.cavern(HW, [(404, -34, 48, 30), (486, -30, 54, 33), (566, -26, 46, 28), (420, -128, 50, 30), (506, -132, 56, 32), (584, -126, 44, 28)], "the Spillway", rough=0.14)
+G.chasm(356, -102, 632, -62, HW, 66, "the Spillway's deep", glow=PALE, water=[0.05, 0.3, 0.4], roof=14, mist=[0.55, 0.75, 0.85])
+G.stone_bridge((428, -112), (428, -90), HW, 5, "the broken aqueduct, south end"); G.stone_bridge((428, -74), (428, -52), HW, 5, "the broken aqueduct, north end")
+G.stone_bridge((572, -112), (572, -52), HW, 3.6, "the whole aqueduct", thick=3)
+for x in (450, 486, 520): G.put("falls", {"top": [x, -61, HW + 0.5], "bottom": HW - 62, "width": 8})
+G.way([(486, 8, HW), (486, -4, HW), (486, -14, HW)], "the way beside the overflow", cut=True, width=6, hgt=8)
+G.vista((428, -54, HW + 1.7), (428, -120, HW + 2), "the far half of the aqueduct, and a door in the rock behind it")
+G.lair(584, -132, HW, 30, "constructs", "Iron Sentinel", "the bridge's keepers, still taking tolls nobody carries")
+
+# ---- the Court of Tides (south of the Spillway): the guardian, and the stair behind the water
+G.district("the Court of Tides", "a carved hall 480 ft long, flooded to the ankle, a wall of water at its end", "pale blue", "the wall of water", None, ("sea",))
+CT4 = (470, -300, FL)
+G.vaulted(CT4[0], CT4[1], FL, 50, 146, 30, "the Court of Tides", bay=12, lamps=PALE, label=True)
+G.dig(CT4[0] - 10, CT4[1] - 60, FL - 0.7, CT4[0] + 10, CT4[1] + 66, FL + 1, "the Court's channel")
+G.put("pools", {"what": "water down the middle of the Court of Tides", "center": [CT4[0], CT4[1] + 3, FL - 0.25], "size": [20, 126], "color": DEEP, "flow": [0.0, -0.5]})
+G.way([(452, -170, HW), (456, -200, FL), (460, -226, FL), (464, -236, FL)], "the way from the Spillway to the Court of Tides", cut=True, width=5, hgt=7, lamps=PALE, gap=24)
+for x in (-14, -5, 5, 14): G.put("falls", {"top": [CT4[0] + x, CT4[1] - 70, FL + 24], "bottom": FL - 0.2, "width": 8})
+G.guardian(CT4[0], CT4[1] - 40, FL, 24, "the Tidewarden, a Coral Guardian grown into its own armor", "sea", "the Court of Tides, before the wall of water")
+G.way([(CT4[0] + 16, -371, FL), (CT4[0] + 17, -380, FL), (CT4[0] + 17, -386, FL)], "a gap behind the wall of water", cut=True, width=2.4, hgt=3.2)
+G.way([(CT4[0] + 17, -386, FL), (CT4[0] + 17, -392, FL), (CT4[0] + 17, -446, FL - 28), (CT4[0] + 17, -454, FL - 28)], "the hidden stair down to floor 5", cut=True, width=3.6)
+G.hall(CT4[0] + 17, -462, FL - 28, 16, 16, 7, "the landing under the hidden stair")
+G.exit(CT4[0] + 17, -462, FL - 28, "the hidden stair behind the wall of water, the way to floor 5", "floor 5, the Cinder Forge", facing=270)
+F.d["ladders"][0]["from_above"] = True   # down out of floor 3, to the rope
+G.exit(153, 35, FL + 2, "the Colonnade's east door, straight on to floor 5's forge", "floor 5, the Cinder Forge", ("the wheel in the Court of Tides that lifts its bar", (CT4[0] - 20, CT4[1] - 58, FL)))
+G.fill(CT4[0] - 22, CT4[1] - 60, FL - 0.5, CT4[0] - 18, CT4[1] - 56, FL + 0.6, "the wheel's plinth", built=True)
+
+# ---- the Moot of the Drowned (south-east): a ring of stone seats round a black pool; and a dry shelf to sleep on
+G.district("the Moot of the Drowned", "a round cavern of drowned seats, ring in ring, round a pool with no bottom", "dark but for the pool", "the Moot", (330, -720, -140, 60, "the Moot of the Drowned"), ("undead", "spirits"))
+MT_ = (330, -730)
+G.cavern(FL, [(MT_[0], MT_[1], 92, 42), (424, -690, 46, 28), (246, -690, 40, 25)], "the Moot of the Drowned", rough=0.1, label=False)
+for ring, (rr, up) in enumerate(((30, 0.45), (40, 0.9), (50, 1.35), (60, 1.8))):
+    n = int(rr * 1.05)
+    for k in range(n):
+        a = 6.283 * k / n
+        if min(abs(a - q) for q in (0.4, 2.2, 4.3)) < 3.0 / rr: continue   # three aisles down through the seats
+        x, y = MT_[0] + math.cos(a) * rr, MT_[1] + math.sin(a) * rr
+        G.fill(x - 5.1, y - 5.1, FL - 1, x + 5.1, y + 5.1, FL + up, "a drowned seat", built=True)
+G.dig(MT_[0] - 13, MT_[1] - 13, FL - 24, MT_[0] + 13, MT_[1] + 13, FL + 0.4, "the Moot's pool", 1.4)
+G.put("pools", {"what": "the pool with no bottom", "center": [*MT_, FL - 0.5], "size": [30, 30], "color": [0.1, 0.5, 0.6]})
+G.put("glows", [*MT_, FL - 5, 0.3, 0.85, 0.95, 900, 80, 0]); G.roof_light(*MT_, FL + 40, [0.35, 0.7, 0.8], 700, 110)
+G.d["unreached"].append({"box": [MT_[0] - 18, MT_[1] - 18, MT_[0] + 18, MT_[1] + 18], "below": FL - 3, "why": "the bottomless pool"})
+G.lair(MT_[0], MT_[1] + 46, FL, 40, "undead", "Elder Lich", "the drowned, in their seats, waiting for the vote", 8)
+G.camp(436, -688, FL, "the Dry Shelf, a safe camp")
+G.way([(gb[0] + 44, gb[1], FL), (60, -762, FL), (130, -720, FL), (190, -700, FL), (222, -694, FL)], "the bathers' way from the Great Bath to the Moot", cut=True, width=4, hgt=5, lamps=PALE, gap=36)
+G.shortcut([(446, -650, FL), (440, -600, FL), (392, -500, FL), (380, -400, FL), (388, -330, FL), (446, -318, FL)], "the tide-wardens' passage", "its door opens from the Court of Tides", r=2.1)
+
+# ---- ways in to all of it
+q = go((AX0 + 15 * S, AY0 + 2 * S, FL)); G.way([(q[0] - 1, q[1], FL), (180, 180, FL), (236, 150, FL), (284, 118, FL)], "the old channel from the Aqueducts to the Hundred Weirs", cut=True, width=4, hgt=3.3, lamps=PALE, gap=40)
+q = nearest(TC, (620, 500)); G.way([(596, 146, HW), (612, 190, FL), (640, 300, -139), ((q[0] + 640) / 2, (q[1] + 300) / 2, -139), q[:3]], "the long way down from the Tidal Caves", r=2.5)
+G.way([(368, -138, HW), (330, -160, FL), (240, -180, FL), (180, -188, FL), (144, -190, FL)], "the drowned road from the Flooded Streets to the Spillway", cut=True, width=5, hgt=6, lamps=PALE, gap=38)
+G.nook([(620, -138, HW), (646, -150, -141), (664, -132, -142), (686, -138, -142)], "a diver's bell, and in it the diver's dry journal", PALE)
+q = max(TC); G.dist = "the Tidal Caves"; G.reward(q[0], q[1], q[2], "a shell that holds the sound of the sea above")
+
+# ---- who lives where
+G.district("the Colonnade", "a hall of columns the river falls into", "dim", "the falls", (120, 35, -138, 20, "the Colonnade"), ("sea",))
+G.district("the Cistern", "a forest of columns in knee-deep water", "dim blue", "the Drowned Throne", (-35, 0, FL, 30, "the Cistern"), ("sea", "undead"))
+G.lair(-35, 60, FL, 30, "sea", "Giant Octopus", "arms among the columns")
+G.district("the Flooded Streets", "a drowned town, its lanes canals", "blue fires along the causeways", "the Sunken Spire", (-190, -200, FL, 50, "the Flooded Streets"), ("sea", "undead"))
+G.lair(-250, -260, FL, 30, "undead", "Rotting Corpse", "the town's people, still going about their errands", 6)
+G.district("the Aqueducts", "channels of running water on two levels", "mostly dark", "the upper crossing", (-90, 270, FL, 40, "the Aqueducts"), ("ooze", "crawlers"))
+G.lair(*go((AX0 + 6 * S, AY0 + 5 * S, FL)), 6, "ooze", "Mist Ooze", "something that has learned to look like the water")
+G.district("the Salt Grottos", "caves crusted white, salt crystals alight", "blue", "the crystal roof", (-300, 30, FL, 30, "the Salt Grottos"), ("elementals",))
+G.lair(*G_SALT[4], 7, "elementals", "Gem Elemental", "crystals that turn to face you")
+G.district("the Sluice Works", "flood gates and reservoirs, each a step lower than the last", "blue fires", "the Great Sluice", None, ("constructs", "sea"))
+G.lair(*SW[3], 14, "constructs", "Brass Hound", "the gate-dogs")
+G.district("the Sunken Library", "stacks of stone shelves standing in black water", "pale lamps", "the Drowned Reading Room", None, ("oddities",))
+G.lair(LBX0 + 120, (LBY0 + LBY1) / 2, FL - 1, 30, "oddities", "Forbidden Grimoire", "books that hunt by smell")
+G.district("the Bathhouse", "pools in pillared halls, some still warm", "blue fires in steam", "the Great Bath", None, ("sea", "spirits"))
+G.lair(*go(BH[7]), 10, "spirits", "Siren", "a voice in the steam")
+G.district("the Tidal Caves", "sea caves with pools and drips", "dark", "the Pearl Grotto", None, ("sea",))
+G.lair(pg[0], pg[1], pg[2], 10, "sea", "Spider Crab", "crabs with pearls for eyes")
+G.rename({"Cistern": "the Cistern", "Streets": "the Flooded Streets", "Salt Grottos": "the Salt Grottos", "Sluice Works": "the Sluice Works", "Sunken Library": "the Sunken Library", "Tidal Caves": "the Tidal Caves", "Bathhouse": "the Bathhouse"})
+G.d["joins"] += [["the Hundred Weirs", "the Spillway"]]
+G.view("hundred-weirs", (486, 10, HW + 1.7), (486, 130, HW + 14))
+G.view("spillway", (439.8, -50.1, HW + 1.9), (572, -90, HW))
+G.view("court-of-tides", (CT4[0], -232, FL + 1.7), (CT4[0], -372, FL + 8))
+G.view("moot", (330, -642, FL + 1.7), (330, -735, FL + 1))
+G.finish("neverdeep-floor-4", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

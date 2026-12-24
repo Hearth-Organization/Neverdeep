@@ -16,6 +16,9 @@ class Floor:
                 if k not in ("name", "cell"):
                     self.d[k] = v
         self.rng = random.Random(seed)
+        self.real = []     # the rooms themselves (x, y, floor z, radius, height, label, district); places also names whole areas
+        self.solid = False     # full-size floors: no hollows left in the rock under a cave's floor
+        self.compact = False   # full-size floors: one item a line, to the millimetre, so the files stay small
         self.places = []   # (x, y, floor z, radius, label, district) for the map and for links
 
     def add(self, kind, item):
@@ -99,16 +102,32 @@ class Floor:
         if level:
             # rock put back under the floor, as deep as the bowl the balls dug (no deeper: a passage may run below)
             deep = max(2.0, (max(r, b) if r <= b * 1.2 else b) - hgt * 0.45 + 1.0)
+            if self.solid:   # deeper: under a wide cave's floor the balls' bottoms were left as hollows nobody could reach
+                deep = max(deep, hgt * 0.3 + 1.5)
             self.add("blocks", {"what": f"{what}: its floor", "min": [x - r * 1.3, y - r * 1.3, z - deep], "max": [x + r * 1.3, y + r * 1.3, z], "fill": True})
-        self.places.append((x, y, z, r, what, district))
+        self.places.append((x, y, z, r, what, district)); self.real.append((x, y, z, r, hgt, what, district))
 
     def hall(self, x, y, z, w, l, h, what, district):
         """A carved room with flat walls, w across x, l across y, h tall, floor at z."""
         self.add("blocks", {"what": what, "min": [x - w / 2, y - l / 2, z], "max": [x + w / 2, y + l / 2, z + h]})
-        self.places.append((x, y, z, max(w, l) / 2, what, district))
+        self.places.append((x, y, z, max(w, l) / 2, what, district)); self.real.append((x, y, z, min(w, l) / 2, h, what, district))
 
     def save(self, path):
         with open(path, "w") as f:
+            if self.compact:
+                def neat(v):
+                    if isinstance(v, float): return round(v, 3)
+                    if isinstance(v, (list, tuple)): return [neat(q) for q in v]
+                    return {k: neat(q) for k, q in v.items()} if isinstance(v, dict) else v
+                rows = []
+                for k, v in self.d.items():
+                    v = neat(v)
+                    if isinstance(v, list) and v and isinstance(v[0], (list, dict)):
+                        rows.append(f"{json.dumps(k)}: [\n" + ",\n".join(json.dumps(q, separators=(",", ":")) for q in v) + "]")
+                    else:
+                        rows.append(f"{json.dumps(k)}: {json.dumps(v)}")
+                f.write("{\n" + ",\n".join(rows) + "\n}\n")
+                return
             json.dump(self.d, f, indent=1)
             f.write("\n")
 

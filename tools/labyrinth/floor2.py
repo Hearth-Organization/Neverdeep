@@ -27,6 +27,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 base = json.load(open(f"{REPO}/data/labyrinths/parts/floor-2-ossuary-galleries.json"))
 F = Floor("The Neverdeep, floor 2: the Ossuary", 0.7, 202, base)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 F.d["bounce"] = 0.5
 F.d["ambient"] = [0.07, 0.07, 0.09]
@@ -218,7 +219,8 @@ for w in range(nwall):
             xx = cp[0] + (-u if nyw > 0 else u)
             x0, x1 = min(xx, xx + (-step_len if nyw > 0 else step_len)), max(xx, xx + (-step_len if nyw > 0 else step_len))
         z -= drop
-        F.add("blocks", {"what": "a step of the ledge stair down the Charnel Pit", "min": [x0, y0, top - depth - 1], "max": [x1, y1, z], "fill": True})
+        # a slab out of the wall, not solid to the bottom: the stair goes round more than twice, and buried its own lower turns
+        F.add("blocks", {"what": "a step of the ledge stair down the Charnel Pit", "min": [x0, y0, max(top - depth - 1, z - 2.4)], "max": [x1, y1, z], "fill": True})
         if k == steps_per_wall // 2:
             F.d["braziers"].append([(x0 + x1) / 2, (y0 + y1) / 2, z, 1.0, 0.5, 0.2])
 F.d["glows"].append([cp[0], cp[1], top - depth + 0.6, 1.0, 0.45, 0.15, 2600, 140])   # a pyre burning at the bottom
@@ -320,7 +322,7 @@ CHX, CHY0, CHY1, chz = 330, 760, 1340, -40.0
 F.add("blocks", {"what": "the Chasm of Echoes", "min": [CHX - 18, CHY0, chz - 80], "max": [CHX + 18, CHY1, chz + 22], "rough": 2.2})
 LEDGES = []
 for k, y in enumerate(range(CHY0 + 30, CHY1 - 20, 46)):
-    z = chz - (k % 4) * 14
+    z = chz - (0, 1, 2, 3, 2, 1)[k % 6] * 14   # down and up again, one drop at a time, so a bridge can join each to the next
     side = 1 if k % 2 else -1
     F.add("blocks", {"what": "a ledge on the chasm wall", "min": [CHX + side * 18 - (10 if side > 0 else -0), y - 14, chz - 82], "max": [CHX + side * 18 + (0 if side > 0 else 10), y + 14, z], "fill": True})
     F.add("blocks", {"what": "a cave behind a ledge", "min": [CHX + side * 18 + (0 if side > 0 else -16), y - 9, z], "max": [CHX + side * 18 + (16 if side > 0 else 0), y + 9, z + 7]})
@@ -329,12 +331,7 @@ for k, y in enumerate(range(CHY0 + 30, CHY1 - 20, 46)):
         F.d["coffins"].append([CHX + side * 12, y - 8 + c * 8, z, 0])
     F.d["braziers"].append([CHX + side * 17, y + 12, z, *FIRE])
 for a, b in zip(LEDGES, LEDGES[1:]):   # rope bridges from ledge to ledge, across the chasm
-    if a[2] == b[2]:
-        F.d["bridges"].append({"from": [a[0], a[1] + 6, a[2]], "to": [b[0], b[1] - 6, b[2]], "width": 2.0})
-    else:
-        lo, hi = (a, b) if a[2] < b[2] else (b, a)
-        F.d["ropes"].append({"top": [hi[0], hi[1] + (6 if hi is a else -6), hi[2]], "length": hi[2] - lo[2]})
-        F.d["bridges"].append({"from": [a[0], a[1] + 6, lo[2]], "to": [b[0], b[1] - 6, lo[2]], "width": 2.0})
+    F.d["bridges"].append({"what": "a rope bridge across the Chasm of Echoes", "from": [a[0], a[1] + 6, a[2]], "to": [b[0], b[1] - 6, b[2]], "width": 2.0})
 for y in range(CHY0 + 40, CHY1 - 20, 70):   # the embers' light thrown up the walls
     F.d["glows"].append([CHX, y, chz - 60, 1.0, 0.5, 0.2, 900, 90])
 F.d["lava"].append({"what": "embers glowing far down the chasm", "center": [CHX, (CHY0 + CHY1) / 2, chz - 78], "size": [20, CHY1 - CHY0 - 10]})
@@ -457,5 +454,101 @@ F.d["views"].update({
     "cloister": {"eye": [cx0 - 18, cy0 - 18, clz + 1.7], "look": [cx0 + 10, cy0 + 10, clz + 4]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-2.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"beasts": ["Night", "Wing", "Plague"], "plants": ["Thorn", "Maw"], "spirits": ["Light", "Haunt", "Noise"], "constructs": ["Hoard", "Steel"]}
+G.facing_in, G.came_from = 90, "neverdeep-floor-1"
+START = (0, -74, -24.8)
+G.d["unreached"] += [{"box": [CHX - 40, CHY0 - 8, CHX + 40, CHY1 + 8], "below": chz - 58, "why": "the bottom of the Chasm of Echoes: a deadly drop"},
+                     {"box": [12, 34, 52, 72], "below": -36, "why": "the collapse's shaft: the quick and deadly way to floor 3"}]
+go = G.bend([(-990, -130, -460, 660, 15, 180), (WX0 - 10, WY0 - 10, -120, 225, 6, 105), (EX0 - 5, EY0 - 10, EX0 + 13 * S + 10, EY0 + 13 * S + 10, 6, 105),
+             (650, 290, 960, 700, 8, 115), (-1015, 1010, -285, 1375, 21, 260), (-640, -900, 660, -240, 22, 300)],
+            hold=[(816, 508, 26), (cbx, cby, 24), (-40, -760, 60), (WX0 + 13 * S, 0, 14), (EX0, 0, 10)])
+
+# ---- the Undertakers' Gulf (between the Hall of Kings and the Charnel Pit): the dead were carried over it to the kings
+G.district("the Undertakers' Gulf", "a cavern cut in two by a gulf with green fire far down in it, bier-stones along its lip", "dim green", "the Bier Bridge",
+           (-300, 822, -46, 40, "the Undertakers' Gulf"), ("undead", "beasts"))
+UG = -46.0
+G.cavern(UG, [(-396, 752, 52, 28), (-318, 806, 66, 33), (-176, 806, 62, 33), (-116, 866, 46, 27)], "the Undertakers' Gulf", rough=0.15)
+G.chasm(-268, 706, -226, 912, UG, 64, "the Gulf", glow=[0.35, 0.95, 0.5], roof=13, mist=[0.4, 0.8, 0.5])
+G.stone_bridge((-278, 812), (-216, 812), UG, 4.4, "the Bier Bridge", thick=3)
+for k in range(6):   # bier-stones where the bearers set the dead down and rested
+    y = 756 + k * 19
+    G.fill(-284, y - 1.2, UG - 0.5, -280, y + 1.2, UG + 0.9, "a bier-stone", built=True)
+    if k % 2 == 0: G.put("braziers", [-287, y, UG, *GREEN])
+    if k == 4: G.put("coffins", [-282, y, UG + 0.9, 90])
+G.ground(-396, 752, 52, UG, 3, 9, 7, 8); G.ground(-318, 806, 66, UG, 4, 8, 6, 9); G.ground(-176, 806, 62, UG, 5, 9, 7, 9); G.ground(-116, 866, 46, UG, 6, 7, 5, 7)
+G.way([(kx + 30, 790, kz), (kx + 58, 790, kz), (-468, 778, -41), (-434, 762, UG)], "the bearers' way from the Hall of Kings", cut=True, width=4, hgt=5, lamps=GREEN, gap=30)
+G.way([(-104, 838, UG), (-64, 790, -44), (-20, 730, -41), (34, 676, top)], "the way from the Gulf to the Charnel Pit", r=2.4)
+q = nearest(CC, (-150, 1010))
+G.way([(-118, 900, UG), (-126, 934, -44), ((q[0] - 126) / 2, (q[1] + 934) / 2, (q[2] - 44) / 2), q[:3]], "a crack up to the caves of echoes", r=2.1)
+G.vista((-440, 768, UG + 1.7), (-150, 806, UG + 6), "the far side of the Gulf, green fire under the bridge between")
+G.lair(-150, 850, UG, 26, "undead", "Bone Wyvern", "a wyvern's bones that fold themselves together")
+G.nook([(-330, 868, UG), (-346, 898, -46), (-330, 926, -47), (-352, 944, -47)], "a bearer's purse: a hundred years of coins for the dead", GREEN)
+
+# ---- the Mourners' Hall (east): the longest hall on the floor, where the living said goodbye
+G.district("the Mourners' Hall", "a carved hall 590 ft long, benches of stone down its aisles, a black pool at its end", "dim; a fire bowl at every second column",
+           "the Mourners' Hall", None, ("spirits",))
+MH = (704, -70, -34.0)
+G.vaulted(MH[0], MH[1], MH[2], 50, 180, 25, "the Mourners' Hall", bay=11, label=True)
+G.dig(MH[0] - 11, MH[1] - 84, MH[2] - 1.2, MH[0] + 11, MH[1] - 62, MH[2] + 1, "the pool of the Mourners' Hall")
+G.put("pools", {"what": "the black pool of the Mourners' Hall", "center": [MH[0], MH[1] - 73, MH[2] - 0.4], "size": [22, 22], "color": [0.03, 0.05, 0.08]})
+for k in range(9):   # benches down the nave
+    for e in (-1, 1):
+        G.fill(MH[0] + e * 6 - 2.6, MH[1] - 40 + k * 12, MH[2] - 0.5, MH[0] + e * 6 + 2.6, MH[1] - 39 + k * 12, MH[2] + 0.55, "a mourners' bench", built=True)
+G.way([(521, 96, -32), (521, 62, -32), (596, 30, -33), (650, 6, MH[2]), (684, 6, MH[2])], "the way from the Silent Cloister to the Mourners' Hall", cut=True, width=4, hgt=5, lamps=FIRE, gap=34)
+b_ = go((383, -560))
+G.way([(MH[0], -158, MH[2]), (MH[0], -190, MH[2]), (650, -300, -36), (560, -430, -38), (470, -520, -38), (b_[0] + 40, b_[1] + 12, -38)], "the white-stone way to the Lantern Barrows", r=2.6)
+G.shortcut([(682, -60, MH[2]), (600, -50, -33), (480, -62, -31), (*go((EX0 + 13 * S, EY0 + 2 * S)), Z)], "the vergers' passage, back to the east catacombs", "its bar lifts from the Mourners' Hall", cut=True, width=2.8, hgt=3.6)
+G.lair(MH[0], -40, MH[2], 24, "spirits", "Haunt Lord", "mourners who never went home, singing")
+
+# ---- the Court of the Last Bier (under the Charnel Pit): the guardian's hall, and behind it the stair nobody sees
+G.district("the Court of the Last Bier", "a carved hall at the pit's foot, green fire, a throne of stacked coffins", "dim green", "the coffin throne", None, ("undead",))
+PB = top - depth
+G.vaulted(168, 650, PB, 96, 42, 22, "the Court of the Last Bier", along="x", bay=11, lamps=GREEN, label=True)
+G.way([(66, 650, PB), (104, 650, PB), (124, 650, PB)], "the way from the pit's foot to the Court", cut=True, width=5, hgt=6)
+z_ = G.dais(203, 650, PB, 18, 26, 4, "the coffin throne's dais")
+G.fill(205, 645, z_, 210, 655, z_ + 5, "the coffin throne", built=True)
+G.way([(213, 666, PB), (228, 667, PB), (246, 667, PB)], "a crack behind the throne", r=1.5)
+G.way([(246, 667, PB), (252, 660, PB), (252, 610, PB - 26), (252, 600, PB - 26)], "the hidden stair down to floor 3", cut=True, width=3.4)
+G.hall(252, 592, PB - 26, 14, 16, 7, "the landing under the hidden stair")
+G.exit(252, 590, PB - 26, "the hidden stair behind the coffin throne, the way to floor 3", "floor 3, the Glowroot Caverns", facing=270)
+G.guardian(185, 650, PB, 26, "the Last Bearer, a Black Bone Knight who carried every king here and was never carried himself", "undead", "the Court of the Last Bier, at the foot of the Charnel Pit")
+
+# ---- who lives where
+G.district("the first galleries", "carved burial galleries, niches in every wall", "torch-lit near the stair, then dark", "the sunken crypt", (0, 0, -30, 20, "the first galleries"), ("undead",))
+G.district("the Endless Galleries", "burial galleries on two levels, the lower one half flooded", "dark", "the stairs between the levels", (WX0 + 130, 65, Z, 50, "the Endless Galleries"), ("undead", "ooze"))
+G.lair(*go((WX0 + 10 + 6 * S, WY0 + 10 + 7 * S, Z - 8)), 8, "ooze", "Corpse Brute", "something large in the black water")
+G.district("the Bone Fields", "a wide low cavern floored with bones", "pale green", "the Ribcage", (bf[0], bf[1], bf[2], 40, "the Bone Fields"), ("undead", "beasts"))
+G.lair(bf[0] - 40, bf[1] - 20, bf[2], 30, "undead", "Bone Hound", "a pack that was buried with its masters", 8)
+G.district("the Sunken Necropolis", "a town of tombs, its lanes a maze", "dim green", "the Great Mausoleum", (gm[0], gm[1] - 60, nz, 40, "the Sunken Necropolis"), ("undead", "spirits"))
+G.lair(gm[0], gm[1] + 4, nz, 12, "undead", "Vampire Noble", "the household of the Great Mausoleum", 2)
+G.district("the Gravewood", "a graveyard among dead stone trees, mist to the knee", "dim", "the Chapel of Bells", None, ("undead", "plants"))
+G.lair(*go(GW[0]), 34, "undead", "Night Walker", "the graves nearest the middle are open")
+G.district("the Lantern Barrows", "low caverns of burial mounds, a lantern on each", "lantern-lit", "the King-Barrow", (-60, -540, -38, 60, "the Lantern Barrows"), ("spirits",))
+G.lair(*go((-480, -330, -38)), 40, "spirits", "Lantern Spirit", "lanterns that move when you look away")
+G.district("the Silent Cloister", "three courts of columns where no sound carries", "firelit; nothing hunts here", "the middle court", None)
+G.camp(521, 118, -32, "the Silent Cloister, a safe camp", 4)
+G.district("the Reliquary", "narrow passages of candle niches", "candle-lit", "the Reliquary Vault", None, ("constructs",))
+G.lair(816, 500, clz, 8, "constructs", "Treasure Hoarder", "a chest among the relics that has eaten better thieves than you", 2)
+G.district("the Chasm of Echoes", "ledges and rope bridges, coffins set high on the walls", "dark", "the Hanging Coffins", (CHX, 1050, chz, 20, "the Chasm of Echoes"), ("beasts",))
+G.lair(*CC[3][:3], 6, "beasts", "Echo Bat", "bats that answer in your own voice")
+# the ways on to the ledges, which used to come out of the chasm's walls into the air
+q = G.on(236, 760, -47); G.way([q, (268, 778, -44), (290, 790, chz), (302, 790, chz)], "the coffin-bearers' way to the first ledge", r=2.1)
+q = nearest(CC, (220, 1070)); G.way([q[:3], ((q[0] + 290) / 2, (q[1] + 1066) / 2 + 6, (q[2] + chz) / 2), (290, 1066, chz), (302, 1066, chz)], "a way from the caves of echoes to the middle ledge", r=2.1)
+q = G.on(420, 1040, -40); G.way([q, (394, 1092, -48), (370, 1112, chz - 14), (358, 1112, chz - 14)], "a way in from the east to a ledge", r=2.1)
+p = nearest(Wp, (380, 420)); G.dist = "the Weeping Caves"
+G.nook([p[:3], (p[0] + 22, p[1] - 20, p[2] - 1), (p[0] + 44, p[1] - 14, p[2] - 2)], "a tear-shaped stone that never dries")
+p = go((UX0 + 0 * US, UY0 + 20 * US, Z)); G.dist = "the Urn Halls"
+G.nook([p, (p[0] - 26, p[1] + 10, Z - 1), (p[0] - 48, p[1] - 4, Z - 1)], "an urn with a map inside it, and no ashes")
+G.rename({"Shrine": "", "Gravewood": "the Gravewood", "Bone Fields": "the Bone Fields", "Necropolis": "the Sunken Necropolis", "Lantern Barrows": "the Lantern Barrows", "Reliquary": "the Reliquary",
+          "Silent Cloister": "the Silent Cloister", "Chasm of Echoes": "the Chasm of Echoes", "Weeping Caves": "the Weeping Caves", "Urn Halls": "the Urn Halls", "Hall of Kings": "the Hall of Kings",
+          "Charnel Pit": "the Charnel Pit", "Galleries": "the Endless Galleries"})
+G.view("bier-bridge", (-290, 806, UG + 1.7), (-190, 814, UG + 1))
+G.view("mourners-hall", (MH[0], 14, MH[2] + 1.7), (MH[0], -150, MH[2] + 7))
+G.view("last-bier", (128, 650, PB + 1.7), (205, 650, PB + 5))
+G.finish("neverdeep-floor-2", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

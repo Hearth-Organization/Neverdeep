@@ -20,6 +20,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("Undersky, floor 1: the Sky Wells", 0.8, 9001)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -256,5 +257,92 @@ F.d["views"].update({
     "plunge": {"eye": [PL[0] + 5, PL[1] + 7, FL - 30], "look": [PL[0], PL[1], FL + 10], "float": True},
 })
 out = f"{REPO}/data/labyrinths/undersky-floor-1.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"elementals": ["Air", "Water"], "beasts": ["Wing", "Night"], "spirits": ["Noise", "Light"], "reptiles": ["Wyrm", "Coil"], "monster-folk": ["Sky"], "sea": ["Current", "Swamp"]}
+START = tuple(pts[2])
+G.facing_in = 180
+G.campers = [("rope maker", "beastfolk"), ("messenger", "beastfolk"), ("trader", "human")]
+G.d["open_sky"] += [[SW[0], SW[1], 42], [TH[0], TH[1] + 12, 72], [LX - 10, LY1 - 20, 22], [PL[0], PL[1], 26]] + [[p[0] + 3, p[1], 12] for p in ((-250, 460), (260, 470), (-240, -260), (250, -240))]
+G.d["unreached"] += [{"box": [x - r - 6, y - r - 6, x + r + 6, y + r + 6], "below": z - 4, "why": "a crack in the Rope Ways"} for x, y, z, r in RW]
+G.d["unreached"] += [{"box": [PL[0] - 22, PL[1] - 22, PL[0] + 21, PL[1] + 22], "why": "the Plunge's shaft"}, {"box": [LX - 46, LY0 - 14, LX + 46, LY1 + 16], "below": FL - 64, "why": "the canyon's floor under the last ledges"}]
+G.d["unreached"] += [{"box": [LX - 46, LY0 - 14, LX + 46, LY1 + 16], "below": hi_, "above": lo_, "why": "hollows in the canyon's walls between its ledges"}
+                     for lo_, hi_ in ((FL + 1.5, 0), (FL - 28, FL - 2), (FL - 58, FL - 32))]
+for b in F.d["bridges"]:   # the Ledges' bridges hung between ledges, not to them: moved along to where there's one on both sides
+    y_ = {80: 40, 190: 120, 300: 230, 410: 340}.get(round(b["from"][1])) if b["what"] == "a rope bridge across the Ledges" else {115: 130, 320: 350}.get(round(b["from"][1])) if b["what"] == "a low rope bridge" else None
+    if y_ is not None:
+        b["from"], b["to"] = [b["from"][0], y_, b["from"][2]], [b["to"][0], y_, b["to"][2]]
+F.d["ladders"] = [l for l in F.d["ladders"] if not (l["top"][0] > LX and l["top"][1] > 405 and l["top"][2] == FL - 30)]   # no ledge under it
+go = G.bend([(320, 30, 612, 390, 10, 135)])
+SKYB, RAIN = [0.6, 0.8, 1.0], [0.12, 0.35, 0.45]
+
+# ---- the Long Fall (east of the middle): a river goes over an edge, and you never hear it land
+G.district("the Long Fall", "a cavern 950 ft long where a river crosses the floor and drops into a chasm without a sound", "pale daylight from cracks", "the silent waterfall", (212, -160, -92, 30, "the Long Fall"), ("beasts", "elementals"))
+LF = -92.0
+G.cavern(LF, [(196, -150, 54, 36), (262, -196, 66, 44), (384, -228, 68, 44), (442, -176, 48, 32)], "the Long Fall", rough=0.14)
+G.chasm(306, -314, 342, -122, LF, 92, "the Long Fall's chasm", glow=SKYB, roof=18, rough=1.9, mist=[0.7, 0.82, 0.95])
+G.dig(222, -219, LF - 0.9, 308, -209, LF + 1, "the river's bed", 0.3)
+G.put("pools", {"what": "the river that goes over", "center": [264, -214, LF - 0.35], "size": [88, 11], "color": RAIN, "flow": [2.0, 0.0]})
+G.put("falls", {"what": "the Long Fall", "top": [308.6, -214, LF - 0.3], "bottom": LF - 90, "width": 9})
+G.rope_bridge((304.5, -174, LF), (343.5, -174, LF), 2.0, "the bridge over the Long Fall")
+G.rope_bridge((304.5, -286, LF), (343.5, -286, LF), 1.7, "the old bridge over the Long Fall")
+for x, y in ((196, -150), (262, -196), (384, -228), (442, -176)): G.roof_light(x, y, LF + 34, SKYB, 1000, 115)
+G.ground(196, -150, 54, LF, 3, 9, 5, 7); G.ground(442, -176, 48, LF, 4, 9, 5, 7); G.caps(384, -228, LF, 50, 10, MOSS, 3, 5)
+q = G.on(120, -60, -110); G.way([q, (140, -96, -100), (160, -124, -94), (172, -136, LF)], "a wet stair up from the Thunder Hall's shore", r=2.5)
+G.way([(480, -166, LF), (530, -120, -91), G.on(590, -100, FL)], "a way through to the rain road", r=2.4)
+G.way([(400, -290, LF), (430, -340, -91), (470, -380, FL)], "the moss way down to the Rain Garden", r=2.4)
+G.vista((300, -230, LF + 1.7), (384, -228, LF + 6), "a green shelf across the drop, and bats going round and round above it")
+G.lair(384, -240, LF, 44, "beasts", "Dusk Wing", "a colony that hunts by the silence")
+G.nook([(470, -210, LF), (498, -224, -93), (516, -206, -94), (534, -216, -94)], "a cloak of grey feathers, dry as a bone", SKYB)
+
+# ---- the Rain Court (on the way to the Plunge): the guardian, on the straight road down
+G.district("the Rain Court", "a round cavern 460 ft across, rain falling through its roof in a ring, a throne of drums in the middle", "pale", "the Drum Throne", (0, -330, -90, 40, "the Rain Court"), ("elementals", "monster-folk"))
+RCt = (0, -340)
+# the old burrow from the lake shore to the Plunge ran straight under here: it goes through the Court now
+F.d["burrows"] = [b for b in F.d["burrows"] if not (math.dist(b["points"][0][:2], (TH[0], TH[1] - 116)) < 1 and math.dist(b["points"][-1][:2], (PL[0], PL[1] + 46)) < 1)]
+G.way([(0, 28, TZ), (-10, -40, TZ + 6), (14, -120, TZ + 18), (-6, -200, TZ + 32), (0, -262, FL), (0, -276, FL)], "the drummers' road up from the lake shore", r=3.2)
+G.way([(0, -404, FL), (-12, -450, FL), (8, -510, FL), (0, -556, FL)], "the drummers' road down to the Plunge", r=3.2)
+G.cavern(FL, [(RCt[0], RCt[1], 72, 40), (RCt[0] + 44, RCt[1] + 40, 34, 24), (RCt[0] - 46, RCt[1] - 34, 34, 24)], "the Rain Court", rough=0.1, label=False)
+for k in range(20):
+    a = k / 20 * 6.283; G.put("falls", {"what": "rain in the Rain Court", "top": [RCt[0] + math.cos(a) * 40, RCt[1] + math.sin(a) * 40, FL + 32], "bottom": FL, "width": 1.4})
+z_ = G.dais(RCt[0], RCt[1], FL, 20, 20, 4, "the Drum Throne's dais")
+for dx, dy, r_, hh in ((0, 0, 2.6, 1.6), (-4.4, 1.5, 1.6, 1.0), (4.4, 1.5, 1.6, 1.0), (0, 4.6, 2.0, 2.8)): G.fill(RCt[0] + dx - r_, RCt[1] + dy - r_, z_, RCt[0] + dx + r_, RCt[1] + dy + r_, z_ + hh, "a stone drum", built=True)
+for k in range(8):
+    a = k / 8 * 6.283 + 0.2; G.put("pillars", {"at": [RCt[0] + math.cos(a) * 54, RCt[1] + math.sin(a) * 54, FL + 1], "radius": 1.8, "height": 0 if k % 3 else 12}); fire(RCt[0] + math.cos(a) * 50, RCt[1] + math.sin(a) * 50, FL)
+G.roof_light(RCt[0], RCt[1], FL + 36, SKYB, 1400, 120)
+G.guardian(RCt[0], RCt[1] + 22, FL, 30, "the Drummer, a Thunder Harpy who beats the storm out of the roof", "monster-folk", "the Rain Court, between the Thunder Hall and the Plunge")
+G.exit(PL[0] + 22, PL[1] - 30, FL - 36, "the Plunge Stair, the way to floor 2", "floor 2", facing=270)
+
+# ---- the Windbreak (west of the middle), a camp
+G.district("the Windbreak", "a dry hollow behind a wall of stacked stone", "firelit", "the camp fire", None)
+G.cavern(FL, [(-300, -40, 28, 14), (-322, -56, 20, 11)], "the Windbreak", label=False); G.camp(-300, -40, FL, "the Windbreak, a safe camp")
+q = G.on(-300, 140, FL); G.way([(-296, -14, FL), (-286, 50, FL), q], "the way from the canyon road to the Windbreak", r=2.3)
+q = G.on(-440, -90, FL); G.way([(-340, -62, FL), (-390, -80, FL), q], "the ropers' way", r=2.3)
+G.way([(-290, -66, FL), (-262, -140, FL), (-244, -246, FL)], "the way to the sky-lit cave", r=2.2)
+G.shortcut([(-232, -272, FL), (-180, -320, FL), (-110, -360, FL), (-76, -372, FL)], "the drummers' crawl", "its boulder rolls aside from the Rain Court", r=2.0)
+
+# ---- who lives where
+G.district("the Sky Well", "a winding tunnel round an open shaft, a river falling down it", "daylight", "the river falling past the windows", None, ("beasts",))
+G.lair(SW[0] + 8, SW[1] - 54, FL, 8, "beasts", "Cave Bat", "bats under the Landing's roof", 0)
+G.district("the Thunder Hall", "a cavern where three rivers fall into a lake", "daylight through spray", "the Thunder Bridge", (TH[0], TH[1] - 70, TZ, 40, "the Thunder Hall"), ("elementals", "sea"))
+G.lair(TH[0] + 70, TH[1] - 50, TZ, 20, "elementals", "Storm Sprite", "sparks in the spray", 1)
+G.district("the Ledges", "a canyon 300 ft deep, ledges, ladders, rope bridges", "daylight above, lamps below", "the river at the bottom", (LX, 190, FL, 30, "the Ledges"), ("monster-folk", "beasts"))
+G.lair(LX + 30, 60, FL - 30, 8, "monster-folk", "Harpy Dancer", "nests under the second ledge")
+G.district("the Echo Galleries", "cut galleries where every word comes back", "dark", "your own voice", None, ("spirits",))
+G.lair(*go(EG[46]), 7, "spirits", "Shrieker", "the echo that starts first", 1)
+G.district("the Rope Ways", "caves split by cracks, crossed on ropes", "dim", "the ropes", None, ("beasts", "reptiles"))
+G.lair(RW[5][0] + RW[5][3] * 0.6, RW[5][1], RW[5][2], 9, "reptiles", "Young Wyvern", "it waits for you to be halfway over", 2)
+G.district("the Rain Garden", "a cavern of green moss under a hundred threads of rain", "green, bright", "the rain", (RG[0], RG[1], FL, 40, "the Rain Garden"), ("elementals", "sea"))
+G.lair(RG[0] + 20, RG[1] - 20, FL, 36, "elementals", "Wind Elemental", "the rain bends round it")
+G.district("the Plunge", "a shaft a river falls down", "daylight down the shaft", "the river", (PL[0], PL[1] + 34, FL, 14, "the Plunge"), ())
+G.reward(-256, 460, FL, "a kite-frame of hollow bone", SKYB); G.reward(256, 472, FL, "a messenger's sealed tube", LAMP)
+G.rename({"Sky Well": "the Sky Well", "Thunder Hall": "the Thunder Hall", "Ledges": "the Ledges", "Echo Galleries": "the Echo Galleries", "Rope Ways": "the Rope Ways", "Rain Garden": "the Rain Garden", "Plunge": "the Plunge", "Sky Wells": "the Sky Well"})
+G.d["joins"] += [["the Sky Well", "the Long Fall"]]
+G.view("long-fall", (301.3, -192.4, LF + 1.9), (330, -224, LF - 12))
+G.view("rain-court", (4, -276, FL + 1.7), (0, -340, FL + 6))
+G.view("windbreak", (-318, -52, FL + 1.7), (-300, -40, FL + 1))
+G.finish("undersky-floor-1", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

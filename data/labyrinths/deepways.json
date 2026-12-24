@@ -1,0 +1,1020 @@
+{
+ "about": "The deepways: ten ways under the sea floor joining the seven great labyrinths, from the approved underworld map. miles: along the planet's surface. mile (stations): from the first end. Stations are built to be played through; the miles between them are a journey told, with what lives there met on the way, until the fast way is opened. days_on_foot: at 22 miles a day. fast_way.hours: end to end in the game's own time.",
+ "labyrinths": {
+  "neverdeep": "the Neverdeep",
+  "cinder-maw": "the Cinder Maw",
+  "sunken-archive": "the Sunken Archive",
+  "rootdeep": "Rootdeep",
+  "coral-vault": "the Coral Vault",
+  "frozen-halls": "the Frozen Halls",
+  "undersky": "Undersky"
+ },
+ "deepways": [
+  {
+   "name": "the Ember Road",
+   "joins": [
+    "neverdeep",
+    "cinder-maw"
+   ],
+   "ends": [
+    {
+     "labyrinth": "neverdeep",
+     "floor": "neverdeep-floor-5",
+     "district": "the Ash Wastes",
+     "gate": "a slag-choked arch behind the Ember Tree"
+    },
+    {
+     "labyrinth": "cinder-maw",
+     "floor": "cinder-maw-floor-3",
+     "district": "the River of Fire",
+     "gate": "a gate of black iron on the river's west bank"
+    }
+   ],
+   "miles": 7432,
+   "days_on_foot": 338,
+   "light": "red cracks in the walls, dark between them",
+   "look": "A lava tube as wide as a town, cold on its floor and warm on its roof, running west under the ocean. The sea is a sound overhead.",
+   "lives_here": [
+    {
+     "family": "elementals",
+     "forms": [
+      "Fire Elemental",
+      "Lava Elemental"
+     ],
+     "where": "wherever a wall is glowing"
+    },
+    {
+     "family": "goblin-kin",
+     "forms": [
+      "Pit Imp",
+      "Hellhound Rider"
+     ],
+     "where": "the toll camps at the Maw's end"
+    },
+    {
+     "family": "reptiles",
+     "forms": [
+      "Ember Scale",
+      "Fire Drake"
+     ],
+     "where": "the warm ledges"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 297,
+     "kind": "camp",
+     "name": "Tinder Halt",
+     "about": "The last cool air. Traders wait here until enough of them are going the same way."
+    },
+    {
+     "mile": 1264,
+     "kind": "collapsed stretch",
+     "name": "the Shut Mile",
+     "about": "The roof came down in one piece; the way on is a crawl round its edge, over bones of a caravan that waited too long."
+    },
+    {
+     "mile": 2304,
+     "kind": "furnace",
+     "name": "the Cold Forge",
+     "about": "The first dead furnace, and a smith's ghost who will only work for someone who can name every tool."
+    },
+    {
+     "mile": 3568,
+     "kind": "town",
+     "name": "Halfway Rock",
+     "about": "A demon-kept town on a pillar in a lake of fire. Everybody is halfway to somewhere, and nobody asks where."
+    },
+    {
+     "mile": 4682,
+     "kind": "river",
+     "name": "the Slow Red",
+     "about": "A river of fire crossing the road on its own business. Stepping stones, if you're quick."
+    },
+    {
+     "mile": 5872,
+     "kind": "toll camp",
+     "name": "the Tollfires",
+     "about": "Imps with ledgers. The second furnace is behind the counting-house."
+    },
+    {
+     "mile": 7061,
+     "kind": "gate",
+     "name": "the Iron Porch",
+     "about": "The Maw's outer guard, more bored than cruel."
+    }
+   ],
+   "fast_way": {
+    "name": "the Slagboats",
+    "how": "Stone barges that ride a channel of molten rock the whole way, hulls kept cool by a ring of rune-stones.",
+    "opened_by": "waking the three furnaces, at the Tollfires, the Cold Forge and Halfway Rock",
+    "hours": 9,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Sandglass Way",
+   "joins": [
+    "neverdeep",
+    "sunken-archive"
+   ],
+   "ends": [
+    {
+     "labyrinth": "neverdeep",
+     "floor": "neverdeep-floor-4",
+     "district": "the Sunken Library",
+     "gate": "a sealed reading-door under the north stacks"
+    },
+    {
+     "labyrinth": "sunken-archive",
+     "floor": "sunken-archive-floor-2",
+     "district": "the Sand River",
+     "gate": "where the sand river goes into the wall"
+    }
+   ],
+   "miles": 4982,
+   "days_on_foot": 226,
+   "light": "lamps every mile for the first hundred, then none",
+   "look": "Two carved galleries side by side: in one the sand runs south, in the other it runs north, and has since the city drowned.",
+   "lives_here": [
+    {
+     "family": "crawlers",
+     "forms": [
+      "Sand Scorpion",
+      "Giant Centipede"
+     ],
+     "where": "under the moving sand"
+    },
+    {
+     "family": "oddities",
+     "forms": [
+      "Hungry Tome",
+      "Ink Stalker"
+     ],
+     "where": "the lost book-carts"
+    },
+    {
+     "family": "undead",
+     "forms": [
+      "Skeleton Soldier",
+      "Bone Shaman"
+     ],
+     "where": "the drowned stretch"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 249,
+     "kind": "camp",
+     "name": "the First Lamp-house",
+     "about": "A keeper, a kettle, and a wall of names of people who said they'd be right back."
+    },
+    {
+     "mile": 897,
+     "kind": "library",
+     "name": "the Cart Graveyard",
+     "about": "Ten thousand books the Archive sent north, that never arrived. They have been reading each other."
+    },
+    {
+     "mile": 1694,
+     "kind": "collapsed stretch",
+     "name": "the Choke",
+     "about": "The sand has nowhere to go here but up. You swim it."
+    },
+    {
+     "mile": 2491,
+     "kind": "sunken town",
+     "name": "Middleglass",
+     "about": "A town built round the great glass where both rivers meet and turn over once a day. The turning is a holiday."
+    },
+    {
+     "mile": 3288,
+     "kind": "river",
+     "name": "the Sweetwater",
+     "about": "Fresh water, cold, crossing under the sand. Fill everything."
+    },
+    {
+     "mile": 4085,
+     "kind": "camp",
+     "name": "the Last Lamp-house",
+     "about": "Its keeper left the lamp lit and the door open."
+    },
+    {
+     "mile": 4782,
+     "kind": "gate",
+     "name": "the Reading Gate",
+     "about": "It opens if you read what's carved on it aloud. Most people read it silently first."
+    }
+   ],
+   "fast_way": {
+    "name": "the Sand Sleds",
+    "how": "Sit down in the right gallery and the sand carries you, faster than a horse, all the way.",
+    "opened_by": "turning the four great glasses, one at each lamp-house, so both rivers run at full speed",
+    "hours": 14,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Whale Road",
+   "joins": [
+    "neverdeep",
+    "frozen-halls"
+   ],
+   "ends": [
+    {
+     "labyrinth": "neverdeep",
+     "floor": "neverdeep-floor-2",
+     "district": "the Chasm of Echoes",
+     "gate": "a cold draught at the chasm's far north end"
+    },
+    {
+     "labyrinth": "frozen-halls",
+     "floor": "frozen-halls-floor-2",
+     "district": "the Ice Bridges",
+     "gate": "the lowest arch, behind a curtain of ice"
+    }
+   ],
+   "miles": 3958,
+   "days_on_foot": 180,
+   "light": "dark, then blue, as rock gives way to ice",
+   "look": "A smooth round way that something swam, not dug. Halfway along, the walls stop being stone.",
+   "lives_here": [
+    {
+     "family": "spirits",
+     "forms": [
+      "Wandering Ghost",
+      "Banshee"
+     ],
+     "where": "the drowned chapels"
+    },
+    {
+     "family": "beasts",
+     "forms": [
+      "Snow Hare",
+      "Horned Beast"
+     ],
+     "where": "the ice half"
+    },
+    {
+     "family": "sea",
+     "forms": [
+      "Great Sea Serpent"
+     ],
+     "where": "behind the clear ice, keeping pace"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 237,
+     "kind": "camp",
+     "name": "Candle End",
+     "about": "The last place a candle stays lit without being held."
+    },
+    {
+     "mile": 792,
+     "kind": "chapel",
+     "name": "the First Bell",
+     "about": "A chapel under water to its windows. The bell still answers."
+    },
+    {
+     "mile": 1464,
+     "kind": "river",
+     "name": "the Brine Fall",
+     "about": "The sea found one way in, long ago, and it has been a waterfall ever since."
+    },
+    {
+     "mile": 2058,
+     "kind": "ice",
+     "name": "Where the Stone Stops",
+     "about": "You can see the line. Behind the ice on the left, something large is also going north."
+    },
+    {
+     "mile": 2691,
+     "kind": "sunken town",
+     "name": "Hollin's Wreck",
+     "about": "A fleet that sank, froze, and was lived in for two hundred years."
+    },
+    {
+     "mile": 3324,
+     "kind": "collapsed stretch",
+     "name": "the Blue Squeeze",
+     "about": "The ice moves a hand's breadth a year. This year it's nearly shut."
+    },
+    {
+     "mile": 3760,
+     "kind": "camp",
+     "name": "the Sledge House",
+     "about": "The north folk keep it. There's soup."
+    }
+   ],
+   "fast_way": {
+    "name": "the Singing Whale",
+    "how": "An old, blind whale still swims the flooded gallery beside the road; it carries those who know its three notes.",
+    "opened_by": "learning the three notes, one from each drowned chapel's bell",
+    "hours": 11,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Long Rain",
+   "joins": [
+    "neverdeep",
+    "undersky"
+   ],
+   "ends": [
+    {
+     "labyrinth": "neverdeep",
+     "floor": "neverdeep-floor-3",
+     "district": "the Moonpool Caverns",
+     "gate": "the farthest pool, whose floor is a door"
+    },
+    {
+     "labyrinth": "undersky",
+     "floor": "undersky-floor-2",
+     "district": "the Mist Terraces",
+     "gate": "the lowest terrace, behind its fall"
+    }
+   ],
+   "miles": 7121,
+   "days_on_foot": 324,
+   "light": "grey light from nowhere, for the whole length",
+   "look": "It rains here. Nobody has found where the rain goes up to come down again.",
+   "lives_here": [
+    {
+     "family": "elementals",
+     "forms": [
+      "Water Elemental",
+      "Storm Sprite"
+     ],
+     "where": "wherever the rain is hardest"
+    },
+    {
+     "family": "sea",
+     "forms": [
+      "Giant Frog",
+      "Storm Eel"
+     ],
+     "where": "the flooded levels"
+    },
+    {
+     "family": "monster-folk",
+     "forms": [
+      "Harpy",
+      "Thunder Harpy"
+     ],
+     "where": "the roosts, from the Kite Stair on"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 356,
+     "kind": "camp",
+     "name": "the Drying Room",
+     "about": "The first place with a roof under the roof."
+    },
+    {
+     "mile": 1139,
+     "kind": "river",
+     "name": "the Upside Ford",
+     "about": "The river runs along the ceiling. You ford it by walking under it, with an umbrella."
+    },
+    {
+     "mile": 2279,
+     "kind": "sunken town",
+     "name": "Puddlewick",
+     "about": "A stilt town of froglets and people, who agree about everything but the frogs' music."
+    },
+    {
+     "mile": 3347,
+     "kind": "collapsed stretch",
+     "name": "the Washed Mile",
+     "about": "The rain has been taking the road away one stone at a time. It's very nearly finished."
+    },
+    {
+     "mile": 4273,
+     "kind": "tower",
+     "name": "the Kite Stair",
+     "about": "The third wind-tower, and the first harpies: they own the air and want paying in stories."
+    },
+    {
+     "mile": 5554,
+     "kind": "lake",
+     "name": "the Still",
+     "about": "One round mile where it doesn't rain. Nothing lives here. Don't stay long."
+    },
+    {
+     "mile": 6694,
+     "kind": "gate",
+     "name": "the Gutter Gate",
+     "about": "All of the rain goes down past it. You go up."
+    }
+   ],
+   "fast_way": {
+    "name": "the Kite Line",
+    "how": "Canvas gliders that ride the wind the falling rain makes, tower to tower.",
+    "opened_by": "raising the five wind-towers' sails",
+    "hours": 16,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Rootsand",
+   "joins": [
+    "sunken-archive",
+    "rootdeep"
+   ],
+   "ends": [
+    {
+     "labyrinth": "sunken-archive",
+     "floor": "sunken-archive-floor-3",
+     "district": "the Sand Gardens",
+     "gate": "a standing stone that isn't"
+    },
+    {
+     "labyrinth": "rootdeep",
+     "floor": "rootdeep-floor-3",
+     "district": "the Worm Tunnels",
+     "gate": "the widest bore, going down"
+    }
+   ],
+   "miles": 6140,
+   "days_on_foot": 279,
+   "light": "green threads in the sand",
+   "look": "Worm-bored, root-lined: something from the forest has been drinking the desert for a very long time.",
+   "lives_here": [
+    {
+     "family": "crawlers",
+     "forms": [
+      "Cave Crawler",
+      "Stone Eater"
+     ],
+     "where": "the bores they made"
+    },
+    {
+     "family": "plants",
+     "forms": [
+      "Strangler Fig",
+      "Bark Guard"
+     ],
+     "where": "from the halfway mark east"
+    },
+    {
+     "family": "reptiles",
+     "forms": [
+      "Cobra",
+      "Lamia"
+     ],
+     "where": "the dry nests"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 307,
+     "kind": "camp",
+     "name": "the Well with No Rope",
+     "about": "Bring rope."
+    },
+    {
+     "mile": 1289,
+     "kind": "nest",
+     "name": "the First Nest",
+     "about": "Eggshells as big as barrels, and somebody has been polishing them."
+    },
+    {
+     "mile": 2333,
+     "kind": "sunken town",
+     "name": "Amberwell",
+     "about": "Elves and tomb-robbers' grandchildren, living on what the roots bring up."
+    },
+    {
+     "mile": 3254,
+     "kind": "river",
+     "name": "the Sap Run",
+     "about": "A river as thick as honey and about as fast. You could walk across, if you didn't mind arriving next week."
+    },
+    {
+     "mile": 4298,
+     "kind": "collapsed stretch",
+     "name": "the Knot",
+     "about": "Every root in the way meets here and will not let go."
+    },
+    {
+     "mile": 5403,
+     "kind": "nest",
+     "name": "the Last Nest",
+     "about": "The worm turns round here, and it takes a while. Have lunch."
+    },
+    {
+     "mile": 5955,
+     "kind": "gate",
+     "name": "the Bark Door",
+     "about": "It's asleep. Knock softly."
+    }
+   ],
+   "fast_way": {
+    "name": "the Old Worm",
+    "how": "The last of the worms that dug it is tame, slow to anger, and never slow otherwise. It has howdahs.",
+    "opened_by": "feeding it at its three nests, in the right order",
+    "hours": 12,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Drowned Colonnade",
+   "joins": [
+    "sunken-archive",
+    "coral-vault"
+   ],
+   "ends": [
+    {
+     "labyrinth": "sunken-archive",
+     "floor": "sunken-archive-floor-3",
+     "district": "the Drowned Stacks",
+     "gate": "under the deepest shelf-hall"
+    },
+    {
+     "labyrinth": "coral-vault",
+     "floor": "coral-vault-floor-2",
+     "district": "the Whirlpool",
+     "gate": "the eye of it"
+    }
+   ],
+   "miles": 4645,
+   "days_on_foot": 211,
+   "light": "the sea's own light through a glass roof, by day",
+   "look": "A road of columns on the sea floor under a vault of old glass. Fish swim over you. Four panes have gone, and those halls belong to the fish.",
+   "lives_here": [
+    {
+     "family": "sea",
+     "forms": [
+      "Spider Crab",
+      "Man o' War",
+      "Hunter Shark"
+     ],
+     "where": "the flooded halls"
+    },
+    {
+     "family": "undead",
+     "forms": [
+      "Rotting Corpse",
+      "Skeleton Knight"
+     ],
+     "where": "the toll-houses"
+    },
+    {
+     "family": "sea",
+     "forms": [
+      "Mermaid Singer"
+     ],
+     "where": "outside the glass, looking in"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 279,
+     "kind": "camp",
+     "name": "the Dry Step",
+     "about": "Everybody stops here to argue about whether to go on."
+    },
+    {
+     "mile": 883,
+     "kind": "flooded hall",
+     "name": "the First Pane",
+     "about": "The hole is thirty feet wide. So is the shark."
+    },
+    {
+     "mile": 1672,
+     "kind": "sunken town",
+     "name": "Glasshaven",
+     "about": "A town under the best of the vault, with gardens. They have not looked up in years."
+    },
+    {
+     "mile": 2416,
+     "kind": "flooded hall",
+     "name": "the Dark Panes",
+     "about": "Something is lying on the roof here, and has been since before the town."
+    },
+    {
+     "mile": 3205,
+     "kind": "river",
+     "name": "the Outfall",
+     "about": "Fresh water from the desert's bottom meets the sea; the edge between them is a wall you can put your hand through."
+    },
+    {
+     "mile": 3995,
+     "kind": "collapsed stretch",
+     "name": "the Fallen Vault",
+     "about": "Climb over the glass. Mind the glass."
+    },
+    {
+     "mile": 4506,
+     "kind": "gate",
+     "name": "the Eye",
+     "about": "Wait for slack water. It comes twice a day, and lasts as long as a song."
+    }
+   ],
+   "fast_way": {
+    "name": "the Tide Coaches",
+    "how": "Shell carriages drawn by sea-horses the height of a house, along the outside of the glass.",
+    "opened_by": "closing the four broken halls' doors so the road can be pumped dry",
+    "hours": 8,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Mangrove Stair",
+   "joins": [
+    "rootdeep",
+    "coral-vault"
+   ],
+   "ends": [
+    {
+     "labyrinth": "rootdeep",
+     "floor": "rootdeep-floor-2",
+     "district": "the Seepways",
+     "gate": "a wet hollow that tastes of salt"
+    },
+    {
+     "labyrinth": "coral-vault",
+     "floor": "coral-vault-floor-1",
+     "district": "the Kelp Halls",
+     "gate": "the deepest kelp hall, behind the thickest curtain"
+    }
+   ],
+   "miles": 5909,
+   "days_on_foot": 269,
+   "light": "bulbs on the root side, jellyfish on the sea side",
+   "look": "Roots go down into salt water and come up as coral. Halfway, it's hard to say which you're climbing.",
+   "lives_here": [
+    {
+     "family": "plants",
+     "forms": [
+      "Alraune",
+      "Thorn Warden"
+     ],
+     "where": "the root half"
+    },
+    {
+     "family": "sea",
+     "forms": [
+      "Siren",
+      "Giant Crab"
+     ],
+     "where": "the coral half"
+    },
+    {
+     "family": "insects",
+     "forms": [
+      "Ghost Moth"
+     ],
+     "where": "round every bulb"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 414,
+     "kind": "camp",
+     "name": "Saltroot",
+     "about": "The last fresh water, and the first good fish."
+    },
+    {
+     "mile": 1418,
+     "kind": "sunken town",
+     "name": "the Hanging Moorings",
+     "about": "Boats moored to roots, a mile under any sea they ever sailed."
+    },
+    {
+     "mile": 2482,
+     "kind": "graft",
+     "name": "the Break",
+     "about": "The great vine's torn ends, a hundred yards apart, still reaching."
+    },
+    {
+     "mile": 3250,
+     "kind": "river",
+     "name": "the Brack",
+     "about": "Half salt, half sweet. Things from both sides come here to be polite to each other."
+    },
+    {
+     "mile": 4373,
+     "kind": "collapsed stretch",
+     "name": "the Bleached Mile",
+     "about": "Dead coral, white and sharp. Something ate the colour."
+    },
+    {
+     "mile": 5496,
+     "kind": "camp",
+     "name": "the Pearl Fishers' Loft",
+     "about": "They'll tell you where not to dive. Listen."
+    }
+   ],
+   "fast_way": {
+    "name": "the Living Lift",
+    "how": "A single vast vine that grows and shrinks with the tide, one end to the other; you tie yourself on.",
+    "opened_by": "grafting its two halves together, with a cutting from each end",
+    "hours": 7,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Brimstone Climb",
+   "joins": [
+    "cinder-maw",
+    "undersky"
+   ],
+   "ends": [
+    {
+     "labyrinth": "cinder-maw",
+     "floor": "cinder-maw-floor-2",
+     "district": "the Cage Hall",
+     "gate": "the cage that is a lift"
+    },
+    {
+     "labyrinth": "undersky",
+     "floor": "undersky-floor-1",
+     "district": "the Rope Ways",
+     "gate": "a crack that breathes warm air"
+    }
+   ],
+   "miles": 6424,
+   "days_on_foot": 292,
+   "light": "red below, daylight far above",
+   "look": "It goes up for a thousand miles. Lava falls down one side of it, rain down the other, and there's fog where they meet.",
+   "lives_here": [
+    {
+     "family": "goblin-kin",
+     "forms": [
+      "Kobold Miner",
+      "Mine Warden"
+     ],
+     "where": "the lower lifts"
+    },
+    {
+     "family": "elementals",
+     "forms": [
+      "Steam Spirit",
+      "Wind Elemental"
+     ],
+     "where": "the fog"
+    },
+    {
+     "family": "beasts",
+     "forms": [
+      "Dusk Wing",
+      "Thunder Wing"
+     ],
+     "where": "the upper cliffs"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 321,
+     "kind": "camp",
+     "name": "the Winch-house",
+     "about": "Kobolds. They'll sell you the way up and then the way down."
+    },
+    {
+     "mile": 1285,
+     "kind": "mine",
+     "name": "the Hanging Seams",
+     "about": "Mines dug straight into the cliff by people who really hated walking."
+    },
+    {
+     "mile": 2377,
+     "kind": "collapsed stretch",
+     "name": "the Gap",
+     "about": "Where a mile of stair fell off. The new stair is rope."
+    },
+    {
+     "mile": 3212,
+     "kind": "town",
+     "name": "Fogmarket",
+     "about": "It's on no floor of anything: a market hung on chains in the warm fog, half demons and half harpies."
+    },
+    {
+     "mile": 4304,
+     "kind": "river",
+     "name": "the Rainside Ledge",
+     "about": "You walk behind a waterfall for eleven miles."
+    },
+    {
+     "mile": 5332,
+     "kind": "roost",
+     "name": "the High Roosts",
+     "about": "Someone up here is teaching bats to carry letters."
+    },
+    {
+     "mile": 6167,
+     "kind": "gate",
+     "name": "the Warm Crack",
+     "about": "A tight fit, and then the whole sky."
+    }
+   ],
+   "fast_way": {
+    "name": "the Great Counterweight",
+    "how": "Two stone halls on one chain: as one goes up the other comes down.",
+    "opened_by": "emptying the lava out of the lower hall and the rain out of the upper one",
+    "hours": 10,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Grudge",
+   "joins": [
+    "cinder-maw",
+    "rootdeep"
+   ],
+   "ends": [
+    {
+     "labyrinth": "cinder-maw",
+     "floor": "cinder-maw-floor-3",
+     "district": "the Ember Groves",
+     "gate": "the one tree that isn't stone"
+    },
+    {
+     "labyrinth": "rootdeep",
+     "floor": "rootdeep-floor-1",
+     "district": "the Weave",
+     "gate": "a burnt knot nobody goes near"
+    }
+   ],
+   "miles": 4514,
+   "days_on_foot": 205,
+   "light": "ember-light, then none, then green",
+   "look": "The demons burned a road at the forest from below. The forest has been growing back down it ever since. Neither has stopped.",
+   "lives_here": [
+    {
+     "family": "plants",
+     "forms": [
+      "Oak Treant",
+      "Forest Warden"
+     ],
+     "where": "the green end"
+    },
+    {
+     "family": "spirits",
+     "forms": [
+      "Lesser Fiend",
+      "Fallen"
+     ],
+     "where": "the burnt end"
+    },
+    {
+     "family": "undead",
+     "forms": [
+      "Skeleton Warrior",
+      "Doom Knight"
+     ],
+     "where": "the Line"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 271,
+     "kind": "camp",
+     "name": "the Powder Store",
+     "about": "No fires. A demon will explain this to you at length."
+    },
+    {
+     "mile": 993,
+     "kind": "battlefield",
+     "name": "the First Trench",
+     "about": "Fought over so long that it has its own graveyards' graveyards."
+    },
+    {
+     "mile": 1851,
+     "kind": "sunken town",
+     "name": "Cinderleaf",
+     "about": "Deserters of both sides, three generations in. Best bread on any deepway."
+    },
+    {
+     "mile": 2257,
+     "kind": "battlefield",
+     "name": "the Line",
+     "about": "It moves nine feet a year, one way or the other. Today it's here."
+    },
+    {
+     "mile": 2889,
+     "kind": "river",
+     "name": "the Quench",
+     "about": "The forest's best weapon, and the demons' best bath."
+    },
+    {
+     "mile": 3611,
+     "kind": "collapsed stretch",
+     "name": "the Overgrown Mile",
+     "about": "It was open this morning."
+    },
+    {
+     "mile": 4288,
+     "kind": "camp",
+     "name": "the Wardens' Post",
+     "about": "They'll let you by if you've a leaf in your hat."
+    }
+   ],
+   "fast_way": {
+    "name": "the Truce Road",
+    "how": "A paved way straight through the Line, with coaches of both make.",
+    "opened_by": "bringing the two generals to the same table, and keeping them there until the soup's done",
+    "hours": 13,
+    "works": "both ways, for good, once opened"
+   }
+  },
+  {
+   "name": "the Night Orchard",
+   "joins": [
+    "frozen-halls",
+    "rootdeep"
+   ],
+   "ends": [
+    {
+     "labyrinth": "frozen-halls",
+     "floor": "frozen-halls-floor-2",
+     "district": "the Frost Gardens",
+     "gate": "a frost-fern that's warm"
+    },
+    {
+     "labyrinth": "rootdeep",
+     "floor": "rootdeep-floor-2",
+     "district": "the Bloom Cavern",
+     "gate": "a flower that never opened"
+    }
+   ],
+   "miles": 3245,
+   "days_on_foot": 147,
+   "light": "the fruit's own light",
+   "look": "The shortest way from ice to forest: an orchard nobody planted, every tree in fruit, and every fruit a small cold lamp.",
+   "lives_here": [
+    {
+     "family": "insects",
+     "forms": [
+      "Moonsilk Moth",
+      "Giant Moth"
+     ],
+     "where": "the orchard rows"
+    },
+    {
+     "family": "beasts",
+     "forms": [
+      "Moon Rabbit",
+      "Snow Hare"
+     ],
+     "where": "under the trees"
+    },
+    {
+     "family": "oddities",
+     "forms": [
+      "Sleep Weaver",
+      "Dream Bubble"
+     ],
+     "where": "anyone who eats the fruit"
+    }
+   ],
+   "stations": [
+    {
+     "mile": 195,
+     "kind": "camp",
+     "name": "the Picker's Hut",
+     "about": "The ladder is out. The basket is full. Nobody's home."
+    },
+    {
+     "mile": 746,
+     "kind": "orchard",
+     "name": "the Sweet Rows",
+     "about": "Eat one and you'll dream true. Eat two and you'll sleep a week."
+    },
+    {
+     "mile": 1298,
+     "kind": "river",
+     "name": "the Milk Stream",
+     "about": "It isn't milk. It's very cold, and it glows."
+    },
+    {
+     "mile": 1784,
+     "kind": "sunken town",
+     "name": "Lullaby",
+     "about": "Everyone in it is asleep, and the town runs perfectly well."
+    },
+    {
+     "mile": 2369,
+     "kind": "collapsed stretch",
+     "name": "the Windfall",
+     "about": "A whole hill of fallen fruit, all still lit."
+    },
+    {
+     "mile": 3050,
+     "kind": "gate",
+     "name": "the Shut Flower",
+     "about": "It opens for warmth: a hand will do, if you're patient."
+    }
+   ],
+   "fast_way": {
+    "name": "the Moth Litters",
+    "how": "Silk litters under four giant moths each, lamp to lamp in the dark.",
+    "opened_by": "relighting the orchard's nine dead rows",
+    "hours": 9,
+    "works": "both ways, for good, once opened"
+   }
+  }
+ ]
+}

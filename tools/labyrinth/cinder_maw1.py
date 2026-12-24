@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Cinder Maw, floor 1: the Ash Throat", 0.8, 6601)
+F.solid = True   # full size: no hollows left in the rock under the caves
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -482,5 +483,125 @@ F.d["views"].update({
     "ember-shrine": {"eye": [ES[0] - 8, ES[1] + 16, FL + 1.7], "look": [ES[0], ES[1], FL + 2]},
 })
 out = f"{REPO}/data/labyrinths/cinder-maw-floor-1.json"
+
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"elementals": ["Fire"], "reptiles": ["Flame", "Dragonblood"], "beasts": ["Wing", "Night"], "crawlers": ["Stinger"], "spirits": ["Fallen", "Pact"], "constructs": ["Steel", "Blade"], "oddities": ["Glass"], "undead": ["Bone"], "goblin-kin": ["Infernal"]}
+G.campers = [("trader", "demon"), ("carter", "demon"), ("brewer", "demon")]
+START = (0, 690, 6 - (810 - 690) / 240 * 76)
+G.d["open_sky"] += [[0, 700, 135]]   # the Maw is a great open throat, roofed only at its foot
+G.d["unreached"] += [{"box": [-55, 578, 55, 835], "why": "the Maw's broken sides, below and beside the Causeway"},
+                     {"box": [55, -90, 130, -45], "below": FL + 2.6, "why": "the river's rough south bank"}]
+G.d["unreached"] += [{"box": [x - 45, y - 45, x + 45, y + 45], "above": FL + 6, "why": "ledges high in the Smoke Chimneys"} for x, y in SC]
+# the stair down the Maw was cut in the throat's open air and never stood: a causeway of black steps built up under it
+G.steps((0, 812, 6), (0, 572, FL), 12, FL - 5, "the Long Causeway down the Maw", landing=6)
+G.fill(-34, 534, FL - 7, 34, 573, FL, "the Maw's foot: its floor")
+G.d["unreached"] += [{"box": [x - 16, y - 16, x + 16, y + 16], "below": FL - 4, "why": "a smoke chimney's shaft"} for x, y in SC]
+G.d["unreached"] += [{"box": [min(p[0] for p in RV) - 25, -100, max(p[0] for p in RV) + 25, 100], "below": FL - 3, "why": "the Ember River"},
+                     {"box": [FG[0] + 8, FG[1] - 24, FG[0] + 66, FG[1] + 24], "below": FL + 4, "why": "the fire behind the Furnace Gate"}]
+# the Ember River's bed is dug after the bridges' rock goes in, and took all three away: laid again as close-set stones,
+# which the engine puts in last of all, their tops level with the decks
+STONES = []
+def paving_(x, y, z, r=1.25): STONES.append([round(x, 2), round(y, 2), round(z - r, 2), r, 0.0])
+for b in F.d["blocks"]:
+    w_ = b.get("what", "")
+    if w_ == "the Iron Bridge's deck":
+        (x0, y0, _), (x1, y1, z1) = b["min"], b["max"]
+        for i in range(6):
+            for j in range(int((y1 - y0) / 0.9) + 1): paving_(x0 + 0.35 + i * (x1 - x0 - 0.7) / 5, y0 + j * 0.9, z1)
+WK = sorted(((b["min"][1] + b["max"][1]) / 2, (b["min"][0] + b["max"][0]) / 2, b["max"][2]) for b in F.d["blocks"] if b.get("what") == "the Bone Bridge's walkway")
+WK = [(WK[0][0] - 5, WK[0][1], FL)] + WK + [(WK[-1][0] + 5, WK[-1][1], FL)]
+for a, b in zip(WK, WK[1:]):
+    n = max(1, round(math.dist(a[:2], b[:2]) / 0.8))
+    for k in range(n):
+        t = k / n
+        for e in (-0.95, 0, 0.95): paving_(a[1] + (b[1] - a[1]) * t + e, a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t, 1.1)
+for t in range(-26, 27, 3):   # the Chain Ford's stones: a stride apart, each on another so it stands up out of the fire
+    for dz, r in ((-0.2, 1.9), (-2.6, 2.3), (-5.6, 2.6)): paving_(cf[0], cf[1] + t, FL + dz, r)
+F.d["rocks"] += STONES
+F.d["blocks"] = [b for b in F.d["blocks"] if b.get("what") not in ("the Bone Bridge's walkway", "a stone of the Chain Ford")]
+go = G.bend([(212, -830, 498, -482, 9, 125), (-925, 160, -470, 610, 25, 270)])
+
+# ---- the Horn Cathedral (north-east): the greatest cavern of the floor, split by fire, horns of rock for a roof
+G.district("the Horn Cathedral", "a cavern 1,150 ft long, great horns of rock curving up its walls, a gulf of fire across its nave", "red from below", "the Horned Bridge",
+           (300, 430, -70, 40, "the Horn Cathedral"), ("spirits", "goblin-kin"))
+HC = FL
+G.cavern(HC, [(266, 418, 62, 38), (344, 462, 82, 50), (474, 470, 82, 50), (560, 420, 62, 38)], "the Horn Cathedral", rough=0.13)
+G.chasm(392, 356, 426, 572, HC, 60, "the Gulf of the Horn Cathedral", fire=True, roof=24, rough=1.8, mist=[1.0, 0.45, 0.25])
+G.stone_bridge((382, 458), (436, 458), HC, 5, "the Horned Bridge", thick=4)
+G.stone_bridge((382, 526), (401, 526), HC, 4, "the broken bridge"); G.stone_bridge((417, 526), (436, 526), HC, 4, "the broken bridge")
+for x, y, e in ((300, 400, -1), (318, 524, 1), (366, 396, -1), (366, 536, 1), (452, 396, -1), (452, 540, 1), (510, 398, -1), (516, 536, 1)):   # the horns: ribs of black rock rising from the walls and curling over
+    G.put("trunks", {"what": "a horn of the Cathedral", "smooth": True, "bark": [0.16, 0.13, 0.13], "flare": 0.3,
+                     "points": [[x, y - e * 16, HC + 41, 0.3], [x, y - e * 9, HC + 38, 1.1], [x, y - e * 2, HC + 28, 1.9], [x, y + e * 1, HC + 14, 2.6], [x, y, HC - 1, 3.4]]})
+for x, y in ((266, 418), (344, 462), (474, 470), (560, 420)): G.roof_light(x, y, HC + 40, [1.0, 0.45, 0.2], 1000, 130)
+for k in range(8): fire(354 - (k % 2) * 8, 402 + k * 16, HC); fire(464 + (k % 2) * 8, 402 + k * 16, HC)
+G.ground(266, 418, 62, HC, 3, 10, 5, 8); G.ground(560, 420, 62, HC, 4, 10, 5, 8)
+G.way([(20, 470, FL), (90, 452, FL), (160, 436, FL), (208, 424, HC)], "the pilgrims' way from the Maw to the Horn Cathedral", r=3.0)
+G.vista((386, 526, HC + 1.7), (474, 500, HC + 14), "the far nave through the horns, and lamps moving in it")
+G.lair(500, 470, HC, 50, "spirits", "Lesser Fiend", "a choir that sings to the fire")
+G.nook([(566, 474, HC), (584, 500, -71), (610, 508, -72), (622, 532, -73)], "a horn cup that never empties of warmth", RED)
+
+# ---- the Slag Terraces (south-east): the way round to the Furnace Gate and the Glass Halls, stepping down
+G.district("the Slag Terraces", "a cavern floored in broad steps of black slag, each a man's height below the last, warm underfoot", "dim red", "the longest step", (660, -330, -72, 40, "the Slag Terraces"), ("reptiles", "elementals"))
+G.cavern(-74, [(650, -262, 56, 34), (690, -346, 62, 36), (664, -440, 56, 32)], "the Slag Terraces", rough=0.15, label=False)
+for k in range(5):
+    y0 = -300 + k * 30
+    G.fill(590, y0, -79, 756, y0 + (30 if k < 4 else 64), -73.2 + 0.8 * k, "a slag terrace", built=False)
+G.roof_light(650, -262, -42, RED, 800, 110); G.roof_light(690, -346, -40, RED, 800, 110); G.roof_light(664, -440, -44, RED, 800, 110)
+for k in range(5): fire(628 + k * 22, -286 + (k % 3) * 40, -73 + 0.8 * (k % 3))
+G.way([(560, -92, FL), (590, -130, FL), (626, -180, FL), (640, -222, FL)], "the way from the Ember River down to the Slag Terraces", r=3.0)
+q = go((490, -640, FL)); G.way([(630, -478, -74), (600, -540, -73), (550, -610, -71), q], "a crack from the Terraces into the Glass Halls", r=2.3)
+G.way([(704, -262, FL), (752, -200, FL), (768, -90, FL), (772, 40, FL), (774, 92, FL)], "the guards' road up to the Furnace Gate's court", cut=True, width=5, hgt=7, lamps=RED, gap=36)
+G.lair(664, -440, -74, 40, "reptiles", "Ember Scale", "lizards asleep in rows on the warm steps")
+
+# ---- the Traders' Rest (between the river and the shrine)
+G.district("the Traders' Rest", "a low cavern where the demon caravans water their beasts", "firelit", "the camp fire", None)
+G.cavern(FL, [(-268, -300, 30, 15), (-300, -322, 24, 12)], "the Traders' Rest", label=False)
+G.camp(-272, -302, FL, "the Traders' Rest, a safe camp")
+G.way([(-242, -290, FL), (-200, -262, FL), G.on(-110, -250, FL)], "the caravans' way to the shrine road", r=2.6)
+G.way([(-322, -330, FL), (-400, -350, FL), G.on(-552, -330, FL)], "the caravans' way to the Smoke Chimneys", r=2.6)
+G.lake(-262, -318, -252, -306, FL, "the caravans' pool", [0.1, 0.25, 0.3], deep=0.7, rough=0.3)
+
+# ---- the Court of Embers (by the shrine): the one who keeps the Cinder Stair
+G.district("the Court of Embers", "a carved hall 480 ft long, a trench of coals down its middle, horned banners of stone", "red", "the trench of coals", None, ("goblin-kin",))
+CE = (90, -700, FL)
+G.vaulted(CE[0], CE[1], FL, 146, 46, 30, "the Court of Embers", along="x", bay=12, lamps=RED, label=True)
+G.dig(CE[0] - 60, CE[1] - 3, FL - 1.6, CE[0] + 44, CE[1] + 3, FL + 1, "the trench of coals")
+G.put("lava", {"what": "coals", "center": [CE[0] - 8, CE[1], FL - 0.7], "size": [104, 6]})
+z_ = G.dais(CE[0] + 61, CE[1], FL, 18, 26, 4, "the dais of the Court of Embers")
+G.fill(CE[0] + 64, CE[1] - 4, z_, CE[0] + 69, CE[1] + 4, z_ + 7, "the horned seat", built=True)
+for e in (-1, 1):
+    G.put("trunks", {"what": "a horn of the seat", "smooth": True, "bark": [0.5, 0.42, 0.34], "points": [[CE[0] + 66, CE[1] + e * 9, z_ + 13, 0.2], [CE[0] + 66, CE[1] + e * 9.5, z_ + 9, 0.7], [CE[0] + 66, CE[1] + e * 7, z_ + 5, 1.1], [CE[0] + 66, CE[1] + e * 3.4, z_ + 4, 1.3]]})
+G.guardian(CE[0] + 48, CE[1], FL, 26, "the Emberlord, a Pit Lord who taxes everyone who goes further down", "goblin-kin", "the Court of Embers")
+q = go((220, -700, FL)); G.way([(CE[0] + 74, CE[1] + 16, FL), (188, -684, FL), q], "a side door from the Glass Halls to the Court of Embers", cut=True, width=3, hgt=4)
+# the Cinder Stair moved: it no longer opens off the shrine for anyone to see, but behind a fall of ash off the Court
+F.d["stairs"] = [s for s in F.d["stairs"] if s.get("what") != "the Cinder Stair, down to floor 2"]
+G.way([(CE[0] - 70, CE[1] + 12, FL), (10, -688, FL), (0, -682, FL), (-4, -672, FL)], "a gap behind the fall of ash", r=1.5)
+G.way([(-3, -674, FL), (-6, -668, FL), (-74, -651, FL - 40), (-80, -650, FL - 40)], "the Cinder Stair, down to floor 2", cut=True, width=4.4, hgt=6)
+G.hall(-84, -650, FL - 40, 16, 16, 7, "the landing at the Cinder Stair's foot")
+G.exit(-84, -650, FL - 40, "the Cinder Stair behind the fall of ash, the way to floor 2", "floor 2, the Brimstone Keep", facing=180)
+G.shortcut([(ES[0] + 16, ES[1] - 14, FL), (-30, -596, FL), (30, -636, FL), (48, -668, FL), (49, -680, FL)], "the penitents' stair to the Ember Shrine", "its bronze door opens from the Court of Embers", cut=True, width=3, hgt=4)
+
+# ---- who lives where
+G.district("the Maw", "a sloping throat of black rock, daylight behind", "daylight, failing", "the Maw itself", (0, 640, FL, 30, "the Maw"), ("beasts",))
+G.lair(-14, 566, FL, 16, "beasts", "Shriek Bat", "bats in the throat's roof")
+G.district("the Ash Dunes", "a cavern of grey ash in drifts, half-buried bones", "dim, the river's glow to steer by", "the glow of the Ember River", (-690, 380, FL, 60, "the Ash Dunes"), ("crawlers", "undead"))
+G.lair(*go((-700, 420, FL)), 50, "crawlers", "Deathstalker", "it moves under the ash; watch the drifts", 8)
+G.district("the Ember River", "a river of fire a quarter mile long and more, three bridges", "bright red", "the Bone Bridge", (0, 60, FL, 40, "the Ember River"), ("elementals", "reptiles"))
+G.lair(420, 70, FL, 30, "elementals", "Fire Elemental", "sparks that don't go out")
+G.district("the Smoke Chimneys", "shafts where the deeper floors breathe out", "dim, smoke-lit", "the chimneys", None, ("goblin-kin",))
+G.lair(SC[0][0] + 21, SC[0][1], FL, 10, "goblin-kin", "Pit Imp", "imps that ride the smoke up")
+G.district("the Glass Halls", "passages of black glass, every wall a mirror", "dark, red lamps", "your own reflection", None, ("oddities",))
+G.lair(*go(GH[40]), 6, "oddities", "Mirror Imp", "one reflection too many")
+G.district("the Ember Shrine", "a round hall of offerings round an undying fire", "firelit; nothing hunts here", "the undying fire", None)
+G.note_camp(ES[0], ES[1] + 10, FL, "the Ember Shrine")
+G.district("the Furnace Gate", "a gate between two horned guardians, fire behind it", "bright red", "the two guardians", None, ("constructs",))
+G.lair(FG[0] - 30, FG[1], FL, 24, "constructs", "Living Armor", "the gate's company, on parade for a lord who left")
+G.rename({"Maw": "the Maw", "Ash Dunes": "the Ash Dunes", "Ember River": "the Ember River", "Smoke Chimneys": "the Smoke Chimneys", "Glass Halls": "the Glass Halls", "Furnace Gate": "the Furnace Gate", "Ember Shrine": "the Ember Shrine"})
+G.view("horn-cathedral", (330, 440, HC + 1.7), (470, 474, HC + 16))
+G.view("slag-terraces", (664.4, -208.1, -67.7), (676, -400, -72))
+G.view("court-of-embers", (CE[0] - 68, CE[1] + 9, FL + 1.7), (CE[0] + 66, CE[1], FL + 7))
+G.finish("cinder-maw-floor-1", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})
