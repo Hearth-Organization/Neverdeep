@@ -2,7 +2,7 @@
  "name": "Marrowfen, the Drowned Marsh",
  "continent": "Mordessa",
  "look": "mordessa",
- "place": [-128.0, 26.0],
+ "place": [-110.0, -6.0],
  "half": 15840,
  "base": 300,
  "rolling": 18,

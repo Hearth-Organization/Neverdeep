@@ -2,7 +2,7 @@
  "name": "Aerith, the Sky Temple",
  "continent": "Aurelan",
  "look": "aurelan",
- "place": [-60.0, -60.0],
+ "place": [-50.0, -48.0],
  "half": 15840,
  "base": 9000,
  "rolling": 70,

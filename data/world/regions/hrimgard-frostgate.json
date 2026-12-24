@@ -2,7 +2,7 @@
  "name": "Frostgate under the Dragonspire",
  "continent": "Hrimgard",
  "look": "hrimgard",
- "place": [70.0, 80.0],
+ "place": [-112.0, 73.0],
  "half": 15840,
  "base": 1400,
  "rolling": 40,

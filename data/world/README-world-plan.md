@@ -23,7 +23,7 @@ Plus 15 sea routes (68,451 miles), 22 harbors and 40 bands of wilderness.
 
 ## Settle these first
 
-1. **Nine region files put their city somewhere other than the owner's approved map does.** Their `place` is
+1. **Settled (Dec 24): the nine region files below now have the approved map's places.** They had put their city somewhere else. Their `place` is
    [longitude, latitude] (so the engine reads it). Read that way, Zahrat's is on Valdmere and Aelindor's is in the open
    sea. This plan uses the approved map's places for all 18 (`cities` in great-roads.json, `at`); where a region file
    differs it's under `region_file_says`. The files to change, if the map stands:
