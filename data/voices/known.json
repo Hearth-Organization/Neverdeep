@@ -1,0 +1,732 @@
+{
+ "about": "People worth meeting (each region's `known`): their own lines and voice. `says` are the lines already in the region's file, `lines` are new.",
+ "people": [
+  {"id": "kell-seventyfour", "name": "Kell Seventyfour", "region": "aurelan-aerith", "trade": "nearly there", "voice": "stefan",
+   "says": [
+    {"id": "kell-seventyfour-says-01", "text": "Seventy-five's the one. Everybody says so just before they go up."},
+    {"id": "kell-seventyfour-says-02", "text": "I carry two swords. In case the first one gets shy."}
+   ],
+   "lines": [
+    {"id": "kell-seventyfour-01", "text": "Seventy-four floors, and I remember every single stair.", "tone": "proud"},
+    {"id": "kell-seventyfour-02", "text": "Hold my supper. If I'm not back by tomorrow, eat it.", "tone": "merry"},
+    {"id": "kell-seventyfour-03", "text": "You climb with your knees, but you come down with your friends.", "tone": "warm"},
+    {"id": "kell-seventyfour-04", "text": "I scratched that plaque out. I'd rather not talk about it.", "tone": "shy"},
+    {"id": "kell-seventyfour-05", "text": "The door on seventy-five breathes. I've stood there and listened to it.", "tone": "weary"},
+    {"id": "kell-seventyfour-06", "text": "Come with me one day. Not today. Today I'm nearly ready.", "tone": "warm"}
+   ]
+  },
+  {"id": "sella-applemane", "name": "Sella Applemane", "region": "aurelan-ruhnkar", "trade": "wise merchant", "voice": "brigitte",
+   "says": [
+    {"id": "sella-applemane-says-01", "text": "Apples keep, wheat sells, and men who haggle badly pay for dinner."},
+    {"id": "sella-applemane-says-02", "text": "I was in charge of a harvest once. Several hundred of them."}
+   ],
+   "lines": [
+    {"id": "sella-applemane-01", "text": "You blinked when I said the price. That blink cost you two coppers.", "tone": "sly"},
+    {"id": "sella-applemane-02", "text": "I have watched kingdoms go bankrupt over smaller sums than this.", "tone": "proud"},
+    {"id": "sella-applemane-03", "text": "Is that an apple in your pack? I'm not asking. My nose is telling.", "tone": "merry"},
+    {"id": "sella-applemane-04", "text": "Harvest is a lonely time, when it's you they're thanking and no one stays.", "tone": "shy"},
+    {"id": "sella-applemane-05", "text": "A good trade leaves both sides thinking they've won. Sit. I'll teach you.", "tone": "warm"},
+    {"id": "sella-applemane-06", "text": "Joss thinks he leads the way. It's sweet, so I let him.", "tone": "sly"}
+   ]
+  },
+  {"id": "joss-penny", "name": "Joss Penny", "region": "aurelan-ruhnkar", "trade": "peddler", "voice": "caspar",
+   "says": [
+    {"id": "joss-penny-says-01", "text": "I had a good year until she started eating."},
+    {"id": "joss-penny-says-02", "text": "She's never been wrong about a price. She mentions it often."}
+   ],
+   "lines": [
+    {"id": "joss-penny-01", "text": "Pepper's down, fur's up, and I've a cart full of pepper.", "tone": "weary"},
+    {"id": "joss-penny-02", "text": "Never buy a horse at night or a story in the morning.", "tone": "warm"},
+    {"id": "joss-penny-03", "text": "I was only going to take her as far as the next town.", "tone": "shy"},
+    {"id": "joss-penny-04", "text": "I've one rule. Never bet against anyone with ears like that.", "tone": "merry"},
+    {"id": "joss-penny-05", "text": "Do you know what apples cost, by the barrel? I do. I do now.", "tone": "gruff"},
+    {"id": "joss-penny-06", "text": "I'd like a shop, with a real door. And two chairs behind the counter.", "tone": "warm"}
+   ]
+  },
+  {"id": "brother-ostrin", "name": "Brother Ostrin", "region": "aurelan-ruhnkar", "trade": "walks", "voice": "old-werner",
+   "says": [
+    {"id": "brother-ostrin-says-01", "text": "Eighty-four thousand and six miles. You?"},
+    {"id": "brother-ostrin-says-02", "text": "The second king is waving back. It took me three visits to notice."}
+   ],
+   "lines": [
+    {"id": "brother-ostrin-01", "text": "Eighty-four thousand and seven, now. You've been standing on my last step.", "tone": "warm"},
+    {"id": "brother-ostrin-02", "text": "My sandals have been mended so often that there's no sandal left in them.", "tone": "weary"},
+    {"id": "brother-ostrin-03", "text": "I vowed to walk until I understood. I ought to have picked something easier.", "tone": "merry"},
+    {"id": "brother-ostrin-04", "text": "Pray with your feet. The gods hear knocking better than talking.", "tone": "warm"},
+    {"id": "brother-ostrin-05", "text": "Six hundred and eleven rivers, and I fell into most of them.", "tone": "proud"},
+    {"id": "brother-ostrin-06", "text": "May the road be long enough for you, and no longer.", "tone": "formal"}
+   ]
+  },
+  {"id": "oona-broth", "name": "Oona Broth", "region": "aurelan-ruhnkar", "trade": "noodle cook", "voice": "solongo",
+   "says": [
+    {"id": "oona-broth-says-01", "text": "Next village is nine days. Have two bowls."}
+   ],
+   "lines": [
+    {"id": "oona-broth-01", "text": "Sit downwind, dear, and let the steam do the talking.", "tone": "warm"},
+    {"id": "oona-broth-02", "text": "The secret's mare's milk and one onion I'm very rude to.", "tone": "merry"},
+    {"id": "oona-broth-03", "text": "Finish it. There are no half bowls on the steppe.", "tone": "gruff"},
+    {"id": "oona-broth-04", "text": "Riders cross the whole grass sea for this. One of them was a khan.", "tone": "proud"},
+    {"id": "oona-broth-05", "text": "My tail wags when you slurp. It's a compliment. Slurp louder.", "tone": "warm"},
+    {"id": "oona-broth-06", "text": "I pull noodles all morning, and the wind helps. Then the wind eats some.", "tone": "weary"}
+   ]
+  },
+  {"id": "elise-quill", "name": "Elise Quill", "region": "elunwyr-aelindor", "trade": "writes letters for others", "voice": "mirela",
+   "says": [
+    {"id": "elise-quill-says-01", "text": "Tell me who it's for and I'll find the words. That's the whole of the job."},
+    {"id": "elise-quill-says-02", "text": "People say the thing they mean on the way out of the door. I wait for that."}
+   ],
+   "lines": [
+    {"id": "elise-quill-01", "text": "I didn't know the word for it either, once. Somebody had to write it down for me.", "tone": "shy"},
+    {"id": "elise-quill-02", "text": "Say it badly first. We'll make it beautiful after.", "tone": "warm"},
+    {"id": "elise-quill-03", "text": "I will travel to any client, any distance, if there is someone waiting to read it.", "tone": "formal"},
+    {"id": "elise-quill-04", "text": "My hands click a little when I write. I hope it doesn't trouble you.", "tone": "shy"},
+    {"id": "elise-quill-05", "text": "A soldier wrote to his mother with me. It took nine days. It was four words.", "tone": "warm"},
+    {"id": "elise-quill-06", "text": "I still have one letter I can't finish. It's my own.", "tone": "weary"}
+   ]
+  },
+  {"id": "ivo-tallow", "name": "Ivo Tallow", "region": "elunwyr-aelindor", "trade": "very good butler", "voice": "aldric",
+   "says": [
+    {"id": "ivo-tallow-says-01", "text": "The tea is hot, the silver is polished, and the gentlemen in the garden will not be troubling us again."},
+    {"id": "ivo-tallow-says-02", "text": "One simply does one's work, and sweeps up after."}
+   ],
+   "lines": [
+    {"id": "ivo-tallow-01", "text": "You'll find your coat brushed, your boots polished, and your pursuer in the hedge.", "tone": "formal"},
+    {"id": "ivo-tallow-02", "text": "I never lie. I do sometimes stop talking a little early.", "tone": "sly"},
+    {"id": "ivo-tallow-03", "text": "Do forgive the noise in the cellar. It will be over by the second course.", "tone": "formal"},
+    {"id": "ivo-tallow-04", "text": "A folded napkin and a thrown knife are the same motion, properly done.", "tone": "proud"},
+    {"id": "ivo-tallow-05", "text": "Rats in the pantry? How delightful. I'd so hoped for some exercise.", "tone": "merry"},
+    {"id": "ivo-tallow-06", "text": "My employer calls. It's a figure of speech. Mostly.", "tone": "formal"}
+   ]
+  },
+  {"id": "hedda-tinsel", "name": "Hedda Tinsel", "region": "elunwyr-khazrun", "trade": "smith", "voice": "brynja",
+   "says": [
+    {"id": "hedda-tinsel-says-01", "text": "Knock on his armor. Go on. He likes it when people knock."},
+    {"id": "hedda-tinsel-says-02", "text": "We made one mistake once, the two of us. We've been putting things right ever since."}
+   ],
+   "lines": [
+    {"id": "hedda-tinsel-01", "text": "Who are you calling little? Say it again, and say it where my hammer can hear!", "tone": "gruff"},
+    {"id": "hedda-tinsel-02", "text": "I can make you a new hinge by looking at the old one crossly.", "tone": "proud"},
+    {"id": "hedda-tinsel-03", "text": "Give me what you've got left of it. I'll give you back what it was.", "tone": "warm"},
+    {"id": "hedda-tinsel-04", "text": "There are things you can't mend, no matter what you put in. We learned that.", "tone": "shy"},
+    {"id": "hedda-tinsel-05", "text": "He's been trying to feed that cat in secret. He's a walking bell!", "tone": "merry"},
+    {"id": "hedda-tinsel-06", "text": "Something for something, that's fair trade. But you can have the nails free.", "tone": "warm"}
+   ]
+  },
+  {"id": "orrin-tinsel", "name": "Orrin Tinsel", "region": "elunwyr-khazrun", "trade": "smith's brother", "voice": "orrin-in-armor",
+   "says": [
+    {"id": "orrin-tinsel-says-01", "text": "There's plenty of room in here. I keep a cat in the left leg."},
+    {"id": "orrin-tinsel-says-02", "text": "She's the short one. Don't tell her I said so."}
+   ],
+   "lines": [
+    {"id": "orrin-tinsel-01", "text": "Don't be frightened. I'm a lot smaller than I look, in a way.", "tone": "warm"},
+    {"id": "orrin-tinsel-02", "text": "I don't get cold. I miss it, a little. Isn't that silly?", "tone": "shy"},
+    {"id": "orrin-tinsel-03", "text": "Shout into the visor! It says hello back three times!", "tone": "merry"},
+    {"id": "orrin-tinsel-04", "text": "My sister hasn't slept. Would you tell her to sleep? She'll throw something, but tell her.", "tone": "warm"},
+    {"id": "orrin-tinsel-05", "text": "When it rains I ring all over. It's rather pretty from in here.", "tone": "shy"},
+    {"id": "orrin-tinsel-06", "text": "Mind the left leg, please. She's had kittens.", "tone": "warm"}
+   ]
+  },
+  {"id": "suna-vale", "name": "Suna Vale", "region": "elunwyr-khazrun", "trade": "breathes like still water", "voice": "isabeau",
+   "says": [
+    {"id": "suna-vale-says-01", "text": "Breathe in. Now be a pond."},
+    {"id": "suna-vale-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "suna-vale-01", "text": "A river never hurries, and it has cut through every mountain in its way.", "tone": "warm"},
+    {"id": "suna-vale-02", "text": "Feet apart. Shoulders low. Now stop thinking about your shoulders.", "tone": "formal"},
+    {"id": "suna-vale-03", "text": "I haven't been angry in six years. It's still down there, at the bottom.", "tone": "shy"},
+    {"id": "suna-vale-04", "text": "You're splashing. Fight like the deep part.", "tone": "gruff"},
+    {"id": "suna-vale-05", "text": "Drop a pebble in your anger, and wait for the rings to stop.", "tone": "warm"},
+    {"id": "suna-vale-06", "text": "Ten forms, and the tenth one is only standing still. It took the longest.", "tone": "proud"}
+   ]
+  },
+  {"id": "brand-cinder", "name": "Brand Cinder", "region": "elunwyr-khazrun", "trade": "breathes like a bonfire", "voice": "ulf",
+   "says": [
+    {"id": "brand-cinder-says-01", "text": "Set your heart on fire! Metaphorically!"},
+    {"id": "brand-cinder-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "brand-cinder-01", "text": "Splendid! You're standing! That's the first step to standing with a sword!", "tone": "merry"},
+    {"id": "brand-cinder-02", "text": "I have shouted at the sunrise every day for nine years, and it has always come!", "tone": "proud"},
+    {"id": "brand-cinder-03", "text": "Eat well! Laugh loudly! Then hit the post as though it owes you money!", "tone": "warm"},
+    {"id": "brand-cinder-04", "text": "My eyebrows? They grow this way! From enthusiasm!", "tone": "merry"},
+    {"id": "brand-cinder-05", "text": "You're smoldering! I didn't ask for smoldering! I asked for flames!", "tone": "gruff"},
+    {"id": "brand-cinder-06", "text": "If I burn out, somebody will light the next one from me. That's what fires are for.", "tone": "warm"}
+   ]
+  },
+  {"id": "ilka-gale", "name": "Ilka Gale", "region": "elunwyr-khazrun", "trade": "breathes like a gale", "voice": "sabine",
+   "says": [
+    {"id": "ilka-gale-says-01", "text": "Too slow. The wind's already gone."},
+    {"id": "ilka-gale-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "ilka-gale-01", "text": "You're standing where I'm about to be.", "tone": "gruff"},
+    {"id": "ilka-gale-02", "text": "I sharpen the air. It dulls faster than steel, and no one thanks me.", "tone": "weary"},
+    {"id": "ilka-gale-03", "text": "Don't talk about my scars, and I won't talk about your footwork.", "tone": "gruff"},
+    {"id": "ilka-gale-04", "text": "Feel that on your cheek? That was the first cut. I was being polite.", "tone": "sly"},
+    {"id": "ilka-gale-05", "text": "I've split a falling leaf nine ways. The leaf didn't notice until the ground.", "tone": "proud"},
+    {"id": "ilka-gale-06", "text": "My little brother liked kites. I keep the wind going for him.", "tone": "warm"}
+   ]
+  },
+  {"id": "dorrin-clap", "name": "Dorrin Clap", "region": "elunwyr-khazrun", "trade": "breathes like a thunderclap", "voice": "tobias",
+   "says": [
+    {"id": "dorrin-clap-says-01", "text": "I'm only good at one thing, so I do it very, very fast."},
+    {"id": "dorrin-clap-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "dorrin-clap-01", "text": "Is somebody coming? Is it a bad somebody? Should we go home?", "tone": "shy"},
+    {"id": "dorrin-clap-02", "text": "I'm not brave. My legs just do this one thing before I can stop them.", "tone": "shy"},
+    {"id": "dorrin-clap-03", "text": "Count to one. No, you were too slow.", "tone": "proud"},
+    {"id": "dorrin-clap-04", "text": "I practiced it ten thousand times because I kept forgetting the second one!", "tone": "merry"},
+    {"id": "dorrin-clap-05", "text": "I nap between lessons. It's when I do my best work, they tell me.", "tone": "weary"},
+    {"id": "dorrin-clap-06", "text": "When you hear the bang, it's already over. So don't worry so much.", "tone": "warm"}
+   ]
+  },
+  {"id": "petra-hollow", "name": "Petra Hollow", "region": "elunwyr-khazrun", "trade": "breathes like a mountain", "voice": "petra",
+   "says": [
+    {"id": "petra-hollow-says-01", "text": "I haven't moved since Tuesday."},
+    {"id": "petra-hollow-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "petra-hollow-01", "text": "A bird nested on my shoulder during practice. I passed. The bird passed.", "tone": "gruff"},
+    {"id": "petra-hollow-02", "text": "Let it hit you. Now let it wonder why nothing happened.", "tone": "warm"},
+    {"id": "petra-hollow-03", "text": "Weight is a promise that you make to the ground.", "tone": "formal"},
+    {"id": "petra-hollow-04", "text": "They said run the hill. I said the hill should come here.", "tone": "weary"},
+    {"id": "petra-hollow-05", "text": "I cry at songs. Nobody expects it. It alarms people.", "tone": "shy"},
+    {"id": "petra-hollow-06", "text": "I pushed that boulder from one side of the valley to the other. Then back.", "tone": "proud"}
+   ]
+  },
+  {"id": "wisp-aldane", "name": "Wisp Aldane", "region": "elunwyr-khazrun", "trade": "breathes like mist", "voice": "stefan",
+   "says": [
+    {"id": "wisp-aldane-says-01", "text": "What were we doing? Oh. Clouds."},
+    {"id": "wisp-aldane-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "wisp-aldane-01", "text": "I had a name for this one. It'll come back. They always come back.", "tone": "shy"},
+    {"id": "wisp-aldane-02", "text": "Were you here yesterday? I liked whoever was here yesterday.", "tone": "warm"},
+    {"id": "wisp-aldane-03", "text": "You're aiming at where I was. Everybody does. It's lovely there.", "tone": "sly"},
+    {"id": "wisp-aldane-04", "text": "I watched a cloud for a whole day. It turned into a different cloud.", "tone": "weary"},
+    {"id": "wisp-aldane-05", "text": "I learned the forms in two months. I've forgotten how. I still have them, though.", "tone": "proud"},
+    {"id": "wisp-aldane-06", "text": "You're very solid, aren't you? It must be hard to get through doors.", "tone": "warm"}
+   ]
+  },
+  {"id": "coral-finch", "name": "Coral Finch", "region": "elunwyr-khazrun", "trade": "breathes like a flower", "voice": "tilda",
+   "says": [
+    {"id": "coral-finch-says-01", "text": "Softly. It hurts more when it's soft."},
+    {"id": "coral-finch-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "coral-finch-01", "text": "Oh, your stance is lovely today! Did you sleep well? You did, didn't you?", "tone": "warm"},
+    {"id": "coral-finch-02", "text": "I ate nine bowls at breakfast, and I'd fight any one of you for a tenth!", "tone": "merry"},
+    {"id": "coral-finch-03", "text": "I dyed my ribbon to match the plum blossom. Does it look all right?", "tone": "shy"},
+    {"id": "coral-finch-04", "text": "Strong and gentle grow on the same branch. Snap one, and you lose both.", "tone": "warm"},
+    {"id": "coral-finch-05", "text": "I'll forgive you for hitting me. The petals won't.", "tone": "gruff"},
+    {"id": "coral-finch-06", "text": "They told me I was too strong to be sweet. So I became more of both.", "tone": "proud"}
+   ]
+  },
+  {"id": "odo-sting", "name": "Odo Sting", "region": "elunwyr-khazrun", "trade": "breathes like an insect", "voice": "caspar",
+   "says": [
+    {"id": "odo-sting-says-01", "text": "A very small cut in a very good place."},
+    {"id": "odo-sting-says-02", "text": "Again! From the first breath!"}
+   ],
+   "lines": [
+    {"id": "odo-sting-01", "text": "The wasp does not hate you. It has simply finished deciding.", "tone": "formal"},
+    {"id": "odo-sting-02", "text": "I smile because it is good manners. Do not lean on it.", "tone": "sly"},
+    {"id": "odo-sting-03", "text": "I never had the arms for a heavy blade. So I asked the beetles for advice.", "tone": "shy"},
+    {"id": "odo-sting-04", "text": "Hold still. There's a beetle on your sleeve, and he was here before you.", "tone": "warm"},
+    {"id": "odo-sting-05", "text": "Again. Smaller. A louder strike is only a lazier one.", "tone": "gruff"},
+    {"id": "odo-sting-06", "text": "Which poison, you ask? The slow one. We have time for tea.", "tone": "formal"}
+   ]
+  },
+  {"id": "ysel-fernwhile", "name": "Ysel Fernwhile", "region": "elunwyr-sylvarith", "trade": "collector of small spells", "voice": "nimwen",
+   "says": [
+    {"id": "ysel-fernwhile-says-01", "text": "This one turns sweet grapes sour. It only took me eleven years to find."},
+    {"id": "ysel-fernwhile-says-02", "text": "I travelled with some people once. It was only ten years. I think about it all the time."}
+   ],
+   "lines": [
+    {"id": "ysel-fernwhile-01", "text": "You're the grandchild of someone I knew. It's your ears. Oh, they were human ears.", "tone": "shy"},
+    {"id": "ysel-fernwhile-02", "text": "This spell warms a teacup! Only a teacup. I traded a tower for it.", "tone": "merry"},
+    {"id": "ysel-fernwhile-03", "text": "I overslept. By about a season. Did I miss anything?", "tone": "weary"},
+    {"id": "ysel-fernwhile-04", "text": "I plant his favorite flowers wherever I go. I never asked him why he liked them.", "tone": "warm"},
+    {"id": "ysel-fernwhile-05", "text": "I ought to have asked more questions while there was somebody to answer them.", "tone": "formal"},
+    {"id": "ysel-fernwhile-06", "text": "That chest over there is probably a trap. I'm going to open it anyway.", "tone": "sly"}
+   ]
+  },
+  {"id": "rask-nowhere", "name": "Rask Nowhere", "region": "elunwyr-sylvarith", "trade": "knows the way", "voice": "temur",
+   "says": [
+    {"id": "rask-nowhere-says-01", "text": "North is whichever way I'm walking. Isn't it?"},
+    {"id": "rask-nowhere-says-02", "text": "I left the tavern to find the privy. That was in spring. In another country."}
+   ],
+   "lines": [
+    {"id": "rask-nowhere-01", "text": "I never get lost. The road does. I wait for it to come back.", "tone": "proud"},
+    {"id": "rask-nowhere-02", "text": "Who moved the lake? It was on my left this morning.", "tone": "gruff"},
+    {"id": "rask-nowhere-03", "text": "Follow me! It's a short cut. I've been taking it since Thursday.", "tone": "merry"},
+    {"id": "rask-nowhere-04", "text": "Three swords, because I keep leaving two of them behind.", "tone": "proud"},
+    {"id": "rask-nowhere-05", "text": "I've been round that tree four times. It's a different tree, I think.", "tone": "weary"},
+    {"id": "rask-nowhere-06", "text": "The signs are lying. All of them. Especially the ones with arrows.", "tone": "gruff"}
+   ]
+  },
+  {"id": "mei-underleaf", "name": "Mei Underleaf", "region": "elunwyr-sylvarith", "trade": "waits for the late one", "voice": "mirela",
+   "says": [
+    {"id": "mei-underleaf-says-01", "text": "He comes when it rains. You'll hear him before you see him."},
+    {"id": "mei-underleaf-says-02", "text": "He took my umbrella and left me a leaf. I think it was a fair trade."}
+   ],
+   "lines": [
+    {"id": "mei-underleaf-01", "text": "You can share my bench. There's room for you, me, and somebody large.", "tone": "warm"},
+    {"id": "mei-underleaf-02", "text": "I was small when I first saw him. I'm the only one who believed me.", "tone": "shy"},
+    {"id": "mei-underleaf-03", "text": "When he yawns, the leaves on that whole side go flat!", "tone": "merry"},
+    {"id": "mei-underleaf-04", "text": "He left acorns on my step, tied up in a leaf. They've come up beautifully.", "tone": "warm"},
+    {"id": "mei-underleaf-05", "text": "Shh. Hear it? That's rain on something that isn't a roof.", "tone": "shy"},
+    {"id": "mei-underleaf-06", "text": "The cart was due an hour ago. I don't mind. Waiting's the nice part.", "tone": "weary"}
+   ]
+  },
+  {"id": "sigrun-red-scarf", "name": "Sigrun Red-Scarf", "region": "hrimgard-frostgate", "trade": "keeps a promise", "voice": "solongo",
+   "says": [
+    {"id": "sigrun-red-scarf-says-01", "text": "Somebody tied it round my neck when I was cold. I'll tie it back round his."},
+    {"id": "sigrun-red-scarf-says-02", "text": "The world's not kind. It's still rather beautiful."}
+   ],
+   "lines": [
+    {"id": "sigrun-red-scarf-01", "text": "I counted the days until I stopped being able to. Then I counted winters.", "tone": "shy"},
+    {"id": "sigrun-red-scarf-02", "text": "If you've come to tell me to give up, the road's behind you.", "tone": "gruff"},
+    {"id": "sigrun-red-scarf-03", "text": "Are your hands cold? Here. I've a second pair of mittens.", "tone": "warm"},
+    {"id": "sigrun-red-scarf-04", "text": "I've cut down things taller than houses. I was only ever looking past them.", "tone": "proud"},
+    {"id": "sigrun-red-scarf-05", "text": "He talked about the sea all the time. I've still not been.", "tone": "shy"},
+    {"id": "sigrun-red-scarf-06", "text": "Some mornings the wool still smells of the hearth. Only some mornings.", "tone": "weary"}
+   ]
+  },
+  {"id": "captain-rolf-ande", "name": "Captain Rolf Ande", "region": "hrimgard-frostgate", "trade": "cleans things", "voice": "bertram",
+   "says": [
+    {"id": "captain-rolf-ande-says-01", "text": "Whoever did this left mud all over the wall. Mud."},
+    {"id": "captain-rolf-ande-says-02", "text": "It was sixty feet tall. I stood on its neck. My boots have never been the same."}
+   ],
+   "lines": [
+    {"id": "captain-rolf-ande-01", "text": "You're standing on a swept floor. Did you think I wouldn't notice?", "tone": "gruff"},
+    {"id": "captain-rolf-ande-02", "text": "Dust gathers in the corners first. So do cowards.", "tone": "formal"},
+    {"id": "captain-rolf-ande-03", "text": "Wash that blade. No, properly. I can see breakfast on it.", "tone": "gruff"},
+    {"id": "captain-rolf-ande-04", "text": "I've buried good soldiers. I remember which ones made their beds.", "tone": "weary"},
+    {"id": "captain-rolf-ande-05", "text": "They call me short. They call it once, from quite a height, going down.", "tone": "gruff"},
+    {"id": "captain-rolf-ande-06", "text": "You did well out there. Now do the windows.", "tone": "warm"}
+   ]
+  },
+  {"id": "berrin-kettle", "name": "Berrin Kettle", "region": "hrimgard-frostgate", "trade": "cooks what you kill", "voice": "borik",
+   "says": [
+    {"id": "berrin-kettle-says-01", "text": "Slime: rinse twice, salt it, dry it in the sun. Don't make that face."},
+    {"id": "berrin-kettle-says-02", "text": "A mimic's just a crab with furniture. Butter and garlic."}
+   ],
+   "lines": [
+    {"id": "berrin-kettle-01", "text": "Never kill it angry! It makes the meat tough!", "tone": "merry"},
+    {"id": "berrin-kettle-02", "text": "A walking mushroom's two meals. Stew the legs, and roast the hat.", "tone": "warm"},
+    {"id": "berrin-kettle-03", "text": "I once made a dumpling from living armor. The oyster's inside the breastplate, see.", "tone": "proud"},
+    {"id": "berrin-kettle-04", "text": "You ate dry biscuit down there? In a labyrinth? With all that food running about?", "tone": "gruff"},
+    {"id": "berrin-kettle-05", "text": "Respect the beast, then the knife, then the pot. That's the whole of the art.", "tone": "formal"},
+    {"id": "berrin-kettle-06", "text": "Bring me a dragon tail, and I'll show you what a proper cutlet is!", "tone": "merry"}
+   ]
+  },
+  {"id": "hal-impossible", "name": "Hal Impossible", "region": "hrimgard-skarnheim", "trade": "watches fights", "voice": "tobias",
+   "says": [
+    {"id": "hal-impossible-says-01", "text": "Impossible! Nobody walks up to a man like that!"},
+    {"id": "hal-impossible-says-02", "text": "That stance! That boot size! Who ARE you?"}
+   ],
+   "lines": [
+    {"id": "hal-impossible-01", "text": "No! He dodged it! With his EYES CLOSED!", "tone": "merry"},
+    {"id": "hal-impossible-02", "text": "I've read about that kick. The book said nobody survives writing about it.", "tone": "shy"},
+    {"id": "hal-impossible-03", "text": "Did you see that? You were in it! How could you have missed it?", "tone": "merry"},
+    {"id": "hal-impossible-04", "text": "I've guarded this square for nine years, and I have gasped at all of it!", "tone": "proud"},
+    {"id": "hal-impossible-05", "text": "My jaw aches. It's from dropping it. The healer says I need rest.", "tone": "weary"},
+    {"id": "hal-impossible-06", "text": "That can't be done! Do it again, slower, so I can say so properly!", "tone": "gruff"}
+   ]
+  },
+  {"id": "azhrak-the-unending", "name": "Azhrak the Unending", "region": "kaelthos-corallis", "trade": "fries things", "voice": "gorath",
+   "says": [
+    {"id": "azhrak-the-unending-says-01", "text": "I have conquered eleven kingdoms. Do you want the large or the small?"},
+    {"id": "azhrak-the-unending-says-02", "text": "Employee of the month. Look. There is a ribbon."}
+   ],
+   "lines": [
+    {"id": "azhrak-the-unending-01", "text": "The legions of dread once chanted my name. Now it is on a little badge.", "tone": "proud"},
+    {"id": "azhrak-the-unending-02", "text": "Will that be with sauce? I must ask. It is the law here.", "tone": "formal"},
+    {"id": "azhrak-the-unending-03", "text": "Tremble, mortal! The oil is extremely hot!", "tone": "gruff"},
+    {"id": "azhrak-the-unending-04", "text": "I have rent due on the first. No army prepared me for rent.", "tone": "weary"},
+    {"id": "azhrak-the-unending-05", "text": "Behold! Two for one! Until sunset! Despair, those who come after!", "tone": "merry"},
+    {"id": "azhrak-the-unending-06", "text": "Take extra. You look thin. I shall tell the ledger it was a battle loss.", "tone": "warm"}
+   ]
+  },
+  {"id": "yuba-lantern", "name": "Yuba Lantern", "region": "kaelthos-corallis", "trade": "of the bath house", "voice": "nan-marian",
+   "says": [
+    {"id": "yuba-lantern-says-01", "text": "Tell me your name. No, not all of it. Keep some back."},
+    {"id": "yuba-lantern-says-02", "text": "Payment in work, not gold. The last one with gold ate half the staff."}
+   ],
+   "lines": [
+    {"id": "yuba-lantern-01", "text": "Shoes off, mouth shut, eyes down. You'll do fine here.", "tone": "gruff"},
+    {"id": "yuba-lantern-02", "text": "I keep the names in a drawer. They get noisy when it rains.", "tone": "sly"},
+    {"id": "yuba-lantern-03", "text": "Forty rooms, and every guest wants the one with the river view.", "tone": "weary"},
+    {"id": "yuba-lantern-04", "text": "You scrubbed that tub honestly. I saw. I see everything, dear.", "tone": "warm"},
+    {"id": "yuba-lantern-05", "text": "Don't look back on the bridge. I'm not being mysterious. It's slippery.", "tone": "gruff"},
+    {"id": "yuba-lantern-06", "text": "River spirits, mountain spirits, things with no faces. They all tip me properly.", "tone": "proud"}
+   ]
+  },
+  {"id": "captain-sable-finn", "name": "Captain Sable Finn", "region": "kaelthos-saltreach", "trade": "going to be king of something", "voice": "kailani",
+   "says": [
+    {"id": "captain-sable-finn-says-01", "text": "I'm going to be king of the pirates' accountants. Somebody has to be."},
+    {"id": "captain-sable-finn-says-02", "text": "We lost the ship, the map and the cook. Best week of my life!"}
+   ],
+   "lines": [
+    {"id": "captain-sable-finn-01", "text": "We've no map, no wind and no plan! Everybody aboard!", "tone": "merry"},
+    {"id": "captain-sable-finn-02", "text": "My hat's bigger than your hat. That's how rank works out here.", "tone": "proud"},
+    {"id": "captain-sable-finn-03", "text": "Anyone who shares their bread with my crew is my crew. That's you now.", "tone": "warm"},
+    {"id": "captain-sable-finn-04", "text": "Sharks! Two of them! Quick, ask if they can cook!", "tone": "merry"},
+    {"id": "captain-sable-finn-05", "text": "I said I'd have a ship by twenty. Well. I've had eleven.", "tone": "shy"},
+    {"id": "captain-sable-finn-06", "text": "Nobody makes my navigator cry. Hold my ledger. I'll be right back.", "tone": "gruff"}
+   ]
+  },
+  {"id": "little-rook", "name": "Little Rook", "region": "kaelthos-saltreach", "trade": "noodle cook", "voice": "clara",
+   "says": [
+    {"id": "little-rook-says-01", "text": "Nobody fights at my cart. The last two did the washing up for a month."},
+    {"id": "little-rook-says-02", "text": "Sand's free."}
+   ],
+   "lines": [
+    {"id": "little-rook-01", "text": "No swords on the counter. That one's for elbows.", "tone": "gruff"},
+    {"id": "little-rook-02", "text": "You've been crying or swimming. Either way, you get an egg on top.", "tone": "warm"},
+    {"id": "little-rook-03", "text": "My broth's been going for nine days. I've slept beside it.", "tone": "proud"},
+    {"id": "little-rook-04", "text": "Two captains owe me money. That's how I got the good awning.", "tone": "sly"},
+    {"id": "little-rook-05", "text": "Slurp it! If your shirt's still clean, you did it wrong!", "tone": "merry"},
+    {"id": "little-rook-06", "text": "Tide took the stools again. Pull up a crab pot.", "tone": "weary"}
+   ]
+  },
+  {"id": "great-lady-vermil", "name": "Great Lady Vermil", "region": "mordessa-cinderhold", "trade": "retired calamity", "voice": "nyxara",
+   "says": [
+    {"id": "great-lady-vermil-says-01", "text": "I burned a continent once. Now my knees hurt. Mind the step."},
+    {"id": "great-lady-vermil-says-02", "text": "The water's perfect. It was a lake before I got in."}
+   ],
+   "lines": [
+    {"id": "great-lady-vermil-01", "text": "They sang songs to beg me to stop. Some of the songs were very good.", "tone": "proud"},
+    {"id": "great-lady-vermil-02", "text": "Everyone wants to be the end of the world until it's time to tidy up.", "tone": "weary"},
+    {"id": "great-lady-vermil-03", "text": "Come in, little one. If it's too hot, say so. I forget about skin.", "tone": "warm"},
+    {"id": "great-lady-vermil-04", "text": "The last hero brought a sword. I brought cake. We're still writing to each other.", "tone": "merry"},
+    {"id": "great-lady-vermil-05", "text": "Splash me again, and I shall remember who I used to be.", "tone": "gruff"},
+    {"id": "great-lady-vermil-06", "text": "Once, I sneezed. There is a bay there now. They've named it after a saint.", "tone": "sly"}
+   ]
+  },
+  {"id": "mira-dewdrop", "name": "Mira Dewdrop", "region": "mordessa-marrowfen", "trade": "mayor of everybody", "voice": "lilura",
+   "says": [
+    {"id": "mira-dewdrop-says-01", "text": "Goblins on the left, wolves on the right, orcs in the kitchen. We all get along. Try the cake."},
+    {"id": "mira-dewdrop-says-02", "text": "I'm small, blue and in charge. It suits me."}
+   ],
+   "lines": [
+    {"id": "mira-dewdrop-01", "text": "Welcome! There's a bed, a bath and a vote for everyone who stays!", "tone": "merry"},
+    {"id": "mira-dewdrop-02", "text": "I was very small and very alone in a very deep hole. So I left a door open.", "tone": "warm"},
+    {"id": "mira-dewdrop-03", "text": "Two dragons came to argue with me last month. One's on the roads committee now.", "tone": "proud"},
+    {"id": "mira-dewdrop-04", "text": "I can do a face, if that's easier for you. I like the wobble better, though.", "tone": "shy"},
+    {"id": "mira-dewdrop-05", "text": "We've one law. Don't eat your neighbors. You'd be surprised how often it comes up.", "tone": "gruff"},
+    {"id": "mira-dewdrop-06", "text": "Taste this! I tasted it first by falling in it!", "tone": "merry"}
+   ]
+  },
+  {"id": "alba-of-the-first-floor", "name": "Alba of the First Floor", "region": "mordessa-nyxmoor", "trade": "keeper, waiting", "voice": "vexia",
+   "says": [
+    {"id": "alba-of-the-first-floor-says-01", "text": "The master is away. The floors are swept every day, in case it's today."},
+    {"id": "alba-of-the-first-floor-says-02", "text": "You may go in. You may not be able to come out. Wipe your feet."}
+   ],
+   "lines": [
+    {"id": "alba-of-the-first-floor-01", "text": "You have tracked in leaves. I shall count them.", "tone": "formal"},
+    {"id": "alba-of-the-first-floor-02", "text": "Of all his keepers, I am the most devoted. Ask anyone who has survived disagreeing.", "tone": "proud"},
+    {"id": "alba-of-the-first-floor-03", "text": "His chair is still warm. I sit beside it, never on it.", "tone": "shy"},
+    {"id": "alba-of-the-first-floor-04", "text": "Speak of him with your eyes lowered, or without them.", "tone": "gruff"},
+    {"id": "alba-of-the-first-floor-05", "text": "I have embroidered his likeness on nine hundred cushions. This is a small collection.", "tone": "formal"},
+    {"id": "alba-of-the-first-floor-06", "text": "Do you think he'll like the new curtains? He must. He must.", "tone": "shy"}
+   ]
+  },
+  {"id": "demiter-coil", "name": "Demiter Coil", "region": "mordessa-nyxmoor", "trade": "keeper, planning", "voice": "malric",
+   "says": [
+    {"id": "demiter-coil-says-01", "text": "Just as the master planned. I'm sure he planned it. He must have."},
+    {"id": "demiter-coil-says-02", "text": "I have forty-one plans. In the first forty he is very pleased with me."}
+   ],
+   "lines": [
+    {"id": "demiter-coil-01", "text": "It appears to be an accident. That is the elegance of it.", "tone": "proud"},
+    {"id": "demiter-coil-02", "text": "You came here by chance? How very like him to have arranged it.", "tone": "sly"},
+    {"id": "demiter-coil-03", "text": "Permit me to adjust your collar. A guest should look well for the inevitable.", "tone": "formal"},
+    {"id": "demiter-coil-04", "text": "In my forty-second plan, there is a small parade!", "tone": "merry"},
+    {"id": "demiter-coil-05", "text": "I regret nothing, and I have written down everything I do not regret.", "tone": "formal"},
+    {"id": "demiter-coil-06", "text": "Smile, traveler. You've already done precisely what was needed.", "tone": "sly"}
+   ]
+  },
+  {"id": "dunstan-oakhide", "name": "Dunstan Oakhide", "region": "sahrun-qasira", "trade": "shield bearer", "voice": "bertram",
+   "says": [
+    {"id": "dunstan-oakhide-says-01", "text": "They gave the others swords. I got a pot lid."},
+    {"id": "dunstan-oakhide-says-02", "text": "You'd stand next to me? ...People don't, usually."}
+   ],
+   "lines": [
+    {"id": "dunstan-oakhide-01", "text": "What do you want? If it's to spit, there's a line.", "tone": "gruff"},
+    {"id": "dunstan-oakhide-02", "text": "You didn't count your coins after I walked past. Everyone counts.", "tone": "shy"},
+    {"id": "dunstan-oakhide-03", "text": "I didn't do it. I've stopped saying so. It's just how I say good morning.", "tone": "gruff"},
+    {"id": "dunstan-oakhide-04", "text": "Get behind me when it starts. I don't care what you've heard. Get behind me.", "tone": "warm"},
+    {"id": "dunstan-oakhide-05", "text": "It isn't a pot lid. It's a very good pot lid.", "tone": "proud"},
+    {"id": "dunstan-oakhide-06", "text": "I've one friend who believed me. I'd stop an avalanche for her.", "tone": "weary"}
+   ]
+  },
+  {"id": "bask-the-champion", "name": "Bask the Champion", "region": "sahrun-qasira", "trade": "never lost, except that time", "voice": "ulf",
+   "says": [
+    {"id": "bask-the-champion-says-01", "text": "It broke because I sneezed. That's the truth. Ask anyone who lived."},
+    {"id": "bask-the-champion-says-02", "text": "The board goes up to nine thousand nine hundred. I asked for a bigger board."}
+   ],
+   "lines": [
+    {"id": "bask-the-champion-01", "text": "Come at me! I'm unbeatable! Not today, though, I've a stiff neck.", "tone": "merry"},
+    {"id": "bask-the-champion-02", "text": "I won the belt nine times. I've had to put new holes in it.", "tone": "proud"},
+    {"id": "bask-the-champion-03", "text": "The others trained in thin air. I trained in thick gravy.", "tone": "sly"},
+    {"id": "bask-the-champion-04", "text": "A strange boy beat the real monster, you know. I just waved. Don't tell.", "tone": "shy"},
+    {"id": "bask-the-champion-05", "text": "Autographs are two coppers! Handshakes are three! The laugh's free!", "tone": "merry"},
+    {"id": "bask-the-champion-06", "text": "Ha ha ha! That's the winning laugh. I practice it in the bath.", "tone": "proud"}
+   ]
+  },
+  {"id": "archer-vane", "name": "Archer Vane", "region": "sahrun-sunspire", "trade": "remembers every sword", "voice": "anselm",
+   "says": [
+    {"id": "archer-vane-says-01", "text": "I've held every one of them. None of them was mine."},
+    {"id": "archer-vane-says-02", "text": "Copies, all of them. Good copies."}
+   ],
+   "lines": [
+    {"id": "archer-vane-01", "text": "I forge what I remember. I remember too much.", "tone": "shy"},
+    {"id": "archer-vane-02", "text": "Turn round. Whatever you wished for out here, it isn't worth the wish.", "tone": "gruff"},
+    {"id": "archer-vane-03", "text": "They say I was forged, not born. It isn't true. I would have rusted by now.", "tone": "formal"},
+    {"id": "archer-vane-04", "text": "I wanted to save everyone. Look how much iron that left over.", "tone": "weary"},
+    {"id": "archer-vane-05", "text": "That grip's wrong. I should know. I used to hold it that way.", "tone": "sly"},
+    {"id": "archer-vane-06", "text": "You cook, by any chance? No? A pity. That's what I'd rather talk about.", "tone": "warm"}
+   ]
+  },
+  {"id": "dr-lumen-ash", "name": "Dr. Lumen Ash", "region": "sahrun-zahrat", "trade": "does sums about everything", "voice": "annika",
+   "says": [
+    {"id": "dr-lumen-ash-says-01", "text": "It isn't magic. It's vinegar, chalk and patience. Ten billion parts patience."},
+    {"id": "dr-lumen-ash-says-02", "text": "Give me sand and fire and I'll give you eyes that see the moon. I'm serious."}
+   ],
+   "lines": [
+    {"id": "dr-lumen-ash-01", "text": "Lick this rock! Is it salty? Excellent! We're three steps from glass!", "tone": "merry"},
+    {"id": "dr-lumen-ash-02", "text": "Give me a thousand years and a bucket, and I'll rebuild everything.", "tone": "proud"},
+    {"id": "dr-lumen-ash-03", "text": "A curse? Show me the curse. Weigh it. Now show me it's still a curse.", "tone": "gruff"},
+    {"id": "dr-lumen-ash-04", "text": "It exploded! That means it's not the third one or the ninth one!", "tone": "merry"},
+    {"id": "dr-lumen-ash-05", "text": "Nobody's stupid. They've only been told to stop asking too early.", "tone": "warm"},
+    {"id": "dr-lumen-ash-06", "text": "I count seconds when I'm frightened. It helps. One, two, three.", "tone": "shy"}
+   ]
+  },
+  {"id": "alder-fennick", "name": "Alder Fennick", "region": "valdmere-port-meridia", "trade": "a perfectly ordinary husband", "voice": "conrad",
+   "says": [
+    {"id": "alder-fennick-says-01", "text": "We're a perfectly ordinary family. Why? Who's asking?"},
+    {"id": "alder-fennick-says-02", "text": "I'm a doctor for the mind. That is my job. That is my only job."}
+   ],
+   "lines": [
+    {"id": "alder-fennick-01", "text": "I was at the office all night. It's a very quiet office. No screaming at all.", "tone": "formal"},
+    {"id": "alder-fennick-02", "text": "You favor your left foot, and you came by the north gate. A guess. I guess things.", "tone": "sly"},
+    {"id": "alder-fennick-03", "text": "My wife's cooking is an adventure. I have survived many adventures.", "tone": "warm"},
+    {"id": "alder-fennick-04", "text": "The child's school has a very high wall. I happened to notice. Professionally. As a father.", "tone": "formal"},
+    {"id": "alder-fennick-05", "text": "Peace is a great deal of paperwork, and I do it all at three in the morning.", "tone": "weary"},
+    {"id": "alder-fennick-06", "text": "I only meant to keep up the act for a month. That was some time ago.", "tone": "shy"}
+   ]
+  },
+  {"id": "rosa-fennick", "name": "Rosa Fennick", "region": "valdmere-port-meridia", "trade": "a perfectly ordinary wife", "voice": "layla",
+   "says": [
+    {"id": "rosa-fennick-says-01", "text": "Perfectly ordinary. Would you like some soup? He's never finished it."},
+    {"id": "rosa-fennick-says-02", "text": "Oh, that? A letter opener. A long one."}
+   ],
+   "lines": [
+    {"id": "rosa-fennick-01", "text": "Oh, that stain is just jam. It was rather a struggle, with the jam.", "tone": "warm"},
+    {"id": "rosa-fennick-02", "text": "I tidied his study! And the roof! And the four men on the roof!", "tone": "merry"},
+    {"id": "rosa-fennick-03", "text": "Do ordinary wives curtsy to the butcher? I've been curtsying to the butcher.", "tone": "shy"},
+    {"id": "rosa-fennick-04", "text": "You have a lovely neck. I mean your scarf. I mean good afternoon!", "tone": "warm"},
+    {"id": "rosa-fennick-05", "text": "I can chop a carrot from across the room. It saves on walking.", "tone": "proud"},
+    {"id": "rosa-fennick-06", "text": "He said I was a good mother. I've been holding on to that all week.", "tone": "shy"}
+   ]
+  },
+  {"id": "old-wen-harrow", "name": "Old Wen Harrow", "region": "valdmere-port-meridia", "trade": "harbor master", "voice": "old-lambert",
+   "says": [
+    {"id": "old-wen-harrow-says-01", "text": "Touch the hat and you'll swim home. He said he'd come back for it."},
+    {"id": "old-wen-harrow-says-02", "text": "Nineteen years it's hung there. I oil the nail."}
+   ],
+   "lines": [
+    {"id": "old-wen-harrow-01", "text": "Mooring's four coppers. For pirates it's four coppers and an apology.", "tone": "gruff"},
+    {"id": "old-wen-harrow-02", "text": "He was a skinny lad. Laughed at a storm, and the storm backed down.", "tone": "warm"},
+    {"id": "old-wen-harrow-03", "text": "My eyes are going, but I know each ship by how she creaks.", "tone": "weary"},
+    {"id": "old-wen-harrow-04", "text": "Some nights I set a lantern under it, in case he can't find the post.", "tone": "shy"},
+    {"id": "old-wen-harrow-05", "text": "Every young fool wants to try it on. The sea takes their eyebrows.", "tone": "gruff"},
+    {"id": "old-wen-harrow-06", "text": "I turned away a warship once, for being rude.", "tone": "proud"}
+   ]
+  },
+  {"id": "tully-marsh", "name": "Tully Marsh", "region": "valdmere-port-meridia", "trade": "noodle cook", "voice": "brigitte",
+   "says": [
+    {"id": "tully-marsh-says-01", "text": "Extra broth for anybody who's been chased today."},
+    {"id": "tully-marsh-says-02", "text": "The secret's in the pot. I've never washed the pot."}
+   ],
+   "lines": [
+    {"id": "tully-marsh-01", "text": "You ran all the way here? Good! You'll taste it better!", "tone": "merry"},
+    {"id": "tully-marsh-02", "text": "Sit, breathe, eat. The trouble will still be there, but you'll be full.", "tone": "warm"},
+    {"id": "tully-marsh-03", "text": "You ask for a fork again and I'm charging you for it.", "tone": "gruff"},
+    {"id": "tully-marsh-04", "text": "A captain offered me his ship for the recipe. I've nowhere to park a ship.", "tone": "proud"},
+    {"id": "tully-marsh-05", "text": "The fish in it? He was a customer. I'm joking. Eat up.", "tone": "sly"},
+    {"id": "tully-marsh-06", "text": "Last bowl's always mine. Tonight you can have it.", "tone": "weary"}
+   ]
+  },
+  {"id": "ness-copperlid", "name": "Ness Copperlid", "region": "valdmere-port-meridia", "trade": "keeps the humming box", "voice": "tilda",
+   "says": [
+    {"id": "ness-copperlid-says-01", "text": "It hums louder when you say thank you. Go on."},
+    {"id": "ness-copperlid-says-02", "text": "One copper, one bottle. It fell out of the sky and it's never once been rude."}
+   ],
+   "lines": [
+    {"id": "ness-copperlid-01", "text": "It likes the clean coins best. I polish mine for it.", "tone": "warm"},
+    {"id": "ness-copperlid-02", "text": "It lights up when I come round the hill. I think it's glad.", "tone": "shy"},
+    {"id": "ness-copperlid-03", "text": "It gave me a hot one yesterday! Hot! In a bottle! In the pouring rain!", "tone": "merry"},
+    {"id": "ness-copperlid-04", "text": "Don't kick it. A man kicked it once, and it kept his copper. Fair's fair.", "tone": "gruff"},
+    {"id": "ness-copperlid-05", "text": "It says the same six things, but it says them kindlier than most people.", "tone": "shy"},
+    {"id": "ness-copperlid-06", "text": "I carried it out of the rain on my back. We've been a team ever since.", "tone": "warm"}
+   ]
+  },
+  {"id": "dame-brisa-holt", "name": "Dame Brisa Holt", "region": "valdmere-silvermere", "trade": "knight of the front line", "voice": "odette",
+   "says": [
+    {"id": "dame-brisa-holt-says-01", "text": "Stand behind me! No, further. I want all of it to hit me."},
+    {"id": "dame-brisa-holt-says-02", "text": "Eleven arrows yesterday. It was a wonderful day."}
+   ],
+   "lines": [
+    {"id": "dame-brisa-holt-01", "text": "A troll? With a club? Is it a big club? Oh, please say it's a big club!", "tone": "merry"},
+    {"id": "dame-brisa-holt-02", "text": "My armor's never let me down, and I've asked it to so many times.", "tone": "proud"},
+    {"id": "dame-brisa-holt-03", "text": "You're not to be hurt while I'm here. That's my job, and I'm greedy about it.", "tone": "warm"},
+    {"id": "dame-brisa-holt-04", "text": "You call that a swing? I've had heartier blows from doors!", "tone": "gruff"},
+    {"id": "dame-brisa-holt-05", "text": "I do miss, yes. Always. But they never miss me, so it evens out.", "tone": "shy"},
+    {"id": "dame-brisa-holt-06", "text": "On my honor as a knight, I shall stand exactly where the rocks land.", "tone": "formal"}
+   ]
+  },
+  {"id": "pipra-quench", "name": "Pipra Quench", "region": "valdmere-silvermere", "trade": "mage of the one spell", "voice": "annika",
+   "says": [
+    {"id": "pipra-quench-says-01", "text": "I know one spell. You may use it once a day. Stand well back. Further. No, the next county."},
+    {"id": "pipra-quench-says-02", "text": "After it I have to be carried. Somebody has to carry me."}
+   ],
+   "lines": [
+    {"id": "pipra-quench-01", "text": "Wind, step aside. Sky, hold your breath. And... no, not yet. Save it.", "tone": "proud"},
+    {"id": "pipra-quench-02", "text": "Today's was beautiful! It took off the whole hill and three-quarters of a cloud!", "tone": "merry"},
+    {"id": "pipra-quench-03", "text": "I could learn another spell. I could also learn to knit. I shan't do either.", "tone": "gruff"},
+    {"id": "pipra-quench-04", "text": "Carry me gently. My legs come back at suppertime.", "tone": "weary"},
+    {"id": "pipra-quench-05", "text": "You heard the bang from the next valley? Did it sound impressive?", "tone": "shy"},
+    {"id": "pipra-quench-06", "text": "Every wizard picks the sensible road. Somebody has to love the loud one.", "tone": "warm"}
+   ]
+  },
+  {"id": "cobb-lucklow", "name": "Cobb Lucklow", "region": "valdmere-silvermere", "trade": "treasure hunter", "voice": "kai",
+   "says": [
+    {"id": "cobb-lucklow-says-01", "text": "Fourteen chests this month. Eleven of them bit me."},
+    {"id": "cobb-lucklow-says-02", "text": "We share a room above the stable. The horse complains about us."}
+   ],
+   "lines": [
+    {"id": "cobb-lucklow-01", "text": "I found a legendary shield. It was legendary because it was cursed.", "tone": "weary"},
+    {"id": "cobb-lucklow-02", "text": "One of them only wants to be hit, and the other fell asleep on my dinner.", "tone": "gruff"},
+    {"id": "cobb-lucklow-03", "text": "My luck's turning! I tripped over a purse! It was my purse!", "tone": "merry"},
+    {"id": "cobb-lucklow-04", "text": "I can steal the socks off a troll. Don't ask me how I found out.", "tone": "sly"},
+    {"id": "cobb-lucklow-05", "text": "I was meant to be somebody's great hero. There was a mix-up, I think.", "tone": "shy"},
+    {"id": "cobb-lucklow-06", "text": "They're a disaster, both of them. Touch one hair on them, though, and we'll talk.", "tone": "warm"}
+   ]
+  },
+  {"id": "bren-oxley", "name": "Bren Oxley", "region": "valdmere-silvermere", "trade": "carter", "voice": "old-lambert",
+   "says": [
+    {"id": "bren-oxley-says-01", "text": "Not again. Please, not again."},
+    {"id": "bren-oxley-says-02", "text": "It's the same cart. It's always the same cart."}
+   ],
+   "lines": [
+    {"id": "bren-oxley-01", "text": "You're not in the middle of a chase, are you? You're quite sure?", "tone": "shy"},
+    {"id": "bren-oxley-02", "text": "Heroes, villains, runaway horses. They all turn down my street!", "tone": "gruff"},
+    {"id": "bren-oxley-03", "text": "I grew them from seed. I sang to them. And now look.", "tone": "weary"},
+    {"id": "bren-oxley-04", "text": "Take one. It's only a little squashed. It still means well.", "tone": "warm"},
+    {"id": "bren-oxley-05", "text": "Next year I'm growing something nobody can run through. Walls. I'll grow walls.", "tone": "gruff"},
+    {"id": "bren-oxley-06", "text": "Eleven days without an accident! Oh, I shouldn't have said that aloud.", "tone": "merry"}
+   ]
+  },
+  {"id": "jory-ladle", "name": "Jory Ladle", "region": "valdmere-silvermere", "trade": "noodle cook", "voice": "hugo",
+   "says": [
+    {"id": "jory-ladle-says-01", "text": "Eat it quickly and you'll feel like you could walk all night."},
+    {"id": "jory-ladle-says-02", "text": "Thirteen bowls. One customer. She paid in river stones."}
+   ],
+   "lines": [
+    {"id": "jory-ladle-01", "text": "I only come out this late for the ones who can't sleep.", "tone": "warm"},
+    {"id": "jory-ladle-02", "text": "She bowed to the bowl before she left. There were no footprints.", "tone": "shy"},
+    {"id": "jory-ladle-03", "text": "No, you can't have it faster. It's soup, not a horse.", "tone": "gruff"},
+    {"id": "jory-ladle-04", "text": "Pull the noodles, slap the noodles, tell the noodles they're wonderful!", "tone": "merry"},
+    {"id": "jory-ladle-05", "text": "The wheel squeaks, so folk know it's me and not something worse.", "tone": "weary"},
+    {"id": "jory-ladle-06", "text": "My lamp's the only one lit between here and morning.", "tone": "proud"}
+   ]
+  },
+  {"id": "tam-barrow", "name": "Tam Barrow", "region": "valdmere-varenhold", "trade": "out shopping", "voice": "stefan",
+   "says": [
+    {"id": "tam-barrow-says-01", "text": "One hit. It's always just the one hit. And now the turnip sale's over."},
+    {"id": "tam-barrow-says-02", "text": "Dragon? Oh, the dragon. Yes, it's behind the mill. Most of it."}
+   ],
+   "lines": [
+    {"id": "tam-barrow-01", "text": "I trained every day for three years. Now I'm mostly annoyed.", "tone": "weary"},
+    {"id": "tam-barrow-02", "text": "Do they do three for two on leeks here? No? Nobody ever does.", "tone": "shy"},
+    {"id": "tam-barrow-03", "text": "It had nine heads and a speech. It got two words into the speech.", "tone": "gruff"},
+    {"id": "tam-barrow-04", "text": "Is that a mosquito? I can never seem to hit those.", "tone": "warm"},
+    {"id": "tam-barrow-05", "text": "Onions are up to four coppers. That's the real menace, if you ask me.", "tone": "weary"},
+    {"id": "tam-barrow-06", "text": "Finally, a good fight! Oh. It's over. Never mind.", "tone": "merry"}
+   ]
+  },
+  {"id": "gray-harl", "name": "Gray Harl", "region": "valdmere-varenhold", "trade": "goblin work only", "voice": "reinhard",
+   "says": [
+    {"id": "gray-harl-says-01", "text": "Dragon? No. Demon lord? No. Is there a goblin in it?"},
+    {"id": "gray-harl-says-02", "text": "They dig a second way out. Always look for the second way out."}
+   ],
+   "lines": [
+    {"id": "gray-harl-01", "text": "One goblin's a nuisance. Nine's a village gone by morning.", "tone": "gruff"},
+    {"id": "gray-harl-02", "text": "Smoke first. Then water. Then go in and check twice.", "tone": "gruff"},
+    {"id": "gray-harl-03", "text": "Rats in the walls, that's what people hear. It isn't rats.", "tone": "shy"},
+    {"id": "gray-harl-04", "text": "I'll take payment after. If I'm not back, seal the hole.", "tone": "formal"},
+    {"id": "gray-harl-05", "text": "I don't dream of anything else. It saves time.", "tone": "weary"},
+    {"id": "gray-harl-06", "text": "Rub mud on that shiny armor. They can smell soap.", "tone": "gruff"}
+   ]
+  },
+  {"id": "marta-stone", "name": "Marta Stone", "region": "valdmere-varenhold", "trade": "innkeeper", "voice": "greta",
+   "says": [
+    {"id": "marta-stone-says-01", "text": "House rule: nobody arm-wrestles me twice."},
+    {"id": "marta-stone-says-02", "text": "The last fellow's hand is fine. He writes with the other one."}
+   ],
+   "lines": [
+    {"id": "marta-stone-01", "text": "Sit there, eat that, and tell me who I need to have a word with.", "tone": "warm"},
+    {"id": "marta-stone-02", "text": "I've thrown out two trolls and a tax man this week. The tax man bounced.", "tone": "gruff"},
+    {"id": "marta-stone-03", "text": "See that crack in the table? Third challenger. Lovely manners, soft wrists.", "tone": "proud"},
+    {"id": "marta-stone-04", "text": "Four plates on each arm, and I can still open the door with my foot!", "tone": "merry"},
+    {"id": "marta-stone-05", "text": "The council passed a law about me. It's framed, behind the bar.", "tone": "sly"},
+    {"id": "marta-stone-06", "text": "Your room's at the back, where it's quiet. I'll see that it stays quiet.", "tone": "warm"}
+   ]
+  },
+  {"id": "pell-loudly", "name": "Pell Loudly", "region": "valdmere-varenhold", "trade": "tells what happens next", "voice": "florian",
+   "says": [
+    {"id": "pell-loudly-says-01", "text": "Next time: a stranger comes to town! Do they buy bread? Don't miss it!"},
+    {"id": "pell-loudly-says-02", "text": "Last time you walked over here. It was a slow one. We used some of it twice."}
+   ],
+   "lines": [
+    {"id": "pell-loudly-01", "text": "Will our hero cross the square? Will the pigeon move? Stay right there!", "tone": "merry"},
+    {"id": "pell-loudly-02", "text": "And so night fell. That's my cue. I never know what to do after that.", "tone": "shy"},
+    {"id": "pell-loudly-03", "text": "Someone close to you hides a secret! It's a safe bet. It's always true.", "tone": "sly"},
+    {"id": "pell-loudly-04", "text": "I've ended every evening on a cliff, and we live forty miles from any cliff!", "tone": "proud"},
+    {"id": "pell-loudly-05", "text": "In tomorrow's tale: soup! Betrayal! More soup!", "tone": "merry"},
+    {"id": "pell-loudly-06", "text": "Between you and me, not much happens on Wednesdays. I stretch the staring out.", "tone": "weary"}
+   ]
+  },
+  {"id": "ged-of-the-three-posts", "name": "Ged of the Three Posts", "region": "valdmere-varenhold", "trade": "training", "voice": "temur",
+   "says": [
+    {"id": "ged-of-the-three-posts-says-01", "text": "Nine thousand, nine hundred and... what? Now I've got to start again."},
+    {"id": "ged-of-the-three-posts-says-02", "text": "The weights? I take them off for special occasions."}
+   ],
+   "lines": [
+    {"id": "ged-of-the-three-posts-01", "text": "The third post is my rival. It has never once been knocked down.", "tone": "proud"},
+    {"id": "ged-of-the-three-posts-02", "text": "Heavier! Tie the anvil on as well! And the smith, if he's willing!", "tone": "merry"},
+    {"id": "ged-of-the-three-posts-03", "text": "I started as a boy. The posts were taller then.", "tone": "weary"},
+    {"id": "ged-of-the-three-posts-04", "text": "Hit it as if you're saying thank you. That's when it goes through.", "tone": "warm"},
+    {"id": "ged-of-the-three-posts-05", "text": "There are easier ways to be strong. I don't want to know them.", "tone": "shy"},
+    {"id": "ged-of-the-three-posts-06", "text": "You're holding your breath again. A post can hear that.", "tone": "gruff"}
+   ]
+  },
+  {"id": "kelda-fairpaw", "name": "Kelda Fairpaw", "region": "valdmere-varenhold", "trade": "minds the owls", "voice": "johanna",
+   "says": [
+    {"id": "kelda-fairpaw-says-01", "text": "There's one letter here nobody's come for. Eleven years late. Says something about a school."},
+    {"id": "kelda-fairpaw-says-02", "text": "The white owl's called Biscuit. The brown one won't say."}
+   ],
+   "lines": [
+    {"id": "kelda-fairpaw-01", "text": "Hold out your arm and look trustworthy. They can tell.", "tone": "warm"},
+    {"id": "kelda-fairpaw-02", "text": "Biscuit ate the mayor's reply. So the answer's yes, as far as I know!", "tone": "merry"},
+    {"id": "kelda-fairpaw-03", "text": "Some letters come back with nothing on them but claw marks. I file those.", "tone": "shy"},
+    {"id": "kelda-fairpaw-04", "text": "Feathers in the porridge again. I've stopped picking them out.", "tone": "weary"},
+    {"id": "kelda-fairpaw-05", "text": "You don't shout at an owl. You wait, and you feel ashamed of yourself.", "tone": "gruff"},
+    {"id": "kelda-fairpaw-06", "text": "It'll fly through storm and fire for you, that one. Not on Sundays, though.", "tone": "warm"}
+   ]
+  }
+ ]
+}
