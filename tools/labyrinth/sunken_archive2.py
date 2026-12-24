@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Sunken Archive, floor 2: the Lamp Halls", 0.8, 5002)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -286,5 +287,90 @@ F.d["views"].update({
     "paper-gardens": {"eye": [PG[0] + 55, PG[1] - 15, FL + 2], "look": [PG[0], PG[1], FL + 4], "float": True},
 })
 out = f"{REPO}/data/labyrinths/sunken-archive-floor-2.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"oddities": ["Page", "Glass", "Dark"], "undead": ["Gravemage", "Bone"], "spirits": ["Light", "Haunt", "Noise"], "constructs": ["Gears", "Golem", "Hoard"], "crawlers": ["Stinger", "Coil"], "elementals": ["Earth", "Air"], "ooze": ["Shadow", "Sticky"], "plants": ["Spore"], "insects": ["Dust", "Swarm"], "reptiles": ["Coil", "Serpent"]}
+G.facing_in, G.came_from = 0, "sunken-archive-floor-1"
+G.campers = [("lamplighter", "human"), ("bookbinder", "dwarf"), ("scribe", "elf")]
+START = G.entry("the Archivists' Stair, down from the Sand Gate", (100, SF[1] - 4, FL + 24), (145, SF[1] - 4, FL))
+cor_ = [b for b in G.d["blocks"] if b["what"] == "a sealed vault"]
+for ds in G.d["door_stones"]:   # a door with only rock behind it: sealed for good
+    if not any(b["min"][0] <= ds["at"][0] + 2.2 <= b["max"][0] and b["min"][1] <= ds["at"][1] <= b["max"][1] for b in cor_): ds["rolled"] = True
+go = G.bend([(-760, -780, -520, -540, 9, 160), (-400, 40, -130, 250, 9, 150), (190, -470, 400, -290, 8, 150)])
+GOLD_, STRUCK = [1.0, 0.82, 0.45], [0.55, 0.65, 0.9]
+G.d["unreached"] += [{"box": [x - 13, y - 13, x + 13, y + 13], "below": FL - 1.5, "why": "ledges down a scroll well"} for x, y in SW]
+G.d["unreached"] += [{"box": [SD[0] - 35, SD[1] - 35, SD[0] + 35, SD[1] + 35], "above": FL + 5, "why": "the orrery"}]
+
+G.d["unreached"] += [{"box": [270, 460, 830, 780], "above": FL + 4.5, "why": "the fallen roof's boulders"}, {"box": [-800, -240, -380, 660], "above": FL + 1.8, "why": "the tops of the river's dunes"}]
+
+# ---- the Unfinished Library (north-west): the guardian's hall
+G.district("the Unfinished Library", "a vaulted hall 600 ft long, books piled in towers down both sides, and one open on a stand at the end with a pen moving in it", "lamplit", "the Open Book", (-170, 620, FL, 70, "the Unfinished Library"), ("oddities", "constructs"))
+UL = (-170, 620)
+G.vaulted(UL[0], UL[1], FL, 184, 66, 36, "the Unfinished Library", along="x", bay=15, lamps=LAMP, every=2)
+for k in range(20):   # towers of books, each book a slab set a little askew
+    x = UL[0] - 80 + (k // 2) * 15.4; y = UL[1] + (-1) ** k * (11 + (k * 5) % 4); n = 4 + (k * 7) % 9
+    for j in range(n): dx, dy = 0.5 * math.sin(j * 2.3 + k), 0.5 * math.cos(j * 1.7 + k); G.fill(x - 1.9 + dx, y - 1.4 + dy, FL + j * 0.9 - 0.3, x + 1.9 + dx, y + 1.4 + dy, FL + (j + 1) * 0.9, "a tower of books", built=True)
+zt = G.dais(UL[0] - 70, UL[1], FL, 26, 34, 5, "the Open Book's stand")
+for e in (-1, 1):
+    for j in range(4): G.fill(UL[0] - 74, UL[1] + e * (0.4 + j * 2.2), zt, UL[0] - 64, UL[1] + e * (2.8 + j * 2.2), zt + 2.0 + 0.5 * math.sin(j * 0.9 + 0.5), "the Open Book", built=True)
+G.put("glows", [UL[0] - 66, UL[1], zt + 7, *GOLD_, 1200, 60, 0]); G.put("spires", {"at": [UL[0] - 68, UL[1] + 3, zt + 2.4], "height": 7, "radius": 0.35})
+for k in range(4): G.roof_light(UL[0] - 60 + k * 42, UL[1], FL + 28, LAMP, 700, 80)
+G.guardian(UL[0] - 44, UL[1], FL, 30, "The Unwritten: the last archivist left one page blank, and this is what moved in", "oddities", "before the Open Book")
+G.way([(UL[0] + 90, UL[1], FL), (-40, 612, FL), (0, 580, FL), (4, 500, FL), (2, SD[1] + 48, FL)], "the Star Walk's far end, from the Star Dome to the Library", cut=True, width=5, hgt=7, lamps=LAMP, gap=30)
+G.way([(UL[0] - 90, UL[1] - 8, FL), (-300, 600, FL), (-340, 560, FL), (DS[0] + 3, 540, FL)], "the porters' way, from the Library to the Deep Way", cut=True, width=4, hgt=6, lamps=LAMP, gap=30)
+G.nook([(UL[0] + 30, UL[1] + 32, FL), (-138, 680, FL), (-110, 704, FL + 3), (-84, 700, FL + 3)], "the blank page, folded very small", GOLD_)
+
+# ---- the Unlit Row (south): the second Hall of Lamps
+G.district("the Unlit Row", "a hall like the Hall of Lamps, and just as long a list, but every niche is dark and every name struck out", "truly dark", "the One Lamp", (-110, -580, FL, 60, "the Unlit Row"), ("undead", "spirits", "oddities"))
+UR = (-110, -580)
+G.hall(UR[0], UR[1], FL, 200, 30, 20, "the Unlit Row")
+for e in (-1, 1):
+    for row in range(4):
+        for k in range(24): x = UR[0] - 94 + k * 8.2; G.dig(x - 1, UR[1] + e * 15 - 0.1, FL + 2.5 + row * 3.6, x + 1, UR[1] + e * 16.2, FL + 4.5 + row * 3.6, "a dark lamp niche")
+    for k in range(6): G.put("pillars", {"at": [UR[0] - 80 + k * 32, UR[1] + e * 13.4, FL], "radius": 1.4, "height": 20})
+G.put("glows", [UR[0] - 86, UR[1] - 15.4, FL + 3.2, *LAMP, 70, 18, 0])
+G.lair(UR[0] - 70, UR[1], FL, 14, "undead", "Necro Adept", "the ones who were struck out, relighting themselves one at a time", 6)
+G.vista((UR[0] + 92, UR[1], FL + 1.7), (UR[0] - 86, UR[1] - 14, FL + 3), "one lamp lit, at the far end, out of eight hundred")
+G.way([(SF[0] - 12, SF[1] + 11, FL), (130, -640, FL), (60, -600, FL), (UR[0] + 98, UR[1], FL)], "the way nobody signs for, from the Stair Foot to the Unlit Row", cut=True, width=4, hgt=6)
+G.way([(UR[0] - 96, UR[1] + 4, FL), (-230, -550, FL), (-250, -500, FL), (-250, -458, FL)], "the way from the Unlit Row to the reading room", cut=True, width=3.6, hgt=5)
+G.nook([(UR[0] - 98, UR[1] - 6, FL), (-240, -600, FL), (-270, -620, FL - 4), (-280, -646, FL - 5)], "a chisel, and the list it was working from", STRUCK)
+
+# ---- a camp, a shortcut, and the Sandglass Way's gate
+G.district("the Lamp Halls", "reading rooms along the carved ways, desks still set out", "lamplit", "the desks", None, ("oddities",))
+G.camp(300, -146, FL, "the Lamplighters' Room, a safe camp", seats=2)
+G.shortcut([(SF[0] + 3, -420, FL), (200, -300, FL), (250, -220, FL), (296, -158, FL)], "the lamplighters' cut", "a door hidden behind a desk, bolted from the room", cut=True, width=2.8)
+G.dist = "the Sand River"
+G.way([(pts[-1][0] + 14, pts[-1][1] - 4, FL), (-392, -212, FL), (-376, -214, FL)], "where the sand river goes into the wall", r=2.6); G.hall(-366, -214, FL, 20, 20, 10, "the Sand Door"); G.gate(-363, -214, FL, "the Sandglass Way", "sunken-archive-floor-2", facing=0)
+G.exit(DS[0], DS[1] + 72, FL - 35, "the Deep Stair", "floor 3", ("the last line of the Open Book: finish it, and the Deep Stair's door reads it and lets you by", (UL[0] - 60, UL[1] - 5, zt)), facing=90)
+
+# ---- who lives where
+G.district("the Stair Foot", "a plain carved hall", "lamplit", "the two fires", None, ())
+G.district("the Hall of Lamps", "a hall 1,180 ft long, four hundred lamps in its walls, one for every archivist who ever served", "lamplit, from the walls", "the lamps", None, ("spirits",))
+G.lair(HL[0], HL[1] + 110, FL, 13, "spirits", "Dawn Spirit", "the lamps' own keeper; it only minds if you blow one out", 0)
+G.district("the Star Dome", "a round hall under crystal stars, stone worlds on rings round its middle", "starlit", "the orrery", None, ("constructs",))
+G.lair(SD[0] + 26, SD[1] + 24, FL, 14, "constructs", "Clockwork Knight", "it winds the orrery, or would if you'd let go of the crank")
+G.district("the Sealed Vaults", "a maze of rooms behind rolling stone doors", "mostly dark", "the doors", None, ("constructs", "undead"))
+G.lair(*go(SV[36]), 5, "constructs", "Barrel Mimic", "one of these doors is not a door")
+G.district("the Scroll Wells", "a columned court 1,180 ft long with five wells of scrolls sunk in it", "lamplit", "the deepest well", None, ("insects", "crawlers"))
+G.lair(520, 250, FL, 24, "insects", "Locust Swarm", "they've finished the first two wells")
+G.district("the Sand River", "a winding cave with a river of sand down it", "gold", "the biggest fall", None, ("crawlers", "elementals"))
+G.lair(pts[3][0], pts[3][1], FL, 20, "crawlers", "Siege Scorpion", "it goes downstream when it's hungry")
+G.district("the Paper Gardens", "a cave of pale fungus on heaps of rotted paper", "pale", "the biggest heap", None, ("plants", "ooze"))
+G.lair(PG[0] - 20, PG[1] + 20, FL, 22, "plants", "Mold Crawler", "it's read everything in here")
+G.district("the Catalogue Stacks", "shelved passages, a lamp over every crossing", "lamplit", "the crossings", None, ("oddities",))
+G.lair(*go(CS[43]), 5, "oddities", "Scroll Lord", "it will help you find it; it won't let you take it")
+G.district("the Collapsed Wing", "fallen halls, light through the broken roof", "sunlit in shafts", "the standing doorway", None, ("crawlers", "reptiles"))
+G.lair(*CW_[5][:3], 16, "reptiles", "Lamia", "she came in through the roof and likes the light")
+G.district("the Ink Cisterns", "cisterns of dark ink-water, blue lamps on their rims", "dim blue", "the deepest cistern", None, ("ooze", "oddities"))
+G.lair(*IC[4][:3], 10, "ooze", "Phantom Gel", "ink that never got used")
+G.district("the Copyists' Cells", "small cells, a desk and a candle in each", "candlelit", "the desks", None, ("spirits",))
+G.lair(*go(CC[24]), 5, "spirits", "Wraith", "still copying; the page is about you")
+G.rename({"Stair Foot": "the Stair Foot", "Hall of Lamps": "the Hall of Lamps", "Star Dome": "the Star Dome", "Sealed Vaults": "the Sealed Vaults", "Scroll Wells": "the Scroll Wells", "Sand River": "the Sand River", "Paper Gardens": "the Paper Gardens", "Deep Stair": "the Unfinished Library", "Lamp Halls": "the Lamp Halls", "Catalogue Stacks": "the Catalogue Stacks", "Collapsed Wing": "the Collapsed Wing", "Ink Cisterns": "the Ink Cisterns", "Copyists' Cells": "the Copyists' Cells"})
+G.d["joins"] += [["the Scroll Wells", "the Collapsed Wing"], ["the Scroll Wells", "the Ink Cisterns"], ["the Scroll Wells", "the Star Dome"]]
+G.view("unfinished-library", (UL[0] + 80, UL[1] - 2, FL + 1.7), (UL[0] - 60, UL[1], FL + 8))
+G.view("unlit-row", (UR[0] - 30, UR[1] + 6, FL + 1.7), (UR[0] - 90, UR[1] - 10, FL + 5), "torch")
+G.view("sand-door", (-374, -219, FL + 1.7), (-362, -213, FL + 3))
+G.finish("sunken-archive-floor-2", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

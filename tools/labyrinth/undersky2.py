@@ -11,7 +11,7 @@ python3 undersky2.py [neverdeep repo dir]
   The Hermit's Rest (north): a chapel cut beside an underground stream, a footbridge and lamps that never go out.
   The Sinkholes (north-east): caves whose floors fall away into pits, ropes hanging down into them.
   The Windstair (north-west): a tall cleft climbed by ladders and ledges, the wind roaring up it.
-  The Cataract Stair (north): a stair down beside a cascade, the way down to floor 3.
+  The Cataract Stair (north): a stair down beside a cascade, the way down to the Bottom of the Sky.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +19,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("Undersky, floor 2: the Falling Halls", 0.8, 9002)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
@@ -207,11 +208,11 @@ F.places.append((WS[0], WS[1], FL, 40, "the Windstair", "Windstair"))
 # ---------------- the Cataract Stair (north) ----------------
 CS = (200.0, 740.0)
 F.cave(CS[0], CS[1], FL, 26, "the Cataract Stair's cave", "Cataract Stair", rough=0.25, height=22)
-F.add("stairs", {"what": "the Cataract Stair, down to floor 3", "from": [CS[0] - 14, CS[1] - 4, FL], "to": [CS[0] - 74, CS[1] - 4, FL - 40], "width": 5, "height": 7})
+F.add("stairs", {"what": "the Cataract Stair, down to the Bottom of the Sky", "from": [CS[0] - 14, CS[1] - 4, FL], "to": [CS[0] - 74, CS[1] - 4, FL - 40], "width": 5, "height": 7})
 dig("the cascade's channel", CS[0] - 80, CS[1] + 6, FL - 44, CS[0] - 10, CS[1] + 14, FL - 1)
 water("the cascade", CS[0] - 45, CS[1] + 10, FL - 20, 70, 8)
 fall("the cascade", CS[0] - 12, CS[1] + 10, FL + 10, FL - 42, 6)
-F.places.append((CS[0] - 74, CS[1] - 4, FL - 40, 6, "the Cataract Stair: the way down to floor 3", "Cataract Stair"))
+F.places.append((CS[0] - 74, CS[1] - 4, FL - 40, 6, "the Cataract Stair: the way down to the Bottom of the Sky", "Cataract Stair"))
 fire(CS[0] + 6, CS[1] - 10, FL)
 
 # ---------------- the ways between ----------------
@@ -262,5 +263,110 @@ F.d["views"].update({
     "windstair": {"eye": [WS[0], WS[1] - 30, FL + 2], "look": [WS[0], WS[1], FL + 40], "float": True},
 })
 out = f"{REPO}/data/labyrinths/undersky-floor-2.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"monster-folk": ["Sky", "Giantkin"], "elementals": ["Air", "Water"], "sea": ["Swamp", "Current"], "beasts": ["Wing", "Horn", "Night"], "spirits": ["Pack", "Noise", "Light"], "insects": ["Blade", "Horn"], "reptiles": ["Tide", "Serpent", "Scale"], "plants": ["Bloom", "Thorn", "Spore"], "undead": ["Bone", "Hunger"], "ooze": ["Jelly"], "constructs": ["Golem"]}
+G.facing_in, G.came_from = 90, "undersky-floor-1"
+G.campers = [("apothecary", "human"), ("rope maker", "beastfolk"), ("minstrel", "elf")]
+START = G.entry("the Plunge Stair, down from the Sky Wells", (22, -772, FL + 24), (22, -722, FL))
+go = G.bend([(-800, -790, -560, -580, 9, 155)])
+SKYB, RAINC = [0.6, 0.78, 1.0], [0.75, 0.85, 0.95]; BZ = FL - 40
+G.d["bridges"] = [b for b in G.d["bridges"] if "Spray Bridge" not in b.get("what", "")]   # the stone span carries the way; no planks inside it
+G.fill(PP[0] + 12, -726, FL - 4, PP[0] + 44, PP[1] - 38, FL, "the pool's ledge, on to the stair", built=True)
+G.dig(PP[0] + 8, -722, FL, PP[0] + 46, PP[1] + 44, FL + 9, "the pool's ledge, under the cavern's wall", 0.7)
+G.dig(PP[0] - 54, PP[1] - 28, FL, PP[0] - 18, PP[1] + 28, FL + 8, "the pool's far bank, under the cavern's wall", 0.7)
+G.fill(PP[0] - 54, PP[1] - 26, FL - 5, PP[0] - 35, PP[1] + 26, FL, "the pool's far bank: its floor")
+for e, y in ((1, PP[1] - 16), (1, PP[1] + 22), (-1, PP[1] + 4)):
+    x = PP[0] + (12 if e > 0 else -35); G.steps((x + 0.5 * e, y, FL), (x - 6 * e, y, FL - 3), 5, FL - 5, "steps out of the Plunge Pool", landing=2)
+# a bank round the Mist Terraces' west, north and south sides, where the ways come in over the drop
+for x0, y0, x1, y1 in ((-122, -124, -94, 124), (-122, 102, 24, 126), (-122, -126, 34, -100)):
+    G.dig(MT[0] + x0, MT[1] + y0, FL, MT[0] + x1, MT[1] + y1, FL + 8, "the bank above the Mist Terraces", 0.7); G.fill(MT[0] + x0, MT[1] + y0, FL - 42, MT[0] + x1, MT[1] + y1, FL, "the bank above the Mist Terraces: its floor")
+G.d["unreached"] += [{"box": [MT[0] - 145, MT[1] - 145, MT[0] + 145, MT[1] + 145], "above": FL + 2, "why": "shelves high in the Terraces' walls"},
+                     {"box": [GF[0] - 150, GF[1] - 170, GF[0] + 150, GF[1] + 170], "above": FL + 6, "why": "shelves high in the Great Fall's walls"},
+                     {"box": [PP[0] - 60, PP[1] - 60, PP[0] + 60, PP[1] + 60], "above": FL + 3, "why": "the Plunge's shaft and the shelves under it"}]
+G.d["unreached"] += [{"box": [GF[0] - GW / 2 - 44, GY - 30, GF[0] + GW / 2 + 44, FY + 50], "below": FL - 2, "why": "the gorge: a deadly drop"},
+                     {"box": [GF[0] - GW / 2 - 44, GY - 30, GF[0] + GW / 2 + 44, FY + 50], "above": FL + 20, "why": "the clefts the rivers burst from"}]
+G.d["unreached"] += [{"box": [x + r * 0.25 - r * 0.35 - 2, y - r * 0.35 - 2, x + r * 0.25 + r * 0.35 + 2, y + r * 0.35 + 2], "below": z - 2, "why": "a sinkhole: a deadly drop"} for i, (x, y, z, r) in enumerate(SK) if i % 2 == 0]
+G.d["unreached"] += [{"box": [CS[0] - 84, CS[1] + 4, CS[0] - 8, CS[1] + 16], "below": FL - 1.5, "why": "the cascade's channel"}]
+G.district("the Mist Terraces", "eight pools stepping down a cavern, each spilling into the next", "blue through mist", "the lowest pool", None, ("elementals", "sea", "reptiles"))
+G.fill(HR[0] - 2.4, HR[1] - 9, FL - 1.4, HR[0] + 2.4, HR[1] + 9, FL + 0.5, "the footbridge", built=True)
+for q in G.d["rocks"]:   # the boulders on the terraces' lips, small enough to pass
+    if math.dist(q[:2], MT) < 120 and q[3] > 5: q[3] *= 0.45
+# the Windstair: ledges by turns up one wall, a ladder from each to the next
+G.d["blocks"] = [b for b in G.d["blocks"] if not (b["what"] == "a ledge" and abs((b["min"][0] + b["max"][0]) / 2 - WS[0]) < 12)]
+G.d["ladders"] = [l for l in G.d["ladders"] if math.dist(l["top"][:2], WS) > 60]; G.d["braziers"] = [b for b in G.d["braziers"] if not (math.dist(b[:2], WS) < 60 and b[2] > FL + 5)]
+G.dig(WS[0] - 5, WS[1] - 48, FL, WS[0] + 12, WS[1] + 46, FL + 58, "the Windstair's cleft", 0.8); G.dig(WS[0] + 4, WS[1] + 44, FL + 48, WS[0] + 12, WS[1] + 84, FL + 53, "the way on at the Windstair's top", 0.5)
+for k in range(4):
+    y0, y1 = ((-49, 0), (1, 84 if k == 3 else 46))[k % 2]; G.fill(WS[0] + 4, WS[1] + y0, FL + 12 * (k + 1) - 2, WS[0] + 13, WS[1] + y1, FL + 12 * (k + 1), "a ledge of the Windstair", built=False)
+    G.put("ladders", {"what": "a ladder up the Windstair", "top": [WS[0] + (3.2 if k == 0 else 8), WS[1] + (-20 if k == 0 else (0.2 if k % 2 else 0.8)), FL + 12 * (k + 1)], "depth": 12, "toward": [1, 0] if k == 0 else [0, 1 if k % 2 else -1]})
+    fire(WS[0] + 11, WS[1] + (-30 if k % 2 == 0 else 20), FL + 12 * (k + 1))
+for k in range(7):   # broad steps down beside each spill, so the terraces can be climbed as well as fallen down
+    cx, cy, tz, rr = MT[0] - 70 + k * 20, MT[1] + 70 - k * 20, FL - 4 * k, 40 - k * 1.5
+    G.steps((cx + rr - 1, cy - 4, tz - 1), (cx + rr + 9, cy - 4, tz - 5), 4, FL - 40, "steps between the terraces", landing=3)
+
+# ---- the Bottom of the Sky (below the Cataract Stair): the last hall
+G.district("the Bottom of the Sky", "a cavern 800 ft long round a lake so clear it seems to have clouds in it; it does, and they move", "blue, from under the water", "the Sky Lake", (-20, 760, BZ, 70, "the Bottom of the Sky"), ("reptiles", "elementals"))
+G.cavern(BZ, [(66, 740, 46, 28), (-20, 762, 80, 50), (-108, 744, 52, 32)], "the Bottom of the Sky", rough=0.1, label=False)
+G.lake(-52, 740, 12, 786, BZ, "the Sky Lake", [0.45, 0.68, 0.95], deep=3.2, rough=1.0)
+for k in range(4): G.dig(-54 - 2.4 * k, 755, BZ - 2.4 + 0.8 * k, -50, 767, BZ + 0.6, "the Sky Lake's shallows")
+for k in range(5): G.put("glows", [-44 + k * 13, 762 + 8 * math.sin(k * 2), BZ - 1.4, *SKYB, 900, 60, 0]); G.put("mist", {"what": "a cloud on the Sky Lake", "center": [-44 + k * 13, 756 + 10 * math.sin(k * 1.7), BZ + 1.2], "half": [6, 4, 1.4], "density": 0.05, "color": [0.92, 0.95, 1.0]})
+G.roof_light(-20, 762, BZ + 40, SKYB, 1600, 140); G.roof_light(66, 740, BZ + 22, DAY, 400, 60); G.roof_light(-108, 744, BZ + 26, DAY, 600, 80)
+G.ground(-20, 762, 80, BZ, 7, 12, 8, 9)
+G.guardian(-70, 768, BZ, 40, "the Weather, a Monsoon Dragon; it comes down here to be alone, and that's when it's sunny up there", "reptiles", "the shore of the Sky Lake")
+G.way([(-150, 744, BZ), (-176, 742, BZ), (-198, 742, BZ)], "a passage with rain in it", r=3.0); G.hall(-210, 742, BZ, 22, 22, 12, "the Rain Door")
+for k in range(4): fall("rain in the Rain Door", -216 + k * 4, 748 - (k % 2) * 11, BZ + 11.5, BZ, 0.7)
+G.gate(-214, 742, BZ, "the Long Rain", "undersky-floor-2", facing=180, opened_by=("the Hermit's bell in the chapel: ring it once, and whatever is raining behind the door stops to listen", (CH[0] + 5, CH[1] + 21, FL)))
+G.dig(96, CS[1] - 7, BZ, CS[0] - 72, CS[1] - 1, BZ + 7, "the Cataract Stair's last step")
+
+# ---- the Hanging Orchard (east of the Fall)
+G.district("the Hanging Orchard", "a cavern 500 ft long with an orchard growing down out of its roof, fruit alight, and windfalls all over the floor", "gold and rose, from the fruit", "the Oldest Tree", (260, 90, FL, 50, "the Hanging Orchard"), ("plants", "monster-folk", "insects"))
+G.cavern(FL, [(214, 76, 44, 26), (264, 96, 56, 34), (318, 90, 42, 24)], "the Hanging Orchard", rough=0.13, label=False)
+for k in range(15):
+    c = ((214, 76, 44, 26), (264, 96, 56, 34), (318, 90, 42, 24))[k % 3]; a = k * 2.4; r = c[2] * (0.15 + 0.6 * ((k * 5) % 7) / 7); x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a); top = FL + c[3] * 0.9; t = 8 + (k % 4) * 2.4
+    G.put("spires", {"at": [x, y, top + 1], "height": t, "radius": 0.9, "down": True}); G.put("roots", [x, y, top - t * 0.5, 4.5, 9, 0.35, 0.55, 0.3, 4]); col = [[1.0, 0.75, 0.35], [1.0, 0.5, 0.5], [0.9, 0.85, 0.5]][k % 3]
+    G.put("crystals", {"at": [x, y, top - t + 0.6], "count": 5, "size": 0.6, "color": col, "down": True}); G.put("glows", [x, y, top - t - 1, *col, 200, 26, 0]); G.put("mushrooms", [x + 2, y + 1, FL + 0.1, 0.4, 0.7, *col])
+G.roof_light(264, 96, FL + 28, [1.0, 0.8, 0.5], 700, 90)
+G.lair(318, 84, FL, 20, "monster-folk", "Harpy Dancer", "the pickers; they work from above")
+q = G.on(200, -130); G.way([(q[0], q[1], q[2]), (206, -80, FL), (200, -20, FL), (206, 40, FL)], "the orchard road, off the way to the Mist Terraces", r=2.8)
+q = G.on(480, 190); G.way([(356, 100, FL), (410, 130, FL), (450, 170, FL), (q[0], q[1], q[2])], "the way from the Orchard toward the Sinkholes", r=2.6)
+G.nook([(262, 148, FL), (266, 180, FL), (240, 206, FL + 4), (216, 200, FL + 4)], "a basket let down on a rope, and full", [1.0, 0.75, 0.35])
+
+# ---- the Still Air (south-west of the Fall)
+G.district("the Still Air", "a black cavern with no wind in it at all; feathers hang where they were let go, and so does everything else", "truly dark", "the hanging feather", (-230, -330, FL, 50, "the Still Air"), ("undead", "spirits", "beasts"))
+G.cavern(FL, [(-280, -340, 44, 22), (-224, -320, 56, 30), (-170, -340, 42, 20)], "the Still Air", rough=0.17)
+for k in range(24): a = k * 2.4; q = 10 + 34 * ((k * 7) % 11) / 11; G.put("rocks", [-224 + 1.6 * q * math.cos(a), -328 + 0.8 * q * math.sin(a), FL + 3 + (k * 3) % 14, 0.35 + 0.12 * (k % 4), 0.4])   # stones hanging in the air
+for k in range(9): a = k * 0.9; G.put("remains", [-224 + 26 * math.cos(a), -324 + 18 * math.sin(a), FL + 0.4])
+G.put("glows", [-226, -318, FL + 9, *RAINC, 55, 16, 0])
+G.lair(-190, -330, FL, 24, "undead", "Ghoul Stalker", "you hear your own heart, and then you hear it from over there", 7)
+G.vista((-306, -346, FL + 1.7), (-226, -318, FL + 9), "one white feather, lit, thirty feet up, not falling")
+q = G.on(-330, -400); G.way([(q[0], q[1], q[2]), (-312, -380, FL), (-296, -360, FL)], "the way off the Plunge road into the Still Air", r=2.4)
+G.way([(-196, -276, FL), (-170, -220, FL), (-140, -170, FL), (GF[0] - GW / 2 + 12, GF[1] - 80, FL)], "a way out of the Still Air toward the sound of the Fall", r=2.4)
+G.nook([(-262, -306, FL), (-280, -280, FL), (-306, -270, FL - 3), (-324, -284, FL - 3)], "a whistle that still has its note in it", RAINC)
+
+# ---- who lives where
+G.district("the Hermit's Rest", "a chapel cut beside a stream, its lamps never out", "lamplit", "the chapel", None, ())
+G.note_camp(HR[0] + 30, HR[1] - 26, FL, "the Hermit's Rest, a safe camp"); G.folk(CH[0], CH[1] + 14, FL, [("elder", "human")])
+G.shortcut([(GF[0] + 60, FY - 14, FL), (70, 160, FL), (60, 300, FL), (10, 400, FL), (HR[0] + 48, HR[1] - 26, FL)], "the hermit's path", "a gate with no lock, only a request, on the hermit's side", r=2.0)
+G.district("the Plunge Pool", "a pool of spray under a river's fall", "daylit, a little", "the Plunge", None, ())
+G.district("the Great Fall", "a cavern 300 ft tall, a river falling the whole height of it into a gorge", "blue and loud", "the Great Fall", None, ("elementals", "monster-folk"))
+G.lair(GF[0] + 60, GF[1] - 80, FL, 26, "elementals", "Thunder Spirit", "the sound of the Fall, walking about")
+G.district("the Stone Forest", "limestone pillars standing close as trees", "dim, daylit in places", "the thickest pillar", None, ("insects", "reptiles", "beasts"))
+G.lair(SFo[0] - 50, SFo[1] + 40, FL, 28, "beasts", "Giant Bat", "the forest's birds")
+G.lair(MT[0] - 60, MT[1] + 60, FL - 1, 14, "sea", "Giant Frog", "the first pool, and the best one")
+G.district("the Sinkholes", "caves whose floors fall away into pits", "dim, firelit", "the biggest pit", None, ("insects", "undead"))
+G.lair(*SK[3][:3], 14, "insects", "Dragonfly Knight", "it hovers over the pit so you'll look up")
+G.district("the Windstair", "a tall cleft with the wind roaring up it", "daylit from the top", "the top ledge", None, ("monster-folk", "elementals"))
+G.reward(WS[0], WS[1] + 94, FL + 48, "a glider, patched, with room for one", SKYB)
+G.district("the Old Cisterns", "a maze of cut channels, some still running", "mostly dark", "the running channel", None, ("sea", "ooze"))
+G.lair(*go(SW[34]), 5, "ooze", "Glow Slime", "it's the only light down here, and it knows")
+G.district("the Drip Caves", "caves where the plateau's rain comes through in threads", "dim green", "the threads", None, ("plants", "sea"))
+G.lair(*SE[4][:3], 10, "plants", "Thorn Wolf", "moss with teeth")
+G.district("the Cataract Stair", "a stair beside a cascade", "firelit", "the cascade", None, ())
+G.rename({"Plunge Pool": "the Plunge Pool", "Great Fall": "the Great Fall", "Stone Forest": "the Stone Forest", "Mist Terraces": "the Mist Terraces", "Hermit's Rest": "the Hermit's Rest", "Sinkholes": "the Sinkholes", "Windstair": "the Windstair", "Cataract Stair": "the Cataract Stair", "Old Cisterns": "the Old Cisterns", "Drip Caves": "the Drip Caves"})
+G.view("bottom-of-the-sky", (58, 742, BZ + 1.7), (-40, 764, BZ + 4))
+G.view("hanging-orchard", (206, 60, FL + 1.7), (276, 98, FL + 14))
+G.view("still-air", (-290, -350, FL + 1.7), (-226, -320, FL + 8), "torch")
+G.finish("undersky-floor-2", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

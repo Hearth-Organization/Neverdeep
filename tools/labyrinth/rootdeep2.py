@@ -18,6 +18,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("Rootdeep, floor 2: the Underbloom", 0.8, 6002)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -62,7 +63,7 @@ def root(pts, r0, r1, rough=0.3):
     while t <= 1.0:
         r = r0 + (r1 - r0) * t
         F.d["rocks"].append([*bez(t), r, rough])
-        t += max(0.003, r * 0.45 / max(L, 1))
+        t += max(0.003, r * 0.7 / max(L, 1))
 
 
 def hanging(x, y, z, spread, n, col=ROOTCOL, longest=12):
@@ -72,8 +73,8 @@ def hanging(x, y, z, spread, n, col=ROOTCOL, longest=12):
 # ---------------- the Stair Foot (south) ----------------
 SF = (0.0, -700.0)
 F.cave(SF[0], SF[1], FL, 22, "the Stair Foot", "Stair Foot", rough=0.3, height=18)
-F.add("stairs", {"what": "the Hollow Stair, down from the Rootways", "from": [0.0, -660.0, FL + 30], "to": [0.0, -686.0, FL], "width": 5, "height": 7})
-F.places.append((0.0, -660.0, FL + 30, 6, "the Hollow Stair: the way up to floor 1", "Stair Foot"))
+F.add("stairs", {"what": "the Hollow Stair, down from the Rootways", "from": [0.0, -632.0, FL + 30], "to": [0.0, -686.0, FL], "width": 5, "height": 7})
+F.places.append((0.0, -632.0, FL + 30, 6, "the Hollow Stair: the way up to floor 1", "Stair Foot"))
 fire(SF[0] - 6, SF[1] - 6, FL)
 fire(SF[0] + 6, SF[1] - 6, FL)
 hanging(SF[0], SF[1], FL + 17, 12, 10)
@@ -268,5 +269,99 @@ F.d["views"].update({
     "root-spiral": {"eye": [RS[0] - 30, RS[1] - 12, FL + 14], "look": [RS[0] + 20, RS[1] + 6, FL - 50], "float": True},
 })
 out = f"{REPO}/data/labyrinths/rootdeep-floor-2.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"plants": ["Wood", "Bloom", "Grove", "Spore", "Thorn", "Maw"], "insects": ["Dust", "Silk", "Hive", "Horn"], "crawlers": ["Weaver", "Colony", "Hunter"], "elementals": ["Water", "Earth"], "sea": ["Swamp"], "beasts": ["Tails", "Ratkin", "Plague"], "ooze": ["Jelly", "Sticky"], "spirits": ["Haunt", "Light"], "undead": ["Rot"], "goblin-kin": ["Tribe"]}
+G.facing_in, G.came_from = 90, "rootdeep-floor-1"
+G.campers = [("gardener", "elf"), ("brewer", "elf"), ("carpenter", "human")]
+START = G.entry("the Hollow Stair, down from the Rootways", (0, SF[1] - 74, FL + 24), (0, SF[1] - 19, FL), 5, 7)
+G.dig(-2.5, SF[1] - 19.6, FL, 2.5, SF[1] - 6, FL + 6, "the Hollow Stair's foot", 0.4)
+go = G.bend([(-640, -660, -288, -404, 12, 170)])
+HONEY, ROT_ = [1.0, 0.78, 0.4], [0.6, 0.55, 0.5]
+# the roots over the chasm that start at the rim: their backs made level enough to walk
+for a, b in RB:
+    if a[2] > FL - 3:
+        ym = (a[1] + b[1]) / 2; G.fill(a[0] - 2, ym - 2, FL - 2.6, b[0] + 2, ym + 2, FL - 0.1, "the back of a root bridge", built=False)
+        for e, y in ((-1, a[1]), (1, b[1])): G.dig(CX + e * (CW / 2 - 6), min(y, ym) - 2, FL - 0.1, CX + e * (CW / 2 + 14), max(y, ym) + 2, FL + 5, "the way on to a root bridge", 0.5)
+
+# the Root Spiral made a road: a ledge round from the way in, then down on the root's back to the water
+def _sp(a, z, w=2.7): x, y = RS[0] + math.cos(a) * 34, RS[1] + math.sin(a) * 34; G.fill(x - w, y - w, z - 2.4, x + w, y + w, z, "the Root Spiral's walk", built=False)
+for i in range(82): _sp(math.pi / 2 + 4.712 * i / 81, FL + 2.4 * i / 81)
+for i in range(1, 262): t = i / 220; _sp(t * 2.2 * math.tau, max(FL + 2.5 - t * 62, FL - 66.6))
+G.dig(RS[0] - 5, RS[1] + 31, FL, RS[0] + 5, RS[1] + 54, FL + 5, "the way in to the Root Spiral from the north", 0.4); G.fill(RS[0] - 5, RS[1] + 36.5, FL - 3, RS[0] + 5, RS[1] + 54, FL, "the way in to the Root Spiral from the north: its floor")
+for q in G.d["pools"]:
+    if "Spiral's foot" in q["what"]: q["size"] = [84, 84]
+G.d["stairs"] = [q for q in G.d["stairs"] if "the Spiral Stair" not in q.get("what", "")]
+G.dig(RS[0] + 30, RS[1] - 4, FL - 65.2, RS[0] + 48, RS[1] + 4, FL - 58, "the way out at the Spiral's foot", 0.4)
+G.fill(RS[0] + 26, RS[1] - 4, FL - 69, RS[0] + 29, RS[1] + 4, FL - 66, "the shelf at the Spiral's foot", built=False); G.fill(RS[0] + 29, RS[1] - 4, FL - 69, RS[0] + 48, RS[1] + 4, FL - 65.3, "the shelf at the Spiral's foot", built=False)
+G.put("stairs", {"what": "the Spiral Stair, down to floor 3", "from": [RS[0] + 47, RS[1], FL - 65.3], "to": [RS[0] + 107, RS[1], FL - 95.3], "width": 5, "height": 7})
+G.dig(RS[0] + 28, RS[1] + 6, FL + 0.3, RS[0] + 52, RS[1] + 14, FL + 5, "the way in to the Root Spiral from the east", 0.4); G.fill(RS[0] + 36.5, RS[1] + 6, FL - 3, RS[0] + 52, RS[1] + 14, FL + 0.3, "the way in to the Root Spiral from the east: its floor")
+for k in range(9): fire(RS[0] + math.cos(math.pi / 2 + k * 0.58) * 31.8, RS[1] + math.sin(math.pi / 2 + k * 0.58) * 31.8, FL + 0.27 * k)
+
+# ---- the Elder Stump (north-east): the guardian's hall
+G.district("the Elder Stump", "a cavern 650 ft across with one stump in it, 180 ft wide, its rings worn into steps; something is sitting on top", "green and gold", "the Stump", (480, 610, FL, 70, "the Elder Stump"), ("plants", "insects"))
+ES = (480, 610)
+G.cavern(FL, [(ES[0], ES[1], 98, 52)], "the Elder Stump", rough=0.12, label=False)
+for r, hgt in ((29, 0.8), (27, 1.6), (25, 2.4), (23, 3.2), (21, 4.0), (19, 4.8), (17, 5.6)):   # its rings, as discs laid in strips
+    for k in range(-int(r / 3), int(r / 3) + 1):
+        w = math.sqrt(max(r * r - (k * 3) ** 2, 0))
+        if w > 1.5: G.fill(ES[0] - w, ES[1] + k * 3 - 1.5, FL - 1, ES[0] + w, ES[1] + k * 3 + 1.5, FL + hgt, "a ring of the Elder Stump", built=False)
+for k in range(9): a = k * 0.698; root([(ES[0] + 27 * math.cos(a), ES[1] + 27 * math.sin(a), FL + 2), (ES[0] + 44 * math.cos(a + 0.15), ES[1] + 44 * math.sin(a + 0.15), FL + 2.5), (ES[0] + 72 * math.cos(a + 0.05), ES[1] + 72 * math.sin(a + 0.05), FL - 2)], 3.4, 1.2, 0.15)
+G.caps(ES[0], ES[1], FL, 86, 26, SAP, tall=6, seed=8); hanging(ES[0], ES[1], FL + 48, 26, 20, MOSS, 22)
+G.roof_light(ES[0], ES[1], FL + 40, HONEY, 1800, 140)
+for a in (0.8, 2.4, 3.9, 5.5): G.roof_light(ES[0] + 64 * math.cos(a), ES[1] + 64 * math.sin(a), FL + 34, MOSS, 600, 80)
+G.guardian(ES[0], ES[1], FL + 5.6, 24, "the Old King, a World Root that was cut down once and has been careful since", "plants", "the top of the Elder Stump")
+G.way([(HT[0] + 122, HT[1] + 16, FL), (190, 600, FL), (270, 620, FL), (340, 616, FL), (394, 612, FL)], "the king's road, from the Hollow Town to the Elder Stump", r=3.2)
+q = nearest(SW, (700, 360)); G.way([(ES[0] + 78, ES[1] - 40, FL), (610, 520, FL), (680, 440, FL), tuple(q[:3])], "the way from the Seepways to the Elder Stump", r=2.6)
+G.nook([(ES[0] + 40, ES[1] + 82, FL), (540, 720, FL), (580, 736, FL + 3), (606, 720, FL + 3)], "the axe", HONEY)
+
+# ---- the Withered Quarter (west of the bridges): where the roots died
+G.district("the Withered Quarter", "a black cavern 560 ft long, dead roots standing in it like a burnt wood, houses among them with their doors nailed shut from outside", "truly dark", "the Nailed House", (-220, 250, FL, 50, "the Withered Quarter"), ("undead", "spirits", "beasts"))
+G.cavern(FL, [(-270, 240, 46, 22), (-210, 262, 54, 26), (-150, 240, 42, 20)], "the Withered Quarter", rough=0.17)
+for k in range(26): a = k * 2.4; q = 8 + 34 * ((k * 7) % 11) / 11; G.put("spires", {"at": [-212 + 1.7 * q * math.cos(a), 252 + 0.9 * q * math.sin(a), FL - 0.4], "height": 9 + (k % 5) * 2.6, "radius": 1.1})
+for x, y in ((-262, 250), (-218, 270), (-178, 236)):
+    G.fill(x - 5, y - 4.5, FL - 1, x + 5, y + 4.5, FL + 6, "a dead house", built=True); G.dig(x - 4.2, y - 3.7, FL, x + 4.2, y + 3.7, FL + 5, "inside a dead house"); G.dig(x - 1.1, y - 5, FL, x + 1.1, y - 3, FL + 2.8, "a dead house's door"); G.put("remains", [x + 2, y + 1, FL + 0.4])
+G.put("glows", [-218, 272, FL + 2, 0.7, 0.9, 0.4, 50, 14, 0])
+G.lair(-214, 246, FL, 24, "undead", "Corpse Brute", "whoever was nailed in; it's been three hundred years and the nails were iron", 8)
+q = G.on(-300, 90); G.way([(-280, 208, FL), (-300, 160, FL), (-304, 120, FL), (q[0], q[1], q[2])], "the shut road, up from the way to the Bloom Cavern", r=2.4)
+G.way([(-116, 246, FL), (-86, 250, FL), (-58, 252, FL)], "a gap in the boards, to the chasm's rim", r=2.2)
+G.nook([(-234, 306, FL), (-240, 340, FL), (-220, 366, FL - 3), (-196, 370, FL - 3)], "the hammer, and one nail left", [0.7, 0.9, 0.4])
+
+# ---- ways on, and the two deepway gates
+G.exit(RS[0] + 105, RS[1], FL - 94.4, "the Spiral Stair, at the foot of the Root Spiral", "floor 3", ("the horn cut into the Elder Stump's heartwood: blow it, and the roots let go of the Spiral Stair", (ES[0] - 6, ES[1] + 5, FL + 5.6)), facing=0)
+q = max(SW, key=lambda e: e[0]); gx = q[0] + q[3] + 26
+G.dist = "the Seepways"; G.way([(q[0] + q[3] * 0.6, q[1], q[2]), (gx - 8, q[1], q[2])], "a wet passage that tastes of salt", r=2.4); G.hall(gx, q[1], q[2], 20, 20, 10, "the Salt Door"); G.gate(gx + 3, q[1], q[2], "the Mangrove Stair", "rootdeep-floor-2", facing=0)
+G.dist = "the Bloom Cavern"; G.way([(BC[0] - 88, BC[1] + 10, FL), (-636, 136, FL), (-660, 140, FL)], "the passage behind the shut flower", r=2.6); G.hall(-672, 140, FL, 20, 20, 10, "the Shut Flower"); G.gate(-675, 140, FL, "the Night Orchard", "rootdeep-floor-2", facing=180)
+
+G.district("the Hollow Town", "an elf town built among roots, lamps in the windows", "lamplit", "the town fire", None, ())
+G.note_camp(HT[0] + 4, HT[1] - 4, FL, "the Hollow Town's fire, a safe camp"); G.folk(HT[0] - 12, HT[1] + 6, FL, [("elder", "elf"), ("innkeeper", "elf"), ("weaver", "elf"), ("of the watch", "elf"), ("apothecary", "elf")])
+G.shortcut([(SF[0] + 18, SF[1] + 6, FL), (110, -640, FL), (200, -520, FL), (260, -400, FL), tuple(nearest(HGd, (250, -300))[:3])], "the gardeners' slope", "a root gate, tied on the gardens' side", r=2.2)
+
+# ---- who lives where
+G.d["unreached"] += [{"box": [RS[0] - 50, RS[1] - 50, RS[0] + 50, RS[1] + 50], "above": FL + 15, "why": "pockets over the Root Spiral's mouth"},
+{"box": [CX - 48, CY0 - 48, CX + 48, CY1 + 48], "below": FL - 1.5, "why": "the Root Chasm: a deadly drop, and roots grown across too far down to reach"},
+                     {"box": [HT[0] - 100, HT[1] - 100, HT[0] + 100, HT[1] + 100], "above": FL + 2, "why": "the roofs of the Hollow Town"},
+                     {"box": [ES[0] - 80, ES[1] - 80, ES[0] + 80, ES[1] + 80], "above": FL + 6.2, "why": "over the Elder Stump"}]
+G.district("the Stair Foot", "a root-hung cave", "firelit", "the fires", None, ())
+G.district("the Root Bridges", "a chasm a third of a mile long, crossed on the backs of roots", "green from below, gold above", "the middle root", None, ("insects", "plants"))
+G.lair(CX + CW / 2 + 14, 110, FL, 8, "insects", "Giant Hornet", "a nest under the third root")
+G.district("the Bloom Cavern", "a cavern of great glowing flowers", "pink and violet", "the tallest flower", None, ("plants", "insects"))
+G.lair(BC[0] + 20, BC[1] - 30, FL, 26, "plants", "Alraune", "the tallest flower")
+G.district("the Seepways", "narrow wet tunnels, a pool in every hollow", "dim green", "the pools", None, ("sea", "elementals", "ooze"))
+G.lair(*SW[8][:3], 9, "sea", "Bullfrog", "a chorus, one of whom isn't singing")
+G.district("the Root Spiral", "a root as thick as a road winding down round a shaft", "gold and green", "the Root Spiral", None, ("crawlers",))
+G.lair(RS[0] - 34, RS[1] - 10, FL - 66, 8, "crawlers", "Phase Spider", "waiting at the bottom for whatever slips")
+G.district("the Root Cellars", "the elves' stores", "lamplit", "the barrels", None, ("beasts", "goblin-kin"))
+G.lair(*go(RC[50]), 5, "beasts", "Rat King", "it has the keys")
+G.district("the Mushroom Glade", "caves of mushrooms as tall as trees", "gold and green", "the tallest cap", None, ("plants", "insects"))
+G.lair(*MG[4][:3], 13, "plants", "Glowcap Colony", "the glade is one thing")
+G.district("the Hanging Gardens", "caves curtained with glowing bulbs", "every colour", "the longest curtain", None, ("insects", "crawlers"))
+G.lair(*HGd[4][:3], 14, "crawlers", "Weaver Spider", "the curtains with nothing glowing in them")
+G.rename({"Stair Foot": "the Stair Foot", "Root Bridges": "the Root Bridges", "Hollow Town": "the Hollow Town", "Bloom Cavern": "the Bloom Cavern", "Seepways": "the Seepways", "Root Spiral": "the Root Spiral", "Root Cellars": "the Root Cellars", "Mushroom Glade": "the Mushroom Glade", "Hanging Gardens": "the Hanging Gardens", "Underbloom": "the Root Bridges"})
+G.view("elder-stump", (ES[0] - 80, ES[1] - 4, FL + 1.7), (ES[0], ES[1], FL + 9))
+G.view("withered-quarter", (-290, 232, FL + 1.7), (-216, 262, FL + 4), "torch")
+G.view("root-bridge-walk", (CX - 36, (RB[4][0][1] + RB[4][1][1]) / 2, FL + 1.7), (CX + 30, (RB[4][0][1] + RB[4][1][1]) / 2, FL + 3))
+G.finish("rootdeep-floor-2", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

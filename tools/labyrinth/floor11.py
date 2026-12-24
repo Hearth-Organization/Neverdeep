@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 11: the Fossil Sea", 0.8, 1111)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -235,5 +236,94 @@ F.d["views"].update({
     "skull": {"eye": [LS[0] - 105, LS[1] + 18, FL + 7], "look": [LS[0] + 10, LS[1], FL + 14], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-11.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"sea": ["Current", "Drift", "Shell", "Reef"], "undead": ["Vermin", "Bone", "Hunger"], "crawlers": ["Coil", "Stinger", "Hunter"], "reptiles": ["Serpent", "Tide", "Scale"], "elementals": ["Earth", "Water"], "spirits": ["Pack", "Noise"], "constructs": ["Hoard"], "ooze": ["Sticky"]}
+G.facing_in, G.came_from = 0, "neverdeep-floor-10"
+G.campers = [("scribe", "elf"), ("carter", "beastfolk"), ("apothecary", "human")]
+START = (-1077, 0, FL + 38.3)
+AMB, SEA = [1.0, 0.66, 0.22], [0.3, 0.85, 0.8]
+
+# ---- the Whale's Fall (south-east): a thing that died, and everything that came to live in it; the guardian's hall
+G.district("the Whale's Fall", "a cavern 900 ft long with a whale's bones down the middle of it, the ribs making a street", "sea-green", "the Whale", (420, -500, FL, 80, "the Whale's Fall"), ("sea", "undead"))
+WF = (420, -500)
+G.cavern(FL, [(WF[0] - 90, WF[1] + 10, 62, 34), (WF[0], WF[1], 84, 48), (WF[0] + 90, WF[1] - 24, 66, 38)], "the Whale's Fall", rough=0.13, label=False)
+for k in range(17):   # the backbone, bowed, and a pair of ribs from every joint, big enough to walk between
+    t = k / 16; x = WF[0] - 104 + 200 * t; y = WF[1] + 10 - 30 * t; R = 8 + 11 * math.sin(math.pi * min(1, t * 1.25 + 0.08)) if t < 0.74 else 0
+    G.put("rocks", [x, y, FL + (R + 5 if R else 7 - 18 * (t - 0.74)), 2.7 - 1.2 * t, BONE])
+    if R and k % 1 == 0:
+        for j in range(12):
+            a = (j + 0.5) / 12 * 1.45
+            for e in (-1, 1): G.put("rocks", [x + 1.5 * math.sin(a), y + e * R * math.sin(a * 1.08) * 1.12, FL + 2 + (R + 2.5) * math.cos(a), 1.25, BONE])
+for k in range(9):   # its skull, long and low, west
+    G.put("rocks", [WF[0] - 112 - k * 3.4, WF[1] + 11 + (k % 2) * 0.6, FL + 5.5 - 0.3 * k, 5.4 - 0.36 * k, BONE])
+for k in range(12):
+    x = WF[0] - 90 + k * 15; G.put("glows", [x, WF[1] + 6 - 2 * k, FL + 3, *SEA, 190, 34, 0]); G.put("crystals", {"at": [x, WF[1] + (22 if k % 2 else -24), FL], "count": 5, "size": 1.0, "color": SEA})
+for x in (WF[0] - 80, WF[0], WF[0] + 84): G.roof_light(x, WF[1], FL + 32, SEA, 900, 120)
+G.caps(WF[0], WF[1], FL, 78, 26, SEA, tall=4.5, seed=11)
+G.guardian(WF[0] + 34, WF[1] - 26, FL, 40, "the Heir of the Fall, a Ship Breaker that hatched in the whale and has never seen the sea", "sea", "among the ribs of the Whale's Fall")
+G.way([(CG[0] + 182, CG[1] - 16, FL), (60, -580, FL), (160, -540, FL), (240, -506, FL), (276, -494, FL)], "the way from the Coral Ghosts to the Whale's Fall", r=3.2)
+G.way([(LS[0] + 40, LS[1] - 146, FL), (470, -210, FL), (456, -300, FL), (436, -380, FL), (430, -424, FL)], "the way from the Skull's cavern to the Whale's Fall", r=3.0)
+G.nook([(548, -560, FL), (580, -600, FL + 3), (560, -640, FL + 5), (530, -650, FL + 5)], "a harpoon head, and the hand still on it", SEA)
+
+# ---- the Amber Drip (north-west): resin caves with the sea's old lodgers in the walls
+G.district("the Amber Drip", "caves hung with amber, a shape in every drop and some of them the size of carts", "gold, from inside the walls", "the Great Drop", (-800, 520, FL, 60, "the Amber Drip"), ("ooze", "crawlers"))
+AD = [(-700, 440, 34, 20), (-770, 500, 46, 28), (-850, 470, 36, 22), (-880, 560, 40, 24), (-800, 600, 34, 20)]
+G.cavern(FL, AD[:3], "the Amber Drip", rough=0.18); G.cavern(FL + 3, AD[3:], "the Upper Drip", rough=0.18)
+G.way([(-860, 500, FL), (-866, 516, FL + 1), (-872, 530, FL + 3)], "the slope up to the Upper Drip", r=3)
+for k in range(30):
+    c = AD[k % 5]; a = k * 2.4; q = c[2] * (0.35 + 0.5 * ((k * 7) % 10) / 10); x, y = c[0] + q * math.cos(a), c[1] + q * math.sin(a); z = FL + (3 if k % 5 > 2 else 0)
+    if k % 3: G.put("spires", {"at": [x, y, z + c[3] * 0.92], "height": 3 + (k % 4) * 1.6, "radius": 0.9, "down": True}); G.put("crystals", {"at": [x, y, z + c[3] * 0.8 - 2], "count": 3, "size": 0.9, "color": AMB, "down": True})
+    else: G.put("rocks", [x, y, z + 0.8, 1.6 + (k % 5) * 0.3, 0.04]); G.put("glows", [x, y, z + 2.8, *AMB, 90, 20, 0])
+G.put("rocks", [-770, 506, FL + 5, 6.5, 0.03]); G.put("crystals", {"what": "the Great Drop", "at": [-770, 500, FL + 9], "count": 10, "size": 2.4, "color": AMB}); G.put("glows", [-770, 498, FL + 14, *AMB, 1100, 90, 0])
+G.lair(-880, 566, FL + 3, 24, "ooze", "Snare Ooze", "the drip that is still dripping", 6)
+G.way([(SF[0] + 10, SF[1] + 226, FL), (-680, 300, FL), (-694, 360, FL), (-698, 414, FL)], "the way from the Salt Flats to the Amber Drip", r=3)
+G.way([(-672, 456, FL), (-600, 500, FL), (-540, 520, FL), (CS[0] - 164, CS[1] + 6, FL)], "the way from the Coiled Shell to the Amber Drip", r=2.8)
+G.dist = "the Amber Drip"; G.cavern(FL + 3, [(-700, 640, 18, 9)], "the Collectors' Cave", label=False); G.way([(-770, 612, FL + 3), (-740, 626, FL + 3), (-714, 638, FL + 3)], "the way to the Collectors' Cave", r=1.9)
+G.camp(-700, 640, FL + 3, "the Collectors' Cave, a safe camp", seats=4)
+
+# ---- the Black Trench (north-east): the old sea's deepest place, and still dark as it
+G.district("the Black Trench", "a rift 700 ft long through black mud-rock, a ledge road down one side and up the other", "truly dark", "the Trench Bridge", (300, 480, FL, 60, "the Black Trench"), ("sea", "reptiles", "undead"))
+G.cavern(FL, [(200, 420, 50, 24), (270, 480, 60, 30), (350, 520, 62, 30), (430, 580, 48, 24)], "the Black Trench", rough=0.16)
+G.chasm(296, 412, 320, 600, FL, 80, "the Black Trench's deep", glow=[0.15, 0.4, 0.42], roof=14, rough=2.4)
+G.stone_bridge((291, 500), (325, 500), FL, 3, "the Trench Bridge", rail=False, thick=3)
+G.rope_bridge((294, 452, FL), (322, 462, FL), 2.0, "the salvagers' rope bridge")
+for k in range(8):   # black chimneys along its lips, two of them warm
+    x, y = (286 - 5 * (k % 2), 420 + k * 20) if k % 2 else (330 + 4 * (k % 3), 430 + k * 19)
+    if abs(y - 500) > 8 and abs(y - 457) > 9: G.put("spires", {"at": [x, y, FL - 0.4], "height": 7 + 3 * (k % 3), "radius": 1.6})
+G.put("glows", [402, 560, FL + 2.5, 0.35, 0.95, 0.85, 70, 20, 0])
+G.lair(410, 566, FL, 26, "reptiles", "Three-Headed Serpent", "one light, dangling, and three mouths behind it", 7)
+G.vista((276, 484, FL + 1.7), (402, 560, FL + 2.5), "one small green light on the far side, swaying")
+G.way([(LS[0] - 60, LS[1] + 146, FL), (330, 220, FL), (270, 300, FL), (220, 372, FL), (212, 388, FL)], "the way from the Skull to the Black Trench", r=2.8)
+G.way([(CS[0] + 166, CS[1] + 30, FL), (-60, 520, FL), (40, 480, FL), (120, 440, FL), (160, 426, FL)], "the way from the Coiled Shell to the Black Trench", r=2.8)
+G.nook([(460, 600, FL), (500, 620, FL - 4), (530, 600, FL - 8), (560, 610, FL - 8)], "a pearl that was a whole village's pay", SEA)
+
+G.exit(LS[0] + 46, LS[1], FL - 27, "the Jaw Stair, down the Leviathan's throat", "floor 12", ("the tooth-lever in the whale's skull, that opens the Leviathan's jaw", (WF[0] - 118, WF[1] + 2, FL)), facing=0)
+G.shortcut([(RB[0] + 166, 6, FL), (-70, 70, FL), (20, 200, FL), (110, 330, FL), (170, 400, FL)], "the salvagers' road", "a gate of driftwood, tied shut on the Trench's side", r=2.2)
+
+G.d["unreached"] += [{"box": [RB[0] - 172, RB[1] - 46, RB[0] + 160, RB[1] + 46], "above": FL + 2, "why": "the sea-dragon's ribs"},
+                     {"box": [WF[0] - 150, WF[1] - 40, WF[0] + 110, WF[1] + 40], "above": FL + 2, "why": "the whale's bones"},
+                     {"box": [LS[0] - 120, LS[1] - 40, LS[0] + 60, LS[1] + 40], "above": FL + 2, "why": "the Leviathan's skull"},
+                     {"box": [CS[0] - 125, CS[1] - 125, CS[0] + 125, CS[1] + 125], "above": FL + 3, "why": "the top of the Coiled Shell's wall"}]
+# ---- who lives where
+G.district("the Shell Gate", "a round chamber ridged like the inside of a shell", "firelit", "the ribs", None, ())
+G.district("the Salt Flats", "a white cavern 1,570 ft across, pillars of salt standing in it", "pale, firelit", "the salt pillars", None, ("crawlers", "elementals"))
+G.lair(SF[0] - 60, SF[1] - 120, FL, 28, "crawlers", "Scorpion Knight", "tracks that start in the middle")
+G.district("the Rib Hall", "a hall with a sea-dragon's bones in its floor", "firelit", "the ribs", None, ("undead",))
+G.lair(RB[0] + 20, RB[1] - 6, FL, 18, "undead", "Grave Dragon", "it's only partly in the floor", 4)
+G.district("the Coiled Shell", "a cavern with a spiral wall you follow to its heart", "firelit", "the shell's heart", None, ("sea", "ooze"))
+G.lair(CS[0] + 6, CS[1] - 4, FL, 7, "sea", "Shell Paladin", "the shell's second owner", 3)
+G.district("the Coral Ghosts", "a dead coral forest, white, points of light at its tips", "pale blue", "the tallest ghost", None, ("spirits", "sea"))
+G.lair(CG[0] - 60, CG[1] - 60, FL, 28, "sea", "Coral Guardian", "the one tree that's still growing")
+G.district("the Tide Caves", "caves with a tide in them and no sea", "teal from the pools", "the pools", None, ("sea",))
+G.lair(*TD[7][:3], 14, "sea", "Tide Serpent", "it comes in with the tide")
+G.district("the Leviathan's Skull", "a cavern round a skull with a stair in its throat", "firelit, two lamps for eyes", "the Skull", None, ("undead", "reptiles"))
+G.lair(LS[0] - 20, LS[1] + 100, FL, 20, "undead", "Bone Dragon", "it wants a bigger head")
+G.rename({"Shell Gate": "the Shell Gate", "Salt Flats": "the Salt Flats", "Rib Hall": "the Rib Hall", "Coiled Shell": "the Coiled Shell", "Coral Ghosts": "the Coral Ghosts", "Tide Caves": "the Tide Caves", "Leviathan's Skull": "the Leviathan's Skull"})
+G.view("whales-fall", (WF[0] - 84, WF[1] - 8, FL + 1.7), (WF[0] + 20, WF[1] - 8, FL + 9))
+G.view("amber-drip", (-735, 510, FL + 1.7), (-770, 503, FL + 8))
+G.view("black-trench", (270, 478, FL + 1.7), (350, 510, FL + 1), "torch")
+G.finish("neverdeep-floor-11", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

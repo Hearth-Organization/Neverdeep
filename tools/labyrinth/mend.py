@@ -312,7 +312,7 @@ def settle(d):
     raw = [x["at"] for k in ("lairs", "people", "rewards", "exits") for x in d.get(k, [])] + [d["start"]]
     raw += [e["opened_by"]["at"] for e in d["exits"] if "opened_by" in e]
     if "guardian" in d:
-        a = d["guardian"]["at"]; raw += [a, [a[0] + 5, a[1] + 4, a[2]]]
+        a = d["guardian"]["at"]; raw += [a, *(d.get("hoard") or [[a[0] + 5, a[1] + 4, a[2]]])]
     out, lost, used = [], [], []
     for p in raw:
         best = None
@@ -345,7 +345,7 @@ def settle(d):
     S = I1[:: max(1, len(I1) // 60000)]; Q = P(S); far = g.dist[S]; tree = cKDTree(Q)
     for j in np.argsort(-far):
         v = Q[j]
-        if len(tips) >= 14:
+        if len(tips) >= 14 + 2 * len(d.get("hoard", [])):   # deeper is richer
             break
         if any(math.dist(v, q) < 90 for q in tips) or any(math.dist(v, q[3:]) < 30 for q in out) or any(math.dist(v, q) < 40 for q in calm):
             continue

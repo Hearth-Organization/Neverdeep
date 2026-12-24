@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 12: the Hanging City", 0.8, 1212)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -77,9 +78,9 @@ for li, z in enumerate(LEVELS):
         for y in range(int(-RL / 2 + 40), int(RL / 2 - 30), 40):
             fire(RX + side * (RW / 2 + 2), y + 10, z)        # lamps along the ledge's edge
         if li < len(LEVELS) - 1:                              # stairs down the wall to the next ledge
-            for k, ys in enumerate((-RL / 2 + 60, 0 + side * 40, RL / 2 - 70)):
+            for k, ys in enumerate((-RL / 2 + 60, 0 + side * 40, RL / 2 - 100)):
                 y0 = ys + side * 10
-                F.add("stairs", {"what": "a stair down the wall of the Hanging City", "from": [RX + side * (RW / 2 + 5), y0, z], "to": [RX + side * (RW / 2 + 5), y0 + 30, LEVELS[li + 1]], "width": 3, "height": 4})
+                F.add("stairs", {"what": "a stair down the wall of the Hanging City", "from": [RX + side * (RW / 2 + 5), y0, z], "to": [RX + side * (RW / 2 + 5), y0 + 46, LEVELS[li + 1]], "width": 3, "height": 4})
     # rope bridges across the Rift at this level
     for y in r2.sample(range(int(-RL / 2 + 50), int(RL / 2 - 50), 20), 3):
         F.d["bridges"].append({"from": [RX - RW / 2 - 2, y, z], "to": [RX + RW / 2 + 2, y + r2.uniform(-8, 8), z], "width": 2.0})
@@ -236,5 +237,100 @@ F.d["views"].update({
     "last-ledge": {"eye": [RX + 6, LL[1] - 22, LEVELS[-1] + 2], "look": [RX, LL[1] + 120, LEVELS[-1] + 45], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-12.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"undead": ["Blood", "Gravemage", "Bone", "Rot"], "spirits": ["Noise", "Haunt", "Fallen", "Pact"], "oddities": ["Glass", "Dark"], "crawlers": ["Weaver", "Hunter"], "constructs": ["Strings", "Hoard", "Gears"], "monster-folk": ["Underdark"], "goblin-kin": ["Knife", "Hex"], "plants": ["Spore", "Maw"], "beasts": ["Ratkin", "Wing"]}
+G.facing_in, G.came_from = 0, "neverdeep-floor-11"
+G.campers = [("innkeeper", "elf"), ("tailor", "human"), ("trader", "demon")]
+START = (-557, 0, FL + 28.5)
+go = G.bend([(-460, -440, -220, -260, 11, 150)], hold=[(VC[0], VC[1], 24)])
+for q in [q for q in G.d["stairs"] if q["what"] == "a stair down the wall of the Hanging City"]:   # where each comes out through the street's roof, built on down to the street
+    a_, c_ = q["from"], q["to"]; t_ = 1 - 10.2 / (a_[2] - c_[2]); top_ = [a_[i] + (c_[i] - a_[i]) * t_ for i in range(3)]
+    G.steps(top_, c_, 3, c_[2], "a stair down the wall of the Hanging City, its last flight", landing=0.5)
+PLUM, LAMP = [0.75, 0.4, 0.95], [1.0, 0.74, 0.42]
+
+# ---- the Playhouse (south-west): the city's theatre, still between acts; the guardian's hall
+G.district("the Playhouse", "a round theatre 430 ft across cut in the rock, nine rows of stone seats stepping down to a lit stage", "dark in the seats, bright on the stage", "the Stage", (-560, -700, FL, 60, "the Playhouse"), ("constructs", "spirits"))
+PH_ = (-560, -700)
+G.cavern(FL, [(PH_[0], PH_[1], 64, 46)], "the Playhouse", rough=0.06, label=False)
+G.dig(PH_[0] - 44, PH_[1] - 30, FL - 7.2, PH_[0] + 44, PH_[1] + 34, FL + 2, "the Playhouse's pit")
+G.fill(PH_[0] - 46, PH_[1] - 32, FL - 11, PH_[0] + 46, PH_[1] + 36, FL - 7.2, "the Playhouse's pit: its floor")
+for k in range(9):   # the rows, stepping down to the pit from the north, curved by their ends coming forward
+    y = PH_[1] + 34 - k * 4.0; w = 44
+    G.fill(PH_[0] - w, y - 4.0, FL - 9, PH_[0] + w, y, FL - 0.8 * k, "a row of the Playhouse's seats", built=True)
+    for e in (-1, 1): G.fill(PH_[0] + e * 44, y - 4.0, FL - 9, PH_[0] + e * (30 - k), y - 6.0, FL - 0.8 * k, "a row of the Playhouse's seats", built=True)
+G.fill(PH_[0] - 26, PH_[1] - 32, FL - 8, PH_[0] + 26, PH_[1] - 12, FL - 5.8, "the Stage", built=True)
+G.fill(PH_[0] - 7, PH_[1] - 12, FL - 8, PH_[0] + 7, PH_[1] - 10.4, FL - 6.5, "the Stage's step", built=True)
+for e in (-1, 1): G.put("pillars", {"at": [PH_[0] + e * 28, PH_[1] - 14, FL - 7], "radius": 2.0, "height": 26}); G.put("glows", [PH_[0] + e * 18, PH_[1] - 14, FL + 6, *LAMP, 900, 50, 0])
+G.fill(PH_[0] - 30, PH_[1] - 16, FL + 14, PH_[0] + 30, PH_[1] - 13, FL + 20, "the Stage's arch", built=True)
+for k in range(9): G.put("braziers", [PH_[0] - 24 + k * 6, PH_[1] - 12.8, FL - 5.8, *LAMP])
+G.roof_light(PH_[0], PH_[1] + 10, FL + 38, PLUM, 200, 90)
+G.guardian(PH_[0], PH_[1] - 23, FL - 5.8, 24, "the Leading Role, a Grand Puppeteer with a part for everyone who comes in", "constructs", "the Stage of the Playhouse")
+G.way([(-560, -612, FL), (-558, -640, FL), (-560, -664, FL)], "the Playhouse's foyer passage", cut=True, width=6, hgt=7, lamps=LAMP, gap=16)
+G.vaulted(-560, -590, FL, 60, 44, 16, "the Foyer", along="x", bay=12)
+q = go(nearest(UC, (-460, -440))); G.way([(-540, -568, FL), (-530, -530, FL), (-500, -480, FL), q], "the theatregoers' stairless short cut, up into the Undercroft", cut=True, width=4, hgt=5, lamps=LAMP, gap=30)
+G.way([(-534, -596, FL), (-440, -600, FL), (-300, -560, FL), (-140, -470, FL), (-34, -372, FL)], "Curtain Street, from the Rift to the Playhouse", cut=True, width=5, hgt=6.5, lamps=LAMP, gap=30)
+G.nook([(PH_[0] - 50, PH_[1] + 30, FL), (-640, -664, FL), (-664, -690, FL + 2), (-660, -716, FL + 2)], "the prompter's copy, with your name in it", PLUM)
+
+# ---- the Under-Ledges (east, below): where the lift shafts went; the dark half of the city
+Z2 = LEVELS[3]   # 236 ft down the Rift's east wall
+G.district("the Under-Ledges", "a black street 900 ft long cut behind the east wall, 240 ft down, doors on one side and no lamps", "truly dark", "the Shut Market", (200, -20, Z2, 50, "the Under-Ledges"), ("undead", "monster-folk", "crawlers"))
+G.way([(RX + RW / 2 + 6, 120, Z2), (60, 118, Z2), (110, 100, Z2), (150, 60, Z2)], "a crack in the wall of the Hanging City", cut=True, width=3, hgt=4.5)
+G.way([(150, 60, Z2), (156, 0, Z2), (150, -80, Z2), (160, -170, Z2), (150, -210, Z2)], "the Under-Street", cut=True, width=6, hgt=7)
+for k in range(9):
+    y = 40 - k * 28; G.dig(156, y - 5, Z2, 172, y + 5, Z2 + 5, "a house of the Under-Ledges"); G.dig(150, y - 0.9, Z2, 157, y + 0.9, Z2 + 2.8, "a door on the Under-Street")
+    if k % 3 == 1: G.put("remains", [165, y + 2, Z2 + 0.4]); G.put("remains", [167, y - 2, Z2 + 0.4])
+G.vaulted(110, -160, Z2, 60, 76, 20, "the Shut Market", along="y", bay=14, lamps=None); G.way([(158, -160, Z2), (138, -160, Z2)], "the Shut Market's gate", cut=True, width=6, hgt=7)
+for k in range(8): G.put("stalls", {"at": [94 + (k % 2) * 30, -186 + (k // 2) * 16, Z2], "facing": [1 if k % 2 == 0 else -1, 0], "width": 3.2, "color": [[0.3, 0.2, 0.34], [0.22, 0.2, 0.26], [0.34, 0.18, 0.2]][k % 3]})
+G.lair(110, -150, Z2, 26, "undead", "Vampire Prince", "the market opens when it wakes, and nobody sells anything", 7)
+G.way([(150, -210, Z2), (120, -260, Z2), (70, -290, Z2), (RX + RW / 2 + 6, -300, Z2)], "the Under-Street's far end", cut=True, width=3, hgt=4.5)
+G.nook([(164, -176, Z2), (200, -190, Z2), (224, -170, Z2 - 3), (244, -176, Z2 - 3)], "the Night Market's strongbox: coins for a country that drowned", PLUM)
+
+# ---- the Chapel of the Long Fall (north): built out over the drop
+G.district("the Chapel of the Long Fall", "a narrow vaulted chapel 330 ft long at the Rift's north end, no far wall, only the drop", "violet and gold", "the Open Window", (0, 500, FL, 40, "the Chapel of the Long Fall"), ("spirits", "undead"))
+CF = (0, 484)
+G.vaulted(CF[0], CF[1], FL, 40, 96, 34, "the Chapel of the Long Fall", along="y", bay=14, lamps=[0.85, 0.5, 1.0], every=1)
+G.dig(-9, 404, FL, 9, 440, FL + 20, "the Open Window"); G.fill(-10, 424, FL - 4, 10, 442, FL, "the chapel's last step", built=True)
+G.dais(CF[0], CF[1] + 36, FL, 20, 12, 3, "the Chapel's altar step"); G.fill(-3, CF[1] + 36, FL, 3, CF[1] + 38.4, FL + 2.1, "the altar", built=True)
+G.put("crystals", {"at": [0, CF[1] + 41, FL + 1], "count": 9, "size": 2.4, "color": PLUM}); G.roof_light(0, CF[1] + 20, FL + 26, PLUM, 700, 80)
+G.lair(0, CF[1] + 10, FL, 16, "spirits", "Black Wing", "a congregation of those who jumped, and flew", 2)
+G.way([(18, 470, FL), (60, 460, FL), (74, 420, FL), (60, 380, FL), (RX + RW / 2 + 7, 366, FL)], "the bride's passage, from the east ledge to the Chapel", cut=True, width=3.4, lamps=[0.85, 0.5, 1.0], gap=24)
+G.way([(-18, 500, FL), (-70, 520, FL), (-120, 600, FL), tuple(nearest(OQ, (-180, 700))[:3])], "the mourners' passage, from the Old Quarter to the Chapel", cut=True, width=3.4, lamps=LAMP, gap=30)
+
+# ---- a place to sleep: the last inn
+G.district("the Last Inn", "a carved common room with its fire lit and its beds made", "firelit", "the hearth", None, ())
+G.vaulted(-160, 110, FL, 34, 26, 10, "the Last Inn", along="x", bay=9); G.way([(-160, 98, FL), (-160, 60, FL), (-162, 3, FL)], "the Last Inn's lane", cut=True, width=3.4, lamps=LAMP, gap=16)
+G.camp(-164, 112, FL, "the Last Inn, a safe camp", seats=4)
+G.shortcut([(-34, 210, FL), (-80, 200, FL), (-130, 160, FL), (-150, 120, FL)], "the inn's cellar door", "bolted on the inn's side", cut=True, width=2.8)
+
+G.exit(RX, LL[1] - 78, LEVELS[-1] - 40, "the Rift Stair, at the Last Ledge", "floor 13", ("the stage-winch behind the Playhouse's curtain, that lifts the gate at the Last Ledge", (PH_[0] + 22, PH_[1] - 28, FL - 5.8)), facing=270)
+G.d["unreached"] += [{"box": [RX - RW / 2 - 8, -RL / 2 - 6, RX + RW / 2 + 8, RL / 2 + 6], "above": FL + 12, "why": "pockets high in the Rift's broken walls"}]
+G.d["unreached"] += [{"box": [RX - RW / 2 - 6, -RL / 2 - 4, RX + RW / 2 + 6, RL / 2 + 4], "below": LEVELS[-1] - 3, "why": "the Rift: a deadly drop"}]
+for x, y in LS: G.d["unreached"].append({"box": [x - 9, y - 9, x + 9, y + 9], "below": FL - 3, "why": "a lift shaft: a deadly drop"})
+
+# ---- who lives where
+G.district("the Toll Gate", "a gate hall with nobody to pay", "firelit", "the arch", None, ())
+G.district("the Hanging City", "five streets cut one under another into both walls of a rift, houses behind them", "lamplit", "the Rift", None, ("monster-folk", "undead", "goblin-kin"))
+G.lair(RX - RW / 2 - 5, -120, LEVELS[2], 6, "goblin-kin", "Oni Assassin", "a street that pays rent to one door")
+G.lair(RX + RW / 2 + 5, 180, LEVELS[4], 6, "monster-folk", "Sovereign of the Underdark", "the lowest street has a queen")
+G.district("the Bell Bridge", "an arched bridge over the Rift with a tower in its middle", "lamplit", "the Bell", None, ())
+G.district("the Undercroft", "a maze of cellars, some still stocked", "mostly dark", "the Vaulted Cellar", None, ("beasts", "crawlers"))
+G.lair(VC[0], VC[1], FL, 11, "beasts", "Undercity Boss", "it owns the casks and the air")
+G.district("the Lift Shafts", "four shafts into the dark, one cage still on its chains", "dim", "the hung cage", None, ("constructs", "beasts"))
+G.lair(LS[3][0], LS[3][1] - 16, FL, 6, "constructs", "String Lord", "it holds up the cage, for now")
+G.district("the Old Quarter", "courts of the first houses, cut into a hill of rock", "lamplit", "the biggest court", None, ("undead", "oddities"))
+G.lair(*OQ[5][:3], 18, "oddities", "Mirror Sovereign", "every window has the same face in it")
+G.lair(*OQ[11][:3], 18, "undead", "Elder Lich", "the oldest householder, still paying his taxes")
+G.district("the Pulley Works", "a hall of standing wheels that raised the city's cages", "firelit", "the four wheels", None, ("constructs",))
+G.lair(PW[0], PW[1], FL, 24, "constructs", "Machine Herald", "it will take you up, or down, but not back")
+G.district("the Ash Gardens", "terraced beds under a black roof, mushrooms gone wild in them", "orange, from the caps", "the beds", None, ("plants",))
+G.lair(AG[0] + 20, AG[1] - 60, FL, 28, "plants", "Mycelium Mind", "the garden, all of it")
+G.district("the Last Ledge", "the lowest platform of the city, and the stair at its edge", "firelit", "the stair", None, ())
+G.rename({"Rift": "the Hanging City", "Hanging City": "the Hanging City", "Bell Bridge": "the Bell Bridge", "Toll Gate": "the Toll Gate", "Undercroft": "the Undercroft", "Lift Shafts": "the Lift Shafts", "Last Ledge": "the Last Ledge", "Old Quarter": "the Old Quarter", "Pulley Works": "the Pulley Works", "Ash Gardens": "the Ash Gardens"})
+G.view("playhouse", (PH_[0] + 6, PH_[1] + 28, FL + 1.7), (PH_[0], PH_[1] - 22, FL - 2))
+G.view("under-street", (150, 40, Z2 + 1.7), (156, -40, Z2 + 1.6), "torch")
+G.view("chapel-long-fall", (0, CF[1] + 26, FL + 2.6), (0, 380, FL + 3))
+G.finish("neverdeep-floor-12", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

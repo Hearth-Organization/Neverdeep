@@ -182,10 +182,10 @@ class Works:
             self.fill(x - w / 2 + k * 0.95, y - l / 2 + k * 0.95, z - 0.5, x + w / 2 - k * 0.95, y + l / 2 - k * 0.95, z + 0.3 * (k + 1), what, built=True)
         return z + 0.3 * steps
 
-    def steps(self, a, b, width, base, what, landing=3.0):
+    def steps(self, a, b, width, base, what, landing=3.0, rise=0.45):
         """A stair built up in open air (rock put in), from its top a to its foot b, along x or y; a landing at its top."""
         L = math.dist(a[:2], b[:2]); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); w = width / 2
-        n = max(1, math.ceil((a[2] - b[2]) / 0.45))
+        n = max(1, math.ceil((a[2] - b[2]) / rise))   # (a steep one wants low steps: 0.2)
         for k in range(n + 1):
             s, e = ((-landing, 0) if k == 0 else ((k - 1) * L / n, k * L / n)); z = a[2] + (b[2] - a[2]) * k / n
             p, q = [(a[i] + u[i] * s, a[i] + u[i] * e) for i in (0, 1)]
@@ -342,6 +342,31 @@ class Works:
             e["opened_by"] = {"what": opened_by[0], "at": list(opened_by[1])}
         self.put("exits", e)
 
+    def gate(self, x, y, z, way, key, facing=0, opened_by=None, what="", up=True):
+        """A deepway's gate (deepways.py names them all): a great arch of worked stone, its keystones lit, and beyond it
+        the way under the sea to another labyrinth. `key`: this floor's file name, one of that deepway's two ends."""
+        from deepways import WAYS
+        a, b = next((w[1], w[2]) for w in WAYS if w[0] == way)
+        far = b if a["floor"] == key else a
+        assert key in (a["floor"], b["floor"]), f"{way} doesn't end on {key}"
+        f = math.radians(facing); u = (math.cos(f), math.sin(f))
+        if up:
+            self.put("arches", {"what": f"the gate of {way}", "at": [x + u[0] * 2.2, y + u[1] * 2.2, z], "facing": [-u[0], -u[1]], "width": 6, "height": 7.5})
+            for e in (-1, 1):
+                self.put("crystals", {"at": [x - u[1] * e * 4.4, y + u[0] * e * 4.4, z], "count": 4, "size": 1.1, "color": [0.55, 0.8, 1.0]})
+            self.put("glows", [x, y, z + 4.5, 0.5, 0.75, 1.0, 260, 34, 0])
+        self.exit(x, y, z, way, far["floor"], opened_by, facing)
+        self.d["exits"][-1].update(deepway=True, about=what or next(e["gate"] for e in (a, b) if e["floor"] == key))
+
+    def entry(self, what, top, foot, width=5, hgt=6):
+        """The way in moved to where its stair has rock to be cut from. Returns where you stand coming in: its third step."""
+        self.d["stairs"] = [q for q in self.d["stairs"] if what not in q.get("what", "")]
+        self.put("stairs", {"what": what, "from": list(top), "to": list(foot), "width": width, "height": hgt})
+        for p in self.d["places"]:
+            if "the way up" in p["what"]: p["at"] = list(top)
+        t = 2.6 / math.dist(top[:2], foot[:2])
+        return tuple(top[i] + (foot[i] - top[i]) * t for i in range(3))
+
     def note_camp(self, x, y, z, what):
         """An older place that is a safe camp already."""
         self.put("camps", {"what": what, "at": [x, y, z], "district": self.dist})
@@ -370,7 +395,8 @@ class Works:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/monsters.json")) as f:
             forms = json.load(f)["forms"]
         by = {f["name"]: f for f in forms}
-        lo, hi = (floor, floor + 2) if key.startswith("neverdeep") else (2, 4)   # stages that belong this far down
+        lo = floor if key.startswith("neverdeep") else 2 * floor   # stages that belong this far down
+        hi = lo + 2
         settled = {tuple(q[:3]): q[3:] for q in spots.get("settled", [])}
         def stand(p):   # the exact spot mend.py found for it
             q = min(settled, key=lambda k: math.dist(k, p), default=None)
@@ -379,6 +405,9 @@ class Works:
             out = [[chief, 1]] if chief else []
             track = by[chief]["track"] if chief else None
             picks = [f for f in forms if f["family"] == family and lo <= f["stage"] <= hi and f["track"] in self.kinds.get(family, [f["track"]])]
+            if not picks:   # a line that never grows this strong: its strongest
+                line = [f for f in forms if f["family"] == family and f["stage"] <= hi and f["track"] in self.kinds.get(family, [f["track"]])]
+                picks = [f for f in line if f["stage"] >= max(q["stage"] for q in line) - 1]
             own = [f for f in picks if f["track"] == track] or picks
             k = int(h(x, y, 21) * len(own)); a = own[k % len(own)]
             b = own[(k + 1 + int(h(y, x, 22) * (len(own) - 1))) % len(own)] if len(own) > 1 else a
@@ -407,9 +436,9 @@ class Works:
             p["at"] = stand(p["at"])
         d["way_in"] = [{"at": stand(d["start"]), "facing": self.facing_in if spots.get("look_in") is None else spots["look_in"], "from": self.came_from}]
         lab, n = key.rsplit("-", 1)
-        d["ways_down"] = [{"at": stand(e["at"]), "facing": e["facing"], "to": f"{lab}-{int(n) + 1}", "what": e["what"], **({"opened_by": {"what": e["opened_by"]["what"], "at": stand(e["opened_by"]["at"])}} if "opened_by" in e else {})}
+        d["ways_down"] = [{"at": stand(e["at"]), "facing": e["facing"], "to": e["to"] if e.get("deepway") else f"{lab}-{int(n) + 1}", "what": e["what"], **({"deepway": True} if e.get("deepway") else {}), **({"opened_by": {"what": e["opened_by"]["what"], "at": stand(e["opened_by"]["at"])}} if "opened_by" in e else {})}
                           for e in d["exits"]]
-        d["chests"] = [stand(q["at"]) for q in d["rewards"]] + ([stand(self.hoard())] if g else []) + spots.get("tips", [])
+        d["chests"] = [stand(q["at"]) for q in d["rewards"]] + ([stand(q) for q in d.get("hoard") or [self.hoard()]] if g else []) + spots.get("tips", [])
 
     def hoard(self):
         g = self.d["guardian"]
@@ -421,6 +450,12 @@ class Works:
         self.d["start"] = list(start)
         self.F.compact = True
         self.d["about"] = self.d.get("about", "")
+        lab, n = key.rsplit("-floor-", 1); n = int(n)
+        rich = n if lab == "neverdeep" else 2 * n
+        if "guardian" in self.d and rich >= (7 if lab == "neverdeep" else 4):   # deeper, the guardian keeps more: chests in a half ring behind it
+            x, y, z = self.d["guardian"]["at"]
+            r = min(self.d["guardian"]["r"] * 0.45, 12)
+            self.d["hoard"] = [[x + math.cos(1.1 * k + 0.6) * r, y + math.sin(1.1 * k + 0.6) * r, z] for k in range(1 + rich // 3)]
         m = {}
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"../../data/labyrinths/parts/{key}-mends.json")
         if os.path.exists(path) and not os.environ.get("NO_MENDS"):

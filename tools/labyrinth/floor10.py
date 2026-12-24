@@ -23,6 +23,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 10: the Giants' Rest", 0.8, 1010)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -258,5 +259,103 @@ F.d["views"].update({
     "broken-crown": {"eye": [BC[0] + 72, BC[1] - 46, FL + 1.7], "look": [BC[0], BC[1], FL + 18]},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-10.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"monster-folk": ["Giantkin", "Orc"], "undead": ["Bone", "Vermin", "Gravemage"], "elementals": ["Earth"], "goblin-kin": ["Hob", "Tunnels"], "beasts": ["Horn", "Ratkin", "Plague"], "constructs": ["Golem"], "crawlers": ["Coil"], "spirits": ["Haunt"]}
+G.facing_in, G.came_from = 0, "neverdeep-floor-9"
+G.campers = [("cobbler", "dwarf"), ("mason", "dwarf"), ("minstrel", "human")]
+START = (-1097, 0, FL + 28.5)
+# the steps up over the Sleeper, built (stairs cut in open air were no stairs)
+G.d["stairs"] = [q for q in G.d["stairs"] if "the Sleeper's" not in q["what"]]
+for e in (-1, 1): G.steps((SL[0] + 4 * s, SL[1] + e * 13, FL + 28.6), (SL[0] + 4 * s, SL[1] + e * 68, FL), 3.6, FL, "the steps up the Sleeper's side", landing=13.5)
+# the path over the column tops, close enough to stride, with steps up to it and down from it
+G.d["stairs"] = [q for q in G.d["stairs"] if "column path" not in q["what"]]
+P_ = [q for q in PATH if q[0] < -614]
+G.dig(-1014, -3.4, FL, -978, 3.4, FL + 15, "the way up on to the column path"); G.dig(P_[-1][0] - 2, P_[-1][1] - 3.4, FL, P_[-1][0] + 40, P_[-1][1] + 3.4, FL + 15, "the way down off the column path")
+for x, y in P_: G.dig(x - 3.4, y - 3.4, FL + 8.9, x + 3.4, y + 3.4, FL + 15, "over the column path")
+for k, (x, y) in enumerate(P_): G.fill(x - 1.9, y - 2.3, FL - 1, x + 1.9, y + 2.3, FL + 9 + 0.28 * math.sin(k * 1.7), "a stone column of the path", built=False)
+G.steps((-981, 0, FL + 9), (-1009, 0, FL), 4, FL, "steps up onto the column path", landing=2); G.steps((P_[-1][0] + 1, P_[-1][1], FL + 9), (P_[-1][0] + 27, P_[-1][1], FL), 4, FL, "steps down off the column path", landing=2)
+CANDLE = [1.0, 0.78, 0.42]
+
+# ---- the Giants' Table (south-east): laid for a feast nobody finished; the guardian's hall
+G.district("the Giants' Table", "a cavern 1,000 ft across with a stone table in it, 490 ft long, still laid, and seven chairs drawn up", "candlelit, from above", "the Table", (430, -480, FL, 80, "the Giants' Table"), ("monster-folk", "beasts"))
+TB = (430, -480)
+G.cavern(FL, [(TB[0] - 60, TB[1], 104, 58), (TB[0] + 60, TB[1], 104, 58)], "the Giants' Table", rough=0.1, label=False)
+TX0, TX1, TY0, TY1, TT = 356, 506, -510, -450, FL + 15.75
+G.fill(TX0, TY0, TT - 3, TX1, TY1, TT, "the Giants' Table", built=True)
+for x in (TX0 + 8, TX1 - 8):
+    for y in (TY0 + 8, TY1 - 8): G.fill(x - 5, y - 5, FL - 1, x + 5, y + 5, TT - 2, "a leg of the Giants' Table", built=True)
+G.steps((TX0 + 1, TB[1] + 10, TT), (TX0 - 34, TB[1] + 10, FL), 4, FL, "the servants' stair up to the Table", landing=3)
+for k, x in enumerate((382, 430, 478)):   # the chairs down either side, one lying on its back
+    for e in (-1, 1):
+        y = TB[1] + e * 46
+        if k == 1 and e == 1:
+            G.fill(x - 9, y - 6, FL - 1, x + 9, y + 26, FL + 5, "a fallen chair", built=True); continue
+        G.fill(x - 9, y - 8, FL - 1, x + 9, y + 8, FL + 9, "a giant's chair", built=True); G.fill(x - 9, y + e * 8 - 2, FL - 1, x + 9, y + e * 8 + 2, FL + 27, "a giant's chair: its back", built=True)
+    for e in (-1, 1):   # a plate and a cup at each place
+        px, py = x, TB[1] + e * 21
+        G.fill(px - 6, py - 6, TT - 0.2, px + 6, py + 6, TT + 0.4, "a stone plate", built=True); G.put("pillars", {"at": [px + 10, py, TT], "radius": 2.4, "height": 5.5})
+G.put("rocks", [410, TB[1] - 2, TT + 1, 5.5, 0.12]); G.put("rocks", [420, TB[1] + 1, TT + 1, 4.4, 0.12]); G.put("rocks", [404, TB[1] + 4, TT + 0.8, 3.4, 0.12])   # a loaf, gone to stone
+for x in (396, 456, 496):   # candles as thick as towers
+    G.put("pillars", {"at": [x, TB[1] + (4 if x != 456 else -5), TT], "radius": 1.8, "height": 10}); G.put("glows", [x, TB[1] + (4 if x != 456 else -5), TT + 12.5, *CANDLE, 1500, 130, 0])
+for x, y in ((TB[0] - 96, TB[1] - 50), (TB[0] + 100, TB[1] + 50), (TB[0], TB[1] - 84), (TB[0] - 20, TB[1] + 84)): fire(x, y, FL); G.put("glows", [x, y, FL + 12, *WARM, 300, 70, 0])
+G.guardian(TB[0] + 46, TB[1] + 4, TT, 24, "the Last Guest, an Elder Giant who will not leave the table until the host comes back", "monster-folk", "on the Giants' Table itself, among the plates")
+G.way([(BC[0] - 10, BC[1] - 78, FL), (464, -160, FL), (436, -230, FL), (430, -300, FL), (424, -388, FL)], "the kitchen passage, from the Broken Crown to the Table", cut=True, width=9, hgt=12, lamps=WARM, gap=36)
+G.way([(GQ[0] + 188, GQ[1] + 30, FL), (80, -520, FL), (160, -500, FL), (230, -490, FL), (278, -484, FL)], "the way from the Quarry to the Table", r=3.6)
+G.nook([(530, -440, FL), (570, -420, FL), (604, -430, FL - 4), (612, -460, FL - 4)], "a mouse's hoard: giants' crumbs, and one giant's ring you could wear as a belt", CANDLE)
+
+# ---- the Barrow of Names (north-west): dark on purpose
+G.district("the Barrow of Names", "a tomb hall 560 ft long, a giant in every stone box and a name cut as long as a street on every lid", "truly dark", "the Open Box", (-800, 540, FL, 60, "the Barrow of Names"), ("undead", "spirits"))
+BN = (-800, 540)
+G.vaulted(BN[0], BN[1], FL, 84, 172, 32, "the Barrow of Names", along="y", bay=20, lamps=None)
+for k in range(6):
+    y = BN[1] - 66 + k * 26
+    for e in (-1, 1):
+        x = BN[0] + e * 11.5
+        G.fill(x - 4, y - 9, FL - 1, x + 4, y + 9, FL + 3.2, "a giant's stone box", built=True)
+        if (k, e) != (4, 1): G.fill(x - 4.6, y - 9.6, FL + 3.2, x + 4.6, y + 9.6, FL + 4.2, "its lid, a name cut down it", built=True)
+        else: G.dig(x - 3, y - 8, FL + 0.4, x + 3, y + 8, FL + 4, "the Open Box"); G.fill(x + 5, y - 9, FL - 0.5, x + 6.2, y + 9, FL + 6, "its lid, leaned on the next", built=True)
+G.lair(BN[0], BN[1] + 66, FL, 22, "undead", "Death Knight", "the honour guard, human-sized, who came later and stayed", 9)
+G.way([(CW[0] - 24, CW[1] + 190, FL), (-816, 290, FL), (-800, 370, FL), (-800, 456, FL)], "the mourners' road, from the Causeway to the Barrow", cut=True, width=6, hgt=8)
+G.way([(SL[0] - 184, SL[1] + 6, FL), (-460, 590, FL), (-560, 600, FL), (-660, 580, FL), (-756, 590, FL)], "the way from the Sleeper to the Barrow", r=3.0)
+G.nook([(BN[0] - 40, BN[1] - 60, FL), (-864, 470, FL), (-890, 440, FL + 3), (-884, 410, FL + 3)], "the one name nobody carved, written small on a scrap of hide", BLUE)
+
+# ---- the Lost Boot (east): somewhere to sleep
+G.district("the Lost Boot", "a cave with a giant's stone boot in it, on its side, a fire lit in the ankle", "firelit", "the Boot", None, ("goblin-kin",))
+G.cavern(FL, [(600, 300, 44, 26), (560, 336, 30, 18)], "the Lost Boot", label=False)
+G.fill(588, 288, FL - 1, 626, 314, FL + 12, "the Lost Boot", built=True); G.fill(576, 288, FL - 1, 588, 314, FL + 7, "the Lost Boot: its toe", built=True)
+G.dig(592, 291, FL, 628, 311, FL + 9.5, "inside the Lost Boot"); G.dig(604, 286, FL, 607, 292, FL + 3, "a hole in the Lost Boot's sole")
+G.camp(612, 301, FL, "the Lost Boot, a safe camp", seats=4)
+G.way([(BC[0] + 60, BC[1] + 78, FL), (556, 110, FL), (580, 180, FL), (596, 256, FL), (598, 272, FL)], "the way from the Broken Crown to the Lost Boot", r=2.8)
+G.way([(HB[0] + 138, HB[1] - 20, FL), (430, 460, FL), (490, 400, FL), (544, 350, FL)], "the way from the Hand Bridge to the Lost Boot", r=2.8)
+G.shortcut([(330, 6, FL), (352, 60, FL), (440, 160, FL), (520, 250, FL), (548, 326, FL)], "the cobbler's short way", "a boulder that rolls only from the Boot's side", r=2.0)
+
+G.exit(BC[0] + 164, BC[1], FL - 38, "the Crown Stair, past the Broken Crown", "floor 11", ("the host's bell on the Giants' Table, rung at last", (TX1 - 5, TB[1] - 14, TT)), facing=0)
+G.d["unreached"] += [{"box": [CW[0] - 210, CW[1] - 210, CW[0] + 210, CW[1] + 210], "above": FL + 0.8, "why": "columns of the Causeway too tall to climb; the path crosses the ones that aren't"},
+                     {"box": [HK[0] - HL / 2, HK[1] - HW / 2, HK[0] + HL / 2, HK[1] + HW / 2], "above": FL + 1.5, "why": "the seated kings"},
+                     {"box": [HB[0] - 34, HB[1] - 114, HB[0] + 34, HB[1] + 114], "below": FL - 2, "why": "the chasm of the Hand Bridge: a deadly drop"},
+                     {"box": [TX0 - 40, TB[1] - 60, TX1 + 10, TB[1] + 74], "above": FL + 2, "why": "chairs, cups and candles on the Giants' Table"},
+                     {"box": [BC[0] - 40, BC[1] - 40, BC[0] + 40, BC[1] + 40], "above": FL + 2, "why": "the Broken Crown itself"},
+                     {"box": [BN[0] - 22, BN[1] - 80, BN[0] + 22, BN[1] + 80], "above": FL + 0.3, "why": "the stone boxes"}]
+
+# ---- who lives where
+G.district("the Causeway", "a cavern 1,500 ft across, floored with standing stone columns", "firelit", "the column path", None, ("elementals", "goblin-kin"))
+G.lair(CW[0] + 120, CW[1] - 150, FL, 12, "goblin-kin", "Kobold Dragon-Priest", "a village in the cracks between the columns")
+G.district("the Hall of Kings", "a hall 1,300 ft long, twelve seated giants down its sides", "gold", "the kings", None, ("monster-folk", "constructs"))
+G.lair(HK[0] + 150, HK[1] + 10, FL, 24, "constructs", "Mithril Golem", "the kings' cup-bearers")
+G.district("the Sleeper", "a cavern with a giant asleep in it under a blanket of stone", "ringed with fires", "the Sleeper", None, ("beasts", "spirits"))
+G.lair(SL[0] + 40, SL[1] + 110, FL, 22, "spirits", "Nightmare", "what the Sleeper is dreaming")
+G.district("the Hand Bridge", "two rims and a chasm, a giant's arm laid across it", "red from below", "the Hand Bridge", None, ("monster-folk",))
+G.lair(HB[0] + 96, HB[1] - 18, FL, 18, "monster-folk", "Orc King", "tolls, paid in left hands")
+G.district("the Giants' Quarry", "a stepped pit 160 ft deep, unfinished giants lying in it", "firelit", "the unfinished", None, ("elementals", "crawlers"))
+G.lair(GQ[0], GQ[1], FL - 48, 26, "elementals", "Young Titan", "one of them finished itself")
+G.lair(*QC[3][:3], 14, "crawlers", "Deep Crawler", "the quarrymen's caves aren't empty")
+G.district("the Broken Crown", "a hall with a crown on its side, wide enough to drive a cart through", "gold", "the Broken Crown", None, ("monster-folk",))
+G.rename({"Causeway": "the Causeway", "Hall of Kings": "the Hall of Kings", "Sleeper": "the Sleeper", "Hand Bridge": "the Hand Bridge", "Giants' Quarry": "the Giants' Quarry", "Broken Crown": "the Broken Crown"})
+G.view("giants-table", (TX0 + 6, TB[1] - 6, TT + 1.7), (TX0 + 80, TB[1] + 4, TT + 6))
+G.view("under-the-table", (330, -500, FL + 1.7), (440, -478, FL + 11))
+G.view("barrow-of-names", (BN[0], BN[1] - 80, FL + 1.7), (BN[0] + 4, BN[1], FL + 5), "torch")
+G.finish("neverdeep-floor-10", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)}, cols)

@@ -19,6 +19,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 14: the Silk Halls", 0.8, 1414)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -218,5 +219,86 @@ F.d["views"].update({
     "weavers-throne": {"eye": [WT[0], WT[1] + 95, WZ + 3], "look": [WT[0], WT[1], WZ + 28], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-14.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"crawlers": ["Weaver", "Hunter", "Colony"], "insects": ["Dust", "Silk", "Blade", "Swarm"], "spirits": ["Haunt", "Noise"], "undead": ["Hunger", "Bone"], "constructs": ["Strings"], "ooze": ["Sticky"], "goblin-kin": ["Knife"]}
+G.facing_in, G.came_from = 270, "neverdeep-floor-13"
+G.campers = [("dyer", "elf"), ("weaver", "human"), ("rope maker", "beastfolk")]
+START = (546, 620.5, FL + 18.2)
+go = G.bend([(320, -780, 576, -524, 12, 170)])
+# the chasm's walls opened on to its rim paths, the strands you can walk tied to the rims, the deep ones only to look at
+for y0, y1 in ((CY0 + 8, 35.5), (44.5, CY1 - 8)):
+    for e in (-1, 1): G.dig(CX + e * 27, y0, FL, CX + e * 38, y1, FL + 9, "the Web Chasm's open lip", 0.7)
+for b in G.d["bridges"]:
+    if b.get("silk") and b["width"] >= 1:
+        if b["from"][2] > FL - 1:
+            b["from"][0], b["to"][0], b["to"][2] = CX - 37, CX + 37, FL
+        else: b["width"] = 0.8
+G.fill(CX - 39, 36, FL - 6, CX + 39, 44, FL, "the Old Arch's span", built=True)
+for e in (-1, 1): G.fill(CX + e * 35.6, CY0 + 4, FL - 3, CX + e * 43, CY1 - 4, FL, "the Web Chasm's rim path", built=True)
+G.d["unreached"] += [{"box": [CX - 46, CY0 - 46, CX + 46, CY1 + 46], "below": FL - 1.5, "why": "the Web Chasm: a deadly drop"},
+                     {"box": [EC[0] - 62, EC[1] - 62, EC[0] + 62, EC[1] + 62], "above": FL + 1.2, "why": "the tops of the eggs"}]
+
+# ---- the Great Loom (east): what the silk was for
+G.district("the Great Loom", "a vaulted hall 600 ft long with one loom in it, and one cloth on the loom, 200 ft wide and not finished", "violet, through the cloth", "the Cloth", (372, 60, FL, 70, "the Great Loom"), ("crawlers", "constructs", "insects"))
+LM = (372, 60)
+G.vaulted(LM[0], LM[1], FL, 90, 184, 46, "the Great Loom", along="y", bay=16, lamps=[0.8, 0.6, 1.0], every=2)
+for y in (LM[1] - 60, LM[1] + 60):   # the loom: four posts, two beams, heddles between
+    for e in (-1, 1): G.put("pillars", {"at": [LM[0] + e * 20, y, FL], "radius": 1.8, "height": 30})
+    G.fill(LM[0] - 22, y - 1.5, FL + 27, LM[0] + 22, y + 1.5, FL + 30, "the Great Loom's beam", built=True)
+for k in range(17): G.put("bridges", {"what": "a warp thread of the Great Loom", "from": [LM[0] - 18 + k * 2.25, LM[1] - 60, FL + 26], "to": [LM[0] - 18 + k * 2.25, LM[1] + 60, FL + 26], "width": 0.5, "silk": True})
+for k in range(9): G.put("mist", {"what": "the Cloth, hanging unfinished", "center": [LM[0], LM[1] - 52 + k * 6.5, FL + 14 + 0.6 * k], "half": [17, 0.35, 10 - 0.6 * k], "density": 0.12, "color": [0.8 - 0.03 * k, 0.6 + 0.03 * k, 1.0]})
+for k in range(5): G.put("glows", [LM[0], LM[1] - 56 + k * 28, FL + 20, *VIOLET, 700, 60, 0])
+for k in range(6): cocoon(LM[0] + (-1) ** k * 34, LM[1] - 70 + k * 26, FL + 1.4, 1.6)
+G.dais(LM[0], LM[1] + 80, FL, 26, 14, 3, "the shuttle's step")
+G.lair(LM[0], LM[1] - 20, FL, 30, "crawlers", "Fate Spinner", "she works the pedals; she doesn't choose the pattern", 4)
+G.way([(CX + 42, 120, FL), (110, 130, FL), (200, 110, FL), (280, 80, FL), (330, 70, FL)], "the weft road, from the chasm to the Great Loom", r=3)
+G.way([(372, 150, FL), (380, 220, FL), (430, 330, FL), (490, 450, FL), (528, 540, FL)], "the thread road, from the Landing to the Great Loom", r=2.8)
+q = go(nearest(SG, (400, -524))); G.way([(372, -30, FL), (380, -120, FL), (400, -260, FL), (404, -400, FL), q], "the way from the Great Loom to the Spinning Galleries", r=2.6)
+G.nook([(416, 100, FL), (460, 110, FL), (500, 90, FL - 4), (520, 60, FL - 5)], "a shuttle carved from a tooth, threaded, still warm", SILK)
+
+# ---- the Moth Graves (north-west): dark, soft underfoot
+G.district("the Moth Graves", "a black cavern 900 ft long, its floor a yard deep in shed wings, the wall between it and the web full of holes", "truly dark", "the Last Lamp Moth", (-430, 520, FL, 60, "the Moth Graves"), ("insects", "undead"))
+G.cavern(FL, [(-330, 470, 46, 22), (-410, 520, 62, 30), (-500, 560, 60, 28), (-580, 520, 44, 20)], "the Moth Graves", rough=0.17)
+for k in range(44):   # drifts of wings: low pale mounds
+    c = ((-330, 470, 46), (-410, 520, 62), (-500, 560, 60), (-580, 520, 44))[k % 4]; a = k * 2.4; r = c[2] * (0.2 + 0.6 * ((k * 5) % 9) / 9); s = 2.2 + (k % 4) * 0.7
+    G.put("rocks", [c[0] + r * math.cos(a), c[1] + r * math.sin(a), FL - s * 0.66, s, 0.12])
+for k in range(7): G.put("ropes", {"top": [-540 + k * 32, 540 + 14 * math.sin(k * 2), FL + 24], "length": 9 + k % 3}); cocoon(-540 + k * 32, 540 + 14 * math.sin(k * 2), FL + 12 - k % 3, 1.3)
+G.put("glows", [-500, 566, FL + 16, 1.0, 0.85, 0.5, 110, 26, 0]); G.put("crystals", {"what": "the Last Lamp Moth", "at": [-500, 566, FL + 25], "count": 3, "size": 0.9, "color": [1.0, 0.85, 0.5], "down": True})
+G.lair(-506, 548, FL, 30, "insects", "Moth of the Silver Moon", "the one that got through the web, and the wings of everyone who didn't", 0)
+G.vista((-318, 462, FL + 1.7), (-500, 566, FL + 16), "one small warm light high up in the dark, turning")
+G.way([(-246, 520, FL), (-270, 500, FL), (-292, 486, FL)], "a hole in the web, into the Moth Graves", r=2.4)
+G.way([(HL[0] - 10, HL[1] + 90, FL), (-560, 340, FL), (-580, 420, FL), (-582, 484, FL)], "the way from the Hanging Larder to the Moth Graves", r=2.8)
+G.nook([(-616, 530, FL), (-650, 550, FL), (-676, 536, FL + 4), (-684, 510, FL + 5)], "a jar of the dust that lets you walk past a web unfelt", [1.0, 0.85, 0.5])
+
+# ---- the Cutters' Rest: the only room on the floor without a strand in it
+G.district("the Cutters' Rest", "a dry cave swept clean, knives hung by the door", "firelit", "the knives", None, ())
+G.cavern(FL + 1, [(650, 470, 20, 10)], "the Cutters' Rest", label=False); G.way([(SL[0] + 18, SL[1] - 10, FL), (590, 520, FL), (630, 488, FL + 1)], "the way to the Cutters' Rest", r=2.1)
+G.camp(652, 470, FL + 1, "the Cutters' Rest, a safe camp", seats=4)
+G.shortcut([(LM[0] + 40, LM[1] + 40, FL), (470, 190, FL), (560, 320, FL), (620, 420, FL), (640, 456, FL + 1)], "the cutters' line", "a rope gate, knotted on the Rest's side", r=2.0)
+
+# ---- the Weaver's Throne: the guardian's hall, and the stair behind her
+G.district("the Weaver's Throne", "a cavern 720 ft across with a web as wide as it is", "violet", "the Great Web", (WT[0], WT[1], WZ, 60, "the Weaver's Throne"), ("crawlers",))
+G.guardian(WT[0], WT[1], WZ, 60, "the First Weaver, a Silk Queen who was here before the labyrinth and wove the first of it", "crawlers", "under the knot of the Great Web")
+G.exit(WT[0], WT[1] - 158, WZ - 35, "the Weaver's Stair, behind the Great Web", "floor 15", ("the Great Loom's locked treadle: free it, and the web over the stair unravels", (LM[0] + 8, LM[1] + 80, FL + 0.9)), facing=270)
+
+G.d["unreached"].append({"box": [CX - 46, CY0 - 46, CX + 46, CY1 + 46], "above": FL + 9, "why": "cracks high in the Web Chasm's walls"})
+# ---- who lives where
+G.district("the Silk Landing", "a cave half closed with silk", "firelit through silk", "the stair", None, ())
+G.district("the Web Chasm", "a chasm a third of a mile long, crossed by strands at every height and one stone arch", "violet from below", "the Old Arch", None, ("crawlers", "insects"))
+G.lair(CX + 39, -170, FL, 5, "crawlers", "Thread Witch", "a toll taken on every strand")
+G.district("the Hanging Larder", "a cavern hung with hundreds of cocoons", "pale and violet", "the lowest cocoon", None, ("crawlers", "undead"))
+G.lair(HL[0] + 20, HL[1] - 40, FL, 28, "undead", "Great Wendigo", "something got into the larder and has been eating from the bottom up")
+G.district("the Egg Chamber", "a round cave full of pale eggs, some of them lit", "violet", "the lit eggs", None, ("crawlers",))
+G.lair(EC[0] + 4, EC[1] + 2, FL, 24, "crawlers", "Nest Queen", "don't")
+G.district("the Spinning Galleries", "carved halls curtained with silk", "dim, violet", "the curtains", None, ("constructs", "crawlers", "goblin-kin"))
+G.lair(*go(SG[30]), 6, "constructs", "Master of Strings", "the galleries' foreman, on strings of his own")
+G.lair(*go(SG[66]), 6, "goblin-kin", "Thousand-Cut Oni", "thread-cutters who stopped asking")
+G.rename({"Silk Landing": "the Silk Landing", "Web Chasm": "the Web Chasm", "Hanging Larder": "the Hanging Larder", "Egg Chamber": "the Egg Chamber", "Spinning Galleries": "the Spinning Galleries", "Weaver's Throne": "the Weaver's Throne", "Silk Halls": "the Silk Landing"})
+G.view("great-loom", (LM[0] - 6, LM[1] - 84, FL + 1.7), (LM[0], LM[1], FL + 14))
+G.view("moth-graves", (-440, 520, FL + 1.7), (-500, 562, FL + 12), "torch")
+G.view("throne-from-the-floor", (WT[0] + 30, WT[1] + 70, WZ + 1.7), (WT[0], WT[1], WZ + 24))
+G.finish("neverdeep-floor-14", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

@@ -11,7 +11,7 @@ python3 coral_vault2.py [neverdeep repo dir]
   The Whirlpool (north-east): a round cavern where the sea pours in from all round the rim into a churning pool.
   The Tide Market (north-west): a market on stilts over the water, stalls under shell lanterns, rope bridges between.
   The Shell Maze (south-west): carved passages that wind like the inside of a shell, a lamp of pearl at each turn.
-  The Abyss Stair (north): a stair down beside a sheer drop into black water, the way down to floor 3.
+  The Abyss Stair (north): a stair down beside a sheer drop into black water, the way down to the Dry Court.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +19,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Coral Vault, floor 2: the Drowned Court", 0.8, 7002)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
@@ -70,7 +71,7 @@ def arc(pts, r0, r1, rough=0.2):
     t = 0.0
     while t <= 1.0:
         F.d["rocks"].append([*bez(t), r0 + (r1 - r0) * t, rough])
-        t += max(0.004, (r0 + (r1 - r0) * t) * 0.45 / max(L, 1))
+        t += max(0.004, (r0 + (r1 - r0) * t) * 0.75 / max(L, 1))
 
 
 def coral(x, y, z, h, rr):
@@ -254,8 +255,8 @@ for k in range(5):                              # things that glow, clinging to 
     a = k * 1.3
     glow(AB[0] - 24 + math.cos(a) * 24, AB[1] + math.sin(a) * 24, FL - 10 - k * 11, [0.3, 0.75, 1.0], 500, 30)
 glow(AB[0], AB[1], FL + 30, JELLY, 1400, 70)
-F.add("stairs", {"what": "the Abyss Stair, down to floor 3", "from": [AB[0] + 20, AB[1] - 20, FL], "to": [AB[0] + 20, AB[1] + 60, FL - 40], "width": 5, "height": 7})
-F.places.append((AB[0] + 20, AB[1] + 60, FL - 40, 6, "the Abyss Stair: the way down to floor 3", "Abyss Stair"))
+F.add("stairs", {"what": "the Abyss Stair, down to the Dry Court", "from": [AB[0] + 20, AB[1] - 20, FL], "to": [AB[0] + 20, AB[1] + 60, FL - 40], "width": 5, "height": 7})
+F.places.append((AB[0] + 20, AB[1] + 60, FL - 40, 6, "the Abyss Stair: the way down to the Dry Court", "Abyss Stair"))
 for k in range(6):
     fire(AB[0] + 26, AB[1] - 20 + k * 14, FL - k * 7)
 F.places.append((AB[0], AB[1], FL, 45, "the Abyss Stair", "Abyss Stair"))
@@ -307,5 +308,104 @@ F.d["views"].update({
     "abyss-stair": {"eye": [AB[0] + 12, AB[1] - 10, FL + 12], "look": [AB[0] - 26, AB[1] + 6, FL - 60], "float": True},
 })
 out = f"{REPO}/data/labyrinths/coral-vault-floor-2.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"sea": ["Shell", "Current", "Drift", "Song", "Reef"], "elementals": ["Water"], "undead": ["Bone", "Rot", "Hunger"], "spirits": ["Haunt", "Noise"], "reptiles": ["Tide", "Serpent"], "ooze": ["Jelly", "Shadow"], "plants": ["Maw", "Bloom"], "constructs": ["Hoard", "Steel"]}
+G.facing_in, G.came_from = 90, "coral-vault-floor-1"
+G.campers = [("ferryman", "beastfolk"), ("fishmonger", "human"), ("rope maker", "elf")]
+START = G.entry("the Drowned Stair, down from the Tidegate", (0, -848, FL + 24), (0, -801, FL), 5, 7)
+G.dig(-3, -801.6, FL, 3, -784, FL + 5, "the Drowned Stair's foot", 0.4)
+go = G.bend([(-800, -780, -530, -540, 11, 165)])
+FOAM, INK = [0.6, 0.9, 1.0], [0.04, 0.12, 0.2]
+# banks and steps out of the Court's flood, so its edges can be left as well as entered
+for e in (-1, 1):
+    y = SC[1] + e * (CL / 2 - 1); G.fill(-6, y - 3, FL - 5, 6, y + 3, FL + 0.1, "the Court's threshold", built=True)
+    G.steps((e * (CW / 2 - 1), SC[1] - 50, FL), (e * (CW / 2 - 9), SC[1] - 50, FL - 4), 7, FL - 5, "steps down into the Court", landing=4)
+
+G.fill(-1.9, SC[1] - CL / 2 - 2, FL - 5, 1.9, IZ - 14, FL - 0.35, "the sill under the stepping stones", built=False)
+G.dig(62, 628, FL, 104, 660.3, FL + 8, "the Abyss's lip", 0.7); G.fill(60, 626, FL - 6, 104, 660.5, FL, "the Abyss's lip: its floor"); G.dig(84, 660, FL, 112, 700, FL + 8, "the Abyss's lip", 0.7); G.fill(84.5, 660, FL - 44, 112, 702, FL, "the Abyss's lip: its floor")
+for k in range(44):   # the ledge round the Whirlpool, all the way
+    a = k / 44 * math.tau; x, y = WP[0] + math.cos(a) * 67, WP[1] + math.sin(a) * 67
+    G.dig(x - 6, y - 6, FL, x + 6, y + 6, FL + 7, "the ledge round the Whirlpool", 0.6)
+for k in range(44): a = k / 44 * math.tau; x, y = WP[0] + math.cos(a) * 67, WP[1] + math.sin(a) * 67; G.fill(x - 7, y - 7, FL - 5, x + 7, y + 7, FL, "the ledge round the Whirlpool: its floor")
+
+# ---- the Dry Court (under the Abyss Stair): the last room the sea hasn't found
+G.district("the Dry Court", "a vaulted hall 560 ft long at the bottom of the sea with not a drop of water in it, dust on every seat", "pearl light", "the Empty Tide", (80, 850, FL - 40, 70, "the Dry Court"), ("sea", "undead"))
+DC = (80, 852); DZ = FL - 40
+G.vaulted(DC[0], DC[1], DZ, 80, 170, 42, "the Dry Court", along="y", bay=17, lamps=[0.75, 0.9, 1.0], every=1)
+for k in range(5):
+    for e in (-1, 1):
+        for j in range(3): G.fill(DC[0] + e * (13 + j * 3.2) - 1.3, DC[1] - 58 + k * 22 - 7, DZ - 0.5, DC[0] + e * (13 + j * 3.2) + 1.3, DC[1] - 58 + k * 22 + 7, DZ + 0.5 + 0.4 * j, "the Dry Court's benches", built=True)
+zt = G.dais(DC[0], DC[1] + 66, DZ, 44, 26, 5, "the high seat's steps")
+arc([(DC[0] - 14, DC[1] + 74, zt), (DC[0] - 13, DC[1] + 74, zt + 16), (DC[0], DC[1] + 74, zt + 24), (DC[0] + 13, DC[1] + 74, zt + 16), (DC[0] + 14, DC[1] + 74, zt)], 2.0, 2.0, 0.1)
+for k in range(4): G.roof_light(DC[0], DC[1] - 62 + k * 42, DZ + 32, PEARL, 900, 90)
+for k in range(9): coral(DC[0] + (-1) ** k * (31 + k % 3), DC[1] - 70 + k * 16, DZ, 6 + k % 3, r2)
+G.guardian(DC[0], DC[1] + 30, DZ, 34, "the Last Tide, a Deep Lord: it swore to keep the court dry till the kings came home, and has had to eat the sea to do it", "sea", "before the high seat of the Dry Court")
+G.gate(DC[0], DC[1] + 76, zt, "the Drowned Colonnade", "coral-vault-floor-2", facing=90, opened_by=("the sea-kings' conch on its hook in the Sunken Court: blow it, and the colonnade drains", (6, IZ - 10, FL + 0.6)))
+G.dig(AB[0] + 17, AB[1] + 58, DZ, AB[0] + 23, DC[1] - 83, DZ + 7, "the Abyss Stair's last door")
+
+# ---- the Three Ships (south-west of the Court)
+G.district("the Three Ships", "a cavern 650 ft long with three great ships aground in it, side by side, one on its beam ends, stone where they were wood", "lantern green", "the middle ship", (-280, -420, FL, 60, "the Three Ships"), ("undead", "constructs"))
+G.cavern(FL, [(-330, -440, 56, 34), (-270, -410, 66, 42), (-210, -440, 50, 32)], "the Three Ships", rough=0.13, label=False)
+def ship(cx, cy, L, W, H, tilt=0.0):   # a hull of stone ribs and planking, open at her broken side, a deck, a mast
+    for k in range(int(L / 3.2)):
+        t = (k + 0.5) / int(L / 3.2) * 2 - 1; w = W * math.sqrt(max(1 - abs(t) ** 2.6, 0.03)); y = cy + t * L / 2; up = 1.6 * t * t * H * 0.5
+        for e in (-1, 1):
+            if e == 1 and abs(t) < 0.22: continue
+            for j in range(4): G.fill(cx + e * w * (0.55 + 0.15 * j) - 0.9 + tilt * j, y - 1.7, FL - 1 if j == 0 else FL + H * (j - 0.6) / 4, cx + e * w * (0.55 + 0.15 * j) + 0.9 + tilt * j, y + 1.7, FL + H * (j + 1) / 4 + up, "a stone ship's hull", built=True)
+    G.put("pillars", {"at": [cx + tilt * 2, cy - L * 0.1, FL], "radius": 0.9, "height": H * 2.6}); G.fill(cx - W * 1.1, cy - L * 0.1 - 0.5, FL + H * 1.9, cx + W * 1.1, cy - L * 0.1 + 0.5, FL + H * 1.9 + 0.9, "a stone yard", built=True)
+    G.put("glows", [cx, cy + L * 0.3, FL + 3, 0.5, 1.0, 0.7, 260, 30, 0]); fire(cx + 1, cy + L * 0.32, FL)
+ship(-326, -438, 58, 9, 8); ship(-270, -410, 76, 12, 11); ship(-212, -438, 52, 8, 7, 0.9)
+for x, y in ((-326, -430), (-270, -400), (-212, -430)): G.roof_light(x, y, FL + 28, [0.5, 0.95, 0.75], 600, 80)
+G.lair(-270, -392, FL, 14, "undead", "Bone Knight", "the crew, still at stations", 7)
+G.way([(LR[0] + 26, LR[1] - 150, FL), (-460, -270, FL), (-410, -340, FL), (-372, -400, FL)], "the way from the Ribs to the Three Ships", r=2.8)
+G.way([(-250, -474, FL), (-190, -560, FL), (-100, -680, FL), (SF[0] - 14, SF[1] + 12, FL)], "the wreckers' way, from the Stair Foot to the Three Ships", r=2.6)
+G.way([(-168, -420, FL), (-120, -360, FL), (-90, -280, FL), (-72, -190, FL), (-57, -171, FL)], "the way from the Three Ships to the Sunken Court", r=2.4)
+G.nook([(-326, -492, FL), (-340, -520, FL), (-380, -530, FL - 3), (-404, -512, FL - 3)], "the fleet's pay-chest, and the oyster that grew round it", PEARL)
+
+# ---- the Lightless Reef (north-east of the Court): where the glow stopped
+G.district("the Lightless Reef", "a dead black reef in a cavern 520 ft long; the coral here went out all at once, and the pools are still", "truly dark", "the Pearl That Isn't", (380, 110, FL, 50, "the Lightless Reef"), ("sea", "ooze"))
+G.cavern(FL, [(330, 90, 46, 22), (390, 120, 54, 26), (440, 80, 38, 18)], "the Lightless Reef", rough=0.18)
+for k in range(24): a = k * 2.4; q = 10 + 36 * ((k * 7) % 11) / 11; x, y = 380 + 1.3 * q * math.cos(a), 104 + 0.8 * q * math.sin(a); G.put("spires", {"at": [x, y, FL - 0.3], "height": 3 + (k % 5) * 1.6, "radius": 0.9})
+G.lake(360, 96, 386, 122, FL, "the still pool", INK, deep=1.6)
+G.put("glows", [440, 72, FL + 2.4, 0.95, 0.9, 1.0, 70, 20, 0]); G.put("rocks", [440, 72, FL + 1, 1.3, 0.0])
+G.lair(428, 86, FL, 22, "sea", "Kraken Spawn", "the pearl is a lure", 6)
+G.vista((300, 78, FL + 1.7), (440, 72, FL + 2), "a pearl the size of a head, shining all by itself")
+G.way([(CW / 2 - 3, -40, FL), (110, -20, FL), (180, 20, FL), (250, 60, FL), (294, 82, FL)], "the way from the Sunken Court to the Lightless Reef", r=2.6)
+G.way([(424, 158, FL), (450, 220, FL), (470, 290, FL), (478, 346, FL)], "the way from the Whirlpool to the Lightless Reef", r=2.6)
+G.dist = "the Whirlpool"; G.cavern(FL + 1, [(640, 470, 20, 10)], "the Divers' Shelf", label=False); G.way([(570, 436, FL), (600, 452, FL), (624, 464, FL + 1)], "the way up to the Divers' Shelf", r=2.1)
+G.camp(640, 470, FL + 1, "the Divers' Shelf, a safe camp", seats=4)
+G.shortcut([(AF[0] + 60, AF[1] + 96, FL), (640, -60, FL), (680, 120, FL), (680, 320, FL), (650, 456, FL + 1)], "the divers' rope-walk", "a net gate, tied on the Divers' Shelf's side", r=2.0)
+
+G.d["unreached"] += [{"box": [LR[0] - 50, LR[1] - 250, LR[0] + 50, LR[1] + 280], "above": FL + 8, "why": "the tops of the Leviathan's ribs and skull"}, {"box": [WP[0] - 100, WP[1] - 100, WP[0] + 100, WP[1] + 100], "above": FL + 6, "why": "shelves over the Whirlpool's ledge"},
+{"box": [WP[0] - 60, WP[1] - 60, WP[0] + 60, WP[1] + 60], "below": FL - 1.2, "why": "the Whirlpool: it doesn't give anyone back"},
+                     {"box": [AB[0] - 62, AB[1] - 44, AB[0] + 12, AB[1] + 44], "below": FL - 1.5, "why": "the Abyss: a deadly drop"},
+                     {"box": [-CW / 2, SC[1] - CL / 2, CW / 2, SC[1] + CL / 2], "above": FL + 1.2, "why": "the kings and their columns"},
+                     {"box": [-350, -480, -190, -365], "above": FL + 1, "why": "the ships' sides and yards"}]
+# ---- who lives where
+G.district("the Stair Foot", "a cave with a pool at the stair's foot", "firelit, blue", "the pool", None, ())
+G.district("the Sunken Court", "the sea-kings' hall, flooded to the waist, a line of stones to the throne", "sea-lit", "the throne", None, ("sea", "spirits"))
+G.lair(0, IZ - 4, FL + 0.6, 12, "sea", "Siren", "she's been practising being queen")
+G.district("the Leviathan's Ribs", "a cavern 1,380 ft long under a sea beast's ribs", "sea-lit", "the Skull", None, ("undead", "sea"))
+G.lair(SK[0], SK[1] + 8, FL, 14, "undead", "Bone Raptor", "picking at what's left")
+G.district("the Anemone Fields", "a low wide cavern carpeted in glowing anemones", "every colour", "the tallest coral", None, ("plants", "sea"))
+G.lair(AF[0] + 30, AF[1] - 30, FL, 28, "sea", "Box Jelly", "most of it is anemones")
+G.district("the Whirlpool", "a round cavern where the sea pours in from the rim", "blue, loud", "the Whirlpool", None, ("elementals", "sea"))
+G.lair(WP[0] - 60, WP[1] + 34, FL, 8, "elementals", "Steam Spirit", "spray that has made up its mind")
+G.district("the Tide Market", "a market on stilts, rope bridges between the decks", "lantern-lit", "the middle deck", None, ("sea",))
+G.folk(TM[0] + 88, TM[1] - 76, FL, [("fishmonger", "beastfolk"), ("trader", "elf")])
+G.district("the Shell Maze", "passages that wind like the inside of a shell, a pearl lamp at each turn", "pearl", "the pearls", None, ("sea", "ooze"))
+G.lair(*go(SM[44]), 5, "sea", "Iron Crab", "it doesn't fit its shell, so it took yours")
+G.district("the Tide Caves", "small caves, a pool and a glow in each", "dim, coloured", "the pools", None, ("sea",))
+G.lair(*SIDE[5][:3], 9, "sea", "Thunder Eel", "every pool here is one pool")
+G.district("the Grottoes", "coral grottoes", "dim, coloured", "the coral", None, ("sea", "plants"))
+G.lair(*GR[4][:3], 10, "sea", "Reef Shark", "in knee-deep water, and doesn't care")
+G.district("the Abyss Stair", "a stair beside a sheer drop into black water", "deep blue", "the Abyss", None, ("sea",))
+G.rename({"Stair Foot": "the Stair Foot", "Sunken Court": "the Sunken Court", "Leviathan's Ribs": "the Leviathan's Ribs", "Anemone Fields": "the Anemone Fields", "Whirlpool": "the Whirlpool", "Tide Market": "the Tide Market", "Shell Maze": "the Shell Maze", "Tide Caves": "the Tide Caves", "Grottoes": "the Grottoes", "Abyss Stair": "the Abyss Stair"})
+G.view("dry-court", (DC[0] + 3, DC[1] - 78, DZ + 1.7), (DC[0], DC[1] + 66, DZ + 12))
+G.view("three-ships", (-236, -470, FL + 1.7), (-276, -412, FL + 9))
+G.view("lightless-reef", (312, 84, FL + 1.7), (440, 74, FL + 2), "torch")
+G.finish("coral-vault-floor-2", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

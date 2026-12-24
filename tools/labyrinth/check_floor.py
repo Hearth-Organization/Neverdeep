@@ -11,11 +11,13 @@ What it proves, floor by floor (exit code 1 if any fails):
   exits      the ways on (the floor's "exits") can be reached
   game       everything the game reads (spawns, people, chests, the ways in and down) stands on such floor, monsters' names real
   sky        nothing breaks through to the ground above, except where the floor says it should ("open_sky")
+  crowded    no more than 3,000 lamps and props within 170 m of any spot
   overlap    no two districts' rooms run into each other by mistake (rooms of one name may; doorways and "joins" may)
 and prints its size, floor area, miles of passage, the longest walk and the walk to each way on. US units.
 --map draws the floor from above, coloured by height, with whatever can't be reached in red."""
 import ctypes, json, math, os, struct, subprocess, sys
 import numpy as np
+from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
@@ -154,6 +156,8 @@ class Dug:
         # the ways that aren't rock: bridges, ladders, wooden stairs
         self.ways, self.loose = [], []
         for b in d.get("bridges", []):
+            if b.get("silk") and b["width"] < 1:
+                continue   # a web's thread: to look at, not to walk on
             self.way("a bridge", b, b["from"], b["to"], 2.4, 1.2)
         for l in d.get("ladders", []):
             if l.get("from_above"):
@@ -462,6 +466,14 @@ def check(path, show_all=False, maps=None):
             over = a["r"] + b["r"] - math.dist(a["at"][:2], b["at"][:2])
             if over > 3 and a["at"][2] < b["at"][2] + b.get("h", 5) and b["at"][2] < a["at"][2] + a.get("h", 5):
                 say("overlap", f"{a['what']} ({a['district']}) and {b['what']} ({b['district']}) run {ft(over)} into each other at {spot(b['at'])}")
+    # ---- too much in one place: the game builds what's near you as you walk ----
+    Q = [p["at"] if isinstance(p, dict) else p for k in ("torches", "braziers", "glows", "pillars", "arches", "stalls", "houses", "mushrooms", "lichen", "roots", "remains", "dropped", "coffins", "door_stones") for p in d.get(k, [])]
+    Q += [p["at"] for p in d.get("crystals", []) for _ in range(max(1, int(p.get("count", 1)) // 4))]
+    if Q:
+        q = np.array([v[:2] for v in Q], np.float64); t = cKDTree(q)
+        full = max(((len(t.query_ball_point(v, 170)), tuple(v)) for v in q[:: max(1, len(q) // 400)]), default=(0, None))
+        if full[0] > 3000:
+            say("crowded", f"{full[0]:,} lamps and props within 170 m of {spot(full[1])}")
     # ---- its size ----
     R = np.nonzero(got)[0]
     info = {}
@@ -506,9 +518,10 @@ def draw(g, d, got, comp, out):
         q.line([at(b["from"]), at(b["to"])], fill=(255, 120, 230), width=3)
     for l in d.get("ladders", []):
         x, y = at(l["top"]); q.rectangle([x - 2, y - 2, x + 2, y + 2], fill=(255, 120, 230))
+    named = set()
     for p in d.get("places", []):
-        if p.get("label"):
-            x, y = at(p["at"]); q.text((x, y), p["what"][:34], fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0), anchor="mm")
+        if p.get("label") and p["what"] not in named:
+            named.add(p["what"]); x, y = at(p["at"]); q.text((x, y), p["what"][:34], fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0), anchor="mm")
     if "start" in d:
         x, y = at(d["start"]); q.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(80, 255, 120), outline=(0, 0, 0))
     for e in d.get("exits", []):

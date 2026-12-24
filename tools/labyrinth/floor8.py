@@ -20,6 +20,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, nearest, connect  # noqa:
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 8: the Clockwork Deep", 0.7, 808)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones"):
@@ -267,5 +268,122 @@ F.d["views"].update({
     "clock-tower": {"eye": [CT[0] + 16, CT[1] - 62, FL + 5], "look": [CT[0], CT[1], FL + 40], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-8.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"constructs": ["Gears", "Golem", "Strings", "Blade", "Hoard", "Steel"], "undead": ["Bone", "Hunger"], "spirits": ["Haunt", "Noise"], "elementals": ["Fire", "Air"], "ooze": ["Metal"], "crawlers": ["Hunter", "Colony"], "insects": ["Horn", "Hive"]}
+G.facing_in, G.came_from = 270, "neverdeep-floor-7"
+G.campers = [("smith's hand", "dwarf"), ("glassblower", "human"), ("messenger", "beastfolk")]
+START = G.entry("the Abyss Stair, down from the Hollow Sky", (-670, 62, FL + 26), (-670, 15, FL), 4, 6)
+go = G.bend([(PX0, PY0, PX0 + 7 * PS, PY0 + 19 * PS, 18, 260)], hold=[])
+OIL = [1.0, 0.72, 0.3]
+for h_ in G.d["halls"]:   # the way on from the Gear Stair, cut a man's height too low for the stair's foot
+    if h_["from"][2] == h_["to"][2] == FL - 30: h_["from"][2] += h_["floor"]; h_["to"][2] += h_["floor"]
+for a_ in G.d["arches"]:   # the Landing's doors that stay shut (the middle one on the north side is the way in)
+    if a_["what"] == "an iron door, shut" and not (a_["at"][1] > 0 and abs(a_["at"][0] + 670) < 1): a_["rolled"] = True
+for x, y in CP:   # firm footing at both ends of every catwalk over the chain pits
+    for dx, dy in ((22, 0), (-22, 0), (0, 22), (0, -22)): G.dig(x + dx - 3, y + dy - 3, FL, x + dx + 3, y + dy + 3, FL + 4, "a catwalk's footing", 0.4); G.fill(x + dx * 1.02 - 3, y + dy * 1.02 - 3, FL - 2, x + dx * 1.02 + 3, y + dy * 1.02 + 3, FL, "a catwalk's footing: its floor")
+G.d["unreached"].append({"box": [G2[0] - 17, G2[1] - 17, G2[0] + 17, G2[1] + 17], "below": FL - 0.8, "why": "under the driven gear"})
+# the boilers' catwalks: from a landing on one boiler's side to a landing on the next's, clear of the pipes' piers
+G.d["blocks"] = [b for b in G.d["blocks"] if b["what"] != "a pier under a pipe"]
+def _side(b, u):   # where a catwalk leaves a boiler: 21 ft up its side
+    k = math.sqrt(max(b[2] ** 2 - (6.5 - 0.8 * b[2]) ** 2, 4)) if b[2] >= 6.9 else b[2]
+    return b[0] + u[0] * (k + 1.6), b[1] + u[1] * (k + 1.6)
+for br in [b for b in G.d["bridges"] if abs(b["from"][2] - FL - 6.5) < 0.01 and math.dist(b["from"][:2], BH) < 150]:
+    A, B = (min(BOIL, key=lambda q: math.dist(q[:2], br[e][:2])) for e in ("from", "to"))
+    d = math.dist(A[:2], B[:2]); u = ((B[0] - A[0]) / d, (B[1] - A[1]) / d); p, q = _side(A, u), _side(B, (-u[0], -u[1])); L = math.dist(p, q)
+    if L < 5 or L > 46 or (q[0] - p[0]) * u[0] + (q[1] - p[1]) * u[1] < 0: G.d["bridges"].remove(br); continue
+    for x, y in (p, q): G.fill(x - 1.7, y - 1.7, FL + 5.6, x + 1.7, y + 1.7, FL + 6.5, "a catwalk's landing", built=True)
+    br.update({"what": "a catwalk between the boilers", "from": [p[0] + u[0] * 1.2, p[1] + u[1] * 1.2, FL + 6.5], "to": [q[0] - u[0] * 1.2, q[1] - u[1] * 1.2, FL + 6.5]})
+    for t in range(1, int(L / 9)):
+        G.fill(p[0] + u[0] * t * 9 - 0.6, p[1] + u[1] * t * 9 - 0.6, FL - 1, p[0] + u[0] * t * 9 + 0.6, p[1] + u[1] * t * 9 + 0.6, FL + 5.4 - 0.06 * L * math.sin(math.pi * t * 9 / L), "a pier under a pipe", built=True)
+G.d["unreached"].append({"box": [BH[0] - 155, BH[1] - 155, BH[0] + 155, BH[1] + 155], "above": FL + 7.2, "why": "the boilers' round tops"})
+
+# ---- the Hand Foundry (between the Great Wheel and the Piston Halls): the line where the workers were made; the guardian's hall
+G.district("the Hand Foundry", "a carved hall 620 ft long, a stopped belt down its middle and a row of stone workers on it, each a little less finished than the last", "dim, brass", "the Line", (-440, -300, FL, 70, "the Hand Foundry"), ("constructs",))
+HF = (-440, -300)
+G.vaulted(HF[0], HF[1], FL, 190, 64, 34, "the Hand Foundry", along="x", bay=14, lamps=OIL, every=3)
+for x0, x1 in ((-524, -478), (-470, -424), (-416, -352)): G.fill(x0, HF[1] - 3.2, FL - 1, x1, HF[1] + 3.2, FL + 1.1, "the Line, a belt of stone plates", built=True)
+for k in range(13):   # the workers: feet, then legs, then a body, then a head
+    x = -520 + k * 13; y = HF[1]; n = min(4, 1 + k // 3)
+    if x in (-468,) or -478 < x < -470 or -424 < x < -416: continue
+    for e in (-1, 1): G.fill(x - 0.8, y + e * 1.3 - 0.7, FL + 1, x + 0.8, y + e * 1.3 + 0.7, FL + 1.4 + min(n, 2) * 1.1, "an unfinished worker's leg", built=True)
+    if n > 2: G.fill(x - 1.1, y - 2.1, FL + 3.5, x + 1.1, y + 2.1, FL + 6.6, "an unfinished worker's body", built=True)
+    if n > 3: G.fill(x - 0.9, y - 0.9, FL + 6.6, x + 0.9, y + 0.9, FL + 8.3, "an unfinished worker's head", built=True); G.put("crystals", {"at": [x + 1.0, y, FL + 7.6], "count": 1, "size": 0.35, "color": TEAL})
+zt = G.dais(-358, HF[1] + 20, FL, 18, 14, 4, "the Foreman's stand")
+for k in range(4): G.roof_light(-510 + k * 46, HF[1], FL + 28, OIL, 700, 90)
+G.guardian(-372, HF[1] - 14, FL, 28, "the Foreman, a Machine Herald that has been waiting four hundred years for the shift to start", "constructs", "the head of the Line, in the Hand Foundry")
+G.way([(GW[0] + 10, -150, FL), (-230, -190, FL), (-270, -250, FL), (-320, -290, FL), (-344, -298, FL)], "the workers' gate, from the Great Wheel to the Foundry", cut=True, width=5, hgt=6, lamps=OIL, gap=34)
+q = go(nearest(PN, (-752, -290))); G.way([(-536, -300, FL), (-590, -300, FL), (-650, -280, FL), (-700, -284, FL), q], "the parts road from the Piston Halls", cut=True, width=5, hgt=6, lamps=OIL, gap=40)
+G.shortcut([(-440, -14, FL), (-446, -60, FL), (-438, -150, FL), (-440, -276, FL)], "the Foreman's door on to the Long Way", "barred on the Foundry's side", cut=True, width=3.4)
+G.way([(-440, -4, FL), (-440, -16, FL)], "the Foreman's door", cut=True, width=3.4)
+
+# ---- the Spring House (south-east): the mainspring that drove everything, a coil of iron-stone you walk between
+G.district("the Spring House", "a round cavern 640 ft across; a wall of iron-stone 30 ft high winds round it to the middle, and it still hums", "lamps in the coil", "the Mainspring", (500, -560, FL, 60, "the Spring House"), ("constructs", "ooze"))
+SP = (500, -560)
+G.cavern(FL, [(SP[0], SP[1], 98, 44)], "the Spring House", rough=0.08, label=False)
+t = 0.6
+while t < 0.6 + 6.283 * 3.35:   # the coil, its strips laid close
+    r = 14 + 19.5 * (t - 0.6) / 6.283; x, y = SP[0] + math.cos(t) * r, SP[1] + math.sin(t) * r
+    G.fill(x - 1.3, y - 1.3, FL - 1, x + 1.3, y + 1.3, FL + 9 + 1.5 * math.sin(t * 0.5), "the Mainspring", built=True)
+    t += 1.9 / r
+for k in range(20):
+    t = 1.2 + k * 0.98; r = 14 + 19.5 * (t - 0.6) / 6.283 + 9.6; fire(SP[0] + math.cos(t) * r, SP[1] + math.sin(t) * r, FL)
+G.fill(SP[0] - 2, SP[1] - 2, FL - 1, SP[0] + 2, SP[1] + 2, FL + 30, "the Mainspring's arbor", built=True)
+for z in (6, 14, 22): G.fill(SP[0] - 3.2, SP[1] - 3.2, FL + z, SP[0] + 3.2, SP[1] + 3.2, FL + z + 2, "the arbor's collar", built=True)
+G.put("crystals", {"at": [SP[0], SP[1], FL + 30], "count": 8, "size": 2.0, "color": TEAL}); G.roof_light(SP[0], SP[1], FL + 38, TEAL, 1300, 150)
+for a in (0.4, 2.0, 3.6, 5.2): G.roof_light(SP[0] + 60 * math.cos(a), SP[1] + 60 * math.sin(a), FL + 36, OIL, 500, 90)
+G.lair(SP[0] + 6, SP[1] - 6, FL, 8, "constructs", "Clockwork Knight", "the winders, still walking their round", 2)
+G.way([(CG[0] - 20, CG[1] - 122, FL), (530, -240, FL), (548, -330, FL), (530, -420, FL), (516, -470, FL)], "the drive-shaft road, from the Copper Grove to the Spring House", cut=True, width=5, hgt=6, lamps=OIL, gap=36)
+G.way([(CT[0] + 104, CT[1] + 6, FL), (220, -540, FL), (300, -566, FL), (380, -556, FL), (408, -558, FL)], "the way from the Clock Tower to the Spring House", r=2.8)
+q = min(WS, key=lambda w: math.dist(w[:2], (400, -800))); G.way([(480, -652, FL), (470, -700, FL), (440, -760, FL), tuple(q[:3])], "the winders' back way", r=2.2)
+
+# ---- the Dead Shift (north-east): where the workers slept. Nobody turned the lamps back on
+G.district("the Dead Shift", "three black galleries of sleeping-cells, forty doors, all open but the last", "truly dark", "the Night Office", (560, 420, FL, 60, "the Dead Shift"), ("undead", "spirits"))
+rows = [(380, 480, 676), (430, 470, 690), (480, 486, 668)]
+for y, x0, x1 in rows:
+    G.dig(x0, y - 2.6, FL, x1, y + 2.6, FL + 6, "a gallery of the Dead Shift")
+    for k in range(int((x1 - x0 - 10) / 13)):
+        x = x0 + 10 + k * 13
+        for e in (-1, 1):
+            G.dig(x - 3.4, y + e * 4.0, FL, x + 3.4, y + e * 10.5, FL + 3.8, "a sleeping-cell"); G.dig(x - 0.9, y + e * 2.2, FL, x + 0.9, y + e * 4.4, FL + 2.8, "a cell's door")
+            G.fill(x - 3.2, y + e * 8.7, FL - 0.2, x + 3.2, y + e * 10.4, FL + 0.8, "a stone bunk", built=True)
+            if (k * 3 + e) % 5 == 0: G.put("remains", [x + 1, y + e * 7.2, FL + 0.4])
+for x, y0, y1 in ((500, 380, 480), (580, 380, 430), (642, 430, 480)): G.dig(x - 2, y0, FL, x + 2, y1, FL + 5, "a cross-passage of the Dead Shift")
+G.hall(700, 430, FL, 26, 34, 10, "the Muster Room"); G.lair(700, 432, FL, 11, "undead", "Feaster", "the last shift, still hungry", 8)
+G.way([(BH[0] + 134, BH[1] + 10, FL), (350, 440, FL), (410, 420, FL), (474, 430, FL)], "the way from the Boiler Hall to the Dead Shift", cut=True, width=4, hgt=5)
+G.way([(700, 414, FL), (704, 340, FL), (676, 240, FL), (640, 140, FL), (612, 56, FL)], "the way from the Muster Room to the Copper Grove", r=2.7)
+G.hall(590, 536, FL, 22, 18, 7, "the Night Office"); G.way([(580, 482, FL), (584, 505, FL), (588, 528, FL)], "the stair-passage to the Night Office", cut=True, width=2.6)
+G.camp(590, 538, FL, "the Night Office, a safe camp with a door that locks", seats=4)
+G.nook([(486, 480, FL), (470, 500, FL), (452, 530, FL + 3), (430, 536, FL + 3)], "forty pay envelopes, never opened", [1.0, 0.85, 0.5])
+G.nook([(400, -470, FL), (372, -440, FL), (350, -396, FL - 4), (330, -380, FL - 4)], "the Mainspring's spare key, the size of an oar", TEAL)
+G.vista((GW[0] - 60, 30, FL + 1.7), (GW[0], GW[1], cz), "the Great Wheel, 230 ft high, its hub still lit")
+
+G.way([(-60, -470, FL), (-90, -420, FL), (-120, -340, FL), (GW[0] + 14, -230, FL)], "a cracked gallery between the Clock Tower and the south way", r=2.2)
+G.exit(CT[0] + 4, CT[1] + 76, FL - 30, "the Gear Stair, under the Clock Tower", "floor 9", ("the winding-lever at the Mainspring's heart", (SP[0] - 6, SP[1] + 7, FL)), facing=90)
+
+G.d["unreached"] += [{"box": [SP[0] - 86, SP[1] - 86, SP[0] + 86, SP[1] + 86], "above": FL + 3, "why": "the top of the Mainspring"}]
+# ---- who lives where
+G.district("the Landing", "a hall of iron doors, all shut", "firelit", "the iron doors", None, ())
+G.district("the Piston Halls", "a maze of halls with a stone piston at every crossing, stopped at whatever height it had reached", "lamplit", "the pistons", None, ("constructs", "ooze"))
+G.lair(*go(PN[6 * 20 + 14]), 7, "ooze", "Steel Jelly", "what the pistons leaked")
+G.lair(*go(PN[2 * 20 + 4]), 7, "constructs", "Spear Storm", "the crossing guard")
+G.district("the Great Wheel", "a hall 490 ft long with a wheel standing in it", "bright brass", "the Great Wheel", None, ("constructs",))
+G.lair(GW[0] - 40, GW[1] - 26, FL, 14, "constructs", "Rune Golem", "the wheel's turners")
+G.district("the Boiler Hall", "thirty boilers, half of them hot, and pipes overhead", "firelit through steam", "the boilers", None, ("elementals", "constructs"))
+G.lair(BH[0] - 10, BH[1] + 100, FL, 16, "elementals", "Magma Spirit", "a boiler that got out")
+G.district("the Chain Pits", "round shafts 390 ft deep, crossed by catwalks, chains hanging from the dark", "red from far below", "the pits", None, ("spirits", "insects"))
+G.lair(CP[4][0] + 26, CP[4][1] + 10, FL, 7, "insects", "Hornet Captain", "a nest slung in the chains")
+G.district("the Copper Grove", "trees of copper with glowing plates for leaves", "green and warm", "the Mother Tree", None, ("insects", "constructs"))
+G.lair(CG[0] - 40, CG[1] - 50, FL, 24, "insects", "Beetle Knight", "leaf-cutters, but for metal")
+G.district("the Clock Tower", "a cavern round a tower whose clock runs backward", "teal and brass", "the Clock Tower", None, ("constructs", "crawlers"))
+G.lair(*WS[5][:3], 9, "crawlers", "Mantis", "it learned to stand still from the machines")
+G.rename({"Landing": "the Landing", "Piston Halls": "the Piston Halls", "Great Wheel": "the Great Wheel", "Boiler Hall": "the Boiler Hall", "Chain Pits": "the Chain Pits", "Copper Grove": "the Copper Grove", "Clock Tower": "the Clock Tower"})
+G.d["unreached"] += [{"box": [x - 22, y - 22, x + 22, y + 22], "below": FL - 2, "why": "the lamp ledges down a chain pit"} for x, y in CP]
+G.d["unreached"].append({"box": [GW[0] - 45, -24, GW[0] + 45, 24], "above": FL + 1.5, "why": "the Great Wheel itself"})
+G.view("hand-foundry", (-528, HF[1] - 12, FL + 1.7), (-440, HF[1] + 2, FL + 5))
+G.view("mainspring", (SP[0] + 30, SP[1] + 84, FL + 14), (SP[0], SP[1], FL + 20), float_=True)
+G.view("dead-shift", (476, 430, FL + 1.7), (560, 430, FL + 1.5), "torch")
+G.finish("neverdeep-floor-8", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

@@ -1,5 +1,5 @@
 {
- "about": "The deepways: ten ways under the sea floor joining the seven great labyrinths, from the approved underworld map. miles: along the planet's surface. mile (stations): from the first end. Stations are built to be played through; the miles between them are a journey told, with what lives there met on the way, until the fast way is opened. days_on_foot: at 22 miles a day. fast_way.hours: end to end in the game's own time.",
+ "about": "The deepways: ten ways under the sea floor joining the seven great labyrinths, from the approved underworld map. miles: along the planet's surface. mile (stations): from the first end. Stations are built to be played through; the miles between them are a journey told, with what lives there met on the way, until the fast way is opened. ends[].at and facing: where the gate stands, on the floors where it is built (the same gate is in that floor's ways_down). days_on_foot: at 22 miles a day. fast_way.hours: end to end in the game's own time.",
  "labyrinths": {
   "neverdeep": "the Neverdeep",
   "cinder-maw": "the Cinder Maw",
@@ -26,8 +26,14 @@
     {
      "labyrinth": "cinder-maw",
      "floor": "cinder-maw-floor-3",
-     "district": "the River of Fire",
-     "gate": "a gate of black iron on the river's west bank"
+     "district": "the Throne Under the Horns",
+     "gate": "a gate of black iron behind the Burning Throne",
+     "at": [
+      39.93,
+      -958.0,
+      -164.0
+     ],
+     "facing": 270
     }
    ],
    "miles": 7432,
@@ -121,15 +127,27 @@
    "ends": [
     {
      "labyrinth": "neverdeep",
-     "floor": "neverdeep-floor-4",
-     "district": "the Sunken Library",
-     "gate": "a sealed reading-door under the north stacks"
+     "floor": "neverdeep-floor-15",
+     "district": "the Vault of the Sun",
+     "gate": "the Last Door, up the steps at the vault's end",
+     "at": [
+      110.06,
+      801.08,
+      -892.5
+     ],
+     "facing": 90
     },
     {
      "labyrinth": "sunken-archive",
      "floor": "sunken-archive-floor-2",
      "district": "the Sand River",
-     "gate": "where the sand river goes into the wall"
+     "gate": "where the sand river goes into the wall",
+     "at": [
+      -362.69,
+      -213.67,
+      -70.0
+     ],
+     "facing": 0
     }
    ],
    "miles": 4982,
@@ -230,8 +248,14 @@
     {
      "labyrinth": "frozen-halls",
      "floor": "frozen-halls-floor-2",
-     "district": "the Ice Bridges",
-     "gate": "the lowest arch, behind a curtain of ice"
+     "district": "the Heart of Winter",
+     "gate": "the low arch, behind a curtain of ice",
+     "at": [
+      3.95,
+      722.07,
+      -154.0
+     ],
+     "facing": 270
     }
    ],
    "miles": 3958,
@@ -331,8 +355,14 @@
     {
      "labyrinth": "undersky",
      "floor": "undersky-floor-2",
-     "district": "the Mist Terraces",
-     "gate": "the lowest terrace, behind its fall"
+     "district": "the Bottom of the Sky",
+     "gate": "a door with rain in it, past the Sky Lake",
+     "at": [
+      -213.63,
+      742.38,
+      -170.0
+     ],
+     "facing": 180
     }
    ],
    "miles": 7121,
@@ -427,14 +457,26 @@
     {
      "labyrinth": "sunken-archive",
      "floor": "sunken-archive-floor-3",
-     "district": "the Sand Gardens",
-     "gate": "a standing stone that isn't"
+     "district": "the Unnamed Hall",
+     "gate": "the blank wall behind the First Archivist's desk",
+     "at": [
+      0.0,
+      -896.0,
+      -150.0
+     ],
+     "facing": 270
     },
     {
      "labyrinth": "rootdeep",
      "floor": "rootdeep-floor-3",
-     "district": "the Worm Tunnels",
-     "gate": "the widest bore, going down"
+     "district": "the Cradle",
+     "gate": "the widest bore of all, behind the thing that dug it",
+     "at": [
+      -280.96,
+      809.65,
+      -240.0
+     ],
+     "facing": 0
     }
    ],
    "miles": 6140,
@@ -530,13 +572,25 @@
      "labyrinth": "sunken-archive",
      "floor": "sunken-archive-floor-3",
      "district": "the Drowned Stacks",
-     "gate": "under the deepest shelf-hall"
+     "gate": "under the deepest shelf-hall",
+     "at": [
+      -852.8,
+      -169.6,
+      -110.0
+     ],
+     "facing": 180
     },
     {
      "labyrinth": "coral-vault",
      "floor": "coral-vault-floor-2",
-     "district": "the Whirlpool",
-     "gate": "the eye of it"
+     "district": "the Dry Court",
+     "gate": "behind the high seat",
+     "at": [
+      80.08,
+      928.0,
+      -138.98
+     ],
+     "facing": 90
     }
    ],
    "miles": 4645,
@@ -632,7 +686,13 @@
      "labyrinth": "rootdeep",
      "floor": "rootdeep-floor-2",
      "district": "the Seepways",
-     "gate": "a wet hollow that tastes of salt"
+     "gate": "a wet hollow that tastes of salt",
+     "at": [
+      837.86,
+      155.89,
+      -97.54
+     ],
+     "facing": 0
     },
     {
      "labyrinth": "coral-vault",
@@ -727,7 +787,13 @@
      "labyrinth": "cinder-maw",
      "floor": "cinder-maw-floor-2",
      "district": "the Cage Hall",
-     "gate": "the cage that is a lift"
+     "gate": "the cage that is a lift",
+     "at": [
+      565.94,
+      -564.19,
+      -80.0
+     ],
+     "facing": 270
     },
     {
      "labyrinth": "undersky",
@@ -829,7 +895,13 @@
      "labyrinth": "cinder-maw",
      "floor": "cinder-maw-floor-3",
      "district": "the Ember Groves",
-     "gate": "the one tree that isn't stone"
+     "gate": "the one tree that isn't stone",
+     "at": [
+      791.93,
+      59.6,
+      -124.3
+     ],
+     "facing": 0
     },
     {
      "labyrinth": "rootdeep",
@@ -931,13 +1003,25 @@
      "labyrinth": "frozen-halls",
      "floor": "frozen-halls-floor-2",
      "district": "the Frost Gardens",
-     "gate": "a frost-fern that's warm"
+     "gate": "a frost-fern that's warm",
+     "at": [
+      599.14,
+      262.07,
+      -112.32
+     ],
+     "facing": 90
     },
     {
      "labyrinth": "rootdeep",
      "floor": "rootdeep-floor-2",
      "district": "the Bloom Cavern",
-     "gate": "a flower that never opened"
+     "gate": "a flower that never opened",
+     "at": [
+      -674.94,
+      139.89,
+      -100.0
+     ],
+     "facing": 180
     }
    ],
    "miles": 3245,

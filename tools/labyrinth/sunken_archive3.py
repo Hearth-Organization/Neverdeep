@@ -13,7 +13,7 @@ python3 sunken_archive3.py [neverdeep repo dir]
   The Ash Room (south-west): where the archivists burned what they could not keep; a cavern of grey ash, one fire
       still burning.
   The Sand Gardens (north-east): courts of raked sand round standing stones, lamps along their edges.
-  The Sealed Door (south): a great round stone door, rolled aside; the stair beyond goes down to floor 4.
+  The Sealed Door (south): a great round stone door, rolled aside; the stair beyond goes down to the Unnamed Hall.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Sunken Archive, floor 3: the Hall of Names", 0.8, 5003)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
@@ -77,7 +78,7 @@ for k in range(48):                             # ribs up the wall between the p
     F.d["pillars"].append({"at": [x, y, FL], "radius": 1.4, "height": HH})
     if k % 2 == 0:
         glow(HN[0] + math.cos(a) * (HR - 4), HN[1] + math.sin(a) * (HR - 4), FL + 6 + (k % 6) * 9, LAMP, 120, 14)
-n = 160                                         # the spiral ramp, twice round the wall up to a gallery near the roof
+n = 420                                         # the spiral ramp, twice round the wall up to a gallery near the roof
 for i in range(n):
     t = i / n
     a = t * 2 * math.tau
@@ -161,10 +162,10 @@ F.places.append((440, 555, FL, 200, "the Sand Gardens", "Sand Gardens"))
 # ---------------- the Sealed Door (south) ----------------
 SD = (0.0, -620.0)
 F.hall(SD[0], SD[1], FL, 40, 40, 16, "the Sealed Door's hall", "Sealed Door")
-F.d["door_stones"].append({"at": [SD[0] + 9, SD[1] - 20, FL + 5.5], "facing": [0, 1], "radius": 6.0})
+F.d["door_stones"].append({"rolled": True, "at": [SD[0] + 9, SD[1] - 20, FL + 5.5], "facing": [0, 1], "radius": 6.0})
 dig("the doorway", SD[0] - 5, SD[1] - 30, FL, SD[0] + 5, SD[1] - 19, FL + 10)
-F.add("stairs", {"what": "the stair beyond the Sealed Door, down to floor 4", "from": [SD[0], SD[1] - 30, FL], "to": [SD[0], SD[1] - 90, FL - 40], "width": 5, "height": 7})
-F.places.append((SD[0], SD[1] - 90, FL - 40, 6, "the Sealed Door: the way down to floor 4", "Sealed Door"))
+F.add("stairs", {"what": "the stair beyond the Sealed Door, down to the Unnamed Hall", "from": [SD[0], SD[1] - 30, FL], "to": [SD[0], SD[1] - 90, FL - 40], "width": 5, "height": 7})
+F.places.append((SD[0], SD[1] - 90, FL - 40, 6, "the Sealed Door: the way down to the Unnamed Hall", "Sealed Door"))
 for k in range(4):
     fire(SD[0] - 14 + (k % 2) * 28, SD[1] - 14 + (k // 2) * 28, FL)
 glow(SD[0], SD[1], FL + 12, LAMP, 900, 40)
@@ -201,5 +202,85 @@ F.d["views"].update({
     "sealed-door": {"eye": [SD[0] - 8, SD[1] + 16, FL + 2], "look": [SD[0], SD[1] - 20, FL + 5], "float": True},
 })
 out = f"{REPO}/data/labyrinths/sunken-archive-floor-3.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"oddities": ["Page", "Glass", "Dark", "Gaze"], "undead": ["Gravemage", "Bone", "Blood"], "spirits": ["Noise", "Haunt", "Light"], "constructs": ["Gears", "Golem", "Strings"], "crawlers": ["Stinger", "Coil"], "elementals": ["Earth", "Water", "Fire"], "ooze": ["Shadow", "Jelly"], "sea": ["Current", "Swamp"], "reptiles": ["Coil", "Serpent"]}
+G.facing_in, G.came_from = 270, "sunken-archive-floor-2"
+G.campers = [("scribe", "human"), ("candle maker", "dwarf"), ("gardener", "human")]
+START = G.entry("the Deep Stair, down from the Lamp Halls", (-380, 760, FL + 24), (-380, 715, FL), 5, 7)
+go = G.bend([(-800, -320, -530, 10, 9, 160), (200, -790, 520, -534, 11, 170), (236, 396, 644, 714, 19, 330)])
+ASH, PALE_ = [1.0, 0.7, 0.45], [0.8, 0.86, 1.0]; UZ = FL - 40
+G.d["unreached"] += [{"box": [GM[0] - 24, GM[1] - 212, GM[0] + 24, GM[1] + 212], "above": FL + 0.2, "why": "inlaid lands on the maps"}]
+G.d["unreached"].append({"box": [HN[0] - 12, HN[1] - 12, HN[0] + 12, HN[1] + 12], "above": FL + 5, "why": "the top of the Index"})
+k_ = int(n * 0.985); a_ = k_ / n * 2 * math.tau; G.dist = "the Hall of Names"; G.reward(HN[0] + math.cos(a_) * (HR - 4), HN[1] + math.sin(a_) * (HR - 4), FL + k_ / n * (HH - 10), "the last name carved, at the top of the ramp: it's a child's, and the date is wrong", PALE_)
+
+# ---- the Unnamed Hall (beyond the Sealed Door): the last hall
+G.district("the Unnamed Hall", "a vaulted hall 590 ft long with nothing carved in it anywhere, and that took more work than the rest of the floor put together", "white, from no lamp", "the Blank Wall", (0, -812, UZ, 70, "the Unnamed Hall"), ("undead", "oddities"))
+UH = (0, -814)
+G.vaulted(UH[0], UH[1], UZ, 88, 180, 44, "the Unnamed Hall", along="y", bay=18, lamps=PALE_, every=1)
+for k in range(8):   # blank tablets standing in two rows
+    for e in (-1, 1): G.fill(UH[0] + e * 15 - 0.6, UH[1] + 66 - k * 17 - 3, UZ - 0.5, UH[0] + e * 15 + 0.6, UH[1] + 66 - k * 17 + 3, UZ + 7, "a blank tablet", built=True)
+zt = G.dais(UH[0], UH[1] - 66, UZ, 40, 28, 5, "the First Archivist's step")
+G.fill(UH[0] - 5, UH[1] - 68, zt - 0.3, UH[0] + 5, UH[1] - 65, zt + 1.2, "the First Archivist's desk", built=True); G.put("crystals", {"at": [UH[0] + 3, UH[1] - 66.5, zt + 1.2], "count": 3, "size": 0.6, "color": PALE_})
+for k in range(4): G.roof_light(UH[0], UH[1] + 64 - k * 44, UZ + 34, PALE_, 900, 90)
+G.guardian(UH[0], UH[1] - 36, UZ, 34, "the First Archivist, an Arch-Lich who wrote down everyone's name but one", "undead", "before the desk in the Unnamed Hall")
+G.gate(UH[0], UH[1] - 82, UZ, "the Rootsand", "sunken-archive-floor-3", facing=270, opened_by=("the chisel on the First Archivist's desk: cut the missing name in the wall, and the wall lets you out", (UH[0] + 8, UH[1] - 62, zt)))
+G.dig(SD[0] - 3, UH[1] + 88, UZ, SD[0] + 3, SD[1] - 88, UZ + 7, "the way under the Sealed Door")
+
+# ---- the Census (south-west of the Hall of Names)
+G.district("the Census", "a long hall of stone clerks at stone desks, forty of them, every pen worn to a stub; at the front a queue of stone people, waiting", "candlelit", "the front desk", (-240, -300, FL, 60, "the Census"), ("constructs", "spirits"))
+CE = (-240, -290)
+G.vaulted(CE[0], CE[1], FL, 150, 70, 24, "the Census", along="x", bay=15, lamps=LAMP, every=2)
+for i in range(8):
+    for j in range(5):
+        x, y = CE[0] - 60 + i * 11, CE[1] - 13 + j * 6.5
+        if j == 2: continue
+        G.fill(x - 1.6, y - 0.7, FL - 0.5, x + 1.6, y + 0.7, FL + 1.1, "a clerk's desk", built=True); G.put("spires", {"at": [x, y + 1.7, FL - 0.2], "height": 1.9, "radius": 0.55}); G.put("rocks", [x, y + 1.7, FL + 1.75, 0.33, 0.02])
+        if (i + j) % 4 == 0: G.put("glows", [x + 1, y, FL + 1.8, *LAMP, 30, 8, 0])
+for k in range(12): x, y = CE[0] + 34 + k * 2.6, CE[1] + 1.2 * math.sin(k * 0.9); G.put("spires", {"at": [x, y, FL - 0.2], "height": 1.9, "radius": 0.42}); G.put("rocks", [x, y, FL + 1.85, 0.3, 0.02])
+G.lair(CE[0] - 60, CE[1], FL, 18, "constructs", "Automaton", "the head clerk; it needs your form in triplicate", 1)
+G.way([(CE[0] + 72, CE[1] - 6, FL), (-130, -300, FL), (-70, -290, FL), (-2, -280, FL)], "Queue Street, from the Door Way to the Census", cut=True, width=5, hgt=7, lamps=LAMP, gap=26)
+G.way([(CE[0] - 74, CE[1] + 4, FL), (-350, -290, FL), (-400, -310, FL), (-438, -340, FL)], "the way from the Census to the Stacks", cut=True, width=4, hgt=6, lamps=LAMP, gap=30)
+G.nook([(-200, -256, FL), (-196, -230, FL), (-216, -200, FL + 3), (-240, -196, FL + 3)], "a completed form", LAMP)
+
+# ---- the Struck-Out Rooms (south-east of the Hall of Names)
+G.district("the Struck-Out Rooms", "five black rooms, a crowd of statues in each with the faces chiselled off, all of them turned toward the door you came in by", "truly dark", "the one with a face", (300, -210, FL, 50, "the Struck-Out Rooms"), ("undead", "oddities", "spirits"))
+SO = [(220, -170, 40, 40), (280, -160, 46, 46), (290, -230, 46, 46), (350, -200, 40, 56), (240, -240, 34, 34)]
+for x, y, w, l in SO: G.hall(x, y, FL, w, l, 9, "a struck-out room")
+for a, b in ((0, 1), (1, 2), (2, 3), (2, 4)): p, q = SO[a], SO[b]; G.way([(p[0] + (q[0] - p[0]) * 0.3, p[1] + (q[1] - p[1]) * 0.3, FL), (p[0] + (q[0] - p[0]) * 0.7, p[1] + (q[1] - p[1]) * 0.7, FL)], "a door between struck-out rooms", cut=True, width=2.8, hgt=3.6)
+for k, (x, y, w, l) in enumerate(SO):
+    for i in range(6): a = i * 1.05 + k; q = 0.33 * min(w, l); px, py = x + q * math.cos(a), y + q * math.sin(a); G.put("pillars", {"at": [px, py, FL], "radius": 0.5, "height": 2.3}); G.put("rocks", [px, py, FL + 2.6, 0.42, 0.0])
+G.put("glows", [356, -216, FL + 2.4, *PALE_, 45, 14, 0])
+G.lair(350, -196, FL, 15, "undead", "Vampire Noble", "it had its own name struck out. It was very expensive", 4)
+G.way([(3, -120, FL), (80, -140, FL), (150, -160, FL), (202, -168, FL)], "a way with its sign cut off, from the Door Way", cut=True, width=3.4, hgt=5)
+G.way([(368, -190, FL), (440, -180, FL), (500, -150, FL), (GM[0] - 20, -110, FL)], "the way from the Struck-Out Rooms to the Gallery of Maps", cut=True, width=3.4, hgt=5)
+G.nook([(236, -256, FL), (226, -290, FL), (200, -310, FL - 3), (180, -300, FL - 3)], "a stone face, small enough to carry", PALE_)
+
+# ---- a camp, the Drowned Colonnade's gate, a shortcut
+G.district("the Sand Gardens", "courts of raked sand round standing stones", "lamplit", "the farthest court", None, ("crawlers", "elementals", "reptiles"))
+G.note_camp(*go(SG[1])[:2], FL, "the Rakers' Court, a safe camp")
+G.lair(*go(SG[14])[:2], FL, 18, "elementals", "Mountain Spirit", "a standing stone that sits down when it's tired")
+G.district("the Drowned Stacks", "shelf-halls with groundwater over their floors", "dim, lamplit", "the deepest shelf", None, ("sea", "ooze", "oddities"))
+G.lair(*go(DSn[66]), 6, "sea", "Sea Snake", "it's under the third shelf, or the fourth")
+q = go((-800, -170, FL)); G.way([q, (-830, q[1], FL), (-838, q[1], FL)], "a passage where the water runs salt", cut=True, width=3.6, hgt=5); G.hall(-850, q[1], FL, 20, 20, 10, "the Drowned Door"); G.gate(-853, q[1], FL, "the Drowned Colonnade", "sunken-archive-floor-3", facing=180)
+G.shortcut([(SF[0], SF[1] - 14, FL), (-370, 600, FL), (-300, 420, FL), (-200, 260, FL), (HN[0] - 104, HN[1] + 40, FL)], "the runners' way", "a shelf on hinges, latched on the Hall of Names' side", cut=True, width=3)
+
+# ---- who lives where
+G.district("the Stair Foot", "a plain carved hall", "lamplit", "the fires", None, ())
+G.district("the Hall of Names", "a round hall 790 ft across, carved floor to roof with names, a ramp winding up the wall", "lamplit, high up", "the Index", None, ("spirits", "constructs"))
+G.lair(HN[0] + 40, HN[1] + 50, FL, 28, "spirits", "Storm Spirit", "all the names, said at once")
+G.district("the Gallery of Maps", "a gallery 1,380 ft long with the old world laid into its floor", "lamplit", "the last map", None, ("oddities", "constructs"))
+G.lair(GM[0], GM[1] + 150, FL, 16, "oddities", "Gazer", "it watches one place on one map")
+G.district("the Clockwork Catalogue", "a maze of passages with great stone wheels in their niches", "dim", "the wheels", None, ("constructs",))
+G.lair(*go(CC[58]), 5, "constructs", "Brass Maiden", "ask her for anything filed under D")
+G.district("the Ash Room", "a cavern of grey ash, one fire still burning", "firelit, one fire", "the fire", None, ("elementals", "undead"))
+G.lair(AR[0] + 20, AR[1] - 30, FL, 28, "elementals", "Inferno", "what they burned here was mostly it")
+G.district("the Sealed Door", "a hall with a round stone door, rolled aside", "lamplit", "the Sealed Door", None, ())
+G.rename({"Stair Foot": "the Stair Foot", "Hall of Names": "the Hall of Names", "Drowned Stacks": "the Drowned Stacks", "Gallery of Maps": "the Gallery of Maps", "Clockwork Catalogue": "the Clockwork Catalogue", "Ash Room": "the Ash Room", "Sand Gardens": "the Sand Gardens", "Sealed Door": "the Sealed Door"})
+G.view("unnamed-hall", (UH[0], UH[1] + 84, UZ + 1.7), (UH[0], UH[1] - 60, UZ + 10))
+G.view("census", (CE[0] + 66, CE[1] - 4, FL + 1.7), (CE[0] - 40, CE[1] + 2, FL + 3))
+G.view("struck-out-rooms", (264, -146, FL + 1.7), (286, -168, FL + 2), "torch")
+G.finish("sunken-archive-floor-3", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

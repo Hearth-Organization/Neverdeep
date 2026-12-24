@@ -12,7 +12,7 @@ python3 floor15.py [neverdeep repo dir]
   The Caravan Camp (east): the nomads of the deep make camp here round a fire, tents and beasts' stalls.
   The Sandfalls (north-west): sand pouring from cracks in the roof in long gold streams.
   The Glass Canyons (south-east): narrow canyons with walls of glass, a maze.
-  The Sunken Well (north): a well in the sand, its shaft the way down to floor 16.
+  The Sunken Well (north): a well in the sand, its shaft the way down to the last hall.
 Everything comes from a fixed seed: the floor is the same every time, so it can be learned."""
 import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +20,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 15: the Glass Desert", 0.8, 1515)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
@@ -182,7 +183,7 @@ glow(SW[0], SW[1], FL - 4, GLASS, 600, 20)
 for k in range(6):
     a = k / 6 * math.tau
     fire(SW[0] + math.cos(a) * 20, SW[1] + math.sin(a) * 20, FL)
-F.places.append((SW[0], SW[1], FL - 44, 6, "the Sunken Well: the way down to floor 16", "Sunken Well"))
+F.places.append((SW[0], SW[1], FL - 44, 6, "the Sunken Well: the way down to the last hall", "Sunken Well"))
 F.places.append((SW[0], SW[1], FL, 45, "the Sunken Well", "Sunken Well"))
 
 # ---------------- the ways between ----------------
@@ -228,5 +229,94 @@ F.d["views"].update({
     "sunken-well": {"eye": [SW[0] - 30, SW[1] - 20, FL + 4], "look": [SW[0], SW[1], FL - 10], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-15.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"reptiles": ["Wyrm", "Dragonblood", "Coil", "Serpent"], "crawlers": ["Stinger", "Coil"], "undead": ["Gravemage", "Bone", "Hunger"], "elementals": ["Fire", "Air", "Earth"], "constructs": ["Golem", "Blade", "Gears"], "spirits": ["Haunt", "Light", "Pact"], "oddities": ["Glass", "Dream"], "ooze": ["Jelly", "Acid"], "beasts": ["Horn"]}
+G.facing_in, G.came_from = 90, "neverdeep-floor-14"
+G.campers = [("trader", "beastfolk"), ("brewer", "demon"), ("cooper", "human")]
+START = (40, -776, FL + 3.4)
+go = G.bend([(260, -780, 548, -524, 12, 170)])
+SAND = [1.0, 0.82, 0.5]
+HZ = FL - 44
+
+# ---- the Vault of the Sun (under the well, north): the Neverdeep's last hall, its last guardian and its last door
+G.district("the Vault of the Sun", "a vaulted hall 620 ft long under the desert, floored with sand, its far wall a door as tall as a house", "gold, from the thing asleep in it", "the Last Door", (110, 730, HZ, 80, "the Vault of the Sun"), ("reptiles", "elementals"))
+VS = (110, 715)
+G.vaulted(VS[0], VS[1], HZ, 96, 190, 40, "the Vault of the Sun", along="y", bay=19, lamps=GOLD, every=1)
+for k in range(16):   # sand drifted against the columns, and gold things showing in it
+    e = (-1) ** k; y = VS[1] - 80 + k * 10.5; s = 3 + (k * 3) % 4; G.put("rocks", [VS[0] + e * (27 + (k * 7) % 9), y, HZ - s * 0.62, s, 0.1])
+    if k % 2: G.put("crystals", {"at": [VS[0] + e * 30, y, HZ + 0.6], "count": 4, "size": 0.6, "color": GOLD})
+zt = G.dais(VS[0], VS[1] + 78, HZ, 50, 30, 5, "the Last Door's steps")
+for e in (-1, 1): G.put("pillars", {"at": [VS[0] + e * 12, VS[1] + 90, zt], "radius": 2.6, "height": 26}); G.put("glows", [VS[0] + e * 16, VS[1] + 84, zt + 8, *GLASS, 700, 60, 0])
+for k in range(4): G.roof_light(VS[0], VS[1] - 70 + k * 46, HZ + 30, EMBER if k % 2 else GOLD, 1300, 110)
+G.dig(BT[0] - 3, BT[1] - 74, FL, BT[0] + 3, BT[1] - 40, FL + 8, "the sand dug back from the temple steps", 0.4)
+G.d["rocks"] = [q for q in G.d["rocks"] if not (abs(q[0] - BT[0]) < q[3] + 2 and BT[1] - 76 < q[1] < BT[1] - 40)]
+G.guardian(VS[0], VS[1] + 30, HZ, 46, "the Sun Under the Sand, a Primal Dragon: the Ember Sun is one scale it shed", "reptiles", "the Vault of the Sun, before the Last Door")
+G.gate(VS[0], VS[1] + 86, zt, "the Sandglass Way", "neverdeep-floor-15", facing=90, opened_by=("the Hourglass's turning-wheel, in its upper bulb: set the sand running and the Last Door remembers which way is out", (-112, 520, FL + 44)), what="the Last Door, the Neverdeep's way under the sea")
+G.fill(SW[0] - 10, SW[1] - 10, HZ - 12, SW[0] + 10, SW[1] + 10, HZ, "the Sunken Well's floor")
+G.way([(SW[0], SW[1] + 6, HZ), (118, 590, HZ), (112, 624, HZ)], "the well-bottom's low door", cut=True, width=4, hgt=5, lamps=GOLD, gap=14)
+G.way([(BT[0], BT[1] + 20, TZ), (-90, 160, TZ), (-86, 240, TZ - 8), (-60, 340, TZ - 16), (-10, 460, TZ - 22), (40, 580, TZ - 22), (66, 640, TZ - 22)], "the priests' way, from the Buried Temple down to the Vault", cut=True, width=4.4, hgt=5.5, lamps=GOLD, gap=34)
+
+# ---- the Hourglass (north-west of the dunes): two caverns, one over the other, and the sand between them
+G.district("the Hourglass", "a cavern 370 ft across with another on top of it, a neck of rock between them and a thread of sand falling through", "gold, from above", "the Neck", (-110, 510, FL, 50, "the Hourglass"), ("spirits", "constructs"))
+HG = (-110, 510)
+G.cavern(FL, [(HG[0], HG[1], 57, 34)], "the Hourglass's lower bulb", rough=0.09, label=False)
+G.cavern(FL + 44, [(HG[0], HG[1], 48, 30)], "the Hourglass's upper bulb", rough=0.09, label=False)
+G.dig(HG[0] - 4, HG[1] - 4, FL + 26, HG[0] + 4, HG[1] + 4, FL + 46, "the Neck", 0.6)
+for k in range(5): G.put("rocks", [HG[0] + (k - 2) * 1.3, HG[1] + (k % 2) * 2 - 1, FL - 5 + abs(k - 2) * -1.2, 9.5, 0.05])   # the heap under it
+G.put("mist", {"what": "sand falling through the Neck", "center": [HG[0], HG[1], FL + 24], "half": [1.4, 1.4, 21], "density": 0.2, "color": SAND})
+for z, p in ((FL + 26, 1200), (FL + 66, 1500)): G.roof_light(HG[0] + 14, HG[1], z, GOLD, p, 90)
+for k in range(8): a = k * 0.785; fire(HG[0] + 40 * math.cos(a), HG[1] + 40 * math.sin(a), FL + 44 * (k % 2))
+sp = [(HG[0] + 66 * math.cos(a), HG[1] + 66 * math.sin(a), FL + 44 * t) for t, a in ((k / 7, 0.2 + 1.9 * k / 7) for k in range(8))]
+G.way([(HG[0] + 50, HG[1] + 6, FL)] + sp + [(HG[0] - 34, HG[1] + 34, FL + 44)], "the sand-turners' stair, round the outside of the Hourglass", cut=True, width=3.2, lamps=GOLD, gap=20)
+G.lair(HG[0] - 10, HG[1] - 26, FL + 44, 18, "constructs", "Titan Engine", "it used to turn the glass, once a day", 2)
+G.d["unreached"].append({"box": [HG[0] - 6, HG[1] - 6, HG[0] + 6, HG[1] + 6], "above": FL + 22, "why": "the Neck"})
+q = G.on(-160, 330); G.way([(HG[0] - 20, HG[1] - 50, FL), (-140, 420, FL), (q[0], q[1], q[2])], "the way from the dunes to the Hourglass", r=2.8)
+G.way([(HG[0] + 54, HG[1] - 10, FL), (0, 516, FL), (76, 548, FL)], "the way from the Hourglass to the Sunken Well", r=2.6)
+
+# ---- the Glass Crowd (east of the dunes): where the Ember Sun never reached
+G.district("the Glass Crowd", "a cavern 750 ft long with four hundred people standing in it, all of glass, all looking at the same dark wall", "truly dark", "the Wall They Watch", (400, -280, FL, 50, "the Glass Crowd"), ("oddities", "spirits", "undead"))
+G.cavern(FL, [(350, -330, 44, 20), (410, -290, 60, 28), (440, -220, 50, 24)], "the Glass Crowd", rough=0.13)
+rg = random.Random(1599)
+for x, y in scatter(rg, (320, -370, 480, -180), 150, 6.5):
+    if any(math.dist((x, y), c) < r - 7 for *c, r in ((350, -330, 44), (410, -290, 60), (440, -220, 50))) and abs((x - 350) * 0.77 - (y + 330) * 0.64) > 4.5:
+        G.put("spires", {"at": [x, y, FL - 0.3], "height": 1.9 + 0.3 * math.sin(x), "radius": 0.42}); G.put("rocks", [x, y, FL + 1.72 + 0.1 * math.sin(x), 0.26, 0.02])
+for k in range(5): G.put("crystals", {"at": [470 - k * 4, -190 + k * 3, FL], "count": 3, "size": 1.4, "color": GLASS})
+G.put("glows", [464, -196, FL + 5, *GLASS, 60, 20, 0])
+G.lair(436, -214, FL, 26, "oddities", "Dream Sovereign", "what they came to see", 0)
+G.vista((330, -346, FL + 1.7), (464, -196, FL + 4), "a faint blue shine past four hundred still heads")
+q = go(nearest(GC, (356, -524))); G.way([(346, -370, FL), (350, -430, FL), (360, -480, FL), q], "the way from the Glass Canyons to the Glass Crowd", r=2.6)
+G.way([(CC[0] - 40, CC[1] - 80, FL), (470, -60, FL), (456, -130, FL), (446, -178, FL)], "the way from the Caravan Camp to the Glass Crowd", r=2.6)
+G.nook([(466, -280, FL), (490, -300, FL), (500, -340, FL - 3), (484, -372, FL - 4)], "a glass mask, warm on the inside", GLASS)
+
+G.dist = "the Caravan Camp"
+G.district("the Caravan Camp", "the deep nomads' camp: tents round a fire, beasts at the rail", "firelit", "the fire", None, ())
+G.note_camp(CC[0] + 6, CC[1] - 6, FL, "the Caravan Camp, a safe camp"); G.folk(CC[0] - 14, CC[1] + 10, FL, [("minstrel", "human"), ("stable hand", "beastfolk"), ("innkeeper", "elf"), ("elder", "beastfolk")])
+G.shortcut([(SF[0] + 24, SF[1] + 14, FL), (120, -640, FL), (200, -520, FL), (280, -400, FL), (322, -346, FL)], "the mourners' cut", "a slab of glass that only breaks from the Crowd's side", r=2.0)
+
+# ---- who lives where
+G.district("the Stair Foot", "a cave with sand blown in over its floor", "firelit", "the two fires", None, ())
+G.district("the Dune Sea", "a desert half a mile across under a crystal that burns like a low sun", "bright ember", "the Ember Sun", None, ("reptiles", "crawlers", "elementals"))
+G.lair(DS[0] - 120, DS[1] - 140, FL, 30, "crawlers", "Scorpion Emperor", "the biggest dune moves")
+G.lair(DS[0] + 180, DS[1] + 40, FL, 30, "elementals", "Storm Emperor", "the wind that made the dunes")
+G.district("the Buried Temple", "a temple under the sand, its halls still clear", "gold", "the altar", None, ("undead",))
+G.lair(BT[0], BT[1] + 4, TZ, 10, "undead", "Lich Sovereign", "the last priest, still holding the service", 3)
+G.district("the Wind Pillars", "a forest of wind-cut stone", "ember", "the pillars", None, ("elementals", "reptiles"))
+G.lair(WP[0] - 40, WP[1] + 50, FL, 26, "reptiles", "Ancient Dragon", "young, next to the other one")
+G.district("the Sandfalls", "caves with sand pouring gold through their roofs", "gold", "the longest fall", None, ("crawlers", "ooze"))
+G.lair(*SFa[6][:3], 16, "ooze", "Glass Maiden", "where the lightning went into the sand")
+G.district("the Glass Canyons", "narrow canyons with walls of glass", "blue-green", "the walls", None, ("oddities", "constructs"))
+G.lair(*go(GC[50]), 6, "constructs", "The Endless Arsenal", "every blade the canyons ever broke")
+G.district("the Scorpion Dens", "low hot dens, their floors scattered with shells", "dim ember", "the shells", None, ("crawlers",))
+G.lair(*SC[6][:3], 12, "crawlers", "Dune Sovereign", "the owner of the shells")
+G.district("the Sunken Well", "a ring of carved stones round a shaft", "firelit", "the well", None, ())
+G.district("the Mirage Caves", "caves with pools that look like water and are glass", "blue-green", "the driest pool", None, ("spirits", "oddities"))
+G.lair(*NE[5][:3], 13, "spirits", "Lord of Contracts", "it sells water")
+G.rename({"Stair Foot": "the Stair Foot", "Dune Sea": "the Dune Sea", "Buried Temple": "the Buried Temple", "Wind Pillars": "the Wind Pillars", "Caravan Camp": "the Caravan Camp", "Sandfalls": "the Sandfalls", "Glass Canyons": "the Glass Canyons", "Scorpion Dens": "the Scorpion Dens", "Sunken Well": "the Sunken Well", "Mirage Caves": "the Mirage Caves"})
+G.view("vault-of-the-sun", (VS[0] + 4, VS[1] - 86, HZ + 1.7), (VS[0], VS[1] + 70, HZ + 14))
+G.view("hourglass", (HG[0] + 44, HG[1] - 16, FL + 1.7), (HG[0], HG[1], FL + 18))
+G.view("glass-crowd", (340, -342, FL + 1.7), (400, -290, FL + 1.6), "torch")
+G.finish("neverdeep-floor-15", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

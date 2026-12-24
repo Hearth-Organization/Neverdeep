@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 13: the Silver Wood", 0.8, 1313)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -63,7 +64,7 @@ def chain(pts, r0, r1, rough=0.12):
     while t <= 1.0:
         r = r0 + (r1 - r0) * t
         F.d["rocks"].append([*bez(t), r, rough])
-        t += max(0.004, r * 0.5 / max(L, 1))
+        t += max(0.004, r * 0.8 / max(L, 1))
 
 
 def tree(x, y, z, h, rnd):
@@ -87,8 +88,8 @@ def tree(x, y, z, h, rnd):
 # ---------------- the Stair Foot (south) ----------------
 SF = (0.0, -490.0)
 F.cave(SF[0], SF[1], FL, 22, "the Stair Foot", "Stair Foot", rough=0.2, height=18)
-F.add("stairs", {"what": "the Rift Stair, down from the Hanging City", "from": [0.0, -530.0, FL + 30], "to": [0.0, -505.0, FL], "width": 4, "height": 5})
-F.places.append((0.0, -530.0, FL + 30, 6, "the Rift Stair: the way up to floor 12", "Stair Foot"))
+F.add("stairs", {"what": "the Rift Stair, down from the Hanging City", "from": [0.0, -560.0, FL + 30], "to": [0.0, -505.0, FL], "width": 4, "height": 5})
+F.places.append((0.0, -560.0, FL + 30, 6, "the Rift Stair: the way up to floor 12", "Stair Foot"))
 fire(SF[0] - 8, SF[1], FL)
 fire(SF[0] + 8, SF[1], FL)
 glow(SF[0], SF[1], FL + 12, SILVER, 300, 26)
@@ -264,5 +265,97 @@ F.d["views"].update({
     "moonwell": {"eye": [MW[0] - 22, MW[1] - 10, FL + 9], "look": [MW[0], MW[1], FL - 6], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-13.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"plants": ["Grove", "Wood", "Bloom", "Thorn", "Maw"], "insects": ["Dust", "Silk"], "beasts": ["Moonhop", "Tails", "Shrine", "Kin"], "spirits": ["Pack", "Haunt", "Light", "Fallen"], "undead": ["Vermin", "Bone", "Gravemage"], "elementals": ["Earth", "Air"], "ooze": ["Shadow"], "crawlers": ["Hunter"]}
+G.facing_in, G.came_from = 90, "neverdeep-floor-12"
+G.campers = [("gardener", "elf"), ("candle maker", "beastfolk"), ("apothecary", "human")]
+START = (0, -556, FL + 27.8)
+rs = random.Random(1399)
+
+# ---- the Pale Court (east, inside the Lantern Path's loop): the guardian's hall
+G.district("the Pale Court", "a round court 600 ft across, three rings of stone seats under silver trees, and one throne grown, not carved", "moonlit", "the Grown Throne", (430, -10, FL, 70, "the Pale Court"), ("insects", "plants"))
+PC = (430, -10)
+G.cavern(FL, [(PC[0], PC[1], 94, 52)], "the Pale Court", rough=0.1, label=False)
+for ring, (r, hgt) in enumerate(((44, 0.8), (54, 1.6), (64, 2.4))):   # the seats, in rings, four ways left open between them
+    n = int(r * 6.283 / 4.2)
+    for k in range(n):
+        a = k / n * 6.283
+        if abs(math.sin(2 * a)) < 0.22: continue
+        x, y = PC[0] + r * math.cos(a), PC[1] + r * math.sin(a); G.fill(x - 2.6, y - 2.6, FL - 1, x + 2.6, y + 2.6, FL + hgt, "a ring of the Pale Court's seats", built=True)
+for k in range(8): a = k / 8 * 6.283 + 0.39; tree(PC[0] + 76 * math.cos(a), PC[1] + 76 * math.sin(a), FL, 15 + 3 * (k % 3), rs)
+zt = G.dais(PC[0] + 8, PC[1], FL, 24, 24, 4, "the Grown Throne's step")
+G.fill(PC[0] + 11, PC[1] - 2.4, zt, PC[0] + 15, PC[1] + 2.4, zt + 1.4, "the Grown Throne", built=True)
+for e in (-1, 1):   # its back: two trunks grown together over it
+    chain([(PC[0] + 16, PC[1] + e * 5, FL), (PC[0] + 17, PC[1] + e * 4, FL + 9), (PC[0] + 14, PC[1] + e * 0.5, FL + 17), (PC[0] + 8, PC[1] - e * 7, FL + 23)], 1.8, 0.7)
+    chain([(PC[0] + 16.5, PC[1] + e * 3.5, FL + 8), (PC[0] + 15, PC[1] + e * 12, FL + 14), (PC[0] + 9, PC[1] + e * 17, FL + 18)], 0.9, 0.4)
+G.put("crystals", {"at": [PC[0] + 13, PC[1], FL + 17], "count": 7, "size": 1.5, "color": SILVER, "down": True})
+G.roof_light(PC[0], PC[1], FL + 42, MOON, 2600, 170); G.caps(PC[0], PC[1], FL, 84, 24, SILVER, tall=3.4, seed=5)
+G.guardian(PC[0] - 10, PC[1], FL, 34, "the Pale Queen, a Moth Queen; every light on this floor is one she hasn't eaten yet", "insects", "the floor of the Pale Court")
+G.way([(338, -10, FL), (290, -4, FL), (240, -30, FL), (SW[0] + WR - 8, 6, FL)], "the Queen's Walk, from the Silver Wood to the Pale Court", r=3.4)
+G.way([(430, -100, FL), (424, -150, FL), (*lp[2], FL)], "the south gate of the Pale Court", r=2.8)
+G.way([(522, -14, FL), (566, -20, FL), (*lp[5], FL)], "the east gate of the Pale Court", r=2.8)
+G.nook([(430, 82, FL), (440, 120, FL), (470, 140, FL + 3), (490, 130, FL + 3)], "a jar with the Queen's name in it, still beating its wings", SILVER)
+
+# ---- the Fallen Moon (north): there were two
+G.district("the Fallen Moon", "a cavern 800 ft long where the other moon came down: a white ball 130 ft across, cracked in two, still faintly lit inside", "white, from the crack", "the Fallen Moon", (260, 750, FL, 70, "the Fallen Moon"), ("beasts", "spirits"))
+FM = (270, 750)
+G.cavern(FL, [(FM[0] - 80, FM[1] - 10, 48, 26), (FM[0], FM[1], 80, 54), (FM[0] + 84, FM[1] + 6, 50, 28)], "the Fallen Moon", rough=0.13, label=False)
+for e in (-1, 1): G.put("rocks", [FM[0] + e * 17, FM[1] + e * 4, FL + 8 - e * 2, 19.5, 0.03])
+G.dig(FM[0] - 2.6, FM[1] - 30, FL, FM[0] + 2.6, FM[1] + 30, FL + 34, "the crack in the Fallen Moon")   # (rocks go in after: the crack is where the halves don't meet)
+for k in range(12): a = k * 0.52; q = 34 + 14 * (k % 3); G.put("rocks", [FM[0] + q * math.cos(a), FM[1] + q * math.sin(a), FL, 1.4 + (k % 4) * 0.9, 0.12])
+for z in (3, 12, 24): G.put("glows", [FM[0], FM[1], FL + z, *MOON, 700, 60, 0])
+G.roof_light(FM[0], FM[1], FL + 46, MOON, 1500, 140); G.roof_light(FM[0] - 80, FM[1], FL + 20, SILVER, 350, 70); G.roof_light(FM[0] + 84, FM[1], FL + 22, SILVER, 350, 70)
+for x, y in ((180, 712), (206, 790), (350, 720), (372, 780), (322, 812)): tree(x, y, FL, 11, rs)
+G.lair(FM[0] + 80, FM[1], FL, 26, "beasts", "Lunar Lord", "hares, and what the moon made of them")
+q = (HV[0] + 40, HV[1] + 84, FL); G.way([q, (110, 560, FL), (150, 640, FL), (176, 700, FL)], "the way from the Hushed Village to the Fallen Moon", r=3)
+G.way([(MW[0] - 14, MW[1] + 34, FL), (490, 650, FL), (450, 720, FL), (400, 750, FL)], "the way from the Moonwell to the Fallen Moon", r=2.8)
+G.way([(FG[0] + 76, FG[1] + 6, FL), (-140, 800, FL), (0, 770, FL), (110, 750, FL), (146, 744, FL)], "the way from the Fallen Grove to the Fallen Moon", r=2.8)
+G.dist = "the Fallen Moon"; G.cavern(FL + 2, [(250, 868, 17, 9)], "the Wishers' Hollow", label=False); G.way([(256, 824, FL), (252, 842, FL + 1), (250, 856, FL + 2)], "the way up to the Wishers' Hollow", r=1.9)
+G.camp(250, 868, FL + 2, "the Wishers' Hollow, a safe camp", seats=4)
+
+# ---- the Unlit Wood (south-west): the part the moon never reached
+G.district("the Unlit Wood", "stone trees set close in a black cavern 1,000 ft long; the paths between them don't stay where they were", "truly dark", "the Hanging Tree", (-560, -760, FL, 70, "the Unlit Wood"), ("plants", "spirits", "beasts"))
+UW = [(-420, -700, 50, 22), (-500, -760, 66, 26), (-600, -740, 64, 26), (-690, -790, 50, 22)]
+G.cavern(FL, UW, "the Unlit Wood", rough=0.16)
+for x, y in scatter(rs, (-740, -830, -370, -650), 46, 19):
+    if any(math.dist((x, y), c[:2]) < c[2] - 9 for c in UW) and math.dist((x, y), (-600, -740)) > 20: G.put("spires", {"at": [x, y, FL - 0.4], "height": 18, "radius": 1.5}); G.put("roots", [x, y, FL + 13, 5, 6, 0.3, 0.3, 0.34, 7])
+chain([(-600, -740, FL), (-603, -738, FL + 9), (-596, -743, FL + 17)], 3.4, 1.6)
+for k in range(6): a = k * 1.05; chain([(-598, -742, FL + 12), (-598 + 7 * math.cos(a), -742 + 7 * math.sin(a), FL + 16), (-598 + 13 * math.cos(a), -742 + 13 * math.sin(a), FL + 12)], 0.8, 0.4); G.put("ropes", {"top": [-598 + 12 * math.cos(a), -742 + 12 * math.sin(a), FL + 12], "length": 6 + k})
+G.put("glows", [-690, -790, FL + 2, 0.9, 0.35, 0.3, 60, 18, 0])
+G.lair(-604, -724, FL, 22, "plants", "The Hungry Forest", "one of the trees; it isn't stone", 9)
+G.vista((-392, -690, FL + 1.7), (-690, -790, FL + 2), "one red light between the trunks, a long way in")
+G.way([(SF[0] - 20, SF[1] - 6, FL), (-90, -560, FL), (-200, -640, FL), (-320, -680, FL), (-374, -694, FL)], "the unlit way from the Stair Foot", r=2.8)
+q = nearest(TM, (-700, -500)); G.way([(-690, -746, FL), (-710, -680, FL), (-700, -600, FL), tuple(q[:3])], "the way from the Thorn Maze to the Unlit Wood", r=2.6)
+G.nook([(-734, -800, FL), (-770, -820, FL), (-792, -800, FL - 3), (-800, -772, FL - 3)], "the red lamp's owner, or his coat", [0.9, 0.35, 0.3])
+G.shortcut([(-470, -700, FL), (-440, -640, FL), (-400, -560, FL), (-330, -490, FL), (-206, -316, FL)], "the poachers' run", "a thorn hedge that can only be cut from the dark side", r=2.0)
+
+G.exit(MW[0] + 26, MW[1] + 63, FL - 39.5, "the Moonwell Stair, under the silver water", "floor 14", ("the Queen's lamp beside the Grown Throne: put it out and the Moonwell drains", (PC[0] + 12, PC[1] - 8, zt)), facing=90)
+
+G.d["unreached"] += [{"box": [FM[0] - 40, FM[1] - 30, FM[0] + 40, FM[1] + 30], "above": FL + 2, "why": "the Fallen Moon's back"}, {"box": [FG[0] - 80, FG[1] - 80, FG[0] + 80, FG[1] + 80], "above": FL + 1.2, "why": "the backs of fallen trunks"}]
+G.d["unreached"].append({"box": [-950, -500, 900, 900], "above": FL + 4, "why": "the crowns of stone trees, and the houses' roofs"})
+# ---- who lives where
+G.district("the Stair Foot", "a small cave, two fires, silver light beyond", "firelit", "the fires", None, ())
+G.district("the Silver Wood", "a forest turned to stone under a false moon", "moonlit", "the False Moon", None, ("beasts", "insects", "plants"))
+G.lair(SW[0] - 96, SW[1] + 60, FL, 24, "plants", "Mother of the Wood", "she remembers leaves")
+G.district("the Hushed Village", "twenty stone houses, every table laid, nobody speaking", "moonlit", "the well", None, ("spirits",))
+G.lair(HV[0] + 60, HV[1] - 40, FL, 16, "spirits", "Terror Incarnate", "it's why they're quiet")
+G.district("the Thorn Maze", "caves grown shut with stone thorns", "dim silver", "the thorns", None, ("plants", "crawlers"))
+G.lair(*TM[8][:3], 12, "plants", "Thorn Champion", "it pruned the maze to suit itself")
+G.lair(*TM[17][:3], 12, "crawlers", "Brood Mother", "what the thorns are holding up")
+G.district("the Lantern Path", "a winding way, a lantern at every turn", "lamplit", "the lanterns", None, ("beasts",))
+G.lair(lp[6][0], lp[6][1], FL, 9, "beasts", "Nine-Tails", "it lights the lanterns, and moves them")
+G.district("the Fallen Grove", "a cavern of toppled stone trees", "moonlit", "the longest trunk", None, ("beasts", "elementals"))
+G.lair(FG[0] - 30, FG[1] - 20, FL, 24, "elementals", "Continent Titan", "what knocked them down")
+G.district("the Pale Barrows", "mounds and standing stones in low caves", "dim silver", "the stones", None, ("undead",))
+G.lair(*PB[4][:3], 14, "undead", "Bone Warlord", "the first of the barrow-kings")
+G.lair(*PB[9][:3], 14, "undead", "Ossuary Wyrm", "a dragon buried with honours it didn't want")
+G.district("the Moonwell", "a ring of pillars round a well of silver water", "silver", "the Moonwell", None, ())
+G.rename({"Stair Foot": "the Stair Foot", "Silver Wood": "the Silver Wood", "Hushed Village": "the Hushed Village", "Thorn Maze": "the Thorn Maze", "Lantern Path": "the Lantern Path", "Fallen Grove": "the Fallen Grove", "Pale Barrows": "the Pale Barrows", "Moonwell": "the Moonwell"})
+G.view("pale-court", (PC[0] - 60, PC[1] - 4, FL + 1.7), (PC[0] + 12, PC[1], FL + 10))
+G.view("fallen-moon", (FM[0] - 4, FM[1] - 66, FL + 1.7), (FM[0], FM[1], FL + 14))
+G.view("unlit-wood", (-570, -765, FL + 1.7), (-598, -741, FL + 9), "torch")
+G.finish("neverdeep-floor-13", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

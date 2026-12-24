@@ -23,6 +23,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Neverdeep, floor 9: the Weeping Deep", 0.7, 909)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms"):
@@ -257,5 +258,108 @@ F.d["views"].update({
     "undertow": {"eye": [UT[0] - 17, UT[1] - 12, FL + 3], "look": [UT[0] + 2, UT[1] + 12, FL - 36], "float": True},
 })
 out = f"{REPO}/data/labyrinths/neverdeep-floor-9.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"sea": ["Swamp", "Shell", "Current", "Drift", "Song"], "elementals": ["Water", "Ice"], "reptiles": ["Serpent", "Tide"], "spirits": ["Noise", "Haunt"], "ooze": ["Jelly", "Shadow"], "plants": ["Bloom", "Spore"], "insects": ["Dust"], "undead": ["Rot"]}
+G.facing_in, G.came_from = 0, "neverdeep-floor-8"
+G.campers = [("ferryman", "human"), ("apothecary", "elf"), ("fishmonger", "beastfolk")]
+START = (-1057, 0, FL + 24.7)
+go = G.bend([(SX0, SY0, SX0 + 5 * SS, SY0 + 13 * SS, 9, 150), (-1000, -40, -900, -16, 0, 100)])
+# the Basin Stair, built lip by lip down the Terraces, and the Undertow Stair, built round its shaft's walls (stairs cut in open air were no stairs)
+G.d["stairs"] = [q for q in G.d["stairs"] if not q["what"].startswith(("the Basin Stair", "the Undertow Stair"))]
+for i in range(NT):
+    y0, z = TC[1] + TR - (i + 1) * (2 * TR / (NT + 1)), TOP - i * STEP
+    G.steps((TC[0] - 84, y0 - 2.5, z), (TC[0] - 84, y0 - 12.5, z - STEP), 4, z - STEP - 1, "the Basin Stair, down the Terraces", landing=2.5); fire(TC[0] - 81, y0 - 1, z)
+B_ = FL - 90
+G.fill(UT[0] - 23, UT[1] - 20, B_, UT[0] - 17.6, UT[1] + 12, FL, "the Undertow Stair's ledge", built=True)
+G.steps((UT[0] - 17.6, UT[1] - 18, FL), (UT[0] + 16, UT[1] - 18, FL - 17), 4, B_, "the Undertow Stair, down beside the Great Weeping", landing=3)
+G.fill(UT[0] + 15.5, UT[1] - 21, B_, UT[0] + 21, UT[1] - 14.5, FL - 17, "the Undertow Stair's turn", built=True)
+G.steps((UT[0] + 18, UT[1] - 14.5, FL - 17), (UT[0] + 18, UT[1] + 15, FL - 34), 4, B_, "the Undertow Stair", landing=1)
+G.fill(UT[0] + 13, UT[1] + 14.5, B_, UT[0] + 21.5, UT[1] + 21.5, FL - 34, "the Undertow Stair's last landing", built=True)
+for j in range(-2, 3): G.fill(RH[0] - 70, RH[1] + j * 20 - 1.7, FL - 2, RH[0] + 70, RH[1] + j * 20 + 1.7, FL - 0.75, "a rain channel's bed")
+FOAM, DEEP_ = [0.55, 0.85, 1.0], [0.08, 0.2, 0.28]
+
+# ---- the Drowned Choir (north-west): the guardian's hall
+G.district("the Drowned Choir", "a vaulted hall 640 ft long, knee-deep, two rows of stone singers with water running from their mouths", "blue, from the water", "the Organ of Pipes", (-560, 500, FL, 70, "the Drowned Choir"), ("sea", "spirits"))
+CH = (-560, 500)
+G.vaulted(CH[0], CH[1], FL, 196, 72, 44, "the Drowned Choir", along="x", bay=16, lamps=[0.5, 0.8, 1.0], every=2)
+G.dig(CH[0] - 92, CH[1] - 13, FL - 0.8, CH[0] + 60, CH[1] + 13, FL + 1, "the Choir's flooded nave"); pool("the Choir's flooded nave", CH[0] - 16, CH[1], FL - 0.25, 152, 26)
+for k in range(10):   # the singers: robed figures of stone, mouths open, along both sides of the nave
+    x = CH[0] - 80 + k * 14
+    for e in (-1, 1):
+        y = CH[1] + e * 15.6
+        G.put("spires", {"at": [x, y, FL - 0.3], "height": 7.5, "radius": 1.7}); G.put("rocks", [x, y, FL + 6.6, 0.95, 0.05]); falls(x, y - e * 1.3, FL + 6.4, FL - 0.4, 0.8)
+zt = G.dais(CH[0] + 82, CH[1], FL, 22, 40, 5, "the Choir's high step")
+for k in range(9):   # the organ: pipes the water falls down and sings in
+    y = CH[1] - 14 + k * 3.5; t = 14 + 12 * (1 - abs(k - 4) / 4.5); G.put("pillars", {"at": [CH[0] + 90, y, zt], "radius": 1.2, "height": t})
+    if k % 2: falls(CH[0] + 88, y, zt + t - 3, zt, 1.0)
+G.roof_light(CH[0] + 70, CH[1], FL + 34, FOAM, 1500, 120); G.roof_light(CH[0] - 40, CH[1], FL + 36, FOAM, 900, 120)
+G.guardian(CH[0] + 60, CH[1] - 20, FL, 30, "the Mother of the Choir, a Sea Queen who taught the statues every note they have", "sea", "the high step of the Drowned Choir")
+G.way([(-520, 170, TOP - 1), (-540, 230, TOP - 14), (-566, 300, TOP - 30), (-580, 380, FL + 2), (-580, 440, FL), (-580, 466, FL)], "the way down from the highest Terrace to the Choir", r=2.8)
+G.way([(RH[0] - 66, RH[1] + 10, FL), (-200, 590, FL), (-300, 560, FL), (-400, 530, FL), (-460, 514, FL)], "the singers' passage, from the Rain Hall to the Choir", cut=True, width=4.4, hgt=5.5, lamps=FOAM, gap=32)
+G.nook([(-658, 520, FL), (-690, 540, FL), (-716, 530, FL - 3), (-740, 548, FL - 3)], "the Choir's missing singer, no bigger than your hand", FOAM)
+
+# ---- the Black Cisterns (south-east): the floor's store of water, in halls without a lamp
+G.district("the Black Cisterns", "three carved cisterns, the largest 330 ft long, their columns standing in black water, a causeway without a rail across each", "truly dark", "the Third Cistern", (430, -520, FL, 60, "the Black Cisterns"), ("sea", "ooze"))
+CI = [(380, -420, 80, 64, 15), (520, -500, 96, 70, 18), (420, -640, 100, 84, 24)]
+for n_, (x, y, w, l, hh) in enumerate(CI):
+    what = ("the First Cistern", "the Second Cistern", "the Third Cistern")[n_]
+    G.hall(x, y, FL, w, l, hh, what)
+    G.dig(x - w / 2 + 6, y - l / 2 + 6, FL - 5, x + w / 2 - 6, y + l / 2 - 6, FL + 1, f"{what}'s basin"); G.put("pools", {"what": f"{what}'s black water", "center": [x, y, FL - 0.7], "size": [w - 11, l - 11], "color": DEEP_})
+    G.stone_bridge((x - w / 2 + 5, y), (x + w / 2 - 5, y), FL, 3, f"{what}'s causeway", rail=False, thick=6)
+    for i in range(int((w - 24) / 14) + 1):
+        for e in (-0.27, 0.27): G.put("pillars", {"at": [x - (w - 24) / 2 + i * 14, y + e * l, FL - 5], "radius": 1.3, "height": hh + 5})
+    for e in (-1, 1): G.steps((x - w / 2 + 8, y + e * (l / 2 - 6.5), FL), (x - w / 2 + 14, y + e * (l / 2 - 6.5), FL - 2.6), 2.4, FL - 5, f"{what}'s steps down into the water", landing=2.5)
+G.way([(418, -426, FL), (440, -440, FL), (474, -482, FL)], "the overflow, first cistern to second", cut=True, width=3.4)
+G.way([(500, -533, FL), (490, -560, FL), (462, -590, FL), (452, -600, FL)], "the overflow, second cistern to third", cut=True, width=3.4)
+G.put("glows", [464, -640, FL + 3, 0.4, 0.9, 0.7, 90, 26, 0]); G.put("crystals", {"at": [464, -668, FL], "count": 6, "size": 0.8, "color": [0.4, 0.9, 0.7]})
+G.lair(424, -620, FL, 40, "sea", "Giant Octopus", "one thing, in all three cisterns", 3)
+G.d["lairs"][-1]["at"] = [464, -636, FL]
+G.way([(ML[0] + 10, ML[1] - MR + 14, FL), (346, -230, FL), (372, -300, FL), (378, -360, FL), (380, -390, FL)], "the way from the Mirror Lake to the Cisterns", cut=True, width=4, hgt=5)
+q = min(DG, key=lambda w: math.dist(w[:2], (200, -820))); G.way([(372, -650, FL), (320, -690, FL), (260, -760, FL), tuple(q[:3])], "the drain from the Third Cistern to the Drip Gardens", r=2.4)
+G.reward(384, -676, FL, "the drowned keeper's ledger: every drop, for a thousand years", FOAM)
+
+# ---- the Breathing Pools (north-east): hot springs, and somewhere dry
+G.district("the Breathing Pools", "a cavern 750 ft long of white stone bowls that fill, sigh and empty", "pale, bright through steam", "the Sleeping Geyser", (520, 480, FL, 60, "the Breathing Pools"), ("elementals", "plants"))
+G.cavern(FL, [(420, 420, 50, 30), (490, 470, 64, 38), (570, 480, 56, 34), (630, 420, 44, 28)], "the Breathing Pools", rough=0.14)
+for k, (x, y, r) in enumerate(((412, 424, 13), (450, 452, 9), (478, 490, 16), (520, 456, 11), (536, 506, 12), (580, 470, 15), (628, 424, 13))):
+    for j in range(12):
+        a = j / 12 * 6.283
+        if j != (k * 5) % 12: G.put("rocks", [x + r * math.cos(a), y + r * math.sin(a), FL, 1.5, 0.15])   # a bowl's rim, one gap in it
+    G.dig(x - r * 0.68, y - r * 0.68, FL - 1.1, x + r * 0.68, y + r * 0.68, FL + 0.5, "a breathing pool", 0.4); pool("a breathing pool", x, y, FL - 0.35, r * 1.4, r * 1.4)
+    G.put("glows", [x, y, FL + 1.5, 0.55, 0.95, 0.95, 260, 34, 0]); G.put("mist", {"what": "the pool's breath", "center": [x, y, FL + 5], "half": [r * 0.5, r * 0.5, 6], "density": 0.02, "color": [0.9, 0.95, 0.95]})
+for x, y in ((440, 430), (510, 480), (600, 460)): G.roof_light(x, y, FL + 26, [0.8, 0.95, 1.0], 700, 100)
+G.lair(500, 440, FL, 18, "elementals", "Undine", "bathers, and they were here first")
+G.way([(ML[0] + 70, ML[1] + MR - 16, FL), (396, 300, FL), (404, 350, FL), (410, 384, FL)], "the way from the Mirror Lake to the Breathing Pools", r=2.8)
+G.way([(RH[0] + 66, RH[1] + 14, FL), (80, 590, FL), (180, 570, FL), (290, 500, FL), (380, 440, FL)], "the warm draught from the Rain Hall", r=2.6)
+G.dist = "the Breathing Pools"; G.cavern(FL + 2, [(690, 470, 18, 9)], "the Warm Shelf", label=False); G.way([(660, 440, FL), (672, 452, FL), (684, 464, FL + 2)], "the way up to the Warm Shelf", r=2.0)
+G.camp(690, 470, FL + 2, "the Warm Shelf, a safe camp", seats=4)
+G.shortcut([(UT[0] - 60, UT[1] + 9, FL), (664, 110, FL), (680, 220, FL), (690, 330, FL), (694, 456, FL + 2)], "the bathers' stair", "a bar on the Warm Shelf's side", r=2.0)
+
+G.exit(UT[0] + 18, UT[1] + 18, FL - 34, "the Undertow Stair, behind the Great Weeping", "floor 10", ("the sluice-wheel behind the Choir's organ, that turns the Great Weeping aside", (CH[0] + 94.5, CH[1] - 17, FL)), facing=90)
+G.d["unreached"] += [{"box": [UT[0] - 24, UT[1] - 24, UT[0] + 24, UT[1] + 24], "below": FL - 1, "why": "the Undertow's shaft beside its stair"}]
+
+# ---- who lives where
+G.district("the Weeping Gate", "a hall whose walls run with water", "firelit", "the channel", None, ())
+G.district("the Sluice Ways", "a maze of cut channels, some flooded, water spouting from the roof", "mostly dark", "the spouts", None, ("sea", "ooze"))
+G.lair(*go(SN[30]), 6, "ooze", "Mirror Gel", "a clear place in the water")
+G.district("the Terraces", "eight basins stepping down a cavern under a sky of glowworms", "blue", "the Basin Stair", None, ("elementals", "insects"))
+G.lair(TC[0] + 60, TC[1] - TR + 40, FL, 16, "insects", "Mothkin", "they farm the glowworms")
+G.district("the Rain Hall", "a columned hall where it has never stopped raining", "firelit through rain", "the fountain", None, ("spirits", "elementals"))
+G.lair(RH[0] + 40, RH[1] + 30, FL, 12, "spirits", "Haunt Lord", "whoever the rain is for")
+G.district("the Drip Gardens", "caverns full of stalactites, a pool under each", "dim blue", "the first garden", None, ("plants", "sea"))
+G.lair(*DG[4][:3], 22, "plants", "Lily Maiden", "she waters the stones")
+G.lair(*DG[9][:3], 22, "sea", "Frogman", "a village of three, and a drum")
+G.district("the Mirror Lake", "a lake 1,200 ft across, so still it holds the glowworms twice", "blue", "the Island Shrine", None, ("reptiles", "sea"))
+G.lair(ML[0] - 60, ML[1] + MR * 0.85, FL, 14, "reptiles", "Tempest Wyrm", "the only ripple")
+G.district("the Undertow", "a shaft with a river falling down it", "blue spray", "the Great Weeping", None, ("sea",))
+G.rename({"Weeping Gate": "the Weeping Gate", "Sluice Ways": "the Sluice Ways", "Terraces": "the Terraces", "Rain Hall": "the Rain Hall", "Drip Gardens": "the Drip Gardens", "Mirror Lake": "the Mirror Lake", "Undertow": "the Undertow"})
+G.view("drowned-choir", (CH[0] - 90, CH[1] - 4, FL + 1.7), (CH[0] + 40, CH[1] + 1, FL + 10))
+G.view("black-cisterns", (372, -640, FL + 1.7), (420, -632, FL + 1), "torch")
+G.view("breathing-pools", (400, 398, FL + 1.7), (490, 474, FL + 5))
+for p in G.d["places"]:
+    if "the way down to floor 10" in p["what"]: p["at"][2] = FL - 34
+G.finish("neverdeep-floor-9", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})

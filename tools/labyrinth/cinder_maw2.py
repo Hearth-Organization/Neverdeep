@@ -1,12 +1,12 @@
 """Writes the Cinder Maw's floor 2, the Brimstone Keep (data/labyrinths/cinder-maw-floor-2.json): about a mile across,
 the floor under the Ash Throat, where a lake of molten rock fills the middle cavern and a black keep stands on an island
-in it, reached only by two chain bridges.
+in it, reached by two chain bridges and a slag causeway the lake has nearly eaten.
 
 python3 cinder_maw2.py [neverdeep repo dir]
 
   The Stair Foot (south-west): the Cinder Stair from the Ash Throat comes down here.
   The Brimstone Lake (middle): a cavern a third of a mile across, a lake of molten rock filling its floor, and on an
-      island in the lake the Brimstone Keep: black walls, four towers, a hall inside. Two chain bridges reach it.
+      island in the lake the Brimstone Keep: black walls, four towers, a hall inside. Two chain bridges and a causeway reach it.
       The floor's landmark: its glow lights the ways around it.
   The Obsidian Spires (west): a cavern of black glass spires standing in pools of fire.
   The Ash Market (east): a long carved hall of stalls where the demon traders still come, braziers at every stall.
@@ -21,6 +21,7 @@ from labyrinth import Floor, maze, scatter, cave_maze, carved_grid, nearest, con
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 F = Floor("The Cinder Maw, floor 2: the Brimstone Keep", 0.8, 4002)
+F.solid = True
 F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace("  ", " ")
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
@@ -62,8 +63,8 @@ def lava(x, y, z, sx, sy, what):
 # ---------------- the Stair Foot (south-west) ----------------
 SF = (-80.0, -660.0)
 F.cave(SF[0], SF[1], FL, 24, "the Stair Foot", "Stair Foot", rough=0.25, height=18)
-F.add("stairs", {"what": "the Cinder Stair, down from the Ash Throat", "from": [SF[0], SF[1] + 40, FL + 30], "to": [SF[0], SF[1] + 14, FL], "width": 5, "height": 6})
-F.places.append((SF[0], SF[1] + 40, FL + 30, 6, "the Cinder Stair: the way up to floor 1", "Stair Foot"))
+F.add("stairs", {"what": "the Cinder Stair, down from the Ash Throat", "from": [SF[0], SF[1] + 66, FL + 30], "to": [SF[0], SF[1] + 14, FL], "width": 5, "height": 6})
+F.places.append((SF[0], SF[1] + 66, FL + 30, 6, "the Cinder Stair: the way up to floor 1", "Stair Foot"))
 fire(SF[0] - 8, SF[1], FL)
 fire(SF[0] + 8, SF[1], FL)
 
@@ -254,5 +255,87 @@ F.d["views"].update({
     "cage-hall": {"eye": [CH[0] + 35, CH[1] - 15, FL + 3], "look": [CH[0], CH[1], FL + 14], "float": True},
 })
 out = f"{REPO}/data/labyrinths/cinder-maw-floor-2.json"
+# ================= the great works: hand-placed (works.py), set into the rock between the older districts =================
+from works import Works, FIRE, BLUE, GREEN, WHITE  # noqa: E402
+G = Works(F)
+G.kinds = {"goblin-kin": ["Infernal", "Hob"], "elementals": ["Fire", "Earth"], "reptiles": ["Flame", "Wyrm", "Dragonblood"], "spirits": ["Pact", "Haunt"], "constructs": ["Steel", "Gears", "Hoard"], "beasts": ["Night", "Wing"], "undead": ["Bone", "Rot"], "crawlers": ["Stinger"]}
+G.facing_in, G.came_from = 90, "cinder-maw-floor-1"
+G.campers = [("trader", "demon"), ("brewer", "dwarf"), ("washer", "beastfolk")]
+START = G.entry("the Cinder Stair, down from the Ash Throat", (SF[0], SF[1] - 76, FL + 24), (SF[0], SF[1] - 21, FL))
+G.dig(SF[0] - 2.5, SF[1] - 21.6, FL, SF[0] + 2.5, SF[1] - 6, FL + 6, "the Cinder Stair's foot", 0.4)
+go = G.bend([(-180, 380, 144, 596, 13, 170)])
+for sx in (-1, 1):   # the shore made whole: the lake's corners cut back so its four banks join
+    for sy in (-1, 1):
+        G.dig(sx * 119, sy * 86, BZ, sx * 146, sy * 134, BZ + 8, "the lake's shore, cut back", 0.6); G.dig(sx * 92, sy * 112, BZ, sx * 146, sy * 134, BZ + 8, "the lake's shore, cut back", 0.6)
+        G.fill(sx * 119.5, sy * 86, BZ - 5, sx * 146, sy * 134, BZ, "the lake's shore, cut back: its floor"); G.fill(sx * 92, sy * 111, BZ - 5, sx * 146, sy * 134, BZ, "the lake's shore, cut back: its floor")
+G.d["rocks"] = [q for q in G.d["rocks"] if not (100 < abs(q[0]) < 150 and 90 < abs(q[1]) < 140)]
+SMOKE = [0.9, 0.55, 0.35]
+# the third way to the keep: a causeway of slag, and the postern it leads to
+for k in range(9):
+    x = -119 + k * 10; G.fill(x, 0 - 1.8 + math.sin(k * 1.4), BZ - 5, x + 11, 0 + 1.8 + math.sin(k * 1.4), BZ + 0.05 * (k % 3), "the slag causeway to the keep", built=False)
+G.steps((-33, 0, BZ + 2), (-36.5, 0, BZ), 4, BZ - 5, "the postern step", landing=1.5)
+G.dig(-29, -1.5, BZ + 2, -20, 1.5, BZ + 5.5, "the keep's postern")
+G.fill(-160, -5, BZ - 3, -117, 5, BZ, "the causeway's landing: its floor")
+G.d["unreached"] += [{"box": [K[0] - 36, K[1] - 36, K[0] + 36, K[1] + 36], "above": BZ + 5, "why": "the keep's walls and towers, their stairs long fallen"},
+                     {"box": [HG[0] - 30, HG[1] - 10, HG[0] + 30, HG[1] + 26], "above": FL + 1.5, "why": "the horned guardians' laps"},
+                     {"box": [CH[0] - 70, CH[1] - 70, CH[0] + 70, CH[1] + 70], "above": FL + 2, "why": "the hung cages"}]
+G.district("the Brimstone Keep", "a black keep on an island in a lake of molten rock", "red from the lake", "the Iron Throne", (0, 60, BZ, 40, "the Brimstone Keep"), ("goblin-kin", "elementals"))
+G.guardian(K[0], K[1] + 2, BZ + 2, 20, "the Castellan of Brimstone, an Infernal Duke who has held the keep for a king who never came", "goblin-kin", "the throne hall of the Brimstone Keep")
+
+# ---- the Debtors' Vaults (south-west): where the contracts are kept
+G.district("the Debtors' Vaults", "three black vaults, slabs of names standing in rows like shelves, every one signed and not one of them read", "truly dark", "the Long Ledger", (-390, -400, FL, 60, "the Debtors' Vaults"), ("spirits", "constructs"))
+DV = [(-330, -420, 66, 60, 14), (-430, -400, 80, 70, 18), (-430, -500, 60, 60, 14)]
+for n_, (x, y, w, l, hh) in enumerate(DV):
+    what = ("the First Vault", "the Long Ledger's Vault", "the Paid Vault")[n_]; G.hall(x, y, FL, w, l, hh, what)
+    for i in range(int((w - 14) / 7)):
+        for e in (-1, 1):
+            xx = x - w / 2 + 9 + i * 7
+            if (i * 3 + e + n_) % 7: G.fill(xx - 0.5, y + e * 5, FL - 0.5, xx + 0.5, y + e * (l / 2 - 5), FL + 4 + (i % 3), "a slab of names", built=True)
+G.way([(-362, -418, FL), (-392, -412, FL)], "the first vault's door", cut=True, width=3.2); G.way([(-430, -434, FL), (-430, -472, FL)], "the paid door", cut=True, width=3.2)
+G.put("crystals", {"at": [-466, -400, FL], "count": 5, "size": 0.9, "color": [0.7, 0.2, 0.9]}); G.put("glows", [-462, -400, FL + 3, 0.7, 0.25, 0.9, 90, 26, 0])
+G.lair(-450, -398, FL, 18, "spirits", "Demon", "the clerk: it knows what you owe", 0)
+G.way([(SF[0] - 20, SF[1] - 2, FL), (-160, -650, FL), (-250, -580, FL), (-320, -500, FL), (-326, -448, FL)], "the debtors' road, from the Stair Foot", cut=True, width=3.4)
+G.way([(-464, -386, FL), (-520, -340, FL), (-560, -220, FL), (-556, -90, FL), (OS[0], OS[1] - 86, FL)], "the way from the Vaults to the Obsidian Spires", r=2.6)
+G.nook([(-456, -520, FL), (-490, -530, FL), (-520, -520, FL - 4), (-530, -496, FL - 4)], "the one contract with the devil's name in the wrong place", [0.7, 0.2, 0.9])
+
+# ---- the Brass Baths (north-east): demons like a wash too
+G.district("the Brass Baths", "a colonnaded bath hall 370 ft long over a hot spring, three sunk baths, steam to the ceiling", "warm, through steam", "the Middle Bath", (350, 302, FL, 60, "the Brass Baths"), ("elementals", "reptiles"))
+BB = (350, 302)
+G.vaulted(BB[0], BB[1], FL, 112, 70, 22, "the Brass Baths", along="x", bay=12, lamps=EMBER, every=2)
+for k in range(3):
+    x = BB[0] - 36 + k * 36; G.dig(x - 13, BB[1] - 11, FL - 1.3, x + 13, BB[1] + 11, FL + 0.5, "a sunk bath"); G.put("pools", {"what": "a sunk bath", "center": [x, BB[1], FL - 0.35], "size": [26, 22], "color": [0.5, 0.34, 0.2]})
+    for e in (-1, 1): G.steps((x, BB[1] + e * 11, FL), (x, BB[1] + e * 9, FL - 0.8), 8, FL - 1.4, "a bath's steps", landing=0.5)
+    G.put("mist", {"what": "steam off a bath", "center": [x, BB[1], FL + 4], "half": [12, 10, 4.5], "density": 0.03, "color": [1.0, 0.85, 0.7]}); G.put("glows", [x, BB[1], FL + 2, *SMOKE, 260, 34, 0])
+G.lair(BB[0] - 36, BB[1] + 20, FL, 10, "elementals", "Steam Spirit", "the attendant")
+G.way([(264, 301, FL), (280, 302, FL), (297, 302, FL)], "the bathers' door, out of the hot cave", cut=True, width=4, hgt=5, lamps=EMBER, gap=12)
+G.way([(403, 302, FL), (440, 298, FL), (470, 262, FL), (500, 204, FL)], "Towel Street, from the Ash Market to the Baths", cut=True, width=4.4, hgt=5.5, lamps=EMBER, gap=24)
+G.dist = "the Brass Baths"; G.hall(350, 368, FL, 28, 20, 7, "the Cooling Room"); G.way([(350, 334, FL), (350, 360, FL)], "the Cooling Room's door", cut=True, width=2.8)
+G.camp(350, 369, FL, "the Cooling Room, a safe camp", seats=4)
+G.shortcut([(SS[0] - 22, SS[1] - 14, FL), (440, 500, FL), (390, 440, FL), (358, 374, FL)], "the stokers' passage", "bolted from the Cooling Room", r=2.0)
+
+G.d["unreached"].append({"box": [-200, 350, 170, 610], "below": FL - 1.2, "why": "the smelters' channels"})
+# ---- the ways on
+G.exit(SS[0] + 78, SS[1], FL - 39, "the Scorch Stair", "floor 3", ("the chain behind the Iron Throne, that lifts the Scorch Stair's grate", (K[0] + 10, K[1] + 19, BZ + 2)), facing=0)
+G.district("the Cage Hall", "a hall hung with empty iron cages", "firelit", "the lowest cage", None, ("beasts", "constructs"))
+G.hall(566, -560, FL, 22, 22, 10, "the Climbers' Gatehouse"); G.way([(CH[0] + 42, CH[1] - 42, FL), (546, -544, FL), (560, -552, FL)], "the way to the Climbers' Gatehouse", cut=True, width=4)
+G.gate(566, -564, FL, "the Brimstone Climb", "cinder-maw-floor-2", facing=270)
+G.lair(CH[0] - 20, CH[1] + 20, FL, 24, "beasts", "Blood Swarm", "the cages aren't for them; they just like it")
+
+G.district("the Stair Foot", "a warm cave, two fires", "firelit", "the fires", None, ())
+G.district("the Obsidian Spires", "black glass spires standing in pools of fire", "red, broken up by glass", "the violet heart", None, ("reptiles", "elementals"))
+G.lair(OS[0] - 20, OS[1] - 30, FL, 26, "reptiles", "Great Drake", "it keeps its scales sharp on the spires")
+G.district("the Ash Market", "a hall of stalls 980 ft long where the demon traders still come", "lantern-lit", "the crossing", None, ("goblin-kin", "constructs"))
+G.lair(AM[0], AM[1] - 120, FL, 12, "constructs", "Door Mimic", "the last stall sells doors")
+G.folk(AM[0], AM[1] + 4, FL, [("trader", "demon"), ("glassblower", "demon"), ("porter", "demon"), ("innkeeper", "demon")])
+G.district("the Horn Gate", "two horned giants of rock, seated either side of a door that isn't there any more", "firelit", "the guardians", None, ("goblin-kin",))
+G.lair(HG[0], HG[1] - 20, FL, 16, "goblin-kin", "Hellhound Rider", "they ask for the password; there isn't one")
+G.district("the Smelters' Run", "tunnels with molten rock running down their middles", "red", "the channels", None, ("elementals", "crawlers"))
+G.lair(*go(SR[35]), 8, "elementals", "Inferno", "a spill that never cooled")
+G.district("the Scorch Stair", "a cave round a fire pit and a grated stair", "red", "the grate", None, ())
+G.rename({"Stair Foot": "the Stair Foot", "Brimstone Lake": "the Brimstone Keep", "Obsidian Spires": "the Obsidian Spires", "Ash Market": "the Ash Market", "Horn Gate": "the Horn Gate", "Smelters' Run": "the Smelters' Run", "Cage Hall": "the Cage Hall", "Scorch Stair": "the Scorch Stair"})
+G.view("slag-causeway", (-140, 3, BZ + 1.7), (-26, 0, BZ + 14))
+G.view("debtors-vaults", (-396, -400, FL + 1.7), (-460, -399, FL + 3), "torch")
+G.view("brass-baths", (BB[0] - 52, BB[1] - 14, FL + 1.7), (BB[0] + 20, BB[1] + 2, FL + 5))
+G.finish("cinder-maw-floor-2", START)
 F.save(out)
 print(out, {k: len(v) for k, v in F.d.items() if isinstance(v, list)})
