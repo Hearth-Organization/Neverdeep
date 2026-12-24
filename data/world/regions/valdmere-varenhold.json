@@ -16,7 +16,8 @@
  "hills": [
   {"name": "Windle Rise", "at": [-6200, 6800], "height": 90, "radius": 2200},
   {"name": "Harrow Knoll", "at": [6800, -6200], "height": 70, "radius": 1800},
-  {"name": "Sheepcote Hill", "at": [12500, -3400], "height": 80, "radius": 1600}
+  {"name": "Sheepcote Hill", "at": [12500, -3400], "height": 80, "radius": 1600},
+  {"name": "the Barrow", "at": [-1950, -3400], "height": 60, "radius": 620}
  ],
  "rivers": [
   {"name": "the Ost", "points": [[-17000, 9200], [-12500, 7600], [-9800, 5200], [-7000, 3000], [-4300, 1100], [-2400, -250], [-600, -940], [900, -1040], [2500, -900], [4600, -1700], [6600, -2700], [9500, -4300], [13000, -7200], [17000, -8600]], "width": [260, 480], "level": -14, "depth": 20, "plain": 160}
@@ -77,7 +78,8 @@
   {"name": "farm", "at": [6400, 4600], "kind": "farm", "facing": -20, "seed": 10},
   {"name": "farm", "at": [-10200, 10200], "kind": "farm", "facing": 70, "seed": 11},
   {"name": "farm", "at": [-14400, 3800], "kind": "farm", "facing": 0, "seed": 12},
-  {"name": "Shrine of the Ford", "at": [-3400, -2600], "kind": "temple", "facing": 90, "seed": 13}
+  {"name": "Shrine of the Ford", "at": [-3400, -2600], "kind": "temple", "facing": 90, "seed": 13},
+  {"name": "the Barrow Door", "at": [-1500, -3400], "kind": "mine", "facing": 90, "seed": 14, "to": "neverdeep-floor-1"}
  ],
  "views": [
   {"name": "vista", "eye": [430, -1330, 16], "look": [1010, 500, 420], "fov": 60},
