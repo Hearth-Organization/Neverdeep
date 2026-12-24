@@ -48,6 +48,7 @@
   {"name": "the Gate Hold", "at": [660, 7730], "size": 1.15, "facing": 0, "order": "frost", "seed": 804}
  ],
  "things": [
+  {"name": "the Rime Gate", "at": [800, 4400], "kind": "mine", "facing": 270, "seed": 31, "to": "frozen-halls-floor-1"},
   {"name": "the Frost Temple", "at": [-2000, 3600], "kind": "temple", "facing": 120, "seed": 821},
   {"name": "floe", "at": [-1200, 600], "kind": "iceberg", "facing": 10, "seed": 822},
   {"name": "floe", "at": [600, -1200], "kind": "iceberg", "facing": 80, "seed": 823},

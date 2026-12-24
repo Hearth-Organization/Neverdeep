@@ -22,7 +22,7 @@ CONTINENTS = {"Valdmere", "Mordessa", "Sahrun", "Elunwyr", "Kaelthos", "Hrimgard
 
 TONES = {"warm", "gruff", "shy", "proud", "weary", "merry", "sly", "formal"}
 WHENS = {"greet", "passing", "shop", "rain", "night", "festival", "scared", "hurt", "monster-player", "low-health", "swimming", "riding", "thanks", "bump", "farewell", "gossip", "battle", "death-near", "work"}
-KOKORO = set("af_alloy af_aoede af_bella af_heart af_jessica af_kore af_nicole af_nova af_river af_sarah af_sky am_adam am_echo am_eric am_fenrir am_liam am_michael am_onyx am_puck am_santa bf_alice bf_emma bf_isabella bf_lily bm_daniel bm_fable bm_george bm_lewis".split())
+DESIGN = [{"male", "female"}, {"child", "teenager", "young adult", "middle-aged", "elderly"}, {"very low pitch", "low pitch", "moderate pitch", "high pitch", "very high pitch"}, {"american accent", "british accent", "australian accent", "canadian accent"}]
 WORDS = (3, 18)
 # capital letters in the middle of gossip that aren't places: titles, and words that always have one
 TITLES = {"I", "Lady", "Mayor", "Captain", "Dame", "Brother", "Dr", "Khan", "Monday", "Tuesday", "Wednesday"}
@@ -215,10 +215,9 @@ def main():
         i, fits = v["id"], v["fits"]
         if sum(w["id"] == i for w in cast["voices"] + cast["monsters"]) > 1:
             bad(f"two voices called {i!r}")
-        for part in v["kokoro"].split("+"):
-            m = re.fullmatch(r"(\w+?)(?:\((\d+)\))?", part)
-            if not m or m.group(1) not in KOKORO:
-                bad(f"voice {i}: Kokoro has no {part!r}")
+        words = v["design"].split(", ")
+        if len(words) != 4 or any(w not in ok for w, ok in zip(words, DESIGN)):
+            bad(f"voice {i}: Voice Studio can't make {v['design']!r}")
         if not 0.8 <= v["speed"] <= 1.2 or not -12 <= v["pitch"] <= 12:
             bad(f"voice {i}: too fast, slow, high or low")
         if v["age"] not in ("child", "young", "adult", "old"):
@@ -228,7 +227,7 @@ def main():
         among(f"voice {i}", "tone", fits["tones"], TONES)
         among(f"voice {i}", "role", fits.get("roles", []), roles)
         among(f"voice {i}", "foe", fits.get("foes", []), foes)
-    same = collections.Counter((v["kokoro"], v["speed"], v["pitch"], json.dumps(v.get("effect"))) for v in voices.values())
+    same = collections.Counter((v["design"], v["speed"], v["pitch"], json.dumps(v.get("effect"))) for v in voices.values())
     for k, n in same.items():
         if n > 1:
             bad(f"{n} voices are the same: {k}")

@@ -50,6 +50,7 @@
   {"name": "the Khan's Court", "at": [0, -840], "size": 1.39, "facing": 0, "order": "khan", "seed": 224}
  ],
  "things": [
+  {"name": "the Sky Wells", "at": [-10511, -1486], "kind": "mine", "facing": 1, "seed": 31, "to": "undersky-floor-1"},
   {"name": "the Stone Ring of Ruhn", "at": [-4800, -2600], "kind": "temple", "facing": 0, "seed": 241},
   {"name": "camp", "at": [-11000, -3600], "kind": "farm", "facing": 40, "seed": 242},
   {"name": "camp", "at": [13000, -3000], "kind": "farm", "facing": 200, "seed": 243},

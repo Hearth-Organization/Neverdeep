@@ -1,6 +1,6 @@
 # What the people say, and who says it
 
-Text and casting only; no sound is kept here. The sound is made with Kokoro v1.0 on the owner's PC.
+Text and casting only; no sound is kept here. The sound is made with Hearth Voice Studio on the owner's PC (`tools/record_voices.py`).
 
 | File | What it is |
 | --- | --- |
@@ -50,7 +50,7 @@ A person keeps one voice for good. Choose it from the same number that makes the
 
 For enemies: `fits.foes`, the sex if the form has one, and `rank` `leader` for chiefs, captains, lords and bosses.
 
-`kokoro` is the blend as the voice maker takes it, `speed` goes to the voice maker, and `pitch` (percent) is added by the
+`design` is how Voice Studio is asked to make the voice (once; it's kept there as "Neverdeep <id>"), `speed` goes to the voice maker, and `pitch` (percent) is added by the
 game when it plays, so the takes themselves are at their natural pitch.
 
 ## Which line

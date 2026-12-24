@@ -58,6 +58,7 @@
   {"name": "the Coral Keep", "at": [2380, 830], "size": 1.23, "facing": 0, "order": "coral", "seed": 124}
  ],
  "things": [
+  {"name": "the Tidegate", "at": [-1665, -1142], "kind": "mine", "facing": 199, "seed": 31, "to": "coral-vault-floor-1"},
   {"name": "the Tide Shrine", "at": [-2200, -6600], "kind": "temple", "facing": 120, "seed": 141},
   {"name": "boat", "at": [3700, -4300], "kind": "boat", "facing": 30, "seed": 153},
   {"name": "boat", "at": [900, -3900], "kind": "boat", "facing": 300, "seed": 154},
