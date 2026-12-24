@@ -4856,8 +4856,7 @@
 {"what":"the one name nobody carved, written small on a scrap of hide","at":[-884,410,-477.0],"district":"the Barrow of Names"}],
 "shortcuts": [
 {"what":"the cobbler's short way","from":[548,326,-480.0],"to":[330,6,-480.0],"opens":"a boulder that rolls only from the Boot's side"}],
-"vistas": [
-{"what":"candlelight on the roof, over the edge of something the size of a town square","from":[424,-380,-478.3],"to":[430,-480,-454.25]}],
+"vistas": [],
 "unreached": [
 {"box":[-990.0,-210.0,-570.0,210.0],"above":-479.2,"why":"columns of the Causeway too tall to climb; the path crosses the ones that aren't"},
 {"box":[-460.0,-60.0,-60.0,60.0],"above":-478.5,"why":"the seated kings"},

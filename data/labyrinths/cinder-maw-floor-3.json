@@ -3089,8 +3089,7 @@
 {"what":"an ember in a box, for whoever wants to start again","at":[724,-524,-128.0],"district":"the Cold Forge"}],
 "shortcuts": [
 {"what":"the king's back stair","from":[80,-90,-124.0],"to":[66.0,-706.0,-124.0],"opens":"a portcullis, its wheel on the Horned Stair's side"}],
-"vistas": [
-{"what":"a cold blue light where there ought to be a red one","from":[500.0,-420.0,-122.3],"to":[660,-443,-120.0]}],
+"vistas": [],
 "unreached": [
 {"box":[356.0,-504.0,484.0,-376.0],"below":-125.5,"why":"the hung cages and the pit of fire"},
 {"box":[356.0,-504.0,484.0,-376.0],"above":-123.7,"why":"the cages' roofs"},

@@ -339,7 +339,8 @@ G.note_camp(HT[0] + 4, HT[1] - 4, FL, "the Hollow Town's fire, a safe camp"); G.
 G.shortcut([(SF[0] + 18, SF[1] + 6, FL), (110, -640, FL), (200, -520, FL), (260, -400, FL), tuple(nearest(HGd, (250, -300))[:3])], "the gardeners' slope", "a root gate, tied on the gardens' side", r=2.2)
 
 # ---- who lives where
-G.d["unreached"] += [{"box": [RS[0] - 50, RS[1] - 50, RS[0] + 50, RS[1] + 50], "above": FL + 15, "why": "pockets over the Root Spiral's mouth"},
+G.d["unreached"] += [{"box": [RS[0] - 52, RS[1] - 52, RS[0] + 52, RS[1] + 52], "above": FL - 60, "below": FL - 2.4, "why": "hollows in the shaft's wall between the Spiral's turns"},
+{"box": [RS[0] - 50, RS[1] - 50, RS[0] + 50, RS[1] + 50], "above": FL + 15, "why": "pockets over the Root Spiral's mouth"},
 {"box": [CX - 48, CY0 - 48, CX + 48, CY1 + 48], "below": FL - 1.5, "why": "the Root Chasm: a deadly drop, and roots grown across too far down to reach"},
                      {"box": [HT[0] - 100, HT[1] - 100, HT[0] + 100, HT[1] + 100], "above": FL + 2, "why": "the roofs of the Hollow Town"},
                      {"box": [ES[0] - 80, ES[1] - 80, ES[0] + 80, ES[1] + 80], "above": FL + 6.2, "why": "over the Elder Stump"}]

@@ -689,7 +689,7 @@
      "gate": "a wet hollow that tastes of salt",
      "at": [
       837.86,
-      155.89,
+      155.6,
       -97.54
      ],
      "facing": 0
@@ -790,7 +790,7 @@
      "gate": "the cage that is a lift",
      "at": [
       565.94,
-      -564.19,
+      -564.0,
       -80.0
      ],
      "facing": 270
@@ -1018,7 +1018,7 @@
      "gate": "a flower that never opened",
      "at": [
       -674.94,
-      139.89,
+      139.6,
       -100.0
      ],
      "facing": 180

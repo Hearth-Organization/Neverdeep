@@ -5473,8 +5473,8 @@
 {"what":"the Orrery's missing star","at":[640,96,-298.0],"district":"the Bell Stairs"}],
 "shortcuts": [],
 "vistas": [
-{"what":"the Fallen Star burning in the mist, 230 ft down and a thousand ahead","from":[-290,6,-298.3],"to":[20.0,-10.0,-346.0]},
-{"what":"one white lamp, a long way off, on the wrong side of the rift","from":[500,-230,-298.3],"to":[500,-530,-295.0]}],
+{"what":"the Fallen Star burning in the mist, 230 ft down and a thousand ahead","from":[-274,4,-298.3],"to":[20.0,-10.0,-346.0]},
+{"what":"one white lamp, a long way off, on the wrong side of the rift","from":[540,-250,-298.3],"to":[500,-530,-292.0]}],
 "unreached": [
 {"box":[-344.0,-48.0,-248.0,48.0],"below":-302.0,"why":"shoulders of rock on a stone stack's sides"},
 {"box":[-110.291,104.43,-60.922,153.8],"below":-305.018,"why":"shoulders of rock on a stone stack's sides"},

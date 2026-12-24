@@ -3728,8 +3728,7 @@
 {"what":"the drowned keeper's ledger: every drop, for a thousand years","at":[384,-676,-420.0],"district":"the Black Cisterns"}],
 "shortcuts": [
 {"what":"the bathers' stair","from":[694,456,-418.0],"to":[660.0,49.0,-420.0],"opens":"a bar on the Warm Shelf's side"}],
-"vistas": [
-{"what":"a green light under the last cistern's far wall","from":[345,-414,-418.3],"to":[464,-640,-418.0]}],
+"vistas": [],
 "unreached": [
 {"box":[696.0,16.0,744.0,64.0],"below":-421.0,"why":"the Undertow's shaft beside its stair"}],
 "open_sky": [],
