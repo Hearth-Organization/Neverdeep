@@ -163,7 +163,9 @@
   {"name": "the One Too Many", "kind": "egg:fallen-one", "at": [-6900, -14300], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Shop of Approved Noodles", "kind": "egg:noodle-cart", "at": [6100, -13500], "size": 0.031, "facing": 20, "seed": 5, "folk": []},
   {"name": "the Unfiled Door", "kind": "egg:lone-door", "at": [14600, 1900], "size": 0.023, "facing": -30, "seed": 6, "folk": []},
-  {"name": "the Signs of the Way Round", "kind": "egg:lost-signs", "at": [7300, -1100], "size": 0.035, "facing": 10, "seed": 4, "folk": []}
+  {"name": "the Signs of the Way Round", "kind": "egg:lost-signs", "at": [7300, -1100], "size": 0.035, "facing": 10, "seed": 4, "folk": []},
+  {"name": "the After-Lessons Stage", "kind": "egg:little-stage", "at": [-8150, 700], "size": 0.221, "facing": 0, "seed": 35, "folk": []},
+  {"name": "the Moon Cat", "kind": "egg:moon-cat", "at": [-1050, -11700], "size": 0.067, "facing": 0, "seed": 67, "folk": []}
  ],
  "known": [
   {"name": "Clerk Ottmar Vane", "trade": "takes the census", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Four hundred and ten thousand and one. Every week. Four hundred and ten thousand, and one.", "I've counted them asleep, I've counted them in the bath, and there's always one too many. Stand still, please."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#3a5a50", "second": "#d8d4c8", "hair": "#5a4630"}},

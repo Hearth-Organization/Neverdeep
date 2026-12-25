@@ -115,7 +115,8 @@
  "eggs": [
   {"name": "the Ember Baths", "kind": "egg:hot-spring", "at": [-6200, 3800], "size": 0.109, "facing": 0, "seed": 5, "folk": [["Fire Newt", 3]]},
   {"name": "the Marble of Mordessa", "kind": "egg:star-marble", "at": [12600, -12200], "size": 0.023, "facing": 0, "seed": 6, "folk": []},
-  {"name": "the Iron Slab", "kind": "egg:great-slab", "at": [6200, 11800], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Iron Slab", "kind": "egg:great-slab", "at": [6200, 11800], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Demon's Garden", "kind": "egg:quiet-farm", "at": [200, -6400], "size": 0.466, "facing": 0, "seed": 1, "folk": [["Skeleton", 1]]}
  ],
  "known": [
   {"name": "Great Lady Vermil", "trade": "retired calamity", "by": "the Ember Baths", "off": [-24, -12], "turn": 0, "says": ["I burned a continent once. Now my knees hurt. Mind the step.", "The water's perfect. It was a lake before I got in."], "people": "demon", "man": false, "old": false, "role": "court", "cloak": false, "tall": 1.06, "colors": {"cloth": "#a82430", "second": "#d8a040", "hair": "#d8404a"}}

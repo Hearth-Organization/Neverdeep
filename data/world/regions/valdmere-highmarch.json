@@ -145,7 +145,9 @@
   {"name": "the Other Door", "kind": "egg:lone-door", "at": [-11900, -1900], "size": 0.023, "facing": 25, "seed": 7, "folk": []},
   {"name": "the Actual Doorstop", "kind": "egg:great-slab", "at": [-10200, -6900], "size": 0.035, "facing": 0, "seed": 5, "folk": []},
   {"name": "the Cart That Nearly Made It", "kind": "egg:cabbages", "at": [3500, -1700], "size": 0.035, "facing": -20, "seed": 4, "folk": []},
-  {"name": "the Signs Out", "kind": "egg:lost-signs", "at": [-6600, -4300], "size": 0.035, "facing": 0, "seed": 5, "folk": []}
+  {"name": "the Signs Out", "kind": "egg:lost-signs", "at": [-6600, -4300], "size": 0.035, "facing": 0, "seed": 5, "folk": []},
+  {"name": "the Table of Eleven", "kind": "egg:round-table", "at": [7650, 6800], "size": 0.466, "facing": 0, "seed": 70, "folk": []},
+  {"name": "the Hilltop Cart", "kind": "egg:steady-cart", "at": [8400, -350], "size": 0.067, "facing": 0, "seed": 88, "folk": []}
  ],
  "known": [
   {"name": "Maud Everwide", "trade": "castellan", "by": "market", "off": [-9, -8], "turn": 0, "says": ["People say how welcoming we are. It's been stuck open for three hundred and twelve years.", "The enemy came once. They saw the gate standing open, decided it was a trap, and went home. We had soup."], "people": "human", "man": false, "old": false, "role": "court", "cloak": false, "tall": 1.03, "colors": {"cloth": "#8a6a2a", "second": "#d8dce4", "hair": "#9a9488"}},

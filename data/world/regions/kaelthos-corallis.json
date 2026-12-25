@@ -131,7 +131,9 @@
  "eggs": [
   {"name": "the Lamplit Baths", "kind": "egg:bath-house", "at": [-3800, 5200], "size": 0.532, "facing": 0, "seed": 1, "folk": [["Lantern Spirit", 3], ["Frogman", 2]]},
   {"name": "the Marble of Kaelthos", "kind": "egg:star-marble", "at": [12600, 8000], "size": 0.023, "facing": 0, "seed": 3, "folk": []},
-  {"name": "the Island Hat", "kind": "egg:sun-hat", "at": [800, 10200], "size": 0.014, "facing": 0, "seed": 2, "folk": []}
+  {"name": "the Island Hat", "kind": "egg:sun-hat", "at": [800, 10200], "size": 0.014, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Halt by the Water", "kind": "egg:glass-train", "at": [-1400, 6400], "size": 1.384, "facing": 0, "seed": 54, "folk": []},
+  {"name": "the Sour Fruit", "kind": "egg:swirl-fruit", "at": [-900, 0], "size": 0.055, "facing": 0, "seed": 34, "folk": []}
  ],
  "known": [
   {"name": "Azhrak the Unending", "trade": "fries things", "by": "market", "off": [-6, -8], "turn": 0, "says": ["I have conquered eleven kingdoms. Do you want the large or the small?", "Employee of the month. Look. There is a ribbon."], "people": "demon", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.08, "colors": {"cloth": "#c83a30", "second": "#f0e8d8", "hair": "#2a2030", "skin": "#c8987c"}},

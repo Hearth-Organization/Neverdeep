@@ -121,7 +121,8 @@
   {"name": "the House That Moved Up", "kind": "egg:walking-house", "at": [-3600, 3900], "size": 0.179, "facing": -30, "seed": 3, "folk": []},
   {"name": "the Eleventh-Floor Door", "kind": "egg:lone-door", "at": [-11000, 13800], "size": 0.023, "facing": 15, "seed": 5, "folk": []},
   {"name": "the Soot Noodles", "kind": "egg:noodle-cart", "at": [3400, -7000], "size": 0.031, "facing": 0, "seed": 5, "folk": []},
-  {"name": "the Signs to Downstairs", "kind": "egg:lost-signs", "at": [-8300, 5300], "size": 0.035, "facing": 0, "seed": 4, "folk": []}
+  {"name": "the Signs to Downstairs", "kind": "egg:lost-signs", "at": [-8300, 5300], "size": 0.035, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Thousand Faces", "kind": "egg:mask-tree", "at": [10800, -3550], "size": 0.109, "facing": 0, "seed": 27, "folk": []}
  ],
  "known": [
   {"name": "Madam Tessaly Rung", "trade": "landlady", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Lovely room, sixth floor. It was the ninth when you asked.", "The ghosts have the cellars. Best tenants I ever had. Quiet, and they never ask for more coal."], "people": "demon", "man": false, "old": true, "role": "court", "cloak": false, "tall": 1.02, "colors": {"cloth": "#5a4a58", "second": "#e08a30", "hair": "#d8d2ce"}},

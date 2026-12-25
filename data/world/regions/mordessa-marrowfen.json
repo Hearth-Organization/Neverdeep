@@ -86,7 +86,8 @@
  ],
  "eggs": [
   {"name": "the Bog Bench", "kind": "egg:leaf-stop", "at": [4600, 3800], "size": 0.073, "facing": 0, "seed": 3, "folk": []},
-  {"name": "the Fen House", "kind": "egg:walking-house", "at": [-4200, 9800], "size": 0.179, "facing": 0, "seed": 2, "folk": []}
+  {"name": "the Fen House", "kind": "egg:walking-house", "at": [-4200, 9800], "size": 0.179, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Carried Box", "kind": "egg:carry-box", "at": [-3700, 8300], "size": 0.179, "facing": 0, "seed": 66, "folk": []}
  ],
  "known": [
   {"name": "Mira Dewdrop", "trade": "mayor of everybody", "by": "market", "off": [16, 14], "turn": 0, "says": ["Goblins on the left, wolves on the right, orcs in the kitchen. We all get along. Try the cake.", "I'm small, blue and in charge. It suits me."], "people": "demon", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.9, "colors": {"cloth": "#4a90c8", "second": "#e8e8f0", "hair": "#a8d0e8", "eyes": "#e0b840"}}

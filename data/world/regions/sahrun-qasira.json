@@ -134,7 +134,8 @@
  "eggs": [
   {"name": "the Broken Ring", "kind": "egg:arena", "at": [6200, 11600], "size": 1.329, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Marble of Sahrun", "kind": "egg:star-marble", "at": [-12600, -12400], "size": 0.023, "facing": 0, "seed": 4, "folk": []},
-  {"name": "the Box in the Dunes", "kind": "egg:glowing-box", "at": [-11800, 11800], "size": 0.023, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Box in the Dunes", "kind": "egg:glowing-box", "at": [-11800, 11800], "size": 0.023, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the King's Last Move", "kind": "egg:unfinished-game", "at": [1350, -3100], "size": 0.319, "facing": 0, "seed": 30, "folk": []}
  ],
  "known": [
   {"name": "Dunstan Oakhide", "trade": "shield bearer", "by": "market", "off": [8, -8], "turn": 0, "says": ["They gave the others swords. I got a pot lid.", "You'd stand next to me? ...People don't, usually."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": true, "tall": 0.0, "colors": {"cloth": "#3a6a4a", "second": "#8a5a34", "hair": "#2a2624"}},

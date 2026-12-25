@@ -136,7 +136,8 @@
  "eggs": [
   {"name": "the Overgrown Guardian", "kind": "egg:guardian", "at": [5200, 5600], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Beach Noodles", "kind": "egg:noodle-cart", "at": [-6400, 1800], "size": 0.031, "facing": 0, "seed": 3, "folk": []},
-  {"name": "the Jungle Door", "kind": "egg:lone-door", "at": [-8600, 4600], "size": 0.023, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Jungle Door", "kind": "egg:lone-door", "at": [-8600, 4600], "size": 0.023, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Sand Court", "kind": "egg:high-net", "at": [-3700, 850], "size": 0.434, "facing": 0, "seed": 49, "folk": []}
  ],
  "known": [
   {"name": "Captain Sable Finn", "trade": "going to be king of something", "by": "market", "off": [4, -8], "turn": 0, "says": ["I'm going to be king of the pirates' accountants. Somebody has to be.", "We lost the ship, the map and the cook. Best week of my life!"], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#b83a30", "second": "#e0c890", "hair": "#1e1a1e"}},

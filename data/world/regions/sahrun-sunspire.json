@@ -110,7 +110,8 @@
  ],
  "eggs": [
   {"name": "the Hill of Swords", "kind": "egg:sword-field", "at": [6200, -6400], "size": 0.482, "facing": 0, "seed": 1, "folk": []},
-  {"name": "the Lost Swordsman's Signs", "kind": "egg:lost-signs", "at": [-6200, 4600], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Lost Swordsman's Signs", "kind": "egg:lost-signs", "at": [-6200, 4600], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Hand in the Sand", "kind": "egg:iron-hand", "at": [350, 450], "size": 0.221, "facing": 0, "seed": 68, "folk": []}
  ],
  "known": [
   {"name": "Archer Vane", "trade": "remembers every sword", "by": "the Hill of Swords", "off": [0, -34], "turn": 0, "says": ["I've held every one of them. None of them was mine.", "Copies, all of them. Good copies."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#a83034", "second": "#1e1c20", "hair": "#d8d4d0", "skin": "#a07048"}}

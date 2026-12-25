@@ -136,7 +136,8 @@
  "eggs": [
   {"name": "the Black Mausoleum", "kind": "egg:mausoleum", "at": [5600, -5800], "size": 0.864, "facing": 0, "seed": 2, "folk": [["Bone Knight", 2], ["Death Knight", 1]]},
   {"name": "the Scarf on the Moor", "kind": "egg:red-scarf", "at": [-5600, 9800], "size": 0.014, "facing": 0, "seed": 2, "folk": []},
-  {"name": "the Night Door", "kind": "egg:lone-door", "at": [7600, 2800], "size": 0.023, "facing": 0, "seed": 4, "folk": []}
+  {"name": "the Night Door", "kind": "egg:lone-door", "at": [7600, 2800], "size": 0.023, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Dropped Book", "kind": "egg:black-notebook", "at": [10100, 3800], "size": 0.02, "facing": 0, "seed": 79, "folk": []}
  ],
  "known": [
   {"name": "Alba of the First Floor", "trade": "keeper, waiting", "by": "the Black Mausoleum", "off": [10, -52], "turn": 0, "says": ["The master is away. The floors are swept every day, in case it's today.", "You may go in. You may not be able to come out. Wipe your feet."], "people": "demon", "man": false, "old": false, "role": "court", "cloak": false, "tall": 1.04, "colors": {"cloth": "#e8e4e0", "second": "#c8a848", "hair": "#1a181e", "eyes": "#d8b040"}},

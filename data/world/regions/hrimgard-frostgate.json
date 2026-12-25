@@ -122,7 +122,8 @@
   {"name": "the Kicked Wall", "kind": "egg:kicked-wall", "at": [6200, 9800], "size": 1.329, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Marble of Hrimgard", "kind": "egg:star-marble", "at": [10400, 1800], "size": 0.023, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Red Scarf", "kind": "egg:red-scarf", "at": [-4600, -5200], "size": 0.014, "facing": 0, "seed": 1, "folk": []},
-  {"name": "the Steaming Hollow", "kind": "egg:hot-spring", "at": [-8200, 9600], "size": 0.109, "facing": 0, "seed": 4, "folk": [["Snow Hare", 3]]}
+  {"name": "the Steaming Hollow", "kind": "egg:hot-spring", "at": [-8200, 9600], "size": 0.109, "facing": 0, "seed": 4, "folk": [["Snow Hare", 3]]},
+  {"name": "the House in the Ash", "kind": "egg:burned-house", "at": [-1050, 5100], "size": 0.434, "facing": 0, "seed": 49, "folk": []}
  ],
  "known": [
   {"name": "Sigrun Red-Scarf", "trade": "keeps a promise", "by": "the Red Scarf", "off": [4, -4], "turn": 0, "says": ["Somebody tied it round my neck when I was cold. I'll tie it back round his.", "The world's not kind. It's still rather beautiful."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#5a4a3a", "second": "#c83a34", "hair": "#1e1a20"}},

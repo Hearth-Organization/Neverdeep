@@ -308,7 +308,9 @@
   {"name": "the Ball Court", "kind": "egg:arena", "at": [-3000, 13000], "size": 1.329, "facing": 0, "seed": 2, "folk": []},
   {"name": "the Diggers' Noodles", "kind": "egg:noodle-cart", "at": [3050, -4300], "size": 0.031, "facing": -90, "seed": 6, "folk": []},
   {"name": "the Lost Property Statue", "kind": "egg:guardian", "at": [5800, -9700], "size": 0.035, "facing": 40, "seed": 5, "folk": []},
-  {"name": "the Heaviest Find", "kind": "egg:great-slab", "at": [-5600, -9000], "size": 0.035, "facing": 0, "seed": 6, "folk": []}
+  {"name": "the Heaviest Find", "kind": "egg:great-slab", "at": [-5600, -9000], "size": 0.035, "facing": 0, "seed": 6, "folk": []},
+  {"name": "the Hand of the Old Kings", "kind": "egg:iron-hand", "at": [2650, -700], "size": 0.221, "facing": 0, "seed": 53, "folk": []},
+  {"name": "the Calling Pit", "kind": "egg:whistle-pit", "at": [-2650, -12000], "size": 0.293, "facing": 0, "seed": 37, "folk": []}
  ],
  "known": [
   {"name": "Professor Ione Trowel", "trade": "dig leader", "by": "the Diggers' Noodles", "off": [-9, -4], "turn": 0, "says": ["Nothing took this city by force. Every tree is planted in the exact middle of a plot. They moved out politely.", "It isn't overgrown. It's let."], "people": "human", "man": false, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#b8a070", "second": "#4a6a4a", "hair": "#c8c4bc"}},

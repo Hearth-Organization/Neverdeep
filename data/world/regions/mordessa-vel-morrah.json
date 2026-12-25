@@ -103,7 +103,8 @@
   {"name": "the Blushing Spring", "kind": "egg:hot-spring", "at": [-4600, 5600], "size": 0.109, "facing": 0, "seed": 6, "folk": [["Bat Familiar", 2]]},
   {"name": "the Only Sun Hat in Mordessa", "kind": "egg:sun-hat", "at": [-6300, -7300], "size": 0.014, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Little Moon Door", "kind": "egg:lone-door", "at": [1900, 15200], "size": 0.023, "facing": 0, "seed": 6, "folk": []},
-  {"name": "the Duelist's Shape", "kind": "egg:fallen-one", "at": [7600, -2700], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Duelist's Shape", "kind": "egg:fallen-one", "at": [7600, -2700], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Loud Little Stage", "kind": "egg:little-stage", "at": [2900, -3850], "size": 0.221, "facing": 0, "seed": 66, "folk": []}
  ],
  "known": [
   {"name": "Nobody in Particular", "trade": "out for a walk", "by": "market", "off": [-8, -8], "turn": 0, "says": ["I'm nobody in particular. Please stop bowing. You'll give me away.", "If I were the duchess, and I am not, I would lower the tax on candles."], "people": "demon", "man": false, "old": false, "role": "court", "cloak": true, "tall": 1.06, "colors": {"cloth": "#241c2c", "second": "#c8c8dc", "hair": "#e8e6f0", "eyes": "#d83a40", "skin": "#d8c4c4"}},

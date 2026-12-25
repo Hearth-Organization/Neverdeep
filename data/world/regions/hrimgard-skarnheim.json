@@ -118,7 +118,9 @@
  "eggs": [
   {"name": "the Second Hole", "kind": "egg:kicked-wall", "at": [-6200, 4200], "size": 1.329, "facing": -30, "seed": 2, "folk": []},
   {"name": "the Snowed-In Box", "kind": "egg:glowing-box", "at": [11200, 8600], "size": 0.023, "facing": 0, "seed": 2, "folk": []},
-  {"name": "the Way Everywhere", "kind": "egg:lost-signs", "at": [-5200, -8800], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
+  {"name": "the Way Everywhere", "kind": "egg:lost-signs", "at": [-5200, -8800], "size": 0.035, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Frozen Key-Keeper", "kind": "egg:last-key", "at": [1650, -1400], "size": 0.055, "facing": 0, "seed": 57, "folk": []},
+  {"name": "the Eleven Chairs", "kind": "egg:round-table", "at": [10600, -12000], "size": 0.466, "facing": 0, "seed": 37, "folk": []}
  ],
  "known": [
   {"name": "Hal Impossible", "trade": "watches fights", "by": "market", "off": [0, -8], "turn": 0, "says": ["Impossible! Nobody walks up to a man like that!", "That stance! That boot size! Who ARE you?"], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#7a8a9a", "hair": "#c8a058"}}

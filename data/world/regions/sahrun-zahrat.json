@@ -106,7 +106,8 @@
  ],
  "eggs": [
   {"name": "the Swords in the Red Sand", "kind": "egg:sword-field", "at": [5600, 6200], "size": 0.482, "facing": 0, "seed": 2, "folk": []},
-  {"name": "the Canyon Slab", "kind": "egg:great-slab", "at": [-6800, -4600], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
+  {"name": "the Canyon Slab", "kind": "egg:great-slab", "at": [-6800, -4600], "size": 0.035, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Bottomless Well", "kind": "egg:whistle-pit", "at": [-2450, -4850], "size": 0.293, "facing": 0, "seed": 49, "folk": []}
  ],
  "known": [
   {"name": "Dr. Lumen Ash", "trade": "does sums about everything", "by": "market", "off": [-6, -8], "turn": 0, "says": ["It isn't magic. It's vinegar, chalk and patience. Ten billion parts patience.", "Give me sand and fire and I'll give you eyes that see the moon. I'm serious."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#d8d0b0", "second": "#7a5a30", "hair": "#a8c890", "eyes": "#c83a3a"}}

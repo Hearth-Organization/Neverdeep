@@ -125,7 +125,8 @@
  "eggs": [
   {"name": "the Hundred Floors", "kind": "egg:hundred-floors", "at": [6200, -7400], "size": 0.864, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Owls' Rest", "kind": "egg:owl-post", "at": [-6400, -4600], "size": 0.014, "facing": 0, "seed": 2, "folk": []},
-  {"name": "the Long Fall", "kind": "egg:fallen-one", "at": [4800, 4800], "size": 0.035, "facing": 0, "seed": 2, "folk": []}
+  {"name": "the Long Fall", "kind": "egg:fallen-one", "at": [4800, 4800], "size": 0.035, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Sky Board", "kind": "egg:unfinished-game", "at": [-8500, -3650], "size": 0.319, "facing": 0, "seed": 70, "folk": []}
  ],
  "known": [
   {"name": "Kell Seventyfour", "trade": "nearly there", "by": "the Hundred Floors", "off": [12, -64], "turn": 0, "says": ["Seventy-five's the one. Everybody says so just before they go up.", "I carry two swords. In case the first one gets shy."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": true, "tall": 0.0, "colors": {"cloth": "#1e1c24", "second": "#3a3a48", "hair": "#1a181e"}}

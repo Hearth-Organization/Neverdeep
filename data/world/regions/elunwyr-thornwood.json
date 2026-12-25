@@ -153,7 +153,9 @@
   {"name": "the Door in the Hedge", "kind": "egg:lone-door", "at": [-8300, 2300], "size": 0.023, "facing": 60, "seed": 2, "folk": []},
   {"name": "the Clipping Posts", "kind": "egg:training-post", "at": [-5100, -2500], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Gardener Who Stopped", "kind": "egg:guardian", "at": [5400, 2100], "size": 0.035, "facing": -60, "seed": 4, "folk": [["Bee", 4], ["Moon Rabbit", 2]]},
-  {"name": "the Signs to Lanternquay", "kind": "egg:lost-signs", "at": [-8900, -10200], "size": 0.035, "facing": 20, "seed": 4, "folk": []}
+  {"name": "the Signs to Lanternquay", "kind": "egg:lost-signs", "at": [-8900, -10200], "size": 0.035, "facing": 20, "seed": 4, "folk": []},
+  {"name": "the Masks That Watch", "kind": "egg:mask-tree", "at": [2100, 8650], "size": 0.109, "facing": 0, "seed": 76, "folk": []},
+  {"name": "the Sister's Box", "kind": "egg:carry-box", "at": [2750, 11600], "size": 0.179, "facing": 0, "seed": 64, "folk": []}
  ],
  "known": [
   {"name": "Orla Shearwell", "trade": "head hedger", "by": "market", "off": [-9, -8], "turn": 0, "says": ["It grows a foot a day and I take off a foot a day. We've been married less happily.", "Skip one Sunday and you'll need a map to find the post office. We've done it. It's in there somewhere."], "people": "elf", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 1.04, "colors": {"cloth": "#4a6a3a", "second": "#c8b27a", "hair": "#a83a3c", "eyes": "#4a8a5a"}},

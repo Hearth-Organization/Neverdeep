@@ -157,7 +157,9 @@
   {"name": "the Hat on the Post", "kind": "egg:sun-hat", "at": [-5200, -1600], "size": 0.014, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Humming Box", "kind": "egg:glowing-box", "at": [8200, 4200], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Harbor Noodles", "kind": "egg:noodle-cart", "at": [-3600, 5400], "size": 0.031, "facing": 0, "seed": 2, "folk": []},
-  {"name": "the Shut Door", "kind": "egg:lone-door", "at": [11800, 8600], "size": 0.023, "facing": 30, "seed": 2, "folk": []}
+  {"name": "the Shut Door", "kind": "egg:lone-door", "at": [11800, 8600], "size": 0.023, "facing": 30, "seed": 2, "folk": []},
+  {"name": "the Swirled Fruit", "kind": "egg:swirl-fruit", "at": [-5550, 4650], "size": 0.055, "facing": 0, "seed": 20, "folk": []},
+  {"name": "the High Net", "kind": "egg:high-net", "at": [8750, -1150], "size": 0.434, "facing": 0, "seed": 84, "folk": []}
  ],
  "known": [
   {"name": "Alder Fennick", "trade": "a perfectly ordinary husband", "by": "market", "off": [-3, -8], "turn": 0, "says": ["We're a perfectly ordinary family. Why? Who's asking?", "I'm a doctor for the mind. That is my job. That is my only job."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 1.06, "colors": {"cloth": "#3a5a4a", "second": "#c8c0b0", "hair": "#d8c078"}},

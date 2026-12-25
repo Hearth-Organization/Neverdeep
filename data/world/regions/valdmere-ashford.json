@@ -159,7 +159,9 @@
   {"name": "the Bench in the Rain", "kind": "egg:leaf-stop", "at": [-5400, 9600], "size": 0.073, "facing": 20, "seed": 6, "folk": []},
   {"name": "the Loggers' Tub", "kind": "egg:hot-spring", "at": [-10400, 13000], "size": 0.109, "facing": 0, "seed": 8, "folk": [["Slime", 2], ["Bubble Slime", 2]]},
   {"name": "the Two Left Boots", "kind": "egg:training-post", "at": [12700, -900], "size": 0.035, "facing": 0, "seed": 4, "folk": []},
-  {"name": "the Door of the House That Left", "kind": "egg:lone-door", "at": [-5900, -300], "size": 0.023, "facing": -20, "seed": 8, "folk": []}
+  {"name": "the Door of the House That Left", "kind": "egg:lone-door", "at": [-5900, -300], "size": 0.023, "facing": -20, "seed": 8, "folk": []},
+  {"name": "the House They Burned", "kind": "egg:burned-house", "at": [3300, -5550], "size": 0.434, "facing": 0, "seed": 18, "folk": []},
+  {"name": "the Listening Cat", "kind": "egg:moon-cat", "at": [4100, 11000], "size": 0.067, "facing": 0, "seed": 12, "folk": []}
  ],
  "known": [
   {"name": "Harbormaster Tove Reed", "trade": "knows where the city is", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Which half do you want? The other one was over there this morning.", "We cut the cables once. The whole east side woke up in another duke's country. They said the bread was better."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#3a6a62", "second": "#c87a38", "hair": "#c86a34"}},

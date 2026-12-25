@@ -180,7 +180,9 @@
   {"name": "the Returned Letters", "kind": "egg:owl-post", "at": [1450, 900], "size": 0.014, "facing": 0, "seed": 4, "folk": []},
   {"name": "the Signs to Windholt", "kind": "egg:lost-signs", "at": [-3300, -2900], "size": 0.035, "facing": 0, "seed": 6, "folk": []},
   {"name": "the Half Bowl", "kind": "egg:noodle-cart", "at": [7000, -3800], "size": 0.031, "facing": -20, "seed": 5, "folk": []},
-  {"name": "the One Who Fell Off the Vote", "kind": "egg:fallen-one", "at": [-7900, -7600], "size": 0.035, "facing": 0, "seed": 5, "folk": []}
+  {"name": "the One Who Fell Off the Vote", "kind": "egg:fallen-one", "at": [-7900, -7600], "size": 0.035, "facing": 0, "seed": 5, "folk": []},
+  {"name": "the Cherry on the Plain", "kind": "egg:petal-bench", "at": [4200, 12400], "size": 0.179, "facing": 0, "seed": 26, "folk": []},
+  {"name": "the Torn Book", "kind": "egg:black-notebook", "at": [9050, -10700], "size": 0.02, "facing": 0, "seed": 85, "folk": []}
  ],
  "known": [
   {"name": "Tuya Longstay", "trade": "khan of the half that stayed", "by": "market", "off": [-9, -8], "turn": 0, "says": ["This is Windholt. THAT is a camp with ideas.", "We had a vote. It was nine thousand to nine thousand. So everybody won, and half of them left."], "people": "human", "man": false, "old": false, "role": "court", "cloak": true, "tall": 0.0, "colors": {"cloth": "#2c6a9a", "second": "#e0b860", "hair": "#2a2224"}},

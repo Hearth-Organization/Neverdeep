@@ -239,7 +239,9 @@
   {"name": "the Brine Baths", "kind": "egg:bath-house", "at": [-13100, 5900], "size": 0.532, "facing": 150, "seed": 3, "folk": [["Bubble Slime", 3], ["Frogman", 1]]},
   {"name": "the Two Who Wouldn't Shake On It", "kind": "egg:twin-kings", "at": [7000, -8900], "size": 1.736, "facing": -30, "seed": 4, "folk": []},
   {"name": "Too-Salty Noodles", "kind": "egg:noodle-cart", "at": [6900, -14400], "size": 0.031, "facing": 20, "seed": 7, "folk": []},
-  {"name": "the Bather's Hat", "kind": "egg:sun-hat", "at": [-6000, -9700], "size": 0.014, "facing": 0, "seed": 5, "folk": []}
+  {"name": "the Bather's Hat", "kind": "egg:sun-hat", "at": [-6000, -9700], "size": 0.014, "facing": 0, "seed": 5, "folk": []},
+  {"name": "the Beach Net", "kind": "egg:high-net", "at": [-5400, 1150], "size": 0.434, "facing": 0, "seed": 86, "folk": []},
+  {"name": "the Chest Under the Palm", "kind": "egg:swirl-fruit", "at": [-250, -11250], "size": 0.055, "facing": 0, "seed": 65, "folk": []}
  ],
  "known": [
   {"name": "Baroness Ilva Orne", "trade": "one of the Nine", "by": "market", "off": [-9, -8], "turn": 0, "says": ["My great-aunt's the tall one in the lake. She said she'd stand there until salt went up a penny. It never did.", "The other eight barons are my cousins. That's why there are nine sets of guards."], "people": "human", "man": false, "old": false, "role": "court", "cloak": true, "tall": 1.05, "colors": {"cloth": "#e8e0d8", "second": "#2f7a8a", "hair": "#d8d0d4", "eyes": "#3a8a9a"}},

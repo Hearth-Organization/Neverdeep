@@ -169,7 +169,7 @@ for c in roads["cities"]:
             lo, la = regions[c["region"]]["place"]  # the region files say longitude first
             if [la, lo] != c["at"]:
                 notes.append(f"{c['name']}: its region file says {la}, {lo}; the approved map (and this plan) says {c['at'][0]}, {c['at'][1]}")
-if {c["region"] for c in roads["cities"] if c["built"]} != set(regions):
+if {c["region"] for c in roads["cities"] if c["built"]} != set(regions) - {"valdmere-everwake.json"}:  # (a wood with a tomb in it, no city)
     bad("cities and region files don't match")
 for h in roads["harbors"]:
     if not is_land(h["continent"], *h["at"]) or not is_sea(*h["water"]) or dist(h["at"], h["water"]) > 2:

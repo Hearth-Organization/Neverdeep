@@ -166,7 +166,9 @@
   {"name": "the Hat Nobody Needs", "kind": "egg:sun-hat", "at": [-6300, 3500], "size": 0.014, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Unlicensed Shrine", "kind": "egg:cord-shrine", "at": [-13900, -9300], "size": 0.125, "facing": 20, "seed": 2, "folk": []},
   {"name": "the Confessional", "kind": "egg:lone-door", "at": [7000, 13300], "size": 0.023, "facing": -20, "seed": 5, "folk": []},
-  {"name": "the Brick-End Baths", "kind": "egg:hot-spring", "at": [13400, 1900], "size": 0.109, "facing": 0, "seed": 6, "folk": [["Bubble Slime", 2], ["Moon Rabbit", 2]]}
+  {"name": "the Brick-End Baths", "kind": "egg:hot-spring", "at": [13400, 1900], "size": 0.109, "facing": 0, "seed": 6, "folk": [["Bubble Slime", 2], ["Moon Rabbit", 2]]},
+  {"name": "the Key-Keeper", "kind": "egg:last-key", "at": [-3250, 11650], "size": 0.055, "facing": 0, "seed": 8, "folk": []},
+  {"name": "the Pit of the Whistle", "kind": "egg:whistle-pit", "at": [-7400, 3550], "size": 0.293, "facing": 0, "seed": 85, "folk": []}
  ],
  "known": [
   {"name": "Sister Odile Tally", "trade": "counts the bells", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Nine hundred and ninety-nine. Every morning, nine hundred and ninety-nine.", "We say a thousand. We're counting the one the goblins have. It's still ours."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#f0ece0", "second": "#c8a040", "hair": "#8a5a34"}},

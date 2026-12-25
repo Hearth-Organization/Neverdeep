@@ -155,7 +155,8 @@
   {"name": "the Door That Doesn't Slam", "kind": "egg:lone-door", "at": [-1700, -5300], "size": 0.023, "facing": 20, "seed": 5, "folk": []},
   {"name": "the Snorer's Breath", "kind": "egg:hot-spring", "at": [-10700, 1300], "size": 0.109, "facing": 0, "seed": 7, "folk": [["Snow Hare", 3]]},
   {"name": "the Box Asked to Stop Humming", "kind": "egg:glowing-box", "at": [2700, -1500], "size": 0.023, "facing": -30, "seed": 4, "folk": []},
-  {"name": "the One Who Shouted", "kind": "egg:fallen-one", "at": [4300, 7400], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the One Who Shouted", "kind": "egg:fallen-one", "at": [4300, 7400], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Hand Under the Ice", "kind": "egg:iron-hand", "at": [5800, 250], "size": 0.221, "facing": 0, "seed": 42, "folk": []}
  ],
  "known": [
   {"name": "Yrsa Stillfoot", "trade": "warden-captain", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Good evening. ...Sorry, that was the loud one. Good evening.", "Eleven hundred of us, three hundred years, one job. Nobody drop anything."], "people": "human", "man": false, "old": false, "role": "guard", "cloak": true, "tall": 1.05, "colors": {"cloth": "#2a2e3c", "second": "#8ac0d8", "hair": "#d8dce4", "eyes": "#6ab0d8"}},

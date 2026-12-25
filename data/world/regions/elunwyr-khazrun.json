@@ -125,7 +125,8 @@
  "eggs": [
   {"name": "the Slab", "kind": "egg:great-slab", "at": [-11600, 11200], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Beaten Posts", "kind": "egg:training-post", "at": [6800, 9800], "size": 0.035, "facing": 20, "seed": 2, "folk": []},
-  {"name": "the Dwarves' Dip", "kind": "egg:hot-spring", "at": [11200, 9600], "size": 0.109, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Dwarves' Dip", "kind": "egg:hot-spring", "at": [11200, 9600], "size": 0.109, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Sleeping Hand", "kind": "egg:iron-hand", "at": [150, -1100], "size": 0.221, "facing": 0, "seed": 62, "folk": []}
  ],
  "known": [
   {"name": "Hedda Tinsel", "trade": "smith", "by": "market", "off": [-8, -8], "turn": 0, "says": ["Knock on his armor. Go on. He likes it when people knock.", "We made one mistake once, the two of us. We've been putting things right ever since."], "people": "dwarf", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#a83a30", "second": "#2a2628", "hair": "#d8a848"}},

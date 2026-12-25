@@ -130,7 +130,8 @@
   {"name": "the Pile of Swords", "kind": "egg:sword-field", "at": [2300, 8300], "size": 0.482, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Stolen Cabbages", "kind": "egg:cabbages", "at": [900, -6600], "size": 0.035, "facing": -50, "seed": 3, "folk": []},
   {"name": "Somebody Else's Box", "kind": "egg:glowing-box", "at": [-6300, -3900], "size": 0.023, "facing": 0, "seed": 4, "folk": []},
-  {"name": "the Stolen Post", "kind": "egg:owl-post", "at": [6400, 2300], "size": 0.014, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Stolen Post", "kind": "egg:owl-post", "at": [6400, 2300], "size": 0.014, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Demon Lords' Table", "kind": "egg:round-table", "at": [-4650, -550], "size": 0.466, "facing": 0, "seed": 48, "folk": []}
  ],
  "known": [
   {"name": "Mogwen Tidy", "trade": "sorting it", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Forks there. Spoons there. That's one shelf. There are nine hundred feet of it.", "I started at the top. Don't tell me if that was wrong."], "people": "demon", "man": false, "old": true, "role": "folk", "cloak": false, "tall": 0.8, "colors": {"cloth": "#4a6a5a", "second": "#e0d8c0", "hair": "#d8d0b8", "skin": "#8aa858"}},

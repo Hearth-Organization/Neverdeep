@@ -108,7 +108,9 @@
   {"name": "the Rain Stop", "kind": "egg:leaf-stop", "at": [3700, -5600], "size": 0.073, "facing": 0, "seed": 4, "folk": []},
   {"name": "the Hat in the City of Umbrellas", "kind": "egg:sun-hat", "at": [4900, 7800], "size": 0.014, "facing": 0, "seed": 4, "folk": []},
   {"name": "the Shrine of Dry Feet", "kind": "egg:cord-shrine", "at": [-12300, -11300], "size": 0.125, "facing": 0, "seed": 2, "folk": []},
-  {"name": "the Kettle Under the Cliff", "kind": "egg:hot-spring", "at": [-7600, 5300], "size": 0.109, "facing": 0, "seed": 7, "folk": [["Swamp Frog", 2]]}
+  {"name": "the Kettle Under the Cliff", "kind": "egg:hot-spring", "at": [-7600, 5300], "size": 0.109, "facing": 0, "seed": 7, "folk": [["Swamp Frog", 2]]},
+  {"name": "the Night Halt", "kind": "egg:glass-train", "at": [-3400, -3500], "size": 1.384, "facing": 0, "seed": 15, "folk": []},
+  {"name": "the Late Delivery", "kind": "egg:steady-cart", "at": [6650, -5950], "size": 0.067, "facing": 0, "seed": 33, "folk": []}
  ],
  "known": [
   {"name": "Ombra Vell", "trade": "umbrella maker", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Sun, rain, sand, swords, or a difficult aunt? Tell me what it's for and I'll tell you how many ribs.", "I made one that keeps off bad news. It leaks a little."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 1.03, "colors": {"cloth": "#c83a6a", "second": "#2c8a8a", "hair": "#2a1e24", "skin": "#a87048"}},

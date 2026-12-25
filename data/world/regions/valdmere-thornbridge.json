@@ -165,7 +165,9 @@
   {"name": "the House That Followed the Harvest", "kind": "egg:walking-house", "at": [-9500, -13100], "size": 0.179, "facing": -20, "seed": 3, "folk": []},
   {"name": "the Straw Guardian", "kind": "egg:guardian", "at": [2600, 13900], "size": 0.035, "facing": 10, "seed": 4, "folk": [["Horned Rabbit", 3]]},
   {"name": "the Last Cabbage Cart in the World", "kind": "egg:cabbages", "at": [-4600, 8600], "size": 0.035, "facing": 50, "seed": 6, "folk": []},
-  {"name": "the Bakers' Practice Posts", "kind": "egg:training-post", "at": [11500, 3700], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Bakers' Practice Posts", "kind": "egg:training-post", "at": [11500, 3700], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Hand in the Hill", "kind": "egg:iron-hand", "at": [3050, 8950], "size": 0.221, "facing": 0, "seed": 87, "folk": []},
+  {"name": "the Lost and Found", "kind": "egg:star-wand", "at": [-750, -6650], "size": 0.02, "facing": 0, "seed": 18, "folk": []}
  ],
  "known": [
   {"name": "Weighmaster Ada Purlin", "trade": "holds the scale", "by": "market", "off": [-9, -8], "turn": 0, "says": ["That's a pound. That's a pound. That's fourteen ounces and a prayer. Next.", "People say I've a heavy thumb. I had it weighed. It's an ordinary thumb."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 1.04, "colors": {"cloth": "#c89038", "second": "#3a2a24", "hair": "#8a4a28"}},

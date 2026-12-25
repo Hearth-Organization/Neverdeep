@@ -147,7 +147,9 @@
   {"name": "the Wall the Duke Lost", "kind": "egg:kicked-wall", "at": [13700, 6300], "size": 1.329, "facing": 20, "seed": 4, "folk": []},
   {"name": "the Rooks' Post", "kind": "egg:owl-post", "at": [-900, 6600], "size": 0.014, "facing": 0, "seed": 4, "folk": []},
   {"name": "the Slab of What Is Owed", "kind": "egg:great-slab", "at": [-14900, -900], "size": 0.035, "facing": 15, "seed": 5, "folk": []},
-  {"name": "the Turnip Reckoning", "kind": "egg:cabbages", "at": [2100, -5000], "size": 0.035, "facing": 30, "seed": 4, "folk": []}
+  {"name": "the Turnip Reckoning", "kind": "egg:cabbages", "at": [2100, -5000], "size": 0.035, "facing": 30, "seed": 4, "folk": []},
+  {"name": "the Black Book", "kind": "egg:black-notebook", "at": [3750, -9300], "size": 0.02, "facing": 0, "seed": 21, "folk": []},
+  {"name": "the Unfinished Game", "kind": "egg:unfinished-game", "at": [1500, -8450], "size": 0.319, "facing": 0, "seed": 9, "folk": []}
  ],
  "known": [
   {"name": "Mistress Vessa Corr", "trade": "keeps the duke's book", "by": "market", "off": [-8, -8], "turn": 0, "says": ["He owes a baker in Ostmark one copper, since he was six. He rides there every spring to pay the interest.", "Other lords have an army and a debt. We've a very small army."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#2a2430", "second": "#b03a3a", "hair": "#1c1820", "eyes": "#8a5a3a"}},

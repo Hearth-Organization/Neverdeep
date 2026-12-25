@@ -137,7 +137,8 @@
  "eggs": [
   {"name": "the Two Kings", "kind": "egg:twin-kings", "at": [-7600, 7600], "size": 1.736, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Marble of Aurelan", "kind": "egg:star-marble", "at": [12600, -12200], "size": 0.023, "facing": 0, "seed": 5, "folk": []},
-  {"name": "the Steppe Noodles", "kind": "egg:noodle-cart", "at": [5600, 2600], "size": 0.031, "facing": 0, "seed": 4, "folk": []}
+  {"name": "the Steppe Noodles", "kind": "egg:noodle-cart", "at": [5600, 2600], "size": 0.031, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Steppe Stage", "kind": "egg:little-stage", "at": [-9300, -900], "size": 0.221, "facing": 0, "seed": 32, "folk": []}
  ],
  "known": [
   {"name": "Sella Applemane", "trade": "wise merchant", "by": "market", "off": [-5, -8], "turn": 0, "says": ["Apples keep, wheat sells, and men who haggle badly pay for dinner.", "I was in charge of a harvest once. Several hundred of them."], "people": "beastfolk", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#8a4a3a", "second": "#c8b088", "hair": "#a4623a", "eyes": "#c04a30"}},

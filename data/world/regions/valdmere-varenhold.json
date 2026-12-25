@@ -163,7 +163,9 @@
   {"name": "the Spilled Cart", "kind": "egg:cabbages", "at": [2500, -6200], "size": 0.035, "facing": 60, "seed": 1, "folk": []},
   {"name": "the Lone Door", "kind": "egg:lone-door", "at": [5200, 11600], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Three Posts", "kind": "egg:training-post", "at": [-5600, -11800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
-  {"name": "the Owl Post", "kind": "egg:owl-post", "at": [-2400, 7800], "size": 0.014, "facing": 0, "seed": 1, "folk": []}
+  {"name": "the Owl Post", "kind": "egg:owl-post", "at": [-2400, 7800], "size": 0.014, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Quiet Farm", "kind": "egg:quiet-farm", "at": [-5800, -2300], "size": 0.466, "facing": 0, "seed": 71, "folk": [["Bone Knight", 1]]},
+  {"name": "the Lost Box", "kind": "egg:star-wand", "at": [1300, -3400], "size": 0.02, "facing": 0, "seed": 15, "folk": []}
  ],
  "known": [
   {"name": "Tam Barrow", "trade": "out shopping", "by": "market", "off": [-10, -7], "turn": 0, "says": ["One hit. It's always just the one hit. And now the turnip sale's over.", "Dragon? Oh, the dragon. Yes, it's behind the mill. Most of it."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#d8b430", "second": "#b03a30", "hair": "#2a2420"}},

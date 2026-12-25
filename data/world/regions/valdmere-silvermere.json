@@ -139,7 +139,9 @@
   {"name": "the Silver Baths", "kind": "egg:hot-spring", "at": [6400, -5600], "size": 0.109, "facing": 0, "seed": 1, "folk": [["Slime", 3], ["Bubble Slime", 1]]},
   {"name": "the Upended Cart", "kind": "egg:cabbages", "at": [-5600, 4200], "size": 0.035, "facing": -40, "seed": 2, "folk": []},
   {"name": "the Fallen Knight's Mark", "kind": "egg:fallen-one", "at": [-9800, -1800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
-  {"name": "the Late Cart", "kind": "egg:noodle-cart", "at": [4600, 7600], "size": 0.031, "facing": 15, "seed": 1, "folk": []}
+  {"name": "the Late Cart", "kind": "egg:noodle-cart", "at": [4600, 7600], "size": 0.031, "facing": 15, "seed": 1, "folk": []},
+  {"name": "the Steady Cart", "kind": "egg:steady-cart", "at": [-12100, -4250], "size": 0.067, "facing": 0, "seed": 64, "folk": []},
+  {"name": "the Cherry Bench", "kind": "egg:petal-bench", "at": [4250, 3850], "size": 0.179, "facing": 0, "seed": 44, "folk": []}
  ],
  "known": [
   {"name": "Dame Brisa Holt", "trade": "knight of the front line", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Stand behind me! No, further. I want all of it to hit me.", "Eleven arrows yesterday. It was a wonderful day."], "people": "human", "man": false, "old": false, "role": "guard", "cloak": false, "tall": 1.05, "colors": {"cloth": "#c8a040", "second": "#7a2c3a", "hair": "#e0c070"}},

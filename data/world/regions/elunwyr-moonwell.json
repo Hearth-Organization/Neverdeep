@@ -151,7 +151,9 @@
   {"name": "the Night Post", "kind": "egg:owl-post", "at": [3000, -3900], "size": 0.014, "facing": 0, "seed": 3, "folk": []},
   {"name": "the Bench for Watching", "kind": "egg:leaf-stop", "at": [-3400, 3300], "size": 0.073, "facing": 70, "seed": 4, "folk": []},
   {"name": "the Warm Tarn", "kind": "egg:hot-spring", "at": [8700, 900], "size": 0.109, "facing": 0, "seed": 6, "folk": [["Moon Rabbit", 3]]},
-  {"name": "the Tied Stone", "kind": "egg:cord-shrine", "at": [-9300, -900], "size": 0.125, "facing": 0, "seed": 3, "folk": []}
+  {"name": "the Tied Stone", "kind": "egg:cord-shrine", "at": [-9300, -900], "size": 0.125, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Cat Who Knew", "kind": "egg:moon-cat", "at": [-11500, 9000], "size": 0.067, "facing": 0, "seed": 64, "folk": []},
+  {"name": "the Two Under the Tree", "kind": "egg:petal-bench", "at": [8600, -11350], "size": 0.179, "facing": 0, "seed": 68, "folk": []}
  ],
  "known": [
   {"name": "Ithiel Palewater", "trade": "warden of the well", "by": "market", "off": [-9, -8], "turn": 0, "says": ["We put the lid on at dawn. It isn't to keep you out.", "On the nights with no moon, it's still in there. We don't put that in the pamphlet."], "people": "elf", "man": true, "old": true, "role": "court", "cloak": true, "tall": 0.0, "colors": {"cloth": "#e4e8f4", "second": "#3a4a8a", "hair": "#e8ecf4", "eyes": "#8aa0e0"}},

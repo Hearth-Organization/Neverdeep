@@ -122,7 +122,8 @@
  "eggs": [
   {"name": "the Nest-Keeper", "kind": "egg:guardian", "at": [-11800, 6800], "size": 0.035, "facing": 30, "seed": 2, "folk": []},
   {"name": "the Second Bench", "kind": "egg:leaf-stop", "at": [6200, 7600], "size": 0.073, "facing": -20, "seed": 2, "folk": []},
-  {"name": "the Quiet Pool", "kind": "egg:hot-spring", "at": [-7600, 8200], "size": 0.109, "facing": 0, "seed": 2, "folk": [["Moon Rabbit", 2], ["Shrine Fox", 1]]}
+  {"name": "the Quiet Pool", "kind": "egg:hot-spring", "at": [-7600, 8200], "size": 0.109, "facing": 0, "seed": 2, "folk": [["Moon Rabbit", 2], ["Shrine Fox", 1]]},
+  {"name": "the Drowned Rail", "kind": "egg:glass-train", "at": [-3100, 7100], "size": 1.384, "facing": 0, "seed": 41, "folk": []}
  ],
  "known": [
   {"name": "Elise Quill", "trade": "writes letters for others", "by": "market", "off": [6, -8], "turn": 0, "says": ["Tell me who it's for and I'll find the words. That's the whole of the job.", "People say the thing they mean on the way out of the door. I wait for that."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#2c4a7a", "second": "#e8e4dc", "hair": "#e0c070", "eyes": "#3a6ac0"}},

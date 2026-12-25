@@ -131,7 +131,9 @@
   {"name": "the Waiting Bench", "kind": "egg:leaf-stop", "at": [-6800, 3600], "size": 0.073, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Marble of Elunwyr", "kind": "egg:star-marble", "at": [12600, 12400], "size": 0.023, "facing": 0, "seed": 1, "folk": []},
   {"name": "the Kind Stone", "kind": "egg:guardian", "at": [3800, 12200], "size": 0.035, "facing": 0, "seed": 1, "folk": [["Moon Rabbit", 3]]},
-  {"name": "the Crossed Signs", "kind": "egg:lost-signs", "at": [7400, 3800], "size": 0.035, "facing": 0, "seed": 1, "folk": []}
+  {"name": "the Crossed Signs", "kind": "egg:lost-signs", "at": [7400, 3800], "size": 0.035, "facing": 0, "seed": 1, "folk": []},
+  {"name": "the Petal Bench", "kind": "egg:petal-bench", "at": [6950, -300], "size": 0.179, "facing": 0, "seed": 14, "folk": []},
+  {"name": "the Box in the Bamboo", "kind": "egg:carry-box", "at": [3250, 7650], "size": 0.179, "facing": 0, "seed": 67, "folk": []}
  ],
  "known": [
   {"name": "Ysel Fernwhile", "trade": "collector of small spells", "by": "the Crossed Signs", "off": [-7, -4], "turn": 0, "says": ["This one turns sweet grapes sour. It only took me eleven years to find.", "I travelled with some people once. It was only ten years. I think about it all the time."], "people": "elf", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.94, "colors": {"cloth": "#e8e4dc", "second": "#7a8ac0", "hair": "#dcd4e4", "eyes": "#5aa890"}},
