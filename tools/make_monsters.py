@@ -636,7 +636,7 @@ track Chimera|brute caster|S
  Chimera|beast|13|three heads; fire breath; venom bite|f
 names Manticore Cub, Young Manticore, Manticore, Red Manticore, Desert Manticore, Lesser Chimera, Chimera, Ember Chimera, Frost Chimera, Plague Chimera, Elder Chimera, Mother of Chimeras
 track Hound|swift brute|S
- Hell Pup|small-beast|2.4|bite; ember breath; bark twice|
+ Hell Pup|small-beast|3.4|bite; ember breath; bark twice|
  Two-Headed Hound|beast|5|two bites; ember breath; never sleeps|f
  Cerberus|beast|11|three heads; hellfire; guard the gate|f !guard a door for a year
 names Hell Pup, Ember Hound, Hellhound, Hellhound Alpha, Two-Headed Hound, Ash Hound, Iron Hound, Gate Hound, Three-Headed Hound, Cerberus, Elder Cerberus, Warden of the Last Gate
