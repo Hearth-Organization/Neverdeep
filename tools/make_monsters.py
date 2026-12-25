@@ -631,12 +631,12 @@ track Unicorn|swift caster|S
  Winged Unicorn|beast|8.5|fly; starlight; heal a whole village|a !be forgiven
 names Unicorn Foal, Young Unicorn, Unicorn, Moon Unicorn, Black Unicorn, Pegasus Foal, Pegasus, Storm Pegasus, Night Pegasus, Winged Unicorn, Star Unicorn, Last Unicorn of the Dawn
 track Chimera|brute caster|S
- Manticore Cub|beast|2.5|sting; pounce; spines|
+ Manticore Cub|beast|4|sting; pounce; spines|
  Manticore|beast|9|tail of spines; venom; fly|f
  Chimera|beast|13|three heads; fire breath; venom bite|f
 names Manticore Cub, Young Manticore, Manticore, Red Manticore, Desert Manticore, Lesser Chimera, Chimera, Ember Chimera, Frost Chimera, Plague Chimera, Elder Chimera, Mother of Chimeras
 track Hound|swift brute|S
- Hell Pup|small-beast|1.5|bite; ember breath; bark twice|
+ Hell Pup|small-beast|2.4|bite; ember breath; bark twice|
  Two-Headed Hound|beast|5|two bites; ember breath; never sleeps|f
  Cerberus|beast|11|three heads; hellfire; guard the gate|f !guard a door for a year
 names Hell Pup, Ember Hound, Hellhound, Hellhound Alpha, Two-Headed Hound, Ash Hound, Iron Hound, Gate Hound, Three-Headed Hound, Cerberus, Elder Cerberus, Warden of the Last Gate
