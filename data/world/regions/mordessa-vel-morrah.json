@@ -1,0 +1,146 @@
+{
+ "name": "Vel Morrah under the Red Moon",
+ "continent": "Mordessa",
+ "look": "mordessa",
+ "place": [-158.0, 30.0],
+ "half": 15840,
+ "base": 4300,
+ "rolling": 70,
+ "time": "evening",
+ "wild_trees": 0.3,
+ "ground": [["black frosted meadow grass", "#1c1828", 0.5], ["red marble", "#93282e", 0.25], ["dry straw", "#6a262e", 0.12], ["black scrub", "#241a2c", 0.08], ["black snow", "#17141f", 0.05]],
+ "ridges": [
+  {"name": "the Red Steps", "points": [[12600, -2200], [13300, 1500], [12600, 7600], [14600, 17000]], "height": 1150, "width": 4700, "sharp": 0.9, "mesa": true, "label": [12800, 3200]},
+  {"name": "the Widowhorns", "points": [[-17800, -3500], [-15600, 4800], [-14900, 10800], [-17200, 17500]], "height": 3900, "width": 5200, "sharp": 1.0, "label": [-14600, 8400]},
+  {"name": "the Hem", "points": [[-3600, -16800], [-9000, -14800], [-14500, -16500]], "height": 900, "width": 3600, "sharp": 0.8},
+  {"name": "the West Jamb of the Moon Door (far)", "points": [[-95000, 60000], [-48000, 50000], [-13000, 54000]], "height": 8600, "width": 25000, "sharp": 1.0},
+  {"name": "the East Jamb of the Moon Door (far)", "points": [[19000, 54000], [52000, 49000], [95000, 62000]], "height": 8600, "width": 25000, "sharp": 1.0},
+  {"name": "the Duchess's Train (far)", "points": [[-60000, -52000], [0, -66000], [60000, -56000]], "height": 5200, "width": 24000, "sharp": 0.9}
+ ],
+ "hills": [
+  {"name": "the Kneeling Hill", "at": [-1800, -1300], "height": 170, "radius": 1100},
+  {"name": "Curtsy Hill", "at": [4300, -1500], "height": 150, "radius": 1300},
+  {"name": "the Spoil Heaps", "at": [8900, 9200], "height": 160, "radius": 1100},
+  {"name": "Lantern Hill", "at": [-3200, 7600], "height": 190, "radius": 1500}
+ ],
+ "rivers": [
+  {"name": "the Vein", "points": [[-9900, 17500], [-9696, 16152], [-9393, 14237], [-9000, 12400], [-8407, 10859], [-7726, 9396], [-7300, 8000], [-7411, 6659], [-7778, 5385], [-7900, 4200], [-7485, 3119], [-6826, 2126], [-6300, 1200], [-6063, 267], [-5959, -600], [-5900, -1200]], "width": [90, 150], "level": -14, "depth": 10, "plain": 260, "lava": false, "rise": [70.0, 65.1, 58.2, 51.5, 45.6, 39.9, 34.7, 29.9, 25.1, 20.9, 16.8, 12.5, 8.7, 5.3, 2.2, 0.0]},
+  {"name": "the Lesser Vein", "points": [[-4700, -4300], [-4352, -4793], [-3848, -5507], [-3300, -6300], [-2685, -7122], [-2026, -8022], [-1500, -9000], [-1270, -10119], [-1174, -11315], [-900, -12400], [-189, -13259], [700, -14007], [1300, -14800], [1344, -15807], [1100, -16859], [900, -17600]], "width": [110, 170], "level": -46, "depth": 11, "plain": 260, "lava": false, "rise": [32.0, 30.7, 28.9, 26.9, 24.7, 22.4, 20.1, 17.7, 15.2, 12.8, 10.5, 8.1, 6.0, 3.9, 1.6, 0.0]}
+ ],
+ "lakes": [
+  {"name": "the Looking Glass", "outline": [[-3350, -2500], [-3388, -2097], [-3496, -1693], [-3665, -1325], [-3900, -995], [-4195, -700], [-4525, -465], [-4893, -296], [-5297, -188], [-5700, -150], [-6103, -188], [-6507, -296], [-6875, -465], [-7205, -700], [-7500, -995], [-7735, -1325], [-7904, -1693], [-8012, -2097], [-8050, -2500], [-8012, -2903], [-7904, -3307], [-7735, -3675], [-7500, -4005], [-7205, -4300], [-6875, -4535], [-6507, -4704], [-6103, -4812], [-5700, -4850], [-5297, -4812], [-4893, -4704], [-4525, -4535], [-4195, -4300], [-3900, -4005], [-3665, -3675], [-3496, -3307], [-3388, -2903]], "level": -14, "depth": 60}
+ ],
+ "woods": [
+  {"name": "the Court Wood", "outline": [[-600, -1800], [-700, -4600], [-2700, -5000], [-3000, -3200], [-2700, 300], [-1500, 700]], "kind": "blood", "density": 0.6},
+  {"name": "the Bowing Trees", "outline": [[1300, -1700], [2700, -1500], [2900, -300], [2000, -150], [1400, -700]], "kind": "blood", "density": 0.7},
+  {"name": "the Blushwood", "outline": [[3400, 5200], [5900, 5500], [5700, 9200], [4300, 12600], [1700, 12400], [2300, 8000]], "kind": "blood", "density": 0.8},
+  {"name": "the Nightfirs", "outline": [[-6200, 9800], [-2400, 10600], [-2600, 13200], [-6500, 16800], [-9200, 16800], [-7600, 12200]], "kind": "pine", "density": 0.8},
+  {"name": "the Pinched Wood", "outline": [[-14000, -8600], [-7200, -9200], [-4000, -10800], [-4600, -13800], [-10500, -13200], [-15800, -14200]], "kind": "dead", "density": 0.6},
+  {"name": "Lakeside Reds", "outline": [[-9000, -300], [-8000, 600], [-8700, 2600], [-9300, 2400]], "kind": "blood", "density": 0.7}
+ ],
+ "farmland": [
+  {"name": "the Moonrows", "outline": [[-300, -7600], [3400, -6900], [6600, -7600], [6800, -10400], [5200, -14600], [1900, -13200], [300, -11200]], "kind": "vines", "density": 380, "angle": 20},
+  {"name": "the Black Barley", "outline": [[8000, -6200], [10200, -8800], [14600, -9400], [15600, -15800], [7600, -15800], [8400, -10400]], "kind": "wheat", "density": 520, "angle": -12}
+ ],
+ "roads": [
+  {"name": "the Road of Chains", "points": [[1000, 955], [1000, 700], [1000, 156], [900, -1000], [785, -1667], [604, -2622], [300, -3600], [-100, -4563], [-622, -5548], [-1400, -6400], [-2526, -7122], [-3907, -7711], [-5400, -8000], [-7044, -7781], [-8800, -7263], [-10400, -6900], [-11715, -6933], [-12874, -7122], [-14000, -7200], [-15244, -7015], [-16456, -6719], [-17300, -6500]], "width": 26, "kind": "paved"},
+  {"name": "the Cold Way", "points": [[824, 3834], [793, 4087], [741, 4509], [600, 6200], [748, 6963], [930, 8059], [900, 9200], [544, 10341], [-22, 11526], [-700, 12600], [-1556, 13474], [-2522, 14237], [-3300, 15000], [-3759, 15889], [-4030, 16778], [-4200, 17400]], "width": 16, "kind": "dirt"},
+  {"name": "the Marble Way", "points": [[2444, 2450], [2699, 2459], [3124, 2474], [4300, 2600], [5056, 2881], [6100, 3307], [6900, 3900], [7233, 4711], [7322, 5689], [7300, 6700], [7152, 7826], [6893, 8985], [6700, 9800]], "width": 20, "kind": "paved"},
+  {"name": "Scrubwick Lane", "points": [[300, -3600], [785, -3774], [1481, -4026], [2200, -4300], [2867, -4570], [3556, -4863], [4300, -5200], [5207, -5537], [6170, -5919], [6900, -6500], [7285, -7396], [7437, -8493], [7400, -9600], [7056, -10615], [6522, -11641], [6200, -12800], [6319, -14341], [6648, -16015], [6900, -17200]], "width": 14, "kind": "dirt"},
+  {"name": "the Glass Path", "points": [[-10400, -6900], [-10385, -6411], [-10359, -5711], [-10300, -5000], [-10167, -4370], [-10000, -3730], [-9900, -3000], [-9944, -2119], [-10056, -1148], [-10100, -200], [-9996, 778], [-9826, 1733], [-9700, 2400]], "width": 12, "kind": "dirt"},
+  {"name": "Quarrel Cross", "points": [[7268, 3718], [7077, 3807], [6904, 3909], [6708, 3986], [6547, 4089]], "width": 12, "kind": "dirt"},
+  {"name": "Quarrel Back Lane", "points": [[6592, 3702], [6700, 3968], [6832, 4263]], "width": 12, "kind": "dirt"},
+  {"name": "Quarrel Track", "points": [[6950, 3513], [7076, 3805], [7189, 4041]], "width": 12, "kind": "dirt"},
+  {"name": "Scrubwick Cross", "points": [[4086, -5552], [4232, -5389], [4309, -5204], [4401, -5015], [4512, -4858]], "width": 12, "kind": "dirt"},
+  {"name": "Scrubwick Back Lane", "points": [[4112, -4871], [4370, -5001], [4654, -5150]], "width": 12, "kind": "dirt"},
+  {"name": "Scrubwick Track", "points": [[3923, -5229], [4232, -5389], [4437, -5498]], "width": 12, "kind": "dirt"},
+  {"name": "Pallor Cross", "points": [[-9506, -3003], [-9708, -2985], [-9900, -2990], [-10102, -2993], [-10284, -2969]], "width": 12, "kind": "dirt"},
+  {"name": "Pallor Back Lane", "points": [[-10082, -3298], [-10102, -3010], [-10088, -2712]], "width": 12, "kind": "dirt"},
+  {"name": "Pallor Track", "points": [[-9718, -3317], [-9708, -3006], [-9689, -2760]], "width": 12, "kind": "dirt"}
+ ],
+ "towns": [
+  {"name": "Vel Morrah", "at": [1000, 2400], "kind": "capital", "radius": 1700, "walls": true, "rings": 5, "seed": 1401, "crown": 560, "lean": [260, 250], "order": "moon", "markets": [{"at": [1000, 771], "size": [212, 100]}], "foot": 16},
+  {"name": "Quarrel", "at": [6900, 3900], "kind": "village", "radius": 500, "walls": false, "seed": 1403},
+  {"name": "Scrubwick", "at": [4300, -5200], "kind": "village", "radius": 500, "walls": false, "seed": 1405},
+  {"name": "Pallor", "at": [-9900, -3000], "kind": "village", "radius": 480, "walls": false, "seed": 1407}
+ ],
+ "castles": [
+  {"name": "the Carmine Court", "at": [1260, 2650], "size": 1.39, "facing": 0, "order": "moon", "made": "palace-vel-morrah", "seed": 1404}
+ ],
+ "things": [
+  {"name": "the First Quarry", "at": [7500, 8300], "kind": "mine", "facing": 90, "seed": 1411},
+  {"name": "the Quarry That Answers", "at": [7900, 5700], "kind": "mine", "facing": 90, "seed": 1412},
+  {"name": "the Chapel of the Thin Moon", "at": [-5000, -8900], "kind": "temple", "facing": 0, "seed": 1413},
+  {"name": "the Moon Shrine", "at": [-3200, 7600], "kind": "temple", "facing": 0, "seed": 1414},
+  {"name": "the Hanged Lantern", "at": [-11800, -6100], "kind": "inn", "facing": 180, "seed": 1415},
+  {"name": "the Cold Watch", "at": [-900, 14300], "kind": "watchtower", "facing": 0, "seed": 1416},
+  {"name": "the Old Duchy Spire", "at": [-10100, 5700], "kind": "dark_spire", "facing": 0, "seed": 1417},
+  {"name": "the Vintner", "at": [1300, -8600], "kind": "farm", "facing": 20, "seed": 1421},
+  {"name": "farm", "at": [4500, -11400], "kind": "farm", "facing": 60, "seed": 1422},
+  {"name": "farm", "at": [11600, -12200], "kind": "farm", "facing": -12, "seed": 1423},
+  {"name": "farm", "at": [9600, -10600], "kind": "farm", "facing": 30, "seed": 1424},
+  {"name": "Threshing Mill", "at": [9200, -8700], "kind": "windmill", "facing": 30, "seed": 1425},
+  {"name": "Curtsy Mill", "at": [4300, -1500], "kind": "windmill", "facing": 200, "seed": 1426}
+ ],
+ "falls": [],
+ "tints": {"PaleStone": [0.52, 0.07, 0.085], "Slate": [1.35, 0.95, 1.7], "Banner": [0.9, 0.9, 1.1]},
+ "lairs": [
+  {"name": "the Unhung Gallery", "kind": "ruin", "at": [-3600, 2900], "size": 1.1, "facing": 0, "folk": [["Mirror Imp", 5], ["Living Painting", 6], ["Portrait Ghost", 5], ["Gallery Keeper", 2], ["Mirror Knight", 1]]},
+  {"name": "the Understudies", "kind": "graves", "at": [3700, 13900], "size": 1.2, "facing": 20, "folk": [["Vampire Spawn", 5], ["Vampire Knight", 2], ["Bat Familiar", 4], ["Night Walker", 4], ["Vampire Count", 1]]},
+  {"name": "the Moon-Bitten", "kind": "den", "at": [-11800, 8800], "size": 1.2, "facing": 60, "folk": [["Shadow Pup", 4], ["Shadow Wolf", 6], ["Night Fang", 4], ["Wolf-Blooded", 2], ["Moon Devourer", 1]]},
+  {"name": "the Black Snowfall", "kind": "ruin", "at": [-12600, 12800], "size": 1.0, "facing": 20, "folk": [["Frost Mote", 6], ["Cold Ghost", 4], ["Glacier Queen", 1], ["Blizzard Spirit", 2], ["Ice Witch", 1]]},
+  {"name": "the Rookery", "kind": "den", "at": [9800, -3000], "size": 1.0, "facing": -60, "folk": [["Vampire Bat", 7], ["Crimson Wing", 4], ["Batkin", 3], ["Night Courtier", 2], ["Vampire Bat Lord", 1]]}
+ ],
+ "wilds": [
+  {"at": [-7600, -11600], "radius": 1500, "folk": [["Bone Hound", 5], ["Bone Wolf", 2]]},
+  {"at": [1800, -15900], "radius": 1200, "folk": [["Night Moth", 6], ["Ghost Moth", 3]]},
+  {"at": [-12800, 1200], "radius": 1400, "folk": [["Frost Hare", 7], ["Shadow Wolf", 3]]},
+  {"at": [5200, -2600], "radius": 1300, "folk": [["Blood Bat", 7], ["Bat Familiar", 3]]}
+ ],
+ "eggs": [
+  {"name": "the Blushing Spring", "kind": "egg:hot-spring", "at": [-4600, 5600], "size": 0.109, "facing": 0, "seed": 6, "folk": [["Bat Familiar", 2]]},
+  {"name": "the Only Sun Hat in Mordessa", "kind": "egg:sun-hat", "at": [-6300, -7300], "size": 0.014, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Little Moon Door", "kind": "egg:lone-door", "at": [1900, 15200], "size": 0.023, "facing": 0, "seed": 6, "folk": []},
+  {"name": "the Duelist's Shape", "kind": "egg:fallen-one", "at": [7600, -2700], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+ ],
+ "known": [
+  {"name": "Nobody in Particular", "trade": "out for a walk", "by": "market", "off": [-8, -8], "turn": 0, "says": ["I'm nobody in particular. Please stop bowing. You'll give me away.", "If I were the duchess, and I am not, I would lower the tax on candles."], "people": "demon", "man": false, "old": false, "role": "court", "cloak": true, "tall": 1.06, "colors": {"cloth": "#241c2c", "second": "#c8c8dc", "hair": "#e8e6f0", "eyes": "#d83a40", "skin": "#d8c4c4"}},
+  {"name": "Bristle Hobb", "trade": "scrubs roofs", "by": "market", "off": [8, -8], "turn": 0, "says": ["Black snow every night, violet roofs every morning. It's a living.", "My mother scrubbed. Her mother scrubbed. One of us will find out why."], "people": "demon", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#4a4a58", "second": "#e0e0ea", "hair": "#2a2430"}},
+  {"name": "Count Aurel Pask", "trade": "vampire", "by": "market", "off": [28, -8], "turn": 0, "says": ["Is that jam? Tell me it's jam. I have to sit down.", "Four hundred years on beetroot soup. Nobody has ever noticed."], "people": "demon", "man": true, "old": false, "role": "court", "cloak": true, "tall": 1.07, "colors": {"cloth": "#1c1822", "second": "#8a1c2c", "hair": "#1a161e", "eyes": "#c83a3a", "skin": "#dcd4d8"}},
+  {"name": "Sabine Undertow", "trade": "minds the lake", "by": "the Only Sun Hat in Mordessa", "off": [4, -4], "turn": 0, "says": ["Count the moons in the sky. Now count the ones in the lake.", "That hat came down out of a clear night. The lake said thank you."], "people": "demon", "man": false, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#3a4a6a", "second": "#d8d0c0", "hair": "#b8b4c4"}},
+  {"name": "Sir Roderic Wane", "trade": "undefeated, mostly", "by": "the Blushing Spring", "off": [-26, -14], "turn": 0, "says": ["Ninety duels. I won the first eighty-nine sitting down.", "There's a shape in the ground by Curtsy Hill. That was number ninety. Lovely fellow. Couldn't stop."], "people": "demon", "man": true, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#8a2a34", "second": "#d8d4e0", "hair": "#d8d4dc"}}
+ ],
+ "views": [
+  {"name": "vista", "eye": [-275, -2700, 90], "look": [1156, 2400, 420], "fov": 36},
+  {"name": "gate", "eye": [930, 139, 9], "look": [1010, 870, 60], "fov": 62},
+  {"name": "market", "eye": [994, 727, 6.4], "look": [1010, 811, 14], "fov": 62},
+  {"name": "street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "palace", "eye": [1039, 2140, 10], "look": [1270, 2650, 150], "fov": 82},
+  {"name": "looking-glass", "eye": [-8300, -5000, 120], "look": [600, 2300, 240], "fov": 46},
+  {"name": "moon-door", "eye": [-1800, 7600, 60], "look": [-900, 15000, 900], "fov": 50},
+  {"name": "chains", "eye": [-3600, -7800, 30], "look": [800, 2200, 330], "fov": 40},
+  {"name": "red-steps", "eye": [5600, 3000, 60], "look": [12600, 5200, 500], "fov": 58},
+  {"name": "quarrel", "eye": [6250, 3650, 16], "look": [6950, 3950, 14], "fov": 60},
+  {"name": "moonrows", "eye": [1200, -9500, 30], "look": [4200, -8200, 0], "fov": 58},
+  {"name": "over", "eye": [-4800, -7400, 2800], "look": [600, 1600, 100], "fov": 54},
+  {"name": "lair-1", "lair": "the Unhung Gallery", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Unhung Gallery", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Understudies", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Understudies", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "the Moon-Bitten", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "the Moon-Bitten", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Black Snowfall", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Black Snowfall", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "the Rookery", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "the Rookery", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Blushing Spring", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Only Sun Hat in Mordessa", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Little Moon Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Duelist's Shape", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Nobody in Particular", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Bristle Hobb", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Count Aurel Pask", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Sabine Undertow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Sir Roderic Wane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+ ]
+}

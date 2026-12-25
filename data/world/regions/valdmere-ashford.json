@@ -1,0 +1,169 @@
+{
+ "name": "Ashford, half afloat",
+ "continent": "Valdmere",
+ "look": "valdmere",
+ "place": [-40.0, 44.0],
+ "half": 15840,
+ "base": 2450,
+ "rolling": 26,
+ "time": "day",
+ "houses": "stilt",
+ "wild_trees": 1.2,
+ "ground": [["needle litter", "#7a5a34", 0.4], ["turf grass", "#6f8a4a", 0.5]],
+ "ridges": [
+  {"name": "the Splinters", "points": [[-17500, 14600], [-12400, 14300], [-8200, 16300], [-6600, 17500]], "height": 2300, "width": 3900, "sharp": 0.95, "label": [-12000, 13700]},
+  {"name": "the Kindling Hills", "points": [[17500, -3500], [14600, -7300], [14200, -12500], [17500, -16500]], "height": 1200, "width": 3400, "sharp": 0.6, "label": [13900, -9300]},
+  {"name": "the Saw (far)", "points": [[-60000, 50000], [-20000, 60000], [30000, 52000], [80000, 64000]], "height": 9200, "width": 25000, "sharp": 1.0},
+  {"name": "the Greenmarch (far)", "points": [[-60000, -60000], [0, -70000], [60000, -62000]], "height": 2200, "width": 24000, "sharp": 0.4}
+ ],
+ "hills": [
+  {"name": "the West Bank", "at": [-7800, 1000], "height": 60, "radius": 6500},
+  {"name": "the North Bank", "at": [7800, 13000], "height": 70, "radius": 5500},
+  {"name": "the East Bank", "at": [12800, 2600], "height": 80, "radius": 4800},
+  {"name": "the South Bank", "at": [-3500, -11000], "height": 70, "radius": 6500},
+  {"name": "Stumpfield Hill", "at": [-10900, -5200], "height": 170, "radius": 1700},
+  {"name": "Lookout Knob", "at": [11200, 8600], "height": 210, "radius": 1300}
+ ],
+ "rivers": [
+  {"name": "the Upper Ash", "points": [[-2500, 17500], [-2394, 17145], [-2259, 16648], [-2094, 16062], [-1896, 15441], [-1666, 14836], [-1400, 14300], [-1072, 13841], [-678, 13419], [-250, 13012], [178, 12604], [572, 12173], [900, 11700], [1166, 11140], [1396, 10500], [1594, 9838], [1759, 9211], [1894, 8679], [2000, 8300]], "width": [200, 340], "level": 0, "depth": 14, "plain": 170, "lava": false, "rise": [13.0, 11.69, 10.37, 9.06, 7.75, 6.43, 5.12, 3.81, 2.49, 1.18, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+  {"name": "the Lower Ash", "points": [[4600, -2600], [4752, -3010], [4992, -3589], [5236, -4263], [5400, -4958], [5400, -5600], [5150, -6178], [4705, -6743], [4195, -7309], [3750, -7890], [3500, -8500], [3457, -9164], [3534, -9872], [3714, -10588], [3975, -11276], [4300, -11900], [4747, -12431], [5330, -12894], [5958, -13330], [6545, -13785], [7000, -14300], [7310, -14940], [7533, -15676], [7691, -16412], [7806, -17052], [7900, -17500]], "width": [360, 300], "level": -9, "depth": 16, "plain": 170, "lava": false, "rise": [9, 9, 9, 9, 9, 9, 9, 9, 8.5, 8.0, 7.5, 7.0, 6.5, 6.0, 5.5, 5.0, 4.5, 4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.0]}
+ ],
+ "lakes": [
+  {"name": "the Broads", "outline": [[-331, 6905], [47, 7385], [496, 7836], [901, 8398], [1471, 8668], [2198, 8903], [2902, 9016], [3622, 8979], [4316, 8944], [4964, 8666], [5633, 8192], [6239, 7765], [6676, 7144], [7123, 6568], [7395, 5901], [7600, 5139], [7687, 4336], [7738, 3523], [7751, 2546], [7546, 1686], [7456, 892], [7155, 101], [6807, -639], [6377, -1302], [5910, -1851], [5309, -2340], [4612, -2741], [3837, -3149], [3143, -3244], [2457, -3356], [1738, -3347], [1101, -3146], [474, -2952], [84, -2449], [-387, -1952], [-659, -1465], [-925, -868], [-1034, -505], [-1170, -80], [-1222, 392], [-1254, 958], [-1341, 1527], [-1382, 2037], [-1348, 2658], [-1386, 3289], [-1331, 3797], [-1389, 4394], [-1317, 4893], [-1152, 5285], [-1054, 5725], [-836, 6123], [-599, 6509]], "level": 0, "depth": 34}
+ ],
+ "marshes": [
+  {"name": "the Rafts", "outline": [[2268, 5452], [2962, 5607], [3685, 5640], [4450, 5536], [4947, 5126], [5334, 4636], [5561, 4053], [5677, 3507], [5717, 2781], [5536, 2063], [5129, 1545], [4687, 1069], [4146, 650], [3461, 625], [2731, 646], [2097, 851], [1645, 1303], [1180, 1728], [949, 2309], [839, 2961], [831, 3583], [1012, 4192], [1274, 4703], [1801, 5130]], "level": -1.2, "pools": 0.56, "size": 210, "label": [3200, 5000]},
+  {"name": "Upper Reedmouth", "outline": [[1000, 8350], [2500, 8350], [2350, 10150], [700, 10250]], "level": -1.2, "pools": 0.93, "size": 300},
+  {"name": "Lower Reedmouth", "outline": [[3900, -2500], [5400, -2300], [6000, -4650], [4500, -4750]], "level": -1.2, "pools": 0.93, "size": 300}
+ ],
+ "woods": [
+  {"name": "the Great Ashwood", "outline": [[-16451, 11697], [-14871, 12155], [-12760, 11802], [-11088, 11386], [-9245, 11701], [-7962, 11838], [-6912, 12099], [-5645, 12267], [-4699, 12017], [-3688, 11867], [-2857, 10594], [-2462, 9293], [-2553, 8151], [-3325, 7597], [-4168, 6638], [-5007, 6449], [-6591, 6441], [-8021, 6527], [-9918, 6676], [-12050, 6113], [-14528, 5116], [-16556, 5166], [-17346, 6911], [-17242, 9745]], "kind": "mixed", "density": 0.95},
+  {"name": "the Tithe Pines", "outline": [[4911, 11822], [5905, 11131], [6888, 10995], [8389, 10899], [9985, 10925], [11736, 11115], [13487, 11267], [14704, 11747], [15650, 12198], [16616, 12811], [17300, 14156], [17657, 15431], [16345, 16614], [13064, 16827], [7876, 16681], [4251, 16421], [2605, 15978], [1642, 15203], [1647, 14464], [2456, 13406], [3577, 12531]], "kind": "pine", "density": 0.95},
+  {"name": "Heartwood", "outline": [[9537, 5774], [10576, 6405], [11891, 6559], [13041, 6403], [14277, 6095], [15501, 5434], [16473, 4718], [16765, 2700], [16979, 717], [16528, -1237], [15515, -2300], [13851, -2661], [12172, -2738], [11220, -2071], [10363, -1308], [9950, -146], [9517, 1687], [9174, 4072]], "kind": "mixed", "density": 0.9},
+  {"name": "the Old Grudge", "outline": [[8002, -6034], [9272, -5385], [10955, -5065], [12580, -5305], [13032, -6600], [13146, -8683], [12989, -10481], [12659, -12270], [12097, -13654], [11567, -14255], [10704, -14569], [9676, -13716], [8743, -13057], [8152, -12001], [7557, -10694], [7299, -9446], [7403, -8264], [7356, -7276]], "kind": "giant", "density": 0.85},
+  {"name": "the Southern Stand", "outline": [[-8815, -8651], [-7275, -8079], [-5445, -8184], [-3341, -8468], [-1889, -8390], [-640, -8778], [681, -9419], [1268, -10856], [1251, -12571], [1103, -13730], [499, -14894], [-654, -15798], [-2459, -16584], [-5115, -16773], [-8724, -17102], [-11393, -16616], [-12447, -15135], [-12639, -13352], [-12048, -12078], [-11504, -10596], [-10424, -9460]], "kind": "pine", "density": 0.95},
+  {"name": "Saplings, Please Don't", "outline": [[-8687, -3713], [-8060, -3338], [-7081, -3035], [-6372, -3261], [-5992, -3816], [-5838, -4588], [-5811, -5482], [-6461, -5874], [-7484, -6269], [-8169, -6208], [-8571, -5508], [-8873, -4459]], "kind": "broadleaf", "density": 0.28}
+ ],
+ "farmland": [
+  {"name": "the Stump Pastures", "outline": [[-14709, 3411], [-13183, 3742], [-11284, 3801], [-9657, 3702], [-8447, 3612], [-7703, 3261], [-7174, 2956], [-6846, 2211], [-6887, 1636], [-7372, 921], [-8303, 287], [-9410, -142], [-10756, -346], [-12315, -332], [-13881, -90], [-14997, 325], [-15419, 1281], [-15334, 2441]], "kind": "meadow", "density": 520, "angle": 8},
+  {"name": "the Rye Clearings", "outline": [[-5304, -1075], [-4458, -827], [-3382, -1005], [-2436, -1450], [-1929, -2395], [-1787, -3596], [-2057, -4610], [-2869, -5228], [-4067, -5701], [-4968, -5570], [-5367, -4341], [-5449, -2518]], "kind": "wheat", "density": 360, "angle": 70},
+  {"name": "the Hop Yards", "outline": [[8871, -3278], [9515, -2954], [10247, -2869], [10858, -2933], [11291, -3370], [11452, -4008], [11275, -4508], [10593, -4817], [9412, -5064], [8658, -4955], [8530, -4511], [8635, -3823]], "kind": "vines", "density": 260, "angle": 20}
+ ],
+ "roads": [
+  {"name": "the Vine Road", "points": [[-2781, 3276], [-2690, 3448], [-2494, 3815], [-1900, 5000], [-1894, 5589], [-1872, 6433], [-1750, 7300], [-1494, 8156], [-1139, 9033], [-700, 9800], [-207, 10470], [369, 11030], [1100, 11300], [2037, 11096], [3130, 10604], [4300, 10200], [5556, 9963], [6889, 9815], [8200, 9900], [9439, 10261], [10656, 10856], [11900, 11700], [13302, 12992], [14731, 14533], [15840, 15743], [16446, 16356], [16732, 16637], [16900, 16800]], "width": 18, "kind": "dirt"},
+  {"name": "the Greenmarch Road", "points": [[-4402, 2377], [-4597, 2391], [-5245, 2436], [-6900, 2000], [-7415, 993], [-8163, -437], [-9000, -1800], [-9959, -2944], [-11007, -4022], [-11900, -5000], [-12469, -5872], [-12882, -6643], [-13400, -7300], [-14191, -7825], [-15087, -8234], [-15840, -8563], [-16364, -8816], [-16747, -8988], [-17000, -9100]], "width": 18, "kind": "dirt"},
+  {"name": "Sawdust Road", "points": [[-3300, 1195], [-3300, 1000], [-3300, 584], [-3200, -900], [-3170, -1678], [-3107, -2778], [-2900, -3800], [-2530, -4648], [-2015, -5419], [-1300, -6000], [-219, -6319], [1063, -6448], [2100, -6500], [2611, -6507], [2878, -6437], [3300, -6300], [4119, -6081], [5093, -5796], [5900, -5500], [6370, -5248], [6674, -4985], [7000, -4600], [7452, -4059], [7926, -3396], [8300, -2600], [8507, -1641], [8615, -548], [8700, 600], [8815, 1726], [8907, 2907], [8900, 4300], [8707, 6233], [8415, 8378], [8200, 9900]], "width": 18, "kind": "paved"},
+  {"name": "the Log Drag", "points": [[-6900, 2000], [-7007, 2578], [-7159, 3411], [-7300, 4300], [-7419, 5300], [-7526, 6356], [-7600, 7100]], "width": 16, "kind": "dirt"},
+  {"name": "Southern Drag", "points": [[-1300, -6000], [-1493, -6578], [-1752, -7422], [-1900, -8400], [-1774, -9459], [-1537, -10652], [-1500, -12000], [-1885, -13748], [-2470, -15652], [-2900, -17000]], "width": 14, "kind": "dirt"},
+  {"name": "Raft Walk, East", "points": [[5050, 3500], [4300, 3300], [3300, 3150], [2300, 3250], [1500, 3100]], "width": 14, "kind": "dirt"},
+  {"name": "Raft Walk, North", "points": [[3500, 5050], [3350, 4200], [3300, 3150], [3100, 2200], [3300, 1300]], "width": 14, "kind": "dirt"},
+  {"name": "Raft Walk, Round", "points": [[2350, 2050], [1950, 3150], [2350, 4250], [3400, 4550], [4450, 4150], [4800, 3200], [4350, 2150], [3200, 1700], [2350, 2050]], "width": 12, "kind": "dirt"},
+  {"name": "Lumber End Cross", "points": [[-7500, 6762], [-7559, 6935], [-7600, 7100], [-7647, 7274], [-7668, 7453]], "width": 12, "kind": "dirt"},
+  {"name": "Lumber End Track", "points": [[-7240, 7188], [-7415, 7145], [-7600, 7100], [-7775, 7055], [-7948, 7059]], "width": 12, "kind": "dirt"},
+  {"name": "Lumber End Back Lane", "points": [[-7345, 6891], [-7396, 7126], [-7464, 7368]], "width": 12, "kind": "dirt"},
+  {"name": "Far Bank Cross", "points": [[8855, 2134], [8819, 2322], [8800, 2500], [8777, 2688], [8781, 2878]], "width": 12, "kind": "dirt"},
+  {"name": "Far Bank Track", "points": [[9187, 2539], [8999, 2520], [8800, 2500], [8612, 2479], [8432, 2508]], "width": 12, "kind": "dirt"},
+  {"name": "Far Bank Back Lane", "points": [[9035, 2246], [9015, 2497], [8980, 2758]], "width": 12, "kind": "dirt"},
+  {"name": "Splitlog Cross", "points": [[-1720, -8834], [-1717, -8661], [-1700, -8500], [-1685, -8329], [-1646, -8162]], "width": 12, "kind": "dirt"},
+  {"name": "Splitlog Track", "points": [[-1350, -8539], [-1520, -8520], [-1700, -8500], [-1871, -8483], [-2024, -8424]], "width": 12, "kind": "dirt"},
+  {"name": "Splitlog Back Lane", "points": [[-1540, -8769], [-1510, -8543], [-1492, -8305]], "width": 12, "kind": "dirt"}
+ ],
+ "towns": [
+  {"name": "Ashford", "at": [-3300, 2300], "kind": "city", "radius": 1300, "walls": true, "rings": 5, "seed": 6411, "crown": 170, "lean": [-120, 220], "order": "frost", "markets": [{"at": [-3300, 1055], "size": [212, 100]}], "foot": 20},
+  {"name": "Ashford Afloat", "at": [3300, 3150], "kind": "village", "radius": 1950, "walls": false, "seed": 6421},
+  {"name": "Lumber End", "at": [-7600, 7100], "kind": "village", "radius": 430, "walls": false, "seed": 6423},
+  {"name": "Far Bank", "at": [8800, 2500], "kind": "village", "radius": 450, "walls": false, "seed": 6425},
+  {"name": "Splitlog", "at": [-1700, -8500], "kind": "village", "radius": 420, "walls": false, "seed": 6427}
+ ],
+ "castles": [
+  {"name": "the Mooring Hall", "at": [-3420, 2520], "size": 1.07, "facing": 0, "order": "frost", "made": "palace-ashford", "seed": 6414}
+ ],
+ "things": [
+  {"name": "raft-boat 1", "at": [1300, 6900], "kind": "boat", "facing": 20, "seed": 60},
+  {"name": "raft-boat 2", "at": [3000, 7600], "kind": "boat", "facing": 130, "seed": 61},
+  {"name": "raft-boat 3", "at": [5600, 6600], "kind": "boat", "facing": 80, "seed": 62},
+  {"name": "raft-boat 4", "at": [6600, 3000], "kind": "boat", "facing": 10, "seed": 63},
+  {"name": "raft-boat 5", "at": [5900, 200], "kind": "boat", "facing": 60, "seed": 64},
+  {"name": "raft-boat 6", "at": [1100, -1900], "kind": "boat", "facing": 140, "seed": 65},
+  {"name": "raft-boat 7", "at": [-300, 300], "kind": "boat", "facing": 90, "seed": 66},
+  {"name": "raft-boat 8", "at": [2900, -2500], "kind": "boat", "facing": 30, "seed": 67},
+  {"name": "raft-boat 9", "at": [-500, 4300], "kind": "boat", "facing": 170, "seed": 68},
+  {"name": "raft-boat 10", "at": [300, -700], "kind": "boat", "facing": 50, "seed": 69},
+  {"name": "the Long Pier", "at": [-1050, 2300], "kind": "pier", "facing": 270, "seed": 41},
+  {"name": "the Tax Pier", "at": [-1050, 1500], "kind": "pier", "facing": 270, "seed": 42},
+  {"name": "Far Pier", "at": [7450, 2500], "kind": "pier", "facing": 90, "seed": 43},
+  {"name": "Raft Pier", "at": [1000, 3000], "kind": "pier", "facing": 90, "seed": 44},
+  {"name": "the Dry Foot", "at": [-3080, -1500], "kind": "inn", "facing": 270, "seed": 45},
+  {"name": "the Wet Foot", "at": [8450, 5600], "kind": "inn", "facing": 90, "seed": 46},
+  {"name": "the Stump Shrine", "at": [-9100, -1500], "kind": "wayside", "facing": 140, "seed": 47},
+  {"name": "Knob Watch", "at": [11200, 8700], "kind": "watchtower", "facing": 0, "seed": 48},
+  {"name": "Saint Alder's", "at": [-9400, 4900], "kind": "temple", "facing": 80, "seed": 49},
+  {"name": "Stumpfield Mill", "at": [-10900, -5000], "kind": "windmill", "facing": 10, "seed": 50},
+  {"name": "farm", "at": [-13200, -1500], "kind": "farm", "facing": 20, "seed": 51},
+  {"name": "farm", "at": [-6400, -2100], "kind": "farm", "facing": 60, "seed": 52},
+  {"name": "farm", "at": [11900, -3800], "kind": "farm", "facing": 0, "seed": 53},
+  {"name": "loggers' camp", "at": [-8900, -13000], "kind": "camp", "facing": 0, "seed": 54},
+  {"name": "loggers' camp", "at": [10800, 12700], "kind": "camp", "facing": 40, "seed": 55},
+  {"name": "the Oar Sign", "at": [-6830, 1900], "kind": "signpost", "facing": 0, "seed": 56}
+ ],
+ "views": [
+  {"name": "broads", "eye": [-1900, -3300, 520], "look": [1800, 3000, 0], "fov": 54},
+  {"name": "rafts", "eye": [1500, 300, 60], "look": [3300, 3300, 10], "fov": 58},
+  {"name": "raftwalk", "eye": [2100, 3190, 9], "look": [3300, 3160, 14], "fov": 64},
+  {"name": "piers", "eye": [600, 900, 16], "look": [-3300, 2400, 170], "fov": 50},
+  {"name": "grudge", "eye": [7200, -5200, 60], "look": [10200, -9500, 60], "fov": 54},
+  {"name": "mouth", "eye": [2300, -900, 240], "look": [5000, -3500, 0], "fov": 58},
+  {"name": "over", "eye": [2500, -20000, 5400], "look": [500, 1500, 0], "fov": 52},
+  {"name": "lair-1", "lair": "the Count of Stumps", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Count of Stumps", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Beavers' Betters", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Beavers' Betters", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "Splinterjaw Den", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "Splinterjaw Den", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "Woodlouse Hall", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "Woodlouse Hall", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "the Timber Thieves", "eye": [-57, -198, 50], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "the Timber Thieves", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Bench in the Rain", "eye": [-20, -48, 14], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Loggers' Tub", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Two Left Boots", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Door of the House That Left", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "new-vista", "eye": [-4275.0, -1600, 90], "look": [-3372.0, 2300, 127.5], "fov": 36},
+  {"name": "new-gate", "eye": [-3370, 571.0, 9], "look": [-3290, 1130.0, 60], "fov": 62},
+  {"name": "new-market", "eye": [-3306, 1010.6000000000001, 6.4], "look": [-3290, 1094.6000000000001, 14], "fov": 62},
+  {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "new-palace", "eye": [-3589.0, 2130.0, 10], "look": [-3410, 2520, 95], "fov": 66},
+  {"name": "known-1", "lair": "Harbormaster Tove Reed", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Assessor Finn Mull", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Big Wynn Haller", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Ansel Moor", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Juniper Wick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+ ],
+ "tints": {"PaleStone": [0.82, 0.95, 1.08], "Slate": [1.23, 2.51, 2.85], "Stone": [0.93, 0.92, 0.87], "Timber": [2.72, 2.52, 2.19], "Terracotta": [1.15, 0.72, 0.55], "Plaster": [1.05, 0.96, 0.8]},
+ "lairs": [
+  {"name": "the Count of Stumps", "kind": "grove", "at": [10200, -9900], "size": 1.2, "facing": 0, "folk": [["Twig Walker", 6], ["Young Tree", 4], ["Oak Sprout", 3], ["Bark Guard", 2], ["Treant", 1]]},
+  {"name": "the Beavers' Betters", "kind": "reeds", "at": [7200, -11900], "size": 1.0, "facing": 70, "folk": [["Frog Warrior", 4], ["Bullfrog", 3], ["Frog Sage", 1], ["Frogman", 6]]},
+  {"name": "Splinterjaw Den", "kind": "den", "at": [-12900, 9000], "size": 1.2, "facing": -20, "folk": [["Wolf Pup", 3], ["Hunting Wolf", 3], ["Pack Wolf", 6], ["Alpha Wolf", 1]]},
+  {"name": "Woodlouse Hall", "kind": "hive", "at": [13900, 1600], "size": 1.1, "facing": 40, "folk": [["Rhino Beetle", 5], ["Stag Beetle", 5], ["Iron Beetle", 2], ["Beetle Knight", 1]]},
+  {"name": "the Timber Thieves", "kind": "warcamp", "at": [-6200, -11900], "size": 1.1, "facing": 20, "folk": [["Goblin", 7], ["Goblin Raider", 5], ["Goblin Hexer", 1], ["Goblin Warchief", 1], ["Ogre", 2]]}
+ ],
+ "wilds": [
+  {"at": [-13900, -13500], "radius": 1500, "folk": [["Young Wolf", 3], ["Grey Wolf", 5]]},
+  {"at": [5200, -4600], "radius": 900, "folk": [["Swamp Frog", 5], ["Dragonfly", 5]]},
+  {"at": [12900, 14300], "radius": 1500, "folk": [["Snow Hare", 4], ["Ram Hare", 6]]},
+  {"at": [-4600, 10000], "radius": 1200, "folk": [["Sapling", 5], ["Leaf Sprite", 4]]}
+ ],
+ "eggs": [
+  {"name": "the Bench in the Rain", "kind": "egg:leaf-stop", "at": [-5400, 9600], "size": 0.073, "facing": 20, "seed": 6, "folk": []},
+  {"name": "the Loggers' Tub", "kind": "egg:hot-spring", "at": [-10400, 13000], "size": 0.109, "facing": 0, "seed": 8, "folk": [["Slime", 2], ["Bubble Slime", 2]]},
+  {"name": "the Two Left Boots", "kind": "egg:training-post", "at": [12700, -900], "size": 0.035, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Door of the House That Left", "kind": "egg:lone-door", "at": [-5900, -300], "size": 0.023, "facing": -20, "seed": 8, "folk": []}
+ ],
+ "known": [
+  {"name": "Harbormaster Tove Reed", "trade": "knows where the city is", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Which half do you want? The other one was over there this morning.", "We cut the cables once. The whole east side woke up in another duke's country. They said the bread was better."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#3a6a62", "second": "#c87a38", "hair": "#c86a34"}},
+  {"name": "Assessor Finn Mull", "trade": "has never caught them", "by": "market", "off": [13, -8], "turn": 0, "says": ["Both dukes tax the bank it's moored to. So on tax day it isn't moored.", "I've bought a boat. They've bought a faster one."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#4a4a5a", "second": "#d8d0b8", "hair": "#6a6a70"}},
+  {"name": "Big Wynn Haller", "trade": "logger", "by": "market", "off": [28, -7], "turn": 0, "says": ["Cut one, plant two, say sorry. My gran missed the sorry once.", "There's a tree out south that's counting. You can hear it. It's up in the thousands."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 1.09, "colors": {"cloth": "#a8402c", "second": "#3a2c24", "hair": "#d8a848"}},
+  {"name": "Ansel Moor", "trade": "waiting for his house", "by": "the Door of the House That Left", "off": [5, -6], "turn": 0, "says": ["I only went out for milk.", "She'll drift back. The door's here. Where would a house go without its door?"], "people": "human", "man": true, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#5a7a8a", "second": "#c8b890"}},
+  {"name": "Juniper Wick", "trade": "brings an umbrella", "by": "the Bench in the Rain", "off": [0, -4], "turn": 0, "says": ["It only ever rains on the bench. I've moved the bench. It rained there.", "Somebody very large sat down beside me once. I shared my lunch. He left me an acorn as big as my head."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.95, "colors": {"cloth": "#d8b048", "second": "#4a6a4a", "hair": "#3a2a24"}}
+ ]
+}

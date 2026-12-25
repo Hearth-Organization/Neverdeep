@@ -1,0 +1,161 @@
+{
+ "name": "the Dragonspire and Hush",
+ "continent": "Hrimgard",
+ "look": "hrimgard",
+ "place": [-40.0, 79.0],
+ "half": 15840,
+ "base": 2200,
+ "rolling": 38,
+ "time": "day",
+ "wild_trees": 0.25,
+ "ground": [["black rock", "#0c0e16", 0.4]],
+ "ridges": [
+  {"name": "the Dragonspire", "points": [[480, 10190], [520, 10210]], "height": 2500, "width": 3300, "sharp": 0.9, "label": [500, 11200]},
+  {"name": "the Dragonspire's shaft", "points": [[560, 10260], [590, 10280]], "height": 2700, "width": 1750, "sharp": 0.5, "label": "none"},
+  {"name": "the Dragonspire's neck", "points": [[640, 10330], [655, 10340]], "height": 3000, "width": 860, "sharp": 0.3, "label": "none"},
+  {"name": "the Dragonspire's point", "points": [[690, 10380], [700, 10385]], "height": 2600, "width": 400, "sharp": 0.1, "label": "none"},
+  {"name": "the Elder Splinter", "points": [[-1500, 9300], [-1480, 9310]], "height": 3300, "width": 760, "sharp": 0.3, "label": "none"},
+  {"name": "the Younger Splinter", "points": [[2350, 9500], [2370, 9510]], "height": 2600, "width": 640, "sharp": 0.3, "label": "none"},
+  {"name": "the Broken Splinter", "points": [[-2900, 10900], [-2880, 10910]], "height": 2200, "width": 700, "sharp": 0.3, "label": "none"},
+  {"name": "the Spire's Skirts", "points": [[-3600, 12600], [500, 10900], [4900, 12800]], "height": 1500, "width": 4600, "sharp": 0.8, "label": "none"},
+  {"name": "the Listening Rock", "points": [[-60, 3800], [60, 3800]], "height": 560, "width": 700, "sharp": 0.95, "mesa": true, "label": "none"},
+  {"name": "the Dragon's Back (far)", "points": [[-80000, 50000], [-20000, 64000], [30000, 58000], [90000, 70000]], "height": 9500, "width": 28000, "sharp": 1.0},
+  {"name": "the White Hem (far)", "points": [[-70000, -70000], [0, -90000], [80000, -64000]], "height": 2400, "width": 24000, "sharp": 0.6},
+  {"name": "Old Mother Rime's tail", "points": [[7423, -4710], [8142, -4779], [8830, -4645], [9430, -4330], [9898, -3873], [10206, -3321], [10337, -2726]], "height": 180, "width": 222, "sharp": 0.2, "label": "none"},
+  {"name": "Old Mother Rime", "points": [[10206, -3321], [10337, -2726], [10294, -2141], [10094, -1615], [9779, -1174], [9369, -848], [8898, -657], [8407, -611], [7939, -703], [7531, -917], [7212, -1229], [7003, -1605], [6914, -2010], [6943, -2408], [7080, -2766], [7305, -3057], [7591, -3263], [7910, -3371], [8231, -3383], [8527, -3304], [8774, -3151], [8955, -2945], [9061, -2708], [9091, -2466], [9051, -2240], [8952, -2051], [8811, -1911], [8648, -1827], [8482, -1800]], "height": 400, "width": 370, "sharp": 0.25, "label": [8300, -2300]},
+  {"name": "the Snorer's tail", "points": [[-8543, 2085], [-8485, 1422], [-8619, 794], [-8921, 252], [-9353, -162], [-9868, -421], [-10414, -512]], "height": 166, "width": 204, "sharp": 0.2, "label": "none"},
+  {"name": "the Snorer", "points": [[-9868, -421], [-10414, -512], [-10941, -441], [-11405, -232], [-11784, 77], [-12047, 471], [-12178, 910], [-12175, 1353], [-12047, 1761], [-11813, 2101], [-11501, 2347], [-11145, 2485], [-10779, 2510], [-10437, 2430], [-10147, 2260], [-9931, 2023], [-9802, 1746], [-9763, 1458], [-9810, 1186], [-9929, 955], [-10102, 781], [-10306, 674], [-10518, 638], [-10716, 666], [-10883, 748], [-11004, 868], [-11075, 1007]], "height": 370, "width": 340, "sharp": 0.25, "label": [-10700, 1300]},
+  {"name": "Third Sleeper's tail", "points": [[9288, -7446], [8875, -7862], [8612, -8362], [8510, -8897], [8569, -9419], [8770, -9881], [9085, -10249]], "height": 144, "width": 180, "sharp": 0.2, "label": "none"},
+  {"name": "Third Sleeper", "points": [[8770, -9881], [9085, -10249], [9478, -10496], [9903, -10622], [10330, -10628], [10726, -10512], [11060, -10294], [11306, -9998], [11449, -9655], [11484, -9299], [11415, -8963], [11257, -8674], [11030, -8454], [10761, -8317], [10478, -8269], [10206, -8305], [9970, -8415], [9788, -8581], [9670, -8782], [9622, -8995], [9640, -9200], [9714, -9377], [9830, -9512], [9971, -9598], [10119, -9631], [10256, -9618]], "height": 320, "width": 300, "sharp": 0.25, "label": [10300, -9200]},
+  {"name": "the Little One's tail", "points": [[-8159, -10789], [-8516, -10698], [-8871, -10715], [-9193, -10830], [-9455, -11026], [-9641, -11279]], "height": 94, "width": 126, "sharp": 0.2, "label": "none"},
+  {"name": "the Little One", "points": [[-9455, -11026], [-9641, -11279], [-9739, -11564], [-9749, -11850], [-9691, -12118], [-9563, -12348], [-9380, -12525], [-9161, -12636], [-8929, -12677], [-8704, -12648], [-8506, -12560], [-8350, -12423], [-8246, -12254], [-8199, -12071], [-8208, -11891], [-8267, -11731], [-8365, -11603], [-8489, -11516], [-8625, -11473], [-8758, -11473], [-8877, -11511], [-8970, -11578], [-9032, -11664], [-9062, -11757], [-9060, -11845]], "height": 210, "width": 210, "sharp": 0.25, "label": [-8800, -11900]},
+  {"name": "the Other Little One's tail", "points": [[-11978, -9092], [-12003, -8763], [-11933, -8453], [-11782, -8188], [-11568, -7987], [-11316, -7863]], "height": 86, "width": 114, "sharp": 0.2, "label": "none"},
+  {"name": "the Other Little One", "points": [[-11568, -7987], [-11316, -7863], [-11051, -7820], [-10796, -7856], [-10570, -7948], [-10387, -8097], [-10259, -8286], [-10195, -8496], [-10196, -8707], [-10255, -8901], [-10364, -9061], [-10509, -9177], [-10674, -9243], [-10843, -9256], [-11000, -9220], [-11132, -9143], [-11229, -9037], [-11287, -8914], [-11303, -8788], [-11283, -8670], [-11231, -8572], [-11157, -8500], [-11072, -8459], [-10986, -8447], [-10908, -8462]], "height": 190, "width": 190, "sharp": 0.25, "label": [-10900, -8700]},
+  {"name": "the Held Tongues", "points": [[-16416, 2989], [-15984, 4211]], "height": 2856, "width": 2944, "sharp": 1.0, "label": [-16200, 3600]},
+  {"name": "the Held Tongues, peak 2", "points": [[-14746, 6296], [-15254, 7704]], "height": 4352, "width": 3404, "sharp": 1.0, "label": "none"},
+  {"name": "the Held Tongues, peak 3", "points": [[-16757, 10059], [-15843, 11141]], "height": 3536, "width": 3220, "sharp": 1.0, "label": "none"},
+  {"name": "the Held Tongues, peak 4", "points": [[-14288, 13374], [-12912, 14226]], "height": 5032, "width": 3680, "sharp": 1.0, "label": "none"},
+  {"name": "the Held Tongues, peak 5", "points": [[-8780, 16784], [-10020, 16016]], "height": 3808, "width": 3312, "sharp": 1.0, "label": "none"},
+  {"name": "the Shut Teeth", "points": [[16511, 3366], [16089, 4634]], "height": 3264, "width": 3036, "sharp": 1.0, "label": [16300, 4000]},
+  {"name": "the Shut Teeth, peak 2", "points": [[14834, 6878], [15366, 8322]], "height": 4760, "width": 3496, "sharp": 1.0, "label": "none"},
+  {"name": "the Shut Teeth, peak 3", "points": [[17037, 10938], [15963, 11862]], "height": 3672, "width": 3220, "sharp": 1.0, "label": "none"},
+  {"name": "the Shut Teeth, peak 4", "points": [[13632, 14109], [12168, 14891]], "height": 5304, "width": 3772, "sharp": 1.0, "label": "none"},
+  {"name": "the Shut Teeth, peak 5", "points": [[7993, 17125], [9207, 16475]], "height": 3536, "width": 3128, "sharp": 1.0, "label": "none"}
+ ],
+ "hills": [
+  {"name": "Old Mother Rime's head", "at": [8482, -1800], "height": 300, "radius": 333},
+  {"name": "the Snorer's head", "at": [-11075, 1007], "height": 278, "radius": 306},
+  {"name": "Third Sleeper's head", "at": [10256, -9618], "height": 240, "radius": 270},
+  {"name": "the Little One's head", "at": [-9060, -11845], "height": 158, "radius": 189},
+  {"name": "the Other Little One's head", "at": [-10908, -8462], "height": 142, "radius": 171},
+  {"name": "Hold-Your-Breath Hill", "at": [3300, -8600], "height": 190, "radius": 1300}
+ ],
+ "rivers": [
+  {"name": "the Snore", "points": [[-5100, 2300], [-4875, 1512], [-4688, 1050], [-4462, 650], [-4175, 225], [-3825, -225], [-3538, -719], [-3312, -1256], [-3150, -1838], [-3050, -2462], [-3025, -3088], [-3075, -3712], [-3200, -4338], [-3400, -4962], [-3512, -5612], [-3538, -6288], [-3475, -6988], [-3325, -7712], [-3300, -8431], [-3400, -9144], [-3625, -9850], [-3975, -10550], [-4181, -11262], [-4244, -11988], [-4162, -12725], [-3938, -13475], [-3812, -14219], [-3788, -14956], [-3906, -15869], [-4300, -17500]], "width": [80, 150], "level": -8, "depth": 8, "plain": 220, "lava": false, "rise": [0, 0.0, -0.2, -0.6, -1.1, -1.9, -2.6, -3.4, -4.1, -4.9, -5.7, -6.6, -7.5, -8.5, -9.6, -10.7, -11.9, -13.1, -14.4, -15.6, -16.9, -18.1, -19.4, -20.6, -21.9, -23.1, -24.4, -25.6, -27.2, -30]}
+ ],
+ "lakes": [
+  {"name": "the Dream Mere", "outline": [[-3188, 3775], [-3112, 3425], [-3125, 3106], [-3225, 2819], [-3412, 2562], [-3688, 2338], [-4006, 2162], [-4369, 2038], [-4775, 1962], [-5225, 1938], [-5650, 1981], [-6050, 2094], [-6425, 2275], [-6775, 2525], [-7056, 2800], [-7269, 3100], [-7412, 3425], [-7488, 3775], [-7469, 4100], [-7356, 4400], [-7150, 4675], [-6850, 4925], [-6512, 5119], [-6138, 5256], [-5725, 5338], [-5275, 5362], [-4856, 5312], [-4469, 5188], [-4112, 4988], [-3788, 4712], [-3525, 4419], [-3325, 4106]], "level": -8, "depth": 40}
+ ],
+ "woods": [
+  {"name": "the Hushing Pines", "outline": [[-1600, -5150], [-2000, -6250], [-2125, -7750], [-1975, -9650], [-2150, -11400], [-2650, -13000], [-2775, -14725], [-2525, -16575], [-500, -17500], [3300, -17500], [5300, -16300], [5500, -13900], [4700, -11975], [2900, -10525], [1725, -9000], [1175, -7400], [325, -6100], [-825, -5100]], "kind": "pine", "density": 0.8},
+  {"name": "the Muffle", "outline": [[-6700, -1275], [-5500, -1425], [-4800, -2425], [-4600, -4275], [-4875, -5550], [-5625, -6250], [-6575, -6275], [-7725, -5625], [-8375, -4625], [-8525, -3275], [-8275, -2250], [-7625, -1550]], "kind": "pine", "density": 0.85},
+  {"name": "Tiptoe Wood", "outline": [[3750, 2150], [5250, 1850], [7200, 1625], [9600, 1475], [11250, 2000], [12150, 3200], [11700, 4350], [9900, 5450], [7825, 5750], [5475, 5250], [3975, 4325], [3325, 2975]], "kind": "pine", "density": 0.7},
+  {"name": "the Far Pillow", "outline": [[-16525, -2750], [-14575, -3050], [-13500, -4450], [-13300, -6950], [-14275, -8600], [-16425, -9400], [-17500, -8000], [-17500, -4400]], "kind": "pine", "density": 0.8}
+ ],
+ "farmland": [],
+ "roads": [
+  {"name": "the Dragon Road", "points": [[0, -3107], [0, -3250], [0, -3554], [300, -4700], [975, -5600], [1425, -6062], [1875, -6388], [2400, -6675], [3000, -6925], [3575, -7262], [4125, -7688], [4650, -8200], [5150, -8800], [5638, -9431], [6112, -10094], [6575, -10788], [7025, -11512], [7590, -12259], [8269, -13026], [9063, -13815], [9971, -14625], [10757, -15324], [11419, -15911], [12063, -16479], [13000, -17300]], "width": 24, "kind": "paved"},
+  {"name": "the Gate Road", "points": [[-807, -2330], [-950, -2340], [-2100, -2500], [-3338, -2725], [-4044, -3100], [-4631, -3700], [-5238, -4550], [-5862, -5650], [-6544, -6662], [-7281, -7588], [-8075, -8425], [-8925, -9175], [-9725, -9862], [-10475, -10488], [-11175, -11050], [-11825, -11550], [-12502, -12059], [-13208, -12576], [-13940, -13101], [-14700, -13636], [-15374, -14109], [-15961, -14522], [-16566, -14946], [-17500, -15600]], "width": 20, "kind": "paved"},
+  {"name": "the Felt Stair", "points": [[0, -1493], [0, -1350], [0, -300], [169, 431], [241, 831], [272, 1144], [281, 1450], [269, 1750], [244, 2025], [206, 2275], [156, 2500], [94, 2700], [47, 2869], [16, 3006], [0, 3131], [0, 3300]], "width": 18, "kind": "paved"},
+  {"name": "Mere Path", "points": [[300, 1000], [-375, 1169], [-762, 1288], [-1088, 1412], [-1425, 1562], [-1775, 1738], [-2050, 1975], [-2250, 2275], [-2375, 2638], [-2425, 3062], [-2519, 3512], [-2656, 3988], [-2838, 4488], [-3062, 5012], [-3369, 5444], [-3756, 5781], [-4362, 6062], [-5600, 6400]], "width": 10, "kind": "dirt"},
+  {"name": "Watchers' Way", "points": [[1500, -6300], [3075, -5794], [3844, -5431], [4331, -5044], [4712, -4575], [4988, -4025], [5200, -3469], [5350, -2906], [5438, -2338], [5462, -1762], [5444, -1231], [5381, -744], [5275, -300], [5125, 100], [4869, 438], [4506, 712], [4038, 925], [3462, 1075], [2888, 1169], [2312, 1206], [1594, 1169], [300, 1000]], "width": 10, "kind": "dirt"},
+  {"name": "Mumby Cross", "points": [[4739, -8894], [4867, -8759], [5000, -8630], [5131, -8498], [5294, -8405]], "width": 12, "kind": "dirt"},
+  {"name": "Mumby Back Lane", "points": [[4949, -8302], [5131, -8498], [5299, -8739]], "width": 12, "kind": "dirt"},
+  {"name": "Mumby Track", "points": [[4709, -8537], [4867, -8759], [5036, -8948]], "width": 12, "kind": "dirt"},
+  {"name": "Lullen Cross", "points": [[-5874, -5077], [-5710, -5155], [-5550, -5240], [-5388, -5321], [-5253, -5446]], "width": 12, "kind": "dirt"},
+  {"name": "Lullen Back Lane", "points": [[-5261, -5094], [-5388, -5321], [-5561, -5550]], "width": 12, "kind": "dirt"},
+  {"name": "Lullen Track", "points": [[-5552, -4942], [-5710, -5155], [-5834, -5370]], "width": 12, "kind": "dirt"}
+ ],
+ "towns": [
+  {"name": "Hush", "at": [0, -2300], "kind": "town", "radius": 950, "walls": true, "rings": 5, "seed": 2011, "crown": 120, "lean": [0, 120], "order": "frost", "markets": [{"at": [0, -3210], "size": [212, 100]}]},
+  {"name": "Mumby", "at": [5000, -8630], "kind": "village", "radius": 430, "walls": false, "seed": 2013},
+  {"name": "Lullen", "at": [-5550, -5240], "kind": "village", "radius": 420, "walls": false, "seed": 2015}
+ ],
+ "castles": [
+  {"name": "the Wardens' Needle", "at": [0, 3800], "size": 1.3, "facing": 0, "order": "nyx", "made": "palace-dragonspire", "seed": 2014}
+ ],
+ "things": [
+  {"name": "the Whispering Gate", "at": [60, -560], "kind": "toll", "wide": 18, "facing": 0, "seed": 3},
+  {"name": "the First Post", "at": [2300, 3700], "kind": "watchtower", "facing": 0, "seed": 4},
+  {"name": "the Second Post", "at": [-2100, 5100], "kind": "watchtower", "facing": 0, "seed": 5},
+  {"name": "the Breath-Counters' Hall", "at": [4700, -300], "kind": "temple", "facing": 90, "seed": 6},
+  {"name": "the Stockinged Foot", "at": [620, -4950], "kind": "inn", "facing": -60, "seed": 7},
+  {"name": "the Shrine of the Sneeze", "at": [-3900, -2600], "kind": "wayside", "facing": 170, "seed": 8},
+  {"name": "signs", "at": [1450, -6120], "kind": "signpost", "facing": 0, "seed": 9},
+  {"name": "floe", "at": [-4400, 3500], "kind": "iceberg", "facing": 10, "seed": 822},
+  {"name": "floe", "at": [-6100, 3200], "kind": "iceberg", "facing": 80, "seed": 825},
+  {"name": "floe", "at": [-6400, 4500], "kind": "iceberg", "facing": 140, "seed": 827},
+  {"name": "floe", "at": [-4900, 4700], "kind": "iceberg", "facing": 200, "seed": 823},
+  {"name": "pier", "at": [-3150, 3300], "kind": "pier", "facing": -95, "seed": 10},
+  {"name": "farm", "at": [-6900, -9200], "kind": "farm", "facing": 20, "seed": 11},
+  {"name": "farm", "at": [7900, -10700], "kind": "farm", "facing": 70, "seed": 12}
+ ],
+ "views": [
+  {"name": "vista", "eye": [-1900, -7600, 220], "look": [200, 4500, 1700], "fov": 56},
+  {"name": "gate", "eye": [-70, -3563.5, 9], "look": [10, -3155.0, 60], "fov": 62},
+  {"name": "market", "eye": [-6, -3254.1, 6.4], "look": [10, -3170.1, 14], "fov": 62},
+  {"name": "street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "palace", "eye": [-130, 3400, 18], "look": [20, 3800, 140], "fov": 74},
+  {"name": "over-the-hill", "eye": [3000, -8300, 20], "look": [200, 8000, 2600], "fov": 62},
+  {"name": "sleepers", "eye": [6300, -6600, 2100], "look": [8300, -2300, 0], "fov": 52},
+  {"name": "mere", "eye": [-6600, -300, 420], "look": [-1500, 7600, 1500], "fov": 58},
+  {"name": "felt-stair", "eye": [230, 1500, 9], "look": [0, 3800, 330], "fov": 60},
+  {"name": "village", "eye": [4500, -8050, 9], "look": [5100, -8700, 20], "fov": 60},
+  {"name": "over", "eye": [-6500, -15500, 6500], "look": [0, 3500, 400], "fov": 54},
+  {"name": "lair-1", "lair": "the Alarm Clock", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Alarm Clock", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the One Who Turned Over", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the One Who Turned Over", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "the Loud Men's Rest", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "the Loud Men's Rest", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Blue Chapel", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Blue Chapel", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "Big Hrod's Quiet Camp", "eye": [-57, -198, 50], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "Big Hrod's Quiet Camp", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Door That Doesn't Slam", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Snorer's Breath", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Box Asked to Stop Humming", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the One Who Shouted", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Yrsa Stillfoot", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Tolli Underbreath", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Bram Featherhammer", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Skadi Tally", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+ ],
+ "falls": [],
+ "tints": {"PaleStone": [0.21, 0.24, 0.32], "Slate": [3.1, 5.2, 5.6]},
+ "lairs": [
+  {"name": "the Alarm Clock", "kind": "diggings", "at": [6100, -13900], "size": 1.2, "facing": -30, "folk": [["Kobold", 9], ["Kobold Digger", 5], ["Kobold Sapper", 4], ["Dragon Speaker", 1], ["Kobold Dragon-Priest", 2], ["Kobold Elder", 1]]},
+  {"name": "the One Who Turned Over", "kind": "hoard", "at": [12500, 1200], "size": 1.2, "facing": -70, "folk": [["Wyrmling", 5], ["Little Drake", 3], ["Young Drake", 2], ["Wyvern", 1]]},
+  {"name": "the Loud Men's Rest", "kind": "graves", "at": [-12600, -5000], "size": 1.0, "facing": 20, "folk": [["Shrieker", 4], ["Wailing Spirit", 3], ["Banshee", 2], ["Skeleton Soldier", 5], ["Grave Banshee", 1]]},
+  {"name": "the Blue Chapel", "kind": "ruin", "at": [-9100, 7400], "size": 1.0, "facing": 0, "folk": [["Frost Mote", 5], ["Snowflake Spirit", 5], ["Glacier Spirit", 1], ["Snow Maiden", 2], ["Ice Witch", 1]]},
+  {"name": "Big Hrod's Quiet Camp", "kind": "warcamp", "at": [13200, -13200], "size": 1.1, "facing": -45, "folk": [["Orc Raider", 5], ["Orc Warrior", 5], ["Troll", 2], ["Stone Troll", 1], ["Frost Giant", 2]]}
+ ],
+ "wilds": [
+  {"at": [6900, -6100], "radius": 1300, "folk": [["Snow Hare", 8], ["Frost Hare", 4]]},
+  {"at": [-11800, -13400], "radius": 1400, "folk": [["Dire Wolf", 5]]},
+  {"at": [3400, 6900], "radius": 1200, "folk": [["Ram Hare", 5], ["Crag Horn", 2]]},
+  {"at": [-1000, -12600], "radius": 1500, "folk": [["Young Wolf", 3], ["Snow Hare", 6]]}
+ ],
+ "eggs": [
+  {"name": "the Door That Doesn't Slam", "kind": "egg:lone-door", "at": [-1700, -5300], "size": 0.023, "facing": 20, "seed": 5, "folk": []},
+  {"name": "the Snorer's Breath", "kind": "egg:hot-spring", "at": [-10700, 1300], "size": 0.109, "facing": 0, "seed": 7, "folk": [["Snow Hare", 3]]},
+  {"name": "the Box Asked to Stop Humming", "kind": "egg:glowing-box", "at": [2700, -1500], "size": 0.023, "facing": -30, "seed": 4, "folk": []},
+  {"name": "the One Who Shouted", "kind": "egg:fallen-one", "at": [4300, 7400], "size": 0.035, "facing": 0, "seed": 3, "folk": []}
+ ],
+ "known": [
+  {"name": "Yrsa Stillfoot", "trade": "warden-captain", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Good evening. ...Sorry, that was the loud one. Good evening.", "Eleven hundred of us, three hundred years, one job. Nobody drop anything."], "people": "human", "man": false, "old": false, "role": "guard", "cloak": true, "tall": 1.05, "colors": {"cloth": "#2a2e3c", "second": "#8ac0d8", "hair": "#d8dce4", "eyes": "#6ab0d8"}},
+  {"name": "Tolli Underbreath", "trade": "town crier", "by": "market", "off": [7, -8], "turn": 0, "says": ["Nine o'clock and all's well. I hold up a card. Children wave at it.", "I shouted once, off duty, in a cellar, two valleys away. Best day of my life."], "people": "human", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#7a2c34", "second": "#e0d8c8", "hair": "#c89a50"}},
+  {"name": "Bram Featherhammer", "trade": "smith", "by": "market", "off": [24, -7], "turn": 0, "says": ["The anvil's wrapped in wool. A sword takes me a year. It's a lovely year.", "Sneeze coming? Pillow's on the wall. That's not a decoration."], "people": "dwarf", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#5a4a3a", "second": "#d8d0c0", "hair": "#7a3a2a"}},
+  {"name": "Skadi Tally", "trade": "counts the breaths", "by": "the Snorer's Breath", "off": [-24, -12], "turn": 0, "says": ["In... and out. Four a day, the big ones. I've counted every one since I was twenty.", "There was one missing on Tuesday. I counted again. It was one of the little ones. It was only listening."], "people": "human", "man": false, "old": true, "role": "folk", "cloak": true, "tall": 0.0, "colors": {"cloth": "#4a5a6a", "second": "#c8c0b0", "hair": "#e4e4ea"}}
+ ]
+}

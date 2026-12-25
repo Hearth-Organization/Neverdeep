@@ -1,0 +1,172 @@
+{
+ "name": "Gorgrath, the biggest pile in the world",
+ "continent": "Mordessa",
+ "look": "mordessa",
+ "place": [-150.0, -8.0],
+ "half": 15840,
+ "base": 4580,
+ "rolling": 95,
+ "time": "evening",
+ "wild_trees": 0.35,
+ "ground": [["rust grass", "#8a5a34", 0.45], ["rust gravel earth", "#7d4228", 0.3], ["thorn scrub", "#6e6236", 0.2], ["red-black stone", "#54322c", 0.05]],
+ "ridges": [
+  {"name": "Gorram's Knuckles", "points": [[-17800, 2600], [-14600, 7000], [-13600, 12400], [-15800, 17600]], "height": 2700, "width": 4800, "sharp": 1.0, "label": [-13800, 9400]},
+  {"name": "the Stacked Tors", "points": [[12200, -3600], [14900, -1900]], "height": 520, "width": 1900, "sharp": 0.95, "mesa": true},
+  {"name": "the Leaning Tors", "points": [[-11800, -9200], [-13600, -12200]], "height": 460, "width": 1700, "sharp": 0.95, "mesa": true},
+  {"name": "Gorram's Shoulders (far)", "points": [[20000, 48000], [56000, 40000], [90000, 12000]], "height": 7200, "width": 26000, "sharp": 1.0},
+  {"name": "the Snarl (far)", "points": [[-90000, 20000], [-52000, 44000], [-12000, 56000]], "height": 5600, "width": 24000, "sharp": 1.0}
+ ],
+ "hills": [
+  {"name": "the Second Biggest Pile", "at": [8700, 3600], "height": 430, "radius": 1500},
+  {"name": "the Third Biggest Pile", "at": [-6900, 3900], "height": 320, "radius": 1050},
+  {"name": "Mount Spoons", "at": [-3300, 6600], "height": 260, "radius": 850},
+  {"name": "the Pile of Swords", "at": [2300, 8300], "height": 290, "radius": 950},
+  {"name": "the Pile Nobody Talks About", "at": [-5600, -8900], "height": 250, "radius": 900},
+  {"name": "Beginner's Heap", "at": [4300, -1500], "height": 230, "radius": 620},
+  {"name": "Forks", "at": [-2900, -5000], "height": 140, "radius": 330},
+  {"name": "Mostly Forks", "at": [-4100, -4700], "height": 177, "radius": 383},
+  {"name": "Lids", "at": [700, -5600], "height": 214, "radius": 436},
+  {"name": "Wheels, Assorted", "at": [-5000, -2700], "height": 141, "radius": 359},
+  {"name": "Left Gloves", "at": [2700, 2900], "height": 178, "radius": 412},
+  {"name": "Nice Stones", "at": [1100, 3700], "height": 215, "radius": 335},
+  {"name": "Ordinary Stones", "at": [-1300, 3900], "height": 142, "radius": 388},
+  {"name": "Someone's Fence", "at": [4300, 1000], "height": 179, "radius": 441},
+  {"name": "Hinges", "at": [-4300, 700], "height": 216, "radius": 364},
+  {"name": "Other People's Hats", "at": [2300, -6400], "height": 143, "radius": 417},
+  {"name": "Bells That Don't", "at": [6300, 700], "height": 180, "radius": 340},
+  {"name": "Ladders", "at": [-6500, -900], "height": 217, "radius": 393},
+  {"name": "Buckets", "at": [3500, 5700], "height": 144, "radius": 446},
+  {"name": "Soup", "at": [-5900, -7300], "height": 181, "radius": 369},
+  {"name": "Mostly Hats", "at": [3100, -1200], "height": 130, "radius": 560},
+  {"name": "the Pile of Doors", "at": [-3700, 1500], "height": 150, "radius": 600},
+  {"name": "Bent Things", "at": [-3300, -6300], "height": 140, "radius": 620},
+  {"name": "the Good Stuff", "at": [5900, -11700], "height": 220, "radius": 850},
+  {"name": "Mount Left Boots", "at": [-9700, -5900], "height": 210, "radius": 760}
+ ],
+ "rivers": [
+  {"name": "the Dribble", "points": [[-17600, -7600], [-16170, -7563], [-14141, -7493], [-12200, -7300], [-10559, -6937], [-9007, -6452], [-7600, -5900], [-6407, -5219], [-5359, -4470], [-4300, -3900], [-3170, -3604], [-2030, -3485], [-900, -3500], [211, -3619], [1311, -3870], [2400, -4300], [3441, -5007], [4470, -5893], [5600, -6700], [6907, -7289], [8315, -7800], [9700, -8400], [11011, -9256], [12300, -10200], [13600, -10900], [15074, -11174], [16559, -11204], [17600, -11200]], "width": [90, 190], "level": -14, "depth": 9, "plain": 280, "lava": false, "rise": [34.0, 32.7, 30.9, 29.2, 27.7, 26.2, 24.9, 23.6, 22.5, 21.4, 20.4, 19.3, 18.3, 17.3, 16.3, 15.3, 14.2, 12.9, 11.7, 10.4, 9.1, 7.7, 6.3, 4.9, 3.6, 2.3, 0.9, 0.0]}
+ ],
+ "lakes": [
+  {"name": "the Bathwater", "outline": [[10900, -12700], [11281, -12559], [11730, -12463], [12100, -12500], [12367, -12744], [12556, -13122], [12600, -13500], [12441, -13885], [12137, -14270], [11800, -14500], [11430, -14485], [11026, -14315], [10700, -14100], [10478, -13856], [10333, -13567], [10300, -13300], [10404, -13070], [10619, -12863]], "level": -30, "depth": 14}
+ ],
+ "woods": [
+  {"name": "the Nailwood", "outline": [[-13600, -3200], [-9600, -3500], [-8800, 300], [-9600, 2700], [-13000, 2400]], "kind": "dead", "density": 0.6},
+  {"name": "the Red Thicket", "outline": [[-1400, 9600], [3600, 10600], [6400, 9600], [8400, 12400], [6000, 16500], [-2600, 16500]], "kind": "blood", "density": 0.75},
+  {"name": "Pilferwood", "outline": [[3200, -13000], [8900, -14200], [9200, -16500], [2600, -16500]], "kind": "blood", "density": 0.65},
+  {"name": "the Coat Pegs", "outline": [[10600, 3600], [15800, 3400], [15800, 7600], [12300, 7200]], "kind": "dead", "density": 0.5}
+ ],
+ "farmland": [
+  {"name": "the Grubrows", "outline": [[-7200, -10400], [-1100, -7000], [600, -10600], [1200, -15600], [-9800, -15600]], "kind": "mixed", "density": 340, "angle": 24},
+  {"name": "Pigwick Fields", "outline": [[2300, -5700], [3900, -6600], [5700, -8000], [4100, -8300], [600, -7600], [600, -5000]], "kind": "green", "density": 300, "angle": -35}
+ ],
+ "roads": [
+  {"name": "the South Way", "points": [[400, 481], [612, 671], [965, 989], [2600, 1900], [3215, 2604], [4096, 3607], [5000, 4600], [5815, 5496], [6652, 6381], [7600, 7200], [8744, 7859], [10000, 8452], [11200, 9200], [12274, 10263], [13293, 11481], [14300, 12600], [15419, 13593], [16526, 14485], [17300, 15100]], "width": 26, "kind": "paved"},
+  {"name": "the Loot Road", "points": [[-800, -2215], [-800, -2500], [-800, -3108], [-820, -4300], [-733, -4841], [-587, -5626], [-300, -6500], [250, -7437], [941, -8463], [1500, -9500], [1863, -10467], [2093, -11444], [2100, -12600], [1730, -14222], [1137, -16022], [700, -17300]], "width": 24, "kind": "paved"},
+  {"name": "the Finders' Track", "points": [[-2399, -825], [-2682, -864], [-3152, -931], [-4800, -1300], [-5559, -1589], [-6652, -1978], [-7800, -2200], [-8837, -2063], [-9930, -1759], [-11300, -1600], [-13337, -1763], [-15652, -2070], [-17300, -2300]], "width": 14, "kind": "dirt"},
+  {"name": "Secondpile Climb", "points": [[5000, 4600], [5430, 4437], [6048, 4207], [6700, 4000], [7333, 3907], [8000, 3837], [8700, 3600], [9433, 3000], [10200, 2233], [11000, 1700], [11804, 1663], [12641, 1859], [13600, 1900], [14889, 1559], [16300, 1063], [17300, 700]], "width": 14, "kind": "dirt"},
+  {"name": "the Long Way to Avoid the Tolls", "points": [[1500, -9500], [2152, -9444], [3104, -9322], [4200, -8900], [5559, -8030], [7063, -6859], [8200, -5600], [8711, -4330], [8856, -2970], [8900, -1500], [8893, 315], [8785, 2241], [8700, 3600]], "width": 12, "kind": "dirt"},
+  {"name": "Secondpile Cross", "points": [[8591, 3153], [8643, 3383], [8711, 3598], [8720, 3835], [8814, 4035]], "width": 12, "kind": "dirt"},
+  {"name": "Secondpile Back Lane", "points": [[8396, 3878], [8725, 3834], [9070, 3761]], "width": 12, "kind": "dirt"},
+  {"name": "Secondpile Track", "points": [[8301, 3466], [8687, 3375], [8931, 3300]], "width": 12, "kind": "dirt"},
+  {"name": "Allmine Cross", "points": [[1093, -9675], [1293, -9567], [1505, -9510], [1702, -9396], [1901, -9338]], "width": 12, "kind": "dirt"},
+  {"name": "Allmine Back Lane", "points": [[1543, -9111], [1705, -9402], [1807, -9714]], "width": 12, "kind": "dirt"},
+  {"name": "Allmine Track", "points": [[1170, -9261], [1307, -9598], [1376, -9856]], "width": 12, "kind": "dirt"},
+  {"name": "Finderskeep Cross", "points": [[-7682, -1805], [-7773, -2002], [-7810, -2198], [-7859, -2403], [-7906, -2587]], "width": 12, "kind": "dirt"},
+  {"name": "Finderskeep Back Lane", "points": [[-7528, -2444], [-7853, -2404], [-8133, -2359]], "width": 12, "kind": "dirt"},
+  {"name": "Finderskeep Track", "points": [[-7443, -2076], [-7784, -2000], [-8004, -1920]], "width": 12, "kind": "dirt"}
+ ],
+ "towns": [
+  {"name": "Gorgrath", "at": [-800, -600], "kind": "capital", "radius": 1900, "walls": true, "rings": 5, "seed": 1501, "crown": 620, "lean": [430, 170], "order": "salt", "markets": [{"at": [-800, -2420], "size": [212, 100]}], "foot": 18},
+  {"name": "Secondpile", "at": [8700, 3600], "kind": "village", "radius": 560, "walls": false, "seed": 1503},
+  {"name": "Allmine", "at": [1500, -9500], "kind": "village", "radius": 540, "walls": false, "seed": 1505},
+  {"name": "Finderskeep", "at": [-7800, -2200], "kind": "village", "radius": 500, "walls": false, "seed": 1507}
+ ],
+ "castles": [
+  {"name": "the Top of the Pile", "at": [-370, -430], "size": 1.56, "facing": 0, "order": "salt", "made": "palace-gorgrath", "seed": 1504}
+ ],
+ "things": [
+  {"name": "the Toll", "at": [6451, 6169], "kind": "toll", "facing": -43, "seed": 1511, "wide": 26},
+  {"name": "the Other Toll", "at": [6183, 5885], "kind": "toll", "facing": -43, "seed": 1512, "wide": 26},
+  {"name": "the Toll for Having Paid the Tolls", "at": [5915, 5602], "kind": "toll", "facing": -43, "seed": 1513, "wide": 26},
+  {"name": "the Second Best Tower", "at": [9750, 4600], "kind": "watchtower", "facing": 0, "seed": 1531},
+  {"name": "the Spare Mill", "at": [7450, 3150], "kind": "windmill", "facing": 150, "seed": 1532},
+  {"name": "the Mill on Loan", "at": [9500, 2450], "kind": "windmill", "facing": 200, "seed": 1533},
+  {"name": "Not Ours, Honest", "at": [2300, 1000], "kind": "ruins", "facing": 10, "seed": 1534},
+  {"name": "Fell Off a Cart", "at": [-4500, 2500], "kind": "ruins", "facing": 80, "seed": 1535},
+  {"name": "the Stolen Gate", "at": [8150, 1500], "kind": "hold_gate", "facing": 0, "seed": 1514},
+  {"name": "the Borrowed Tower", "at": [-3300, 6600], "kind": "dark_spire", "facing": 0, "seed": 1515},
+  {"name": "Somebody's Temple", "at": [-3300, -8000], "kind": "temple", "facing": 0, "seed": 1516},
+  {"name": "Nyxmoor Would Like These Back", "at": [-5300, 1100], "kind": "ruins", "facing": 40, "seed": 1517},
+  {"name": "Also These", "at": [3300, -2600], "kind": "ruins", "facing": 120, "seed": 1518},
+  {"name": "the Bottom of the Pile", "at": [-3100, -2850], "kind": "mine", "facing": 180, "seed": 1519},
+  {"name": "the Wobbly Mill", "at": [4300, -1500], "kind": "windmill", "facing": 200, "seed": 1520},
+  {"name": "the Other Wobbly Mill", "at": [-5600, -8900], "kind": "windmill", "facing": 160, "seed": 1521},
+  {"name": "the Mill They Took", "at": [-9700, -5900], "kind": "windmill", "facing": 140, "seed": 1522},
+  {"name": "the Lookout Lookout", "at": [-6900, 3900], "kind": "watchtower", "facing": 0, "seed": 1523},
+  {"name": "the Pinched Purse", "at": [-300, -5200], "kind": "inn", "facing": 90, "seed": 1524},
+  {"name": "pig farm", "at": [2500, -7400], "kind": "farm", "facing": 20, "seed": 1525},
+  {"name": "grub farm", "at": [-2600, -11600], "kind": "farm", "facing": -30, "seed": 1526},
+  {"name": "mushroom farm", "at": [-5600, -12800], "kind": "farm", "facing": 60, "seed": 1527},
+  {"name": "farm (disputed)", "at": [-1200, -14200], "kind": "farm", "facing": 10, "seed": 1528}
+ ],
+ "falls": [],
+ "tints": {"PaleStone": [0.48, 0.51, 0.45], "Slate": [1.4, 2.27, 1.17], "Banner": [0.45, 1.3, 0.4], "Terracotta": [1.5, 1.15, 0.25], "Plaster": [0.62, 0.5, 0.24], "Timber": [1.1, 0.6, 0.3], "Frame": [0.75, 0.55, 0.2]},
+ "lairs": [
+  {"name": "the Unsorted", "kind": "ruin", "at": [5000, -3900], "size": 1.2, "facing": 0, "folk": [["Mimic", 6], ["Chest Mimic", 5], ["Coffer Mimic", 2], ["Barrel Mimic", 3], ["Door Mimic", 2], ["Hoard King", 1]]},
+  {"name": "the Magpie Queens", "kind": "den", "at": [-11800, 5600], "size": 1.1, "facing": 40, "folk": [["Harpy Chick", 4], ["Harpy", 6], ["Harpy Hunter", 3], ["Harpy Queen", 1], ["Harpy Dancer", 2]]},
+  {"name": "the Ogre Who Wants It Back", "kind": "warcamp", "at": [11900, 11800], "size": 1.2, "facing": -140, "folk": [["Orc Brawler", 4], ["Bugbear", 4], ["Ogre", 5], ["Ogre Brute", 3], ["Ogre Chief", 1]]},
+  {"name": "the Under-Pile", "kind": "warren", "at": [-9800, -11400], "size": 1.1, "facing": 20, "folk": [["Giant Rat", 6], ["Ratling", 5], ["Ratkin", 6], ["Ratkin Alchemist", 1], ["Undercity Boss", 1], ["Gnawer of Walls", 1]]},
+  {"name": "the Rust Yard", "kind": "ruin", "at": [12200, -6200], "size": 1.1, "facing": 30, "folk": [["Gear Crawler", 4], ["Clockwork Knight", 2], ["Empty Helm", 4], ["Rusted Armor", 5], ["Iron Golem", 1]]}
+ ],
+ "wilds": [
+  {"at": [-1200, 11600], "radius": 1500, "folk": [["Spike Hare", 5], ["Horned Charger", 4]]},
+  {"at": [9200, -800], "radius": 1300, "folk": [["Goblin Rider", 3], ["Pack Wolf", 4]]},
+  {"at": [-13000, -5200], "radius": 1400, "folk": [["Giant Rat", 6], ["Rat Pack", 3]]},
+  {"at": [6800, -13600], "radius": 1400, "folk": [["Beetle", 5], ["Fire Ant", 7]]}
+ ],
+ "eggs": [
+  {"name": "the Pile of Swords", "kind": "egg:sword-field", "at": [2300, 8300], "size": 0.482, "facing": 0, "seed": 3, "folk": []},
+  {"name": "the Stolen Cabbages", "kind": "egg:cabbages", "at": [900, -6600], "size": 0.035, "facing": -50, "seed": 3, "folk": []},
+  {"name": "Somebody Else's Box", "kind": "egg:glowing-box", "at": [-6300, -3900], "size": 0.023, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Stolen Post", "kind": "egg:owl-post", "at": [6400, 2300], "size": 0.014, "facing": 0, "seed": 3, "folk": []}
+ ],
+ "known": [
+  {"name": "Mogwen Tidy", "trade": "sorting it", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Forks there. Spoons there. That's one shelf. There are nine hundred feet of it.", "I started at the top. Don't tell me if that was wrong."], "people": "demon", "man": false, "old": true, "role": "folk", "cloak": false, "tall": 0.8, "colors": {"cloth": "#4a6a5a", "second": "#e0d8c0", "hair": "#d8d0b8", "skin": "#8aa858"}},
+  {"name": "Grabbit Nine-Pockets", "trade": "customs officer", "by": "market", "off": [9, -8], "turn": 0, "says": ["Anything to declare? No? You've got a ring, two knives and a cheese. Had.", "Ten pockets, once. Somebody stole one. I was so proud."], "people": "demon", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.82, "colors": {"cloth": "#7a5a2a", "second": "#c8a030", "hair": "#2a2a20", "skin": "#7a9a4a"}},
+  {"name": "Auntie Heap", "trade": "builds streets", "by": "market", "off": [28, -8], "turn": 0, "says": ["This street was up there on Monday. Give it a week and it'll be a cellar.", "Rule one: never pull out the chair. Bottom of the pile, little wooden chair. First thing we ever took."], "people": "demon", "man": false, "old": true, "role": "folk", "cloak": false, "tall": 0.84, "colors": {"cloth": "#a8502a", "second": "#5a6a30", "hair": "#a8a090", "skin": "#96a050"}},
+  {"name": "Bren Oxley's Cousin", "trade": "carter", "by": "the Stolen Cabbages", "off": [-9, -5], "turn": 0, "says": ["They took the cart. They left the cabbages. Even the goblins don't want the cabbages.", "It runs in the family."], "people": "human", "man": true, "old": true, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#6a7a3a", "second": "#8a5a30"}},
+  {"name": "Postmistress Snick", "trade": "delivers eventually", "by": "the Stolen Post", "off": [4, -6], "turn": 0, "says": ["We stole the post office by mistake. Now there's letters every day. It's awful. It's lovely.", "All mail gets there. Some of it gets there opened."], "people": "demon", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.83, "colors": {"cloth": "#3a4a7a", "second": "#d8a040", "hair": "#c86a2a", "skin": "#88a04e"}}
+ ],
+ "views": [
+  {"name": "vista", "eye": [-2225, -6300, 90], "look": [-542, -600, 465], "fov": 36},
+  {"name": "gate", "eye": [-870, -3127, 9], "look": [-790, -2310, 60], "fov": 62},
+  {"name": "market", "eye": [-806, -2464, 6.4], "look": [-790, -2380, 14], "fov": 62},
+  {"name": "street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "palace", "eye": [-617, -1000, 10], "look": [-360, -430, 150], "fov": 82},
+  {"name": "piles", "eye": [-4300, 8800, 140], "look": [-300, -200, 500], "fov": 50},
+  {"name": "stolen-gate", "eye": [7900, 500, 20], "look": [8300, 1800, 130], "fov": 62},
+  {"name": "tolls", "eye": [7212, 6121, 40], "look": [5815, 5496, 70], "fov": 50},
+  {"name": "secondpile", "eye": [7000, 2000, 560], "look": [8800, 3700, 440], "fov": 52},
+  {"name": "dribble", "eye": [-3200, -4500, 24], "look": [-500, -1400, 330], "fov": 62},
+  {"name": "over", "eye": [-6200, -8200, 2800], "look": [0, 200, 200], "fov": 52},
+  {"name": "lair-1", "lair": "the Unsorted", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Unsorted", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Magpie Queens", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Magpie Queens", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "the Ogre Who Wants It Back", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "the Ogre Who Wants It Back", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Under-Pile", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Under-Pile", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "the Rust Yard", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "the Rust Yard", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Pile of Swords", "eye": [-52, -124, 35], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Stolen Cabbages", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "Somebody Else's Box", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Stolen Post", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Mogwen Tidy", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Grabbit Nine-Pockets", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Auntie Heap", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Bren Oxley's Cousin", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Postmistress Snick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+ ]
+}
