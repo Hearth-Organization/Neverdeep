@@ -88,7 +88,8 @@
   {"name": "new-market", "eye": [-3606, -3737.3, 6.4], "look": [-3590, -3653.3, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [-3595.5, -2685.0, 10], "look": [-3410, -2280, 95], "fov": 66},
-  {"name": "known-1", "lair": "Kell Seventyfour", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-1", "lair": "Kell Seventyfour", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "the Storm Nest", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Pilgrim Road", "points": [[-17500, -4000], [-12000, -3600], [-7600, -2800], [-3600, -2400], [-1800, -400]], "width": 14, "kind": "dirt"},
@@ -110,13 +111,15 @@
   {"name": "the Harpies' Stair", "kind": "den", "at": [7600, 6800], "size": 1.2, "facing": -40, "folk": [["Harpy Chick", 4], ["Harpy", 6], ["Harpy Hunter", 3], ["Harpy Queen", 1], ["Storm Harpy", 1]]},
   {"name": "the Fallen Skystone", "kind": "ruin", "at": [-9800, 4800], "size": 1.1, "facing": 30, "folk": [["Breeze", 6], ["Angel", 2], ["Thunder Spirit", 2], ["Mountain Spirit", 1], ["Sky Maiden", 1], ["Granite Golem", 2], ["Rune Golem", 2]]},
   {"name": "Thunderhoof", "kind": "stockade", "at": [9600, -10800], "size": 1.1, "facing": 0, "folk": [["Goblin", 7], ["Goblin Rider", 5], ["Wolf Rider", 3], ["Pack Wolf", 5], ["Goblin Warchief", 1]]},
-  {"name": "the Pilgrims' Bones", "kind": "graves", "at": [-8600, -7600], "size": 0.9, "facing": 20, "folk": [["Lost Soul", 4], ["Skeleton", 5], ["Wandering Ghost", 3], ["Grave Warden", 1]]}
+  {"name": "the Pilgrims' Bones", "kind": "graves", "at": [-8600, -7600], "size": 0.9, "facing": 20, "folk": [["Lost Soul", 4], ["Skeleton", 5], ["Wandering Ghost", 3], ["Grave Warden", 1]]},
+  {"name": "the Storm Nest", "kind": "den", "at": [2171, -12310], "size": 1.2, "facing": 10, "folk": [["Young Griffin", 4], ["Griffin", 3], ["Storm Griffin", 1]]}
  ],
  "wilds": [
   {"at": [2800, -6800], "radius": 1900, "folk": [["Spike Hare", 5], ["Horned Charger", 6]]},
   {"at": [-12800, 600], "radius": 1700, "folk": [["Horned Beast", 4], ["Thunder Horn", 2]]},
   {"at": [12600, 1200], "radius": 1600, "folk": [["Jackalope", 6]]},
-  {"at": [1800, 12200], "radius": 1500, "folk": [["Wind Sprite", 5], ["Harpy Fledgling", 4]]}
+  {"at": [1800, 12200], "radius": 1500, "folk": [["Wind Sprite", 5], ["Harpy Fledgling", 4]]},
+  {"at": [6250, 10825], "radius": 1700, "folk": [["Pegasus Foal", 3], ["Pegasus", 4], ["Storm Pegasus", 1]], "legend": true}
  ],
  "eggs": [
   {"name": "the Hundred Floors", "kind": "egg:hundred-floors", "at": [6200, -7400], "size": 0.864, "facing": 0, "seed": 1, "folk": []},

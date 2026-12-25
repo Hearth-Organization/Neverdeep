@@ -100,7 +100,8 @@
   {"name": "known-1", "lair": "Sella Applemane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Joss Penny", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Brother Ostrin", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Oona Broth", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Oona Broth", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "the Thundering Camp", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Sky Road", "points": [[-17500, -1800], [-9000, -1600], [-4800, -1300], [0, -1000], [4600, -600], [9000, 2600], [17500, 2000]], "width": 24, "kind": "dirt"},
@@ -123,13 +124,15 @@
   {"name": "the Red Horsetail", "kind": "warcamp", "at": [-9800, -3600], "size": 1.3, "facing": 60, "folk": [["Orc Raider", 7], ["Blood Shaman", 1], ["Dire Wolf", 4], ["Orc Warrior", 6], ["Orc Champion", 2], ["Orc Warlord", 1]]},
   {"name": "the Wind's Teeth", "kind": "ruin", "at": [9800, 8200], "size": 1.1, "facing": 0, "folk": [["Wind Sprite", 5], ["Storm Sprite", 2], ["Wind Elemental", 1], ["Whirlwind", 2], ["Boulder", 3]]},
   {"name": "Longtooth Den", "kind": "den", "at": [10600, -5200], "size": 1.0, "facing": -60, "folk": [["Wolf Pup", 4], ["Hunting Wolf", 3], ["Pack Wolf", 6], ["Wolfkin", 3], ["Wolfkin Hunter", 2], ["Pack Chieftain", 1], ["Alpha Wolf", 1]]},
-  {"name": "the Grass Hives", "kind": "hive", "at": [-4200, 11200], "size": 1.0, "facing": 0, "folk": [["Worker Bee", 7], ["Hornet", 5], ["Giant Hornet", 2], ["War Hornet", 1], ["Hive Guard", 3], ["Hive Princess", 1]]}
+  {"name": "the Grass Hives", "kind": "hive", "at": [-4200, 11200], "size": 1.0, "facing": 0, "folk": [["Worker Bee", 7], ["Hornet", 5], ["Giant Hornet", 2], ["War Hornet", 1], ["Hive Guard", 3], ["Hive Princess", 1]]},
+  {"name": "the Thundering Camp", "kind": "warcamp", "at": [-1797, 11325], "size": 1.2, "facing": -171, "folk": [["Centaur Runner", 6], ["Centaur Stargazer", 1], ["Centaur Archer", 5], ["Centaur Lancer", 3], ["Centaur Khan", 1]]}
  ],
  "wilds": [
   {"at": [4600, 6800], "radius": 2000, "folk": [["Horned Charger", 7], ["Horned Beast", 3]]},
   {"at": [-12600, 4600], "radius": 1800, "folk": [["Spike Hare", 6], ["Jackalope", 5]]},
   {"at": [3200, -9200], "radius": 1800, "folk": [["Horned Charger", 5]]},
-  {"at": [12800, 12000], "radius": 1600, "folk": [["Harpy Fledgling", 4], ["Harpy", 4], ["Wind Harpy", 1]]}
+  {"at": [12800, 12000], "radius": 1600, "folk": [["Harpy Fledgling", 4], ["Harpy", 4], ["Wind Harpy", 1]]},
+  {"at": [-12433, -2110], "radius": 2000, "folk": [["Centaur Runner", 6], ["Centaur Scout", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the Two Kings", "kind": "egg:twin-kings", "at": [-7600, 7600], "size": 1.736, "facing": 0, "seed": 1, "folk": []},

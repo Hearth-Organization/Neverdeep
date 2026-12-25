@@ -141,7 +141,8 @@
   {"name": "known-2", "lair": "Junia Third-of-Six", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Decimus Orr", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Goody Marl", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Lio Unlisted", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Lio Unlisted", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Little Maze", "eye": [-45, -155, 39], "look": [0, 6, 5], "fov": 46}
  ],
  "tints": {"PaleStone": [0.64, 0.68, 0.75], "Slate": [2.05, 5.95, 3.14], "Stone": [0.86, 0.9, 0.98], "Terracotta": [0.42, 1.9, 2.6]},
  "lairs": [
@@ -149,7 +150,8 @@
   {"name": "the Uncounted", "kind": "stockade", "at": [11300, 12900], "size": 1.1, "facing": -30, "folk": [["Goblin", 6], ["Goblin Sneak", 6], ["Goblin Cutthroat", 4], ["Goblin Assassin", 1], ["Goblin Chief", 1], ["Hobgoblin", 3]]},
   {"name": "the Verdigris", "kind": "pool", "at": [-14100, 7000], "size": 1.0, "facing": 0, "folk": [["Metal Slime", 4], ["Tin Slime", 5], ["Copper Slime", 6], ["Bronze Slime", 3], ["Iron Slime", 2]]},
   {"name": "the Old Returns", "kind": "diggings", "at": [9900, -7600], "size": 1.0, "facing": 40, "folk": [["Living Book", 7], ["Scroll Swarm", 3], ["Spellbook", 2], ["Hungry Tome", 4], ["Book Golem", 1]]},
-  {"name": "Wood Five", "kind": "grove", "at": [13900, -12300], "size": 1.2, "facing": 0, "folk": [["Sapling", 6], ["Twig Walker", 5], ["Young Tree", 4], ["Oak Sprout", 2], ["Bark Guard", 1]]}
+  {"name": "Wood Five", "kind": "grove", "at": [13900, -12300], "size": 1.2, "facing": 0, "folk": [["Sapling", 6], ["Twig Walker", 5], ["Young Tree", 4], ["Oak Sprout", 2], ["Bark Guard", 1]]},
+  {"name": "the Little Maze", "kind": "ruin", "at": [6000, -10392], "size": 1.3, "facing": 30, "folk": [["Bull-Blooded", 5], ["Minotaur Brawler", 4], ["Minotaur", 3], ["Minotaur Guard", 2], ["Minotaur Chieftain", 1]]}
  ],
  "wilds": [
   {"at": [-11200, -6300], "radius": 1300, "folk": [["Horned Rabbit", 9], ["Spike Hare", 3]]},

@@ -120,7 +120,8 @@
   {"name": "known-1", "lair": "Maud Everwide", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Captain Bors Ajar", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Jem Tumbler", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Wenna Highcroft", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Wenna Highcroft", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "Talonrock", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [
   {"name": "the Drip", "from": [-3100, 5250], "to": [-3450, 3500], "width": 46}
@@ -131,7 +132,8 @@
   {"name": "the Lost Property Office", "kind": "ruin", "at": [11400, 9400], "size": 1.0, "facing": 30, "folk": [["Mimic", 5], ["Chest Mimic", 4], ["Barrel Mimic", 2], ["Vault Mimic", 1], ["Door Mimic", 1]]},
   {"name": "the Draught", "kind": "ruin", "at": [6100, 4100], "size": 1.1, "facing": -60, "folk": [["Breeze", 6], ["Wind Sprite", 4], ["Storm Sprite", 1], ["Wind Elemental", 1], ["Whirlwind", 2]]},
   {"name": "the Gatecrashers", "kind": "warcamp", "at": [-13600, 5600], "size": 1.2, "facing": 40, "folk": [["Hobgoblin", 7], ["Hob Soldier", 6], ["Bugbear", 3], ["Hob Veteran", 2], ["Hob Captain", 1], ["Ogre", 1]]},
-  {"name": "the Old Night Watch", "kind": "graves", "at": [9600, -10600], "size": 1.0, "facing": 0, "folk": [["Ghost", 2], ["Bone Knight", 1], ["Skeleton Soldier", 5], ["Skeleton Guard", 6], ["Haunted Armor", 2]]}
+  {"name": "the Old Night Watch", "kind": "graves", "at": [9600, -10600], "size": 1.0, "facing": 0, "folk": [["Ghost", 2], ["Bone Knight", 1], ["Skeleton Soldier", 5], ["Skeleton Guard", 6], ["Haunted Armor", 2]]},
+  {"name": "Talonrock", "kind": "den", "at": [0, 11500], "size": 1.1, "facing": 180, "folk": [["Griffin Fledgling", 4], ["Hippogriff", 4], ["Griffin", 3], ["War Griffin", 1]]}
  ],
  "wilds": [
   {"at": [-13600, -13800], "radius": 1300, "folk": [["Red Fox", 3], ["Grey Wolf", 5]]},

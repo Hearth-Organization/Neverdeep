@@ -144,7 +144,8 @@
   {"name": "known-2", "lair": "Mother Halla Brine", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Corin Underfoot", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Warden Isaura Pell", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Old Benno Hatch", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Old Benno Hatch", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Unfinished Chapel", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "tints": {"PaleStone": [1.18, 1.25, 1.34], "Slate": [10.35, 7.3, 3.04], "Terracotta": [2.7, 5.8, 8.6], "Plaster": [1.16, 1.18, 1.22], "Timber": [5.4, 7.2, 9.2], "Stone": [1.35, 1.35, 1.36]},
  "lairs": [
@@ -152,7 +153,8 @@
   {"name": "Clangor's Stockade", "kind": "stockade", "at": [13900, 6900], "size": 1.1, "facing": -50, "folk": [["Goblin", 8], ["Goblin Scrapper", 5], ["Goblin Raider", 3], ["Goblin Hexer", 1], ["Pack Wolf", 2], ["Goblin Chief", 1]]},
   {"name": "the Tallow Cellars", "kind": "warren", "at": [-13400, -3300], "size": 1.0, "facing": 60, "folk": [["Giant Rat", 4], ["Rat Scout", 5], ["Ratling", 7], ["Ratkin Thief", 3], ["Ratkin Alchemist", 1], ["Ratkin Chief", 1]]},
   {"name": "the Unforgiven Choir", "kind": "graves", "at": [3300, 14000], "size": 1.0, "facing": 20, "folk": [["Lost Soul", 4], ["Wailing Spirit", 3], ["Skeleton", 5], ["Dim Shade", 2], ["Fallen Angel", 1]]},
-  {"name": "the Lamplit Ring", "kind": "grove", "at": [13700, -9900], "size": 1.0, "facing": 0, "folk": [["Glowcap", 6], ["Candle Spirit", 4], ["Lamp Moth", 6], ["Mothkin Mystic", 1], ["Moon Moth", 3]]}
+  {"name": "the Lamplit Ring", "kind": "grove", "at": [13700, -9900], "size": 1.0, "facing": 0, "folk": [["Glowcap", 6], ["Candle Spirit", 4], ["Lamp Moth", 6], ["Mothkin Mystic", 1], ["Moon Moth", 3]]},
+  {"name": "the Unfinished Chapel", "kind": "ruin", "at": [-8485, 8485], "size": 1.1, "facing": -135, "folk": [["Rain Spout", 5], ["Gargoyle", 5], ["Gargoyle Sentinel", 2], ["Marble Gargoyle", 1]]}
  ],
  "wilds": [
   {"at": [-12300, 8000], "radius": 1300, "folk": [["Bat", 6], ["Long Shadow", 3]]},

@@ -116,7 +116,8 @@
   {"name": "the Wyvern Stair", "kind": "hoard", "at": [11000, 5600], "size": 1.1, "facing": -130, "folk": [["Wyrmling", 5], ["Little Drake", 3], ["Young Drake", 2], ["Sky Wyvern", 1]]},
   {"name": "the Snowed-Under", "kind": "graves", "at": [-10900, -5600], "size": 1.1, "facing": 60, "folk": [["Wandering Ghost", 3], ["Skeleton Soldier", 6], ["Cold Ghost", 5], ["Frost Wendigo", 1]]},
   {"name": "the Icicle Choir", "kind": "ruin", "at": [7200, -1500], "size": 1.0, "facing": -60, "folk": [["Song Spirit", 3], ["Frost Mote", 6], ["Snowflake Spirit", 5], ["Ice Spirit", 4], ["Blizzard Spirit", 1]]},
-  {"name": "the Howling Shelf", "kind": "den", "at": [-6500, -1600], "size": 1.1, "facing": 70, "folk": [["Wolf Pup", 4], ["Dire Wolf", 5], ["Howler", 3], ["Storm Fang", 1]]}
+  {"name": "the Howling Shelf", "kind": "den", "at": [-6500, -1600], "size": 1.1, "facing": 70, "folk": [["Wolf Pup", 4], ["Dire Wolf", 5], ["Howler", 3], ["Storm Fang", 1]]},
+  {"name": "the Boulder-Throwers", "kind": "warcamp", "at": [8132, 8132], "size": 1.4, "facing": 135, "folk": [["Cyclops", 3], ["Cyclops Shepherd", 2], ["Cyclops Brute", 1]]}
  ],
  "wilds": [
   {"at": [-5200, 900], "radius": 1300, "folk": [["Snow Hare", 9], ["Red Fox", 2]]},
@@ -166,6 +167,7 @@
   {"name": "known-2", "lair": "Ember-Sergeant Tobin Ashby", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Goodwife Ansa Muffle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Lieutenant Bram Tumble", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Minna Ladlecroft", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Minna Ladlecroft", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Boulder-Throwers", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ]
 }

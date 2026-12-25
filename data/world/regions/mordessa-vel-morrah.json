@@ -89,7 +89,8 @@
   {"name": "the Understudies", "kind": "graves", "at": [3700, 13900], "size": 1.2, "facing": 20, "folk": [["Vampire Spawn", 5], ["Vampire Knight", 2], ["Bat Familiar", 4], ["Night Walker", 4], ["Vampire Count", 1]]},
   {"name": "the Moon-Bitten", "kind": "den", "at": [-11800, 8800], "size": 1.2, "facing": 60, "folk": [["Shadow Pup", 4], ["Shadow Wolf", 6], ["Night Fang", 4], ["Wolf-Blooded", 2], ["Moon Devourer", 1]]},
   {"name": "the Black Snowfall", "kind": "ruin", "at": [-12600, 12800], "size": 1.0, "facing": 20, "folk": [["Frost Mote", 6], ["Cold Ghost", 4], ["Glacier Queen", 1], ["Blizzard Spirit", 2], ["Ice Witch", 1]]},
-  {"name": "the Duchess's Rookery", "kind": "den", "at": [9800, -3000], "size": 1.0, "facing": -60, "folk": [["Vampire Bat", 7], ["Crimson Wing", 4], ["Batkin", 3], ["Night Courtier", 2], ["Vampire Bat Lord", 1]]}
+  {"name": "the Duchess's Rookery", "kind": "den", "at": [9800, -3000], "size": 1.0, "facing": -60, "folk": [["Vampire Bat", 7], ["Crimson Wing", 4], ["Batkin", 3], ["Night Courtier", 2], ["Vampire Bat Lord", 1]]},
+  {"name": "the Mothers' Crag", "kind": "den", "at": [-7713, -8993], "size": 1.4, "facing": -41, "folk": [["Lesser Chimera", 2], ["Chimera", 2], ["Ember Chimera", 1]]}
  ],
  "wilds": [
   {"at": [-7600, -11600], "radius": 1500, "folk": [["Bone Hound", 5], ["Bone Wolf", 2]]},
@@ -141,6 +142,7 @@
   {"name": "known-2", "lair": "Bristle Hobb", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Count Aurel Pask", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Sabine Undertow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Sir Roderic Wane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Sir Roderic Wane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Mothers' Crag", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ]
 }

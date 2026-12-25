@@ -127,7 +127,8 @@
   {"name": "known-1", "lair": "Ithiel Palewater", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Corrin Vane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Dagny Pail", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Osric Yawnley", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Osric Yawnley", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Glade of Horns", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [],
  "tints": {"PaleStone": [1.16, 1.15, 1.13], "Slate": [2.9, 3.9, 4.9]},
@@ -136,13 +137,15 @@
   {"name": "the New Moon", "kind": "ruin", "at": [-1900, 10600], "size": 1.1, "facing": 0, "folk": [["Shadow", 5], ["Long Shadow", 4], ["Night Shape", 3], ["Shadow Stalker", 2], ["Shadow Knight", 1]]},
   {"name": "Bucket Gang Camp", "kind": "stockade", "at": [12000, -6800], "size": 1.0, "facing": -60, "folk": [["Goblin", 4], ["Goblin Sneak", 7], ["Goblin Cutthroat", 5], ["Night Knife", 1], ["Goblin Chief", 1]]},
   {"name": "the Landlocked Gull", "kind": "wreck", "at": [6900, -12600], "size": 1.1, "facing": 80, "folk": [["Moon Jelly", 4], ["Rock Crab", 4], ["Hermit Crab", 5], ["Giant Crab", 1]]},
-  {"name": "the Moth Lamps", "kind": "grove", "at": [-10800, -13200], "size": 1.0, "facing": 0, "folk": [["Lamp Moth", 6], ["Moonsilk Moth", 2], ["Mothkin Mystic", 1], ["Moth Herald", 1], ["Moon Moth", 3]]}
+  {"name": "the Moth Lamps", "kind": "grove", "at": [-10800, -13200], "size": 1.0, "facing": 0, "folk": [["Lamp Moth", 6], ["Moonsilk Moth", 2], ["Mothkin Mystic", 1], ["Moth Herald", 1], ["Moon Moth", 3]]},
+  {"name": "the Glade of Horns", "kind": "grove", "at": [5750, 9959], "size": 1.1, "facing": 150, "folk": [["Unicorn Foal", 3], ["Unicorn", 4], ["Moon Unicorn", 2], ["Winged Unicorn", 1]]}
  ],
  "wilds": [
   {"at": [-7400, -3600], "radius": 1500, "folk": [["Moon Hare", 8], ["Moon Rabbit", 4]]},
   {"at": [11600, -900], "radius": 1300, "folk": [["Fox Spirit", 4], ["Moon Fox", 3]]},
   {"at": [-6300, 10000], "radius": 1300, "folk": [["Night Moth", 5], ["Dust Moth", 3]]},
-  {"at": [2600, -14200], "radius": 1400, "folk": [["Lucky Hare", 4], ["Star Hopper", 4]]}
+  {"at": [2600, -14200], "radius": 1400, "folk": [["Lucky Hare", 4], ["Star Hopper", 4]]},
+  {"at": [-11276, -4104], "radius": 1500, "folk": [["Faun", 6], ["Satyr", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the Night Post", "kind": "egg:owl-post", "at": [3000, -3900], "size": 0.014, "facing": 0, "seed": 3, "folk": []},

@@ -127,7 +127,8 @@
   {"name": "known-1", "lair": "Orla Shearwell", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Lis Threadneedle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "General Aldous Pike", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Fenn Latchley", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Fenn Latchley", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Revel", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [],
  "tints": {"PaleStone": [1.04, 0.98, 0.9], "Slate": [0.76, 3.5, 2.35]},
@@ -136,13 +137,15 @@
   {"name": "the Cutting That Got Away", "kind": "grove", "at": [-9800, -1500], "size": 1.2, "facing": 70, "folk": [["Briar", 5], ["Bramble Crawler", 5], ["Thorn Wolf", 3], ["Briar Lord", 1], ["Thorn Knight", 2]]},
   {"name": "the Unpicked Loom", "kind": "web", "at": [11600, -1400], "size": 1.1, "facing": -40, "folk": [["Silk Spider", 6], ["Weaver Spider", 4], ["Thread Cutter", 3], ["Thread Witch", 1]]},
   {"name": "the Tuesday Court", "kind": "ruin", "at": [6400, 13900], "size": 1.0, "facing": 0, "folk": [["Dream Bubble", 5], ["Dream Eater", 3], ["Sleep Weaver", 2], ["Nightmare Eye", 1], ["Sleep Moth", 3]]},
-  {"name": "Pinprick Hollow", "kind": "hive", "at": [-9300, -13600], "size": 1.0, "facing": 20, "folk": [["Hornet", 6], ["Giant Hornet", 2], ["War Hornet", 2], ["Needle Wing", 3], ["Hornet Captain", 1]]}
+  {"name": "Pinprick Hollow", "kind": "hive", "at": [-9300, -13600], "size": 1.0, "facing": 20, "folk": [["Hornet", 6], ["Giant Hornet", 2], ["War Hornet", 2], ["Needle Wing", 3], ["Hornet Captain", 1]]},
+  {"name": "the Revel", "kind": "grove", "at": [-3933, -10806], "size": 1.1, "facing": -20, "folk": [["Faun", 5], ["Satyr Reveler", 5], ["Satyr Dancer", 4], ["Satyr Prince", 1], ["Grove Satyr", 3]]}
  ],
  "wilds": [
   {"at": [-4600, 8200], "radius": 1500, "folk": [["Bee", 6], ["Bud", 5], ["Petal Dancer", 3]]},
   {"at": [6200, 2600], "radius": 1300, "folk": [["Lucky Hare", 3], ["Moon Rabbit", 6]]},
   {"at": [-10800, 6200], "radius": 1500, "folk": [["Twig Walker", 4], ["Briar", 4], ["Young Tree", 2]]},
-  {"at": [12200, -10400], "radius": 1500, "folk": [["Fox Fire Kit", 4], ["Lantern Fox", 3]]}
+  {"at": [12200, -10400], "radius": 1500, "folk": [["Fox Fire Kit", 4], ["Lantern Fox", 3]]},
+  {"at": [2257, 12803], "radius": 1400, "folk": [["Young Unicorn", 3], ["Black Unicorn", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the Door in the Hedge", "kind": "egg:lone-door", "at": [-8300, 2300], "size": 0.023, "facing": 60, "seed": 2, "folk": []},

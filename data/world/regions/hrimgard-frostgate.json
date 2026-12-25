@@ -85,7 +85,8 @@
   {"name": "new-palace", "eye": [478.0, 7310.0, 10], "look": [670, 7730, 95], "fov": 66},
   {"name": "known-1", "lair": "Sigrun Red-Scarf", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Captain Rolf Ande", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-3", "lair": "Berrin Kettle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-3", "lair": "Berrin Kettle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Yeti Caves", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Gate Road", "points": [[200, 17500], [400, 13600], [300, 10600], [600, 7600], [3400, 4800], [4200, 1400], [3400, -2800], [2400, -6000], [1600, -10000], [800, -13600], [400, -17500]], "width": 18, "kind": "dirt"},
@@ -107,7 +108,8 @@
   {"name": "the White Den", "kind": "den", "at": [8800, -3600], "size": 1.1, "facing": -60, "folk": [["Wolf Pup", 3], ["Dire Wolf", 5], ["Thunder Wolf", 3], ["Storm Fang", 1]]},
   {"name": "the Snowblind Barrow", "kind": "graves", "at": [-6800, -9600], "size": 1.0, "facing": 10, "folk": [["Bone Hound", 3], ["Skeleton Soldier", 6], ["Cold Ghost", 3], ["Frost Lich", 1], ["Skeleton Warrior", 3]]},
   {"name": "the Rime Ring", "kind": "ruin", "at": [9800, -11200], "size": 1.0, "facing": 0, "folk": [["Frost Mote", 6], ["Snowflake Spirit", 5], ["Ice Spirit", 2], ["Frost Elemental", 1]]},
-  {"name": "Drakefall", "kind": "hoard", "at": [-11800, 11400], "size": 1.0, "facing": 30, "folk": [["Wyrmling", 4], ["Kobold", 4], ["Little Drake", 2], ["Kobold Dragon-Priest", 1], ["Sky Wyvern", 1]]}
+  {"name": "Drakefall", "kind": "hoard", "at": [-11800, 11400], "size": 1.0, "facing": 30, "folk": [["Wyrmling", 4], ["Kobold", 4], ["Little Drake", 2], ["Kobold Dragon-Priest", 1], ["Sky Wyvern", 1]]},
+  {"name": "the Yeti Caves", "kind": "den", "at": [-4675, -11546], "size": 1.4, "facing": -22, "folk": [["Yeti", 4], ["Snow Strider", 3], ["Cave Yeti", 2], ["Yeti Chief", 1]]}
  ],
  "wilds": [
   {"at": [4600, -5400], "radius": 1600, "folk": [["Snow Hare", 8], ["Frost Hare", 5]]},

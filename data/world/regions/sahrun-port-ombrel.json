@@ -94,13 +94,15 @@
   {"name": "the Toadstool Parish", "kind": "grove", "at": [-9300, 1300], "size": 1.2, "facing": 0, "folk": [["Glowcap", 6], ["Spore Walker", 4], ["Mushroom Folk", 9], ["Fungal Knight", 2], ["Spore King", 1]]},
   {"name": "Inside-Out", "kind": "ruin", "at": [12600, 5600], "size": 1.1, "facing": -30, "folk": [["Gust", 6], ["Rain Spirit", 3], ["Tempest", 1], ["Storm Sprite", 3], ["Whirlwind", 3]]},
   {"name": "the Hooded Court", "kind": "den", "at": [-13600, -900], "size": 1.1, "facing": 40, "folk": [["Viper", 4], ["Hooded Serpent", 3], ["Lamia", 1], ["Cobra", 5], ["King Cobra", 1]]},
-  {"name": "Brolly Nick's Camp", "kind": "stockade", "at": [-7200, -11200], "size": 1.1, "facing": 0, "folk": [["Goblin Sneak", 5], ["Hobgoblin", 7], ["Hob Soldier", 5], ["Bugbear", 2], ["Hob Captain", 1]]}
+  {"name": "Brolly Nick's Camp", "kind": "stockade", "at": [-7200, -11200], "size": 1.1, "facing": 0, "folk": [["Goblin Sneak", 5], ["Hobgoblin", 7], ["Hob Soldier", 5], ["Bugbear", 2], ["Hob Captain", 1]]},
+  {"name": "the Sealed Stair", "kind": "graves", "at": [-12406, -3133], "size": 1.1, "facing": -76, "folk": [["Mummy", 5], ["Queen of the Sealed Tomb", 1], ["Tomb Keeper", 3], ["Scarab Priestess", 2]]}
  ],
  "wilds": [
   {"at": [-3600, -8800], "radius": 1500, "folk": [["Frill Lizard", 8], ["Fire Frill", 3]]},
   {"at": [10600, -7600], "radius": 1200, "folk": [["Swamp Frog", 7], ["Giant Frog", 3]]},
   {"at": [13200, 1200], "radius": 1500, "folk": [["Beetle", 6], ["Stag Beetle", 3]]},
-  {"at": [4600, -13600], "radius": 1500, "folk": [["Gecko", 6], ["Spined Lizard", 5]]}
+  {"at": [4600, -13600], "radius": 1500, "folk": [["Gecko", 6], ["Spined Lizard", 5]]},
+  {"at": [11025, -5250], "radius": 1500, "folk": [["Gnoll Hunter", 5], ["Gnoll", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the Rain Stop", "kind": "egg:leaf-stop", "at": [3700, -5600], "size": 0.073, "facing": 0, "seed": 4, "folk": []},
@@ -145,6 +147,7 @@
   {"name": "known-1", "lair": "Ombra Vell", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Inspector Dappe", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Old Casimir Drip", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Zulei Marrat", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Zulei Marrat", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Sealed Stair", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ]
 }

@@ -153,7 +153,8 @@
   {"name": "known-1", "lair": "Tuya Longstay", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Old Temur Broom", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Saran Halfpost", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Batu Census", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Batu Census", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Cliff Eyries", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [],
  "tints": {"PaleStone": [0.68, 0.71, 0.64], "Slate": [0.75, 2.7, 2.6], "Stone": [0.86, 0.84, 0.76]},
@@ -162,13 +163,16 @@
   {"name": "the Argument", "kind": "ruin", "at": [11600, 3300], "size": 1.1, "facing": -60, "folk": [["Gust", 6], ["Storm Sprite", 3], ["Thunder Spirit", 3], ["Whirlwind", 3], ["Storm Lord", 1]]},
   {"name": "the Riders Who Voted No", "kind": "graves", "at": [-5400, -11900], "size": 1.1, "facing": 0, "folk": [["Bone Wolf", 4], ["Ghost", 3], ["Skeleton Soldier", 6], ["Dullahan", 1], ["Headless Rider", 2]]},
   {"name": "the Moved Den", "kind": "den", "at": [12600, -12600], "size": 1.0, "facing": -30, "folk": [["Wolf Pup", 4], ["Hunting Wolf", 5], ["Pack Wolf", 4], ["Alpha Wolf", 1], ["Gale Runner", 1]]},
-  {"name": "the Buzzing Peg", "kind": "hive", "at": [-6700, 8700], "size": 1.0, "facing": 30, "folk": [["Worker Bee", 7], ["Bumblebee", 6], ["War Hornet", 1], ["Hive Guard", 3], ["Hive Queen", 1]]}
+  {"name": "the Buzzing Peg", "kind": "hive", "at": [-6700, 8700], "size": 1.0, "facing": 30, "folk": [["Worker Bee", 7], ["Bumblebee", 6], ["War Hornet", 1], ["Hive Guard", 3], ["Hive Queen", 1]]},
+  {"name": "the Cliff Eyries", "kind": "den", "at": [8410, 6592], "size": 1.2, "facing": 128, "folk": [["Griffin Chick", 4], ["Griffin", 4], ["Cliff Griffin", 2], ["Golden Griffin", 1]]}
  ],
  "wilds": [
   {"at": [8200, -600], "radius": 900, "folk": [["Jackalope", 6]]},
   {"at": [-12800, -1900], "radius": 1700, "folk": [["Horned Charger", 7], ["Horned Beast", 3]]},
   {"at": [-3600, 11900], "radius": 1600, "folk": [["Spike Hare", 6], ["Jackalope", 4]]},
-  {"at": [7700, 12600], "radius": 1300, "folk": [["Harpy Fledgling", 4], ["Harpy", 3]]}
+  {"at": [7700, 12600], "radius": 1300, "folk": [["Harpy Fledgling", 4], ["Harpy", 3]]},
+  {"at": [-3533, -10406], "radius": 1900, "folk": [["Centaur Scout", 5], ["Centaur Archer", 3]], "legend": true},
+  {"at": [-9576, 8035], "radius": 1600, "folk": [["Pegasus Foal", 2], ["Pegasus", 5]], "legend": true}
  ],
  "eggs": [
   {"name": "the Returned Letters", "kind": "egg:owl-post", "at": [1450, 900], "size": 0.014, "facing": 0, "seed": 4, "folk": []},

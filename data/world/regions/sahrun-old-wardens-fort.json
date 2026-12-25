@@ -133,13 +133,15 @@
   {"name": "What They Were Watching", "kind": "pit", "at": [-3200, 9200], "size": 1.2, "facing": 180, "folk": [["Shadow", 5], ["Long Shadow", 4], ["Shadow Stalker", 3], ["Night Shape", 2], ["Shadow Lord", 1]]},
   {"name": "the Bone Carousel", "kind": "den", "at": [12400, -11600], "size": 1.1, "facing": -40, "folk": [["Bone Rat", 5], ["Scorpion", 6], ["Iron Scorpion", 3], ["Siege Scorpion", 1], ["Deathstalker", 1]]},
   {"name": "Mudspire", "kind": "hive", "at": [3300, -13600], "size": 1.1, "facing": 0, "folk": [["Worker Ant", 8], ["Ant Soldier", 5], ["Ant Queen", 1], ["Ant Captain", 2]]},
-  {"name": "the Deserters", "kind": "stockade", "at": [-11600, -1400], "size": 1.0, "facing": 60, "folk": [["Goblin Rider", 3], ["Hobgoblin", 6], ["Hob Soldier", 5], ["Hob Veteran", 2], ["Hob General", 1]]}
+  {"name": "the Deserters", "kind": "stockade", "at": [-11600, -1400], "size": 1.0, "facing": 60, "folk": [["Goblin Rider", 3], ["Hobgoblin", 6], ["Hob Soldier", 5], ["Hob Veteran", 2], ["Hob General", 1]]},
+  {"name": "the Manticore's Shelf", "kind": "den", "at": [5750, 9959], "size": 1.2, "facing": 150, "folk": [["Manticore Cub", 3], ["Manticore", 3], ["Red Manticore", 1]]}
  ],
  "wilds": [
   {"at": [9600, 5200], "radius": 1600, "folk": [["Ram Hare", 6], ["Horned Beast", 3]]},
   {"at": [-13400, 9600], "radius": 1600, "folk": [["Scorpion", 4], ["Sand Scorpion", 7]]},
   {"at": [-1600, -10800], "radius": 1600, "folk": [["Jackalope", 6], ["Red Fox", 3]]},
-  {"at": [11800, -1000], "radius": 1300, "folk": [["Locust", 7], ["Locust Swarm", 2]]}
+  {"at": [11800, -1000], "radius": 1300, "folk": [["Locust", 7], ["Locust Swarm", 2]]},
+  {"at": [-6000, -10392], "radius": 1600, "folk": [["Gnoll Scavenger", 5], ["Gnoll Raider", 5]], "legend": true}
  ],
  "eggs": [
   {"name": "the Drill Yard", "kind": "egg:training-post", "at": [2900, 5400], "size": 0.035, "facing": 0, "seed": 3, "folk": []},
@@ -183,6 +185,7 @@
   {"name": "known-2", "lair": "Goat-Counter Hashim", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Dilly Waterwright", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Sergeant Pell Orrick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Corporal Nettle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Corporal Nettle", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Manticore's Shelf", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ]
 }

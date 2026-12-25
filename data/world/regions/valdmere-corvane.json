@@ -125,7 +125,8 @@
   {"name": "known-1", "lair": "Mistress Vessa Corr", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Bram Hollin", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Dace Farrier", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Uncle Corbie", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Uncle Corbie", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Bell Ruin", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46}
  ],
  "tints": {"PaleStone": [0.23, 0.24, 0.26], "Slate": [0.62, 0.67, 0.78], "Stone": [0.47, 0.46, 0.48], "Timber": [0.52, 0.52, 0.66], "Terracotta": [0.2, 0.24, 0.34], "Plaster": [0.62, 0.5, 0.46], "Frame": [0.55, 0.45, 0.4]},
  "lairs": [
@@ -133,7 +134,8 @@
   {"name": "the Unpaid Company", "kind": "warcamp", "at": [-8700, 9200], "size": 1.2, "facing": 30, "folk": [["Orc Raider", 4], ["Hobgoblin", 6], ["Hob Soldier", 6], ["Bugbear", 2], ["Hobgoblin Warlord", 1], ["Hob Captain", 1]]},
   {"name": "Hangman's Rest", "kind": "graves", "at": [-13400, -13900], "size": 1.0, "facing": 20, "folk": [["Grave Hound", 3], ["Ghoul", 3], ["Lost Soul", 3], ["Skeleton", 5], ["Headless Rider", 2]]},
   {"name": "the Tarpit Sows", "kind": "pool", "at": [-1100, -9300], "size": 1.0, "facing": 0, "folk": [["Trap Ooze", 2], ["Tar Slime", 7], ["Glue Slime", 3], ["Sticky Slime", 4]]},
-  {"name": "the Night Herd", "kind": "den", "at": [14300, -13300], "size": 1.2, "facing": -40, "folk": [["Shadow Pup", 4], ["Shadow Wolf", 5], ["Dusk Stalker", 2], ["Night Fang", 1]]}
+  {"name": "the Night Herd", "kind": "den", "at": [14300, -13300], "size": 1.2, "facing": -40, "folk": [["Shadow Pup", 4], ["Shadow Wolf", 5], ["Dusk Stalker", 2], ["Night Fang", 1]]},
+  {"name": "the Bell Ruin", "kind": "ruin", "at": [-7713, -9193], "size": 1.0, "facing": -40, "folk": [["Roof Lurker", 5], ["Gargoyle Watcher", 3], ["Bell Gargoyle", 1]]}
  ],
  "wilds": [
   {"at": [12200, 8900], "radius": 1600, "folk": [["Horned Charger", 6]]},

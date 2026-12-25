@@ -129,7 +129,8 @@
   {"name": "known-1", "lair": "Yrsa Stillfoot", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Tolli Underbreath", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Bram Featherhammer", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Skadi Tally", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Skadi Tally", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Shaggy Pass", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [],
  "tints": {"PaleStone": [0.21, 0.24, 0.32], "Slate": [3.1, 5.2, 5.6]},
@@ -138,13 +139,15 @@
   {"name": "the One Who Turned Over", "kind": "hoard", "at": [12500, 1200], "size": 1.2, "facing": -70, "folk": [["Wyrmling", 5], ["Little Drake", 3], ["Young Drake", 2], ["Wyvern", 1]]},
   {"name": "the Loud Men's Rest", "kind": "graves", "at": [-12600, -5000], "size": 1.0, "facing": 20, "folk": [["Shrieker", 4], ["Wailing Spirit", 3], ["Banshee", 2], ["Skeleton Soldier", 5], ["Grave Banshee", 1]]},
   {"name": "the Blue Chapel", "kind": "ruin", "at": [-9100, 7400], "size": 1.0, "facing": 0, "folk": [["Frost Mote", 5], ["Snowflake Spirit", 5], ["Glacier Spirit", 1], ["Snow Maiden", 2], ["Ice Witch", 1]]},
-  {"name": "Big Hrod's Quiet Camp", "kind": "warcamp", "at": [13200, -13200], "size": 1.1, "facing": -45, "folk": [["Orc Raider", 5], ["Orc Warrior", 5], ["Troll", 2], ["Stone Troll", 1], ["Frost Giant", 2]]}
+  {"name": "Big Hrod's Quiet Camp", "kind": "warcamp", "at": [13200, -13200], "size": 1.1, "facing": -45, "folk": [["Orc Raider", 5], ["Orc Warrior", 5], ["Troll", 2], ["Stone Troll", 1], ["Frost Giant", 2]]},
+  {"name": "the Shaggy Pass", "kind": "den", "at": [-2084, 11818], "size": 1.4, "facing": -170, "folk": [["Yeti", 3], ["Yeti Hunter", 4], ["Avalanche Yeti", 1], ["Yeti Shaman", 1]]}
  ],
  "wilds": [
   {"at": [6900, -6100], "radius": 1300, "folk": [["Snow Hare", 8], ["Frost Hare", 4]]},
   {"at": [-11800, -13400], "radius": 1400, "folk": [["Dire Wolf", 5]]},
   {"at": [3400, 6900], "radius": 1200, "folk": [["Ram Hare", 5], ["Crag Horn", 2]]},
-  {"at": [-1000, -12600], "radius": 1500, "folk": [["Young Wolf", 3], ["Snow Hare", 6]]}
+  {"at": [-1000, -12600], "radius": 1500, "folk": [["Young Wolf", 3], ["Snow Hare", 6]]},
+  {"at": [-10546, -3875], "radius": 1600, "folk": [["Griffin Fledgling", 2], ["Snow Griffin", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the Door That Doesn't Slam", "kind": "egg:lone-door", "at": [-1700, -5300], "size": 0.023, "facing": 20, "seed": 5, "folk": []},

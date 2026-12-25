@@ -279,7 +279,8 @@
   {"name": "known-1", "lair": "Professor Ione Trowel", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Bex Spade", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Halloran Pip", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-4", "lair": "Mama Ladle-Okoro", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-4", "lair": "Mama Ladle-Okoro", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the One-Eyed Forge", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [
   {"name": "the Upstairs Leak", "from": [-500, 2850], "to": [-900, 1950], "width": 34},
@@ -293,7 +294,8 @@
   {"name": "the Coiled Assembly", "kind": "ruin", "at": [7800, -6600], "size": 1.1, "facing": -30, "folk": [["Viper", 5], ["Naga Priestess", 1], ["Hooded Serpent", 3], ["Lamia Dancer", 2], ["Naga", 2]]},
   {"name": "the Tenants", "kind": "grove", "at": [-9500, 4600], "size": 1.2, "facing": 60, "folk": [["Pitcher Maw", 2], ["Snapper Plant", 4], ["Strangler Vine", 5], ["Strangler Fig", 2], ["Tower Vine", 2]]},
   {"name": "the Loud Baths", "kind": "reeds", "at": [8300, 4900], "size": 1.0, "facing": -40, "folk": [["Giant Frog", 3], ["Frog Warrior", 5], ["Poison Frog", 4], ["Frogman", 6], ["Bog Shaman", 1]]},
-  {"name": "the Night Clerks", "kind": "den", "at": [7600, 9500], "size": 1.0, "facing": 0, "folk": [["Cave Bat", 6], ["Fang Bat", 5], ["Giant Bat", 3], ["Storm Bat", 1]]}
+  {"name": "the Night Clerks", "kind": "den", "at": [7600, 9500], "size": 1.0, "facing": 0, "folk": [["Cave Bat", 6], ["Fang Bat", 5], ["Giant Bat", 3], ["Storm Bat", 1]]},
+  {"name": "the One-Eyed Forge", "kind": "warcamp", "at": [10806, 3933], "size": 1.4, "facing": 110, "folk": [["Cyclops", 2], ["Cyclops Smith", 2], ["Cyclops Forgemaster", 1]]}
  ],
  "wilds": [
   {"at": [-10800, 9000], "radius": 1300, "folk": [["Gecko", 6], ["Chameleon", 4]]},

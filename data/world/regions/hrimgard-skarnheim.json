@@ -109,7 +109,8 @@
   {"at": [11800, -5200], "radius": 1500, "folk": [["Snow Hare", 8], ["Red Fox", 3]]},
   {"at": [-13000, 2600], "radius": 1500, "folk": [["Hunting Wolf", 5]]},
   {"at": [1800, 12600], "radius": 1500, "folk": [["Horned Beast", 4], ["Behemoth Calf", 1]]},
-  {"at": [4200, -7600], "radius": 1300, "folk": [["Harpy Chick", 4], ["Harpy", 3]]}
+  {"at": [4200, -7600], "radius": 1300, "folk": [["Harpy Chick", 4], ["Harpy", 3]]},
+  {"at": [-10825, 6250], "radius": 1500, "folk": [["Yeti", 3], ["Snow Strider", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the Second Hole", "kind": "egg:kicked-wall", "at": [-6200, 4200], "size": 1.329, "facing": -30, "seed": 2, "folk": []},

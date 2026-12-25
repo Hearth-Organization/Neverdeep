@@ -106,13 +106,15 @@
   {"name": "Scrabbledown", "kind": "diggings", "at": [-2600, 10400], "size": 1.1, "facing": 30, "folk": [["Kobold", 7], ["Kobold Digger", 6], ["Kobold Miner", 4], ["Mine Warden", 1], ["Kobold Sapper", 2], ["Kobold Elder", 1]]},
   {"name": "the Clinker Nest", "kind": "hoard", "at": [12800, -9200], "size": 1.2, "facing": -60, "folk": [["Fire Newt", 5], ["Lava Newt", 4], ["Ember Scale", 3], ["Ash Wyrm", 1]]},
   {"name": "the Cold Flue", "kind": "den", "at": [9200, 7200], "size": 1.0, "facing": 0, "folk": [["Bat", 6], ["Fang Bat", 5], ["Echo Bat", 3], ["Storm Bat", 1]]},
-  {"name": "the Unpaid", "kind": "pit", "at": [-13200, -6900], "size": 1.1, "facing": 60, "folk": [["Imp", 8], ["Pit Imp", 5], ["Lesser Demon", 4], ["Hell Scout", 2], ["Pit Lord", 1]]}
+  {"name": "the Unpaid", "kind": "pit", "at": [-13200, -6900], "size": 1.1, "facing": 60, "folk": [["Imp", 8], ["Pit Imp", 5], ["Lesser Demon", 4], ["Hell Scout", 2], ["Pit Lord", 1]]},
+  {"name": "the Last Gate", "kind": "pit", "at": [-8000, 10392], "size": 1.4, "facing": -142, "folk": [["Hellhound", 5], ["Two-Headed Hound", 2], ["Gate Hound", 2], ["Cerberus", 1]]}
  ],
  "wilds": [
   {"at": [-12600, 13600], "radius": 1700, "folk": [["Night Moth", 6], ["Dust Moth", 7], ["Ghost Moth", 2]]},
   {"at": [5600, -14300], "radius": 1500, "folk": [["Shadow Wolf", 5], ["Dusk Stalker", 1]]},
   {"at": [12600, -6200], "radius": 1300, "folk": [["Ember", 7], ["Spark", 5]]},
-  {"at": [-14200, -800], "radius": 1500, "folk": [["Ember Newt", 6], ["Ash Wyrm", 1]]}
+  {"at": [-14200, -800], "radius": 1500, "folk": [["Ember Newt", 6], ["Ash Wyrm", 1]]},
+  {"at": [6250, -10825], "radius": 1500, "folk": [["Hell Pup", 6], ["Ember Hound", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the House That Moved Up", "kind": "egg:walking-house", "at": [-3600, 3900], "size": 0.179, "facing": -30, "seed": 3, "folk": []},
@@ -159,6 +161,7 @@
   {"name": "known-2", "lair": "Wick Sootheran", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Hollin Doorward", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Pim Latchet", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Dorrit Cinderpan", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Dorrit Cinderpan", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Last Gate", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ]
 }

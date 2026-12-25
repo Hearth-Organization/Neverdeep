@@ -141,7 +141,8 @@
   {"name": "known-2", "lair": "Thom Lopper", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Granny Crumb", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Pim Overbake", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Reeve Oswin Dray", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Reeve Oswin Dray", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Pipers' Hollow", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46}
  ],
  "tints": {"PaleStone": [1.11, 0.86, 0.39], "Slate": [2.05, 2.76, 0.78], "Stone": [1.49, 1.17, 0.69], "Terracotta": [1.55, 2.3, 1.0], "Timber": [0.62, 0.48, 0.5], "Plaster": [1.12, 1.06, 0.92]},
  "lairs": [
@@ -149,13 +150,15 @@
   {"name": "the Strawmen's Rest", "kind": "graves", "at": [-14700, -7600], "size": 1.1, "facing": 40, "folk": [["Rag Doll", 6], ["Marionette", 4], ["Puppet", 5], ["Hex Doll", 2], ["Puppeteer", 1]]},
   {"name": "the Short Weights", "kind": "stockade", "at": [-1300, 13700], "size": 1.1, "facing": 10, "folk": [["Goblin", 7], ["Goblin Sneak", 4], ["Hobgoblin", 5], ["Bugbear", 2], ["Hob Captain", 1]]},
   {"name": "the Bridge's Bad Children", "kind": "grove", "at": [14100, -5000], "size": 1.2, "facing": 60, "folk": [["Thorn Vine", 6], ["Briar", 5], ["Bramble Crawler", 3], ["Strangler Vine", 2], ["Thorn Warden", 1]]},
-  {"name": "the Lean Year", "kind": "pit", "at": [6700, -13600], "size": 1.0, "facing": 0, "folk": [["Locust", 8], ["Locust Swarm", 4], ["Plague Locust", 3], ["Plague Rat", 5], ["Famine Swarm", 1]]}
+  {"name": "the Lean Year", "kind": "pit", "at": [6700, -13600], "size": 1.0, "facing": 0, "folk": [["Locust", 8], ["Locust Swarm", 4], ["Plague Locust", 3], ["Plague Rat", 5], ["Famine Swarm", 1]]},
+  {"name": "the Pipers' Hollow", "kind": "grove", "at": [-10806, -3933], "size": 1.0, "facing": -70, "folk": [["Faun", 5], ["Reed Piper", 4], ["Satyr", 4], ["Satyr Dancer", 2], ["Satyr Bard", 1]]}
  ],
  "wilds": [
   {"at": [-11800, 12500], "radius": 1500, "folk": [["Horned Rabbit", 9], ["Red Fox", 3]]},
   {"at": [10900, -6300], "radius": 1400, "folk": [["Beetle", 4], ["Locust", 7]]},
   {"at": [6900, 13600], "radius": 1400, "folk": [["Bee", 6], ["Sprout", 3], ["Honey Bee", 5]]},
-  {"at": [-13500, -14300], "radius": 1300, "folk": [["Young Wolf", 3], ["Grey Wolf", 5]]}
+  {"at": [-13500, -14300], "radius": 1300, "folk": [["Young Wolf", 3], ["Grey Wolf", 5]]},
+  {"at": [12546, 5475], "radius": 1600, "folk": [["Centaur Runner", 5], ["Centaur Lancer", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the House That Followed the Harvest", "kind": "egg:walking-house", "at": [-9500, -13100], "size": 0.179, "facing": -20, "seed": 3, "folk": []},

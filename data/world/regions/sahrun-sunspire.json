@@ -78,7 +78,8 @@
   {"name": "new-market", "eye": [-10206, -6889.4, 6.4], "look": [-10190, -6805.4, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [-10369.0, -5830.0, 10], "look": [-10190, -5440, 95], "fov": 66},
-  {"name": "known-1", "lair": "Archer Vane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-1", "lair": "Archer Vane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "the Valley of Dust", "eye": [-45, -155, 39], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Caravan Way", "points": [[-10200, -5600], [-7200, -3600], [-4000, -1600], [-1600, 200], [0, 1200]], "width": 14, "kind": "dirt"},
@@ -97,13 +98,15 @@
   {"name": "the Glass Sting", "kind": "hive", "at": [9200, 6600], "size": 1.0, "facing": -30, "folk": [["Fire Ant", 9], ["Bulldog Ant", 5], ["Ant Sergeant", 2], ["Ant General", 1]]},
   {"name": "the Sunless Tomb", "kind": "graves", "at": [-9600, 8200], "size": 1.1, "facing": 30, "folk": [["Ghoul", 4], ["Rattling Bones", 6], ["Lich Apprentice", 1], ["Skeleton Knight", 2], ["Specter", 1]]},
   {"name": "the Hooded Steps", "kind": "ruin", "at": [-8800, -8600], "size": 1.0, "facing": 0, "folk": [["Pit Viper", 4], ["Hooded Serpent", 2], ["Cobra", 6], ["King Cobra", 1]]},
-  {"name": "Sandjaw's Hoard", "kind": "hoard", "at": [10800, -9200], "size": 1.0, "facing": -20, "folk": [["Wyrmling", 3], ["Rock Lizard", 4], ["Little Drake", 3], ["Fire Drake", 1]]}
+  {"name": "Sandjaw's Hoard", "kind": "hoard", "at": [10800, -9200], "size": 1.0, "facing": -20, "folk": [["Wyrmling", 3], ["Rock Lizard", 4], ["Little Drake", 3], ["Fire Drake", 1]]},
+  {"name": "the Valley of Dust", "kind": "graves", "at": [6000, 10192], "size": 1.3, "facing": 150, "folk": [["Wrapped One", 6], ["Mummy", 5], ["Mummy Guard", 4], ["Tomb Priest", 2], ["Pharaoh of Dust", 1]]}
  ],
  "wilds": [
   {"at": [3800, 11800], "radius": 1700, "folk": [["Scorpion", 5], ["Sand Scorpion", 5]]},
   {"at": [-12800, 600], "radius": 1700, "folk": [["Spined Lizard", 5], ["Monitor Lizard", 3]]},
   {"at": [12800, 1200], "radius": 1600, "folk": [["Snake", 6], ["Viper", 3]]},
-  {"at": [-2600, -12600], "radius": 1500, "folk": [["Spine Cactus", 3], ["Cactus Guard", 3]]}
+  {"at": [-2600, -12600], "radius": 1500, "folk": [["Spine Cactus", 3], ["Cactus Guard", 3]]},
+  {"at": [6250, -10825], "radius": 1500, "folk": [["Young Manticore", 3], ["Desert Manticore", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the Hill of Swords", "kind": "egg:sword-field", "at": [6200, -6400], "size": 0.482, "facing": 0, "seed": 1, "folk": []},

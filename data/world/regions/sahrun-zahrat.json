@@ -68,7 +68,8 @@
   {"name": "new-market", "eye": [-600, 750.1, 6.4], "look": [-584, 834.1, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [-730.5, 1645.0, 10], "look": [-584, 1960, 95], "fov": 66},
-  {"name": "known-1", "lair": "Dr. Lumen Ash", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-1", "lair": "Dr. Lumen Ash", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "Cackle Camp", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "hills": [
   {"name": "the Crown Mound", "at": [1669, 3000], "height": 50, "radius": 700}
@@ -94,7 +95,8 @@
   {"name": "the Red Canyon Diggings", "kind": "diggings", "at": [-8800, 7200], "size": 1.1, "facing": 30, "folk": [["Kobold", 7], ["Kobold Digger", 5], ["Fire Newt", 3], ["Kobold Sapper", 3], ["Kobold Chief", 1]]},
   {"name": "the Oasis Below", "kind": "pool", "at": [9800, -5600], "size": 1.0, "facing": 0, "folk": [["Bubble Slime", 5], ["Puddle", 4], ["Mirror Gel", 3], ["Rain Spirit", 2], ["Gold Slime", 1]]},
   {"name": "the Basilisk's Table", "kind": "den", "at": [8600, 9200], "size": 1.0, "facing": -30, "folk": [["Salamander", 4], ["Rock Lizard", 4], ["Fire Newt", 5], ["Basilisk", 1]]},
-  {"name": "the Buried Library", "kind": "ruin", "at": [-9200, -8600], "size": 1.0, "facing": 0, "folk": [["Living Book", 6], ["Spellbook", 3], ["Scroll Swarm", 1], ["Grimoire", 1], ["Clay Golem", 2], ["Glass Witch", 1], ["Archive Keeper", 1]]}
+  {"name": "the Buried Library", "kind": "ruin", "at": [-9200, -8600], "size": 1.0, "facing": 0, "folk": [["Living Book", 6], ["Spellbook", 3], ["Scroll Swarm", 1], ["Grimoire", 1], ["Clay Golem", 2], ["Glass Witch", 1], ["Archive Keeper", 1]]},
+  {"name": "Cackle Camp", "kind": "stockade", "at": [-7392, 9010], "size": 1.1, "facing": -141, "folk": [["Gnoll", 7], ["Gnoll Raider", 5], ["Gnoll Packlord", 1], ["Gnoll Bonepicker", 3], ["Gnoll Flailer", 2]]}
  ],
  "wilds": [
   {"at": [-3400, -12800], "radius": 1600, "folk": [["Gecko", 5], ["Snake", 6]]},

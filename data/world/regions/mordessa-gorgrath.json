@@ -116,7 +116,8 @@
   {"name": "the Magpie Queens", "kind": "den", "at": [-11800, 5600], "size": 1.1, "facing": 40, "folk": [["Harpy Chick", 4], ["Harpy", 6], ["Harpy Hunter", 3], ["Harpy Queen", 1], ["Harpy Dancer", 2]]},
   {"name": "the Ogre Who Wants It Back", "kind": "warcamp", "at": [11900, 11800], "size": 1.2, "facing": -140, "folk": [["Orc Brawler", 4], ["Bugbear", 4], ["Ogre", 5], ["Ogre Brute", 3], ["Ogre Chief", 1]]},
   {"name": "the Under-Pile", "kind": "warren", "at": [-9800, -11400], "size": 1.1, "facing": 20, "folk": [["Giant Rat", 6], ["Ratling", 5], ["Ratkin", 6], ["Ratkin Alchemist", 1], ["Undercity Boss", 1], ["Gnawer of Walls", 1]]},
-  {"name": "the Rust Yard", "kind": "ruin", "at": [12200, -6200], "size": 1.1, "facing": 30, "folk": [["Gear Crawler", 4], ["Clockwork Knight", 2], ["Empty Helm", 4], ["Rusted Armor", 5], ["Iron Golem", 1]]}
+  {"name": "the Rust Yard", "kind": "ruin", "at": [12200, -6200], "size": 1.1, "facing": 30, "folk": [["Gear Crawler", 4], ["Clockwork Knight", 2], ["Empty Helm", 4], ["Rusted Armor", 5], ["Iron Golem", 1]]},
+  {"name": "the Iron Kennels", "kind": "stockade", "at": [5750, 9959], "size": 1.2, "facing": 150, "folk": [["Hellhound", 6], ["Hellhound Alpha", 1], ["Iron Hound", 3]]}
  ],
  "wilds": [
   {"at": [-1200, 11600], "radius": 1500, "folk": [["Spike Hare", 5], ["Horned Charger", 4]]},
@@ -167,6 +168,7 @@
   {"name": "known-2", "lair": "Grabbit Nine-Pockets", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Auntie Heap", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Bren Oxley's Cousin", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Postmistress Snick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Postmistress Snick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Iron Kennels", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ]
 }
