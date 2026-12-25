@@ -1,0 +1,156 @@
+{
+ "quests": [
+  {
+   "giver": "Gray Harl",
+   "line": "quest-crooktooth-asks",
+   "text": "Goblins. Crooktooth Stockade, west past Millbrook. Ten fewer and the farms sleep again. Mind the back: they always dig a second way out."
+  },
+  {
+   "giver": "Gray Harl",
+   "line": "quest-crooktooth-still",
+   "text": "It isn't quiet out there yet. Count them twice, then look behind the shed."
+  },
+  {
+   "giver": "Gray Harl",
+   "line": "quest-crooktooth-thanks",
+   "text": "Ten. You checked behind the shed? Good. Most people don't, and then there are eleven."
+  },
+  {
+   "giver": "Marta Stone",
+   "line": "quest-greyfang-asks",
+   "text": "My mutton comes down from Elmcross, or it did. The Greyfang pack has had the last three carts. Six wolves fewer and supper's back on."
+  },
+  {
+   "giver": "Marta Stone",
+   "line": "quest-greyfang-still",
+   "text": "Still no cart. The den's west of Elmcross, and it smells like you'd expect."
+  },
+  {
+   "giver": "Marta Stone",
+   "line": "quest-greyfang-thanks",
+   "text": "I heard the cart bell this morning! There's a bowl here with your name on it. Not really, but I'll have it done."
+  },
+  {
+   "giver": "Kelda Fairpaw",
+   "line": "quest-orlan-asks",
+   "text": "The owls won't fly over Saint Orlan's Rest any more. The dead are walking about in it. Six put back to bed would do. And take a hammer if you have one; bones don't mind blades."
+  },
+  {
+   "giver": "Kelda Fairpaw",
+   "line": "quest-orlan-still",
+   "text": "Biscuit went as far as the chapel wall and came home very fast."
+  },
+  {
+   "giver": "Kelda Fairpaw",
+   "line": "quest-orlan-thanks",
+   "text": "Every owl flew straight over this morning. One of them waved. I think it was waving."
+  },
+  {
+   "giver": "Tam Barrow",
+   "line": "quest-slimes-asks",
+   "text": "There's slimes in the barley out east. Eight or so. I would, but if I hit one I hit the whole field, and then there's no barley."
+  },
+  {
+   "giver": "Tam Barrow",
+   "line": "quest-slimes-still",
+   "text": "Eight. Gently. It's the barley I'm worried about."
+  },
+  {
+   "giver": "Tam Barrow",
+   "line": "quest-slimes-thanks",
+   "text": "And the barley's still there! See, that's skill. I'd have been buying somebody a farm."
+  },
+  {
+   "giver": "Ged of the Three Posts",
+   "line": "quest-webwood-asks",
+   "text": "You want training? The Webwood, past Sheepcote Mill. Six spiders. That's forty-eight legs. Dodge every one of them and come back and tell me you're not faster."
+  },
+  {
+   "giver": "Ged of the Three Posts",
+   "line": "quest-webwood-still",
+   "text": "That's not forty-eight legs yet. I can count when I'm interrupted, you know."
+  },
+  {
+   "giver": "Ged of the Three Posts",
+   "line": "quest-webwood-thanks",
+   "text": "Look at your feet! Already set for the next step. Now take the weights off and do it again. Joking. Mostly."
+  },
+  {
+   "giver": "Pell Loudly",
+   "line": "quest-gorram-asks",
+   "text": "Next time! A lone hero climbs to the Tusk of Gorram and faces the orc captain! I've already told everybody. So, if you could."
+  },
+  {
+   "giver": "Pell Loudly",
+   "line": "quest-gorram-still",
+   "text": "They're asking me how it ends. I've been doing a lot of flashbacks."
+  },
+  {
+   "giver": "Pell Loudly",
+   "line": "quest-gorram-thanks",
+   "text": "She won! Everybody, she won! Now I need a whole new story by supper. You wouldn't happen to be free tomorrow?"
+  }
+ ],
+ "sayings": [
+  {
+   "line": "say-deep-1",
+   "text": "It goes down. That's all anyone agrees on. My uncle says it goes down and then sideways."
+  },
+  {
+   "line": "say-deep-2",
+   "text": "Seven lands on top and one dark underneath joining the lot. You could walk from here to the ice and never see the sun."
+  },
+  {
+   "line": "say-deep-3",
+   "text": "People go in for gold. The ones who come out don't talk about gold."
+  },
+  {
+   "line": "say-deep-4",
+   "text": "They say the first floor is safe. They say that about most first floors."
+  },
+  {
+   "line": "say-deep-5",
+   "text": "Take a torch. Then take another one. It's the second one everybody forgets."
+  },
+  {
+   "line": "say-deep-6",
+   "text": "Things are born down there. Not hatched, not raised. One day the dark just has eyes in it."
+  },
+  {
+   "line": "say-deep-7",
+   "text": "There's folk living in it, you know. Shops and all. I wouldn't ask what's in the soup."
+  },
+  {
+   "line": "say-deep-8",
+   "text": "My gran heard it breathing once, through a well. We drink from the river now."
+  },
+  {
+   "line": "say-deep-9",
+   "text": "Nobody's found the bottom. Nobody who came back to say so, anyway."
+  },
+  {
+   "line": "say-marked",
+   "text": "Good. I've marked it on your map."
+  },
+  {
+   "line": "say-fair",
+   "text": "Fair enough. It'll still be there."
+  },
+  {
+   "line": "say-done",
+   "text": "Is it done, then?"
+  },
+  {
+   "line": "say-nothing",
+   "text": "Nothing just now. It's a quiet sort of day, and I'd like to keep it."
+  },
+  {
+   "line": "say-other",
+   "text": "Not from me. But I know who's asking."
+  },
+  {
+   "line": "say-roads",
+   "text": "Safe roads."
+  }
+ ]
+}
