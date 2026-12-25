@@ -646,6 +646,62 @@ track Riddle|caster tank|
 names Lesser Sphinx^, Sphinx^, Sphinx of the Road^, Sphinx Guardian^, Golden Sphinx^, Sphinx Oracle^, Black Sphinx^, Great Sphinx^, Sphinx of the Seven Riddles^, Sphinx Queen^, The Unanswered^
 """
 
+# More old tales (the owner, Dec 24, on what Neverwinter Nights had: "Yep let's do it"): what was still missing. All our own designs.
+FAMILIES['tales'] = """
+depth 12
+links Fang>Pelt Velvet, Pelt>Fang Croak, Glimmer>Velvet Pelt, Velvet>Glimmer Legion Thought, Legion>Velvet Twain, Twain>Legion Delve, Web>Velvet Thought, Thought>Web Croak, Croak>Thought Delve, Delve>Twain Croak
+track Fang|swift brute|S
+ Werewolf|humanoid|6.5|change shape; claws; howl|H h
+ Werewolf Packlord|humanoid|7.5|change shape; rend; call the pack|H f
+ Moon-Crowned Werewolf|humanoid|8.5|change at will; blood moon; rend|H f !stay yourself through a full moon
+names Newly Bitten^, Moon-Touched^, Werewolf^, Werewolf Prowler^, Red-Clawed Werewolf^, Werewolf Berserker^, Werewolf Packlord^, White Werewolf^, Werewolf Huntmaster^, Moon-Crowned Werewolf^, Werewolf King^, First of the Bitten^
+track Pelt|swift stealth|S
+ Wererat|humanoid|5.2|change shape; sneak; bite|H h
+ Weretiger|humanoid|7|change shape; pounce; claws|H h
+ Werebear|humanoid|9|change shape; strength; thick hide|H a
+names Skin-Changer^, Wererat^, Werefox^, Werecat^, Wereraven^, Wereboar^, Werepanther^, Weretiger^, Werestag^, Werebear^, Great Werebear^, Wearer of Every Skin^
+track Glimmer|swift caster|S
+ Pixie|winged-humanoid|1.2|glimmer dust; flit; tricks|H h
+ Fairy|winged-humanoid|2.5|sleep dust; vanish; tricks|H h
+ Fairy Knight|winged-humanoid|4.5|needle lance; glamour; flit|H a
+ Fairy Queen|winged-humanoid|5.6|summer court; glamour; wild magic|H a !keep a promise for a year and a day
+names Dewdrop Pixie^, Pixie^, Pixie Trickster^, Thistle Pixie^, Fairy^, Snowdrop Fairy^, Fairy Knight^, Ember Fairy^, Fairy Duelist^, Winter Fairy Queen^, Summer Fairy Queen^, Queen of the Hidden Court^
+track Velvet|caster stealth|S
+ Succubus|winged-humanoid|5.7|charm; dream walk; drain strength|H h
+ Nightmare Countess|winged-humanoid|6|dream walk; whip of shadow; charm|H f
+ Queen of Dreams|winged-humanoid|6.4|endless sleep; dream court; drain strength|H f
+names Whisper Imp^, Dream Thief^, Incubus^, Succubus^, Incubus Duelist^, Succubus Enchantress^, Incubus Knight^, Nightmare Countess^, Nightmare Duke^, Succubus Matriarch^, Lord of Sleepless Nights^, Queen of Dreams^
+track Legion|brute caster|S
+ Crow Demon|winged-humanoid|6.5|screech; dive; black feathers|H f
+ Chain Demon|humanoid|7.5|living chains; drag; iron hide|H f
+ Furnace Demon|winged-humanoid|11|heart of fire; burning blade; quake|H f
+ Prince of Cinders|winged-humanoid|13|command the legion; burning blade; gate|H f
+names Pit Runt^, Quill Demon^, Crow Demon^, Ram Demon^, Chain Demon^, Mantis Demon^, Boar Demon General^, Four-Armed Blademaster^, Furnace Demon^, Ash-Winged Tyrant^, Prince of Cinders^, The Tenth General^
+track Twain|brute tank|
+ Two-Headed Giant|humanoid|12|two clubs; never surprised; strength|H f
+ Two-Headed Warchief|humanoid|15|two clubs; argue with itself; quake|H f
+names Two-Headed Ogre^, Two-Headed Brute^, Two-Headed Giant^, Two-Headed Herder^, Two-Headed Shaman^, Two-Headed Frost Giant^, Two-Headed Warchief^, Two-Headed Fire Giant^, The Quarreling Kings^, Two-Headed Titan^, He Who Agrees With Himself^
+track Web|caster swift|
+ Webcursed Dark Elf|half-spider|8|webs; poison blade; walk on walls|H f
+ Webcursed Priestess|half-spider|9|curse; webs; summon spiders|H f
+names Webcursed Exile^, Webcursed Scout^, Webcursed Hunter^, Webcursed Blade^, Webcursed Mage^, Webcursed Priestess^, Webcursed Champion^, Webcursed Weaver^, Webcursed Oracle^, Webcursed Matriarch^, Bride of the Deep Web^
+track Thought|caster stealth|
+ Mind Thief|humanoid|6|steal a memory; mind lash; float|H f
+ Thought-Eater|humanoid|6.8|devour thoughts; puppet; mind lash|H f
+ Hollow Crown|humanoid|7.6|one mind, many bodies; silence; mind lash|H f
+names Forgetful Thing^, Mind Thief^, Memory Collector^, Whispering Mask^, Thought-Eater^, Thread-Puller^, Dream Surgeon^, Mind Lord^, The Quiet Choir^, Hollow Crown^, That Which Thinks For You^
+track Croak|brute caster|S
+ Riot Toad|humanoid|6|leap; tongue lash; claws|H f
+ Riot Toad Shaman|humanoid|7.5|chaos spells; croak of ruin; leap|H f
+ Lord of Riot|humanoid|10|rain of toads; change the rules; croak of ruin|H f
+names Riot Tadpole^, Green Riot Toad^, Riot Toad^, Blue Riot Toad^, Red Riot Toad^, Riot Toad Champion^, Riot Toad Shaman^, Gray Riot Toad^, Riot Toad Executioner^, Black Riot Toad^, Lord of Riot^, The Unruled^
+track Delve|brute tank|
+ Delver Grub|beast|3|dig; bite; hard shell|
+ Tunnel Breaker|beast|10|dazzling eyes; break stone; great claws|f
+ Mountain Eater|beast|16|break stone; quake; dazzling eyes|f
+names Delver Grub, Young Delver, Delver, Tunnel Breaker, Glint-Eyed Breaker, Iron Breaker, Crystal Breaker, Magma Breaker, Obsidian Breaker, Mountain Eater, Hollower of the World
+"""
+
 def slug(n):
     return re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 
