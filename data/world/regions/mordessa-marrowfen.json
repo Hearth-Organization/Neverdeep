@@ -67,19 +67,22 @@
   {"name": "new-market", "eye": [-3406, 558.5, 6.4], "look": [-3390, 642.5, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [-3622.5, 1635.0, 10], "look": [-3450, 2010, 95], "fov": 66},
-  {"name": "known-1", "lair": "Mira Dewdrop", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-1", "lair": "Mira Dewdrop", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "the Black Pools", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "lairs": [
   {"name": "Mudgullet", "kind": "reeds", "at": [-6800, 5600], "size": 1.1, "facing": 20, "folk": [["Bullfrog", 3], ["Lizardman Warrior", 7], ["Lizardman Spearmaster", 3], ["Swamp Champion", 2]]},
   {"name": "the Rot Garden", "kind": "graves", "at": [7800, 6400], "size": 1.1, "facing": -30, "folk": [["Ghoul", 4], ["Zombie", 7], ["Night Walker", 2], ["Bloated Zombie", 4], ["Plague Zombie", 3], ["Corpse Brute", 1]]},
   {"name": "the Fever Ring", "kind": "grove", "at": [-7600, -7800], "size": 1.1, "facing": 0, "folk": [["Spore Walker", 4], ["Mold Crawler", 5], ["Pitcher Maw", 2], ["Fungal Lord", 1], ["Rotwood", 2]]},
-  {"name": "the Tar Mothers", "kind": "pool", "at": [8200, -7600], "size": 1.0, "facing": 0, "folk": [["Gloom Slime", 4], ["Trap Ooze", 2], ["Tar Slime", 6], ["Night Gel", 3], ["Void Slime", 1]]}
+  {"name": "the Tar Mothers", "kind": "pool", "at": [8200, -7600], "size": 1.0, "facing": 0, "folk": [["Gloom Slime", 4], ["Trap Ooze", 2], ["Tar Slime", 6], ["Night Gel", 3], ["Void Slime", 1]]},
+  {"name": "the Black Pools", "kind": "den", "at": [-11088, 4036], "size": 1.1, "facing": -110, "folk": [["Riot Toad", 4], ["Red Riot Toad", 3], ["Riot Toad Shaman", 1], ["Black Riot Toad", 1]]}
  ],
  "wilds": [
   {"at": [2200, 10400], "radius": 1500, "folk": [["Swamp Frog", 6], ["Poison Frog", 5]]},
   {"at": [-11800, 800], "radius": 1500, "folk": [["Firefly Swarm", 3], ["Gnat Cloud", 3]]},
   {"at": [11600, 600], "radius": 1500, "folk": [["Pit Viper", 5], ["Giant Centipede", 2]]},
-  {"at": [1200, -11200], "radius": 1500, "folk": [["Plague Rat", 7], ["Rot Rat", 3]]}
+  {"at": [1200, -11200], "radius": 1500, "folk": [["Plague Rat", 7], ["Rot Rat", 3]]},
+  {"at": [10566, -6100], "radius": 1300, "folk": [["Riot Tadpole", 7], ["Green Riot Toad", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the Bog Bench", "kind": "egg:leaf-stop", "at": [4600, 3800], "size": 0.073, "facing": 0, "seed": 3, "folk": []},

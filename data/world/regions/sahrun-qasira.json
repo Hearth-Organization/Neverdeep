@@ -94,7 +94,8 @@
   {"name": "new-palace", "eye": [3359.5, 695.0, 10], "look": [3610, 1250, 95], "fov": 66},
   {"name": "known-1", "lair": "Dunstan Oakhide", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Bask the Champion", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "lair-5", "lair": "the Riddle Gate", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
+  {"name": "lair-5", "lair": "the Riddle Gate", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-6", "lair": "the Ram Gate", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the River Road", "points": [[1900, -17500], [2400, -12000], [1500, -7000], [2100, -2600], [3400, 1000], [2400, 6200], [1600, 9800], [1200, 17500]], "width": 26, "kind": "paved"},
@@ -120,7 +121,8 @@
   {"name": "Dustfang Camp", "kind": "warcamp", "at": [9600, 7800], "size": 1.0, "facing": -40, "folk": [["Hobgoblin", 7], ["Hell Scout", 2], ["Hob Soldier", 5], ["Bugbear", 2], ["Hobgoblin Warlord", 1]]},
   {"name": "the Tomb of the Ninth King", "kind": "graves", "at": [-10200, -8200], "size": 1.2, "facing": 20, "folk": [["Skeleton Mage", 3], ["Shambler", 4], ["Skeleton Warrior", 5], ["Bone Necromancer", 1], ["Grave Wraith", 2]]},
   {"name": "the Whispering Pillars", "kind": "ruin", "at": [8400, -9600], "size": 1.1, "facing": 0, "folk": [["Gust", 5], ["Wind Sprite", 3], ["Mud Golem", 3], ["Whirlwind", 1], ["Brick Golem", 2]]},
-  {"name": "the Riddle Gate", "kind": "ruin", "at": [-11276, 4104], "size": 1.4, "facing": -110, "folk": [["Lesser Sphinx", 2], ["Sphinx", 2], ["Sphinx Guardian", 1]]}
+  {"name": "the Riddle Gate", "kind": "ruin", "at": [-11276, 4104], "size": 1.4, "facing": -110, "folk": [["Lesser Sphinx", 2], ["Sphinx", 2], ["Sphinx Guardian", 1]]},
+  {"name": "the Ram Gate", "kind": "ruin", "at": [10566, -6100], "size": 1.2, "facing": 60, "folk": [["Pit Runt", 6], ["Quill Demon", 4], ["Ram Demon", 3], ["Mantis Demon", 1]]}
  ],
  "wilds": [
   {"at": [-5200, 11200], "radius": 1700, "folk": [["Sand Scorpion", 6], ["Spined Lizard", 4]]},

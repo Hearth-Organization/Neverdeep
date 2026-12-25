@@ -123,7 +123,8 @@
   {"at": [-1200, 11600], "radius": 1500, "folk": [["Spike Hare", 5], ["Horned Charger", 4]]},
   {"at": [9200, -800], "radius": 1300, "folk": [["Goblin Rider", 3], ["Pack Wolf", 4]]},
   {"at": [-13000, -5200], "radius": 1400, "folk": [["Giant Rat", 6], ["Rat Pack", 3]]},
-  {"at": [6800, -13600], "radius": 1400, "folk": [["Beetle", 5], ["Fire Ant", 7]]}
+  {"at": [6800, -13600], "radius": 1400, "folk": [["Beetle", 5], ["Fire Ant", 7]]},
+  {"at": [-11146, -3475], "radius": 1300, "folk": [["Red-Clawed Werewolf", 4], ["Werewolf Berserker", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the Pile of Swords", "kind": "egg:sword-field", "at": [2300, 8300], "size": 0.482, "facing": 0, "seed": 3, "folk": []},

@@ -116,7 +116,8 @@
   {"at": [-13000, 1400], "radius": 1500, "folk": [["Moon Rabbit", 8]]},
   {"at": [6400, 12800], "radius": 1500, "folk": [["Shrine Fox", 3], ["Ember Fox", 3]]},
   {"at": [-5200, 12600], "radius": 1500, "folk": [["Bee", 6], ["Moon Moth", 4]]},
-  {"at": [12800, 3400], "radius": 1200, "folk": [["Crab", 6], ["Shore Crab", 5]]}
+  {"at": [12800, 3400], "radius": 1200, "folk": [["Crab", 6], ["Shore Crab", 5]]},
+  {"at": [-9546, 7642], "radius": 1500, "folk": [["Fairy", 4], ["Werestag", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the Nest-Keeper", "kind": "egg:guardian", "at": [-11800, 6800], "size": 0.035, "facing": 30, "seed": 2, "folk": []},

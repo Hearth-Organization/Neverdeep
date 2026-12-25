@@ -154,7 +154,8 @@
   {"name": "known-2", "lair": "Old Temur Broom", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Saran Halfpost", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Batu Census", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "lair-6", "lair": "the Cliff Eyries", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
+  {"name": "lair-6", "lair": "the Cliff Eyries", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-7", "lair": "the Two-Mouthed Camp", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [],
  "tints": {"PaleStone": [0.68, 0.71, 0.64], "Slate": [0.75, 2.7, 2.6], "Stone": [0.86, 0.84, 0.76]},
@@ -164,7 +165,8 @@
   {"name": "the Riders Who Voted No", "kind": "graves", "at": [-5400, -11900], "size": 1.1, "facing": 0, "folk": [["Bone Wolf", 4], ["Ghost", 3], ["Skeleton Soldier", 6], ["Dullahan", 1], ["Headless Rider", 2]]},
   {"name": "the Moved Den", "kind": "den", "at": [12600, -12600], "size": 1.0, "facing": -30, "folk": [["Wolf Pup", 4], ["Hunting Wolf", 5], ["Pack Wolf", 4], ["Alpha Wolf", 1], ["Gale Runner", 1]]},
   {"name": "the Buzzing Peg", "kind": "hive", "at": [-6700, 8700], "size": 1.0, "facing": 30, "folk": [["Worker Bee", 7], ["Bumblebee", 6], ["War Hornet", 1], ["Hive Guard", 3], ["Hive Queen", 1]]},
-  {"name": "the Cliff Eyries", "kind": "den", "at": [8410, 6592], "size": 1.2, "facing": 128, "folk": [["Griffin Chick", 4], ["Griffin", 4], ["Cliff Griffin", 2], ["Golden Griffin", 1]]}
+  {"name": "the Cliff Eyries", "kind": "den", "at": [8410, 6592], "size": 1.2, "facing": 128, "folk": [["Griffin Chick", 4], ["Griffin", 4], ["Cliff Griffin", 2], ["Golden Griffin", 1]]},
+  {"name": "the Two-Mouthed Camp", "kind": "warcamp", "at": [-10910, -3771], "size": 1.4, "facing": -71, "folk": [["Two-Headed Giant", 2], ["Two-Headed Herder", 1], ["Two-Headed Shaman", 1]]}
  ],
  "wilds": [
   {"at": [8200, -600], "radius": 900, "folk": [["Jackalope", 6]]},

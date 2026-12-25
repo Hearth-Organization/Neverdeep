@@ -137,7 +137,8 @@
   {"name": "known-2", "lair": "Assessor Finn Mull", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Big Wynn Haller", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Ansel Moor", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-5", "lair": "Juniper Wick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-5", "lair": "Juniper Wick", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Howling Wood", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "tints": {"PaleStone": [0.82, 0.95, 1.08], "Slate": [1.23, 2.51, 2.85], "Stone": [0.93, 0.92, 0.87], "Timber": [2.72, 2.52, 2.19], "Terracotta": [1.15, 0.72, 0.55], "Plaster": [1.05, 0.96, 0.8]},
  "lairs": [
@@ -145,7 +146,8 @@
   {"name": "the Beavers' Betters", "kind": "reeds", "at": [7200, -11900], "size": 1.0, "facing": 70, "folk": [["Frog Warrior", 4], ["Bullfrog", 3], ["Frog Sage", 1], ["Frogman", 6]]},
   {"name": "Splinterjaw Den", "kind": "den", "at": [-12900, 9000], "size": 1.2, "facing": -20, "folk": [["Wolf Pup", 3], ["Hunting Wolf", 3], ["Pack Wolf", 6], ["Alpha Wolf", 1]]},
   {"name": "Woodlouse Hall", "kind": "hive", "at": [13900, 1600], "size": 1.1, "facing": 40, "folk": [["Rhino Beetle", 5], ["Stag Beetle", 5], ["Iron Beetle", 2], ["Beetle Knight", 1]]},
-  {"name": "the Timber Thieves", "kind": "warcamp", "at": [-6200, -11900], "size": 1.1, "facing": 20, "folk": [["Goblin", 7], ["Goblin Raider", 5], ["Goblin Hexer", 1], ["Goblin Warchief", 1], ["Ogre", 2]]}
+  {"name": "the Timber Thieves", "kind": "warcamp", "at": [-6200, -11900], "size": 1.1, "facing": 20, "folk": [["Goblin", 7], ["Goblin Raider", 5], ["Goblin Hexer", 1], ["Goblin Warchief", 1], ["Ogre", 2]]},
+  {"name": "the Howling Wood", "kind": "den", "at": [-9359, -6350], "size": 1.1, "facing": -56, "folk": [["Newly Bitten", 4], ["Werewolf", 5], ["Werewolf Prowler", 3], ["Werewolf Packlord", 1]]}
  ],
  "wilds": [
   {"at": [-13900, -13500], "radius": 1500, "folk": [["Young Wolf", 3], ["Grey Wolf", 5]]},

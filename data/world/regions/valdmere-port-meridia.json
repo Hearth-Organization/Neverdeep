@@ -150,7 +150,8 @@
   {"at": [-11200, 5200], "radius": 1500, "folk": [["Horned Rabbit", 7], ["Red Fox", 3]]},
   {"at": [3400, 9600], "radius": 1400, "folk": [["Slime", 7], ["Twin Slime", 4]]},
   {"at": [10600, 11600], "radius": 1500, "folk": [["Grey Wolf", 5]]},
-  {"at": [-2600, 13200], "radius": 1500, "folk": [["Beetle", 5], ["Bumblebee", 6]]}
+  {"at": [-2600, 13200], "radius": 1500, "folk": [["Beetle", 5], ["Bumblebee", 6]]},
+  {"at": [6100, 9766], "radius": 1300, "folk": [["Skin-Changer", 3], ["Wereraven", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the Hat on the Post", "kind": "egg:sun-hat", "at": [-5200, -1600], "size": 0.014, "facing": 0, "seed": 1, "folk": []},

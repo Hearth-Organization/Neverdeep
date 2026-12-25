@@ -119,7 +119,8 @@
   {"at": [-12800, 600], "radius": 1700, "folk": [["Horned Beast", 4], ["Thunder Horn", 2]]},
   {"at": [12600, 1200], "radius": 1600, "folk": [["Jackalope", 6]]},
   {"at": [1800, 12200], "radius": 1500, "folk": [["Wind Sprite", 5], ["Harpy Fledgling", 4]]},
-  {"at": [6250, 10825], "radius": 1700, "folk": [["Pegasus Foal", 3], ["Pegasus", 4], ["Storm Pegasus", 1]], "legend": true}
+  {"at": [6250, 10825], "radius": 1700, "folk": [["Pegasus Foal", 3], ["Pegasus", 4], ["Storm Pegasus", 1]], "legend": true},
+  {"at": [-12110, 3171], "radius": 1500, "folk": [["Werepanther", 3], ["Weretiger", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the Hundred Floors", "kind": "egg:hundred-floors", "at": [6200, -7400], "size": 0.864, "facing": 0, "seed": 1, "folk": []},

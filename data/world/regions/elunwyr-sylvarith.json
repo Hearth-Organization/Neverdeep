@@ -91,7 +91,8 @@
   {"name": "new-palace", "eye": [-327.5, -325.0, 10], "look": [-90, 200, 95], "fov": 66},
   {"name": "known-1", "lair": "Ysel Fernwhile", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-2", "lair": "Rask Nowhere", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-3", "lair": "Mei Underleaf", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-3", "lair": "Mei Underleaf", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Summer Court", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Silver Way", "points": [[0, 0], [-700, 2600], [500, 4600], [800, 5000]], "width": 26, "kind": "paved"},
@@ -116,13 +117,15 @@
   {"name": "the Silkveil", "kind": "web", "at": [10400, 8800], "size": 1.2, "facing": -40, "folk": [["Silk Spider", 6], ["Weaver Spider", 4], ["Phase Spider", 3], ["Arachne", 1]]},
   {"name": "the Fallen Observatory", "kind": "ruin", "at": [-11600, -4600], "size": 1.0, "facing": 60, "folk": [["Living Book", 4], ["Glow Wisp", 6], ["Spellbook", 2], ["Rune Golem", 2], ["Arcane Golem", 2]]},
   {"name": "Moonfox Barrow", "kind": "den", "at": [6800, -11800], "size": 1.0, "facing": 0, "folk": [["Fox Fire Kit", 5], ["Four-Tail", 2], ["Kitsune", 1], ["Moon Fox", 3], ["Fox Priestess", 1], ["Shrine Keeper", 2], ["Fox Sage", 1]]},
-  {"name": "the Mothlight Ring", "kind": "grove", "at": [-3400, -13200], "size": 1.0, "facing": 0, "folk": [["Glowcap", 6], ["Glowcap Colony", 2], ["Lamp Moth", 6], ["Moon Moth", 3]]}
+  {"name": "the Mothlight Ring", "kind": "grove", "at": [-3400, -13200], "size": 1.0, "facing": 0, "folk": [["Glowcap", 6], ["Glowcap Colony", 2], ["Lamp Moth", 6], ["Moon Moth", 3]]},
+  {"name": "the Summer Court", "kind": "grove", "at": [5900, 10219], "size": 1.2, "facing": 150, "folk": [["Pixie", 5], ["Pixie Trickster", 3], ["Fairy", 6], ["Fairy Knight", 3], ["Fairy Duelist", 1], ["Summer Fairy Queen", 1]]}
  ],
  "wilds": [
   {"at": [-6200, 11800], "radius": 1600, "folk": [["Moon Hare", 8], ["Silver Hare", 4]]},
   {"at": [9200, -6800], "radius": 1600, "folk": [["Blossom Sprite", 5], ["Leaf Sprite", 5]]},
   {"at": [-12800, 2200], "radius": 1500, "folk": [["Sapling", 5], ["Twig Walker", 3], ["Young Tree", 2]]},
-  {"at": [12400, 3600], "radius": 1500, "folk": [["Spirit Lights", 5], ["Fox Spirit", 4]]}
+  {"at": [12400, 3600], "radius": 1500, "folk": [["Spirit Lights", 5], ["Fox Spirit", 4]]},
+  {"at": [-7842, -9346], "radius": 1500, "folk": [["Dewdrop Pixie", 6], ["Pixie", 5]], "legend": true}
  ],
  "eggs": [
   {"name": "the Waiting Bench", "kind": "egg:leaf-stop", "at": [-6800, 3600], "size": 0.073, "facing": 0, "seed": 1, "folk": []},

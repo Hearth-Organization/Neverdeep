@@ -55,6 +55,54 @@ MAZES = {
 "cinder-maw-floor-3": (24, ["Three-Headed Hound 1", "Plague Chimera 1"], "nobody has counted the heads and come back"),
 }
 
+# the more old tales (werewolves, fairies, demons...), beside the legends above
+TALES = {
+"valdmere-ashford": ([("the Howling Wood", "den", 210, 11500, 1.1, "Werewolf 5, Werewolf Prowler 3, Newly Bitten 4, Werewolf Packlord 1")], []),
+"valdmere-thornbridge": ([], [(300, 11800, 1300, "Newly Bitten 3, Werewolf 3, Skin-Changer 2")]),
+"valdmere-silvermere": ([], [(110, 12000, 1500, "Fairy 5, Pixie 6, Thistle Pixie 3, Fairy Knight 1")]),
+"valdmere-saltgate": ([], [(240, 12000, 1300, "Wererat 5, Werecat 3")]),
+"valdmere-port-meridia": ([], [(60, 12200, 1300, "Wereraven 4, Skin-Changer 3")]),
+"valdmere-greywatch": ([("the Quarrel Stones", "warcamp", 200, 12000, 1.4, "Two-Headed Ogre 2, Two-Headed Brute 1, Two-Headed Giant 1")], []),
+"valdmere-varenhold": ([], [(200, 12800, 1300, "Newly Bitten 2, Moon-Touched 2, Werewolf 2")]),
+"aurelan-aerith": ([], [(170, 12500, 1500, "Weretiger 3, Werepanther 3")]),
+"aurelan-old-windholt": ([("the Two-Mouthed Camp", "warcamp", 190, 12500, 1.4, "Two-Headed Giant 2, Two-Headed Herder 1, Two-Headed Shaman 1")], []),
+"elunwyr-sylvarith": ([("the Summer Court", "grove", 60, 11800, 1.2, "Fairy 6, Pixie 5, Pixie Trickster 3, Fairy Knight 3, Fairy Duelist 1, Summer Fairy Queen 1")], [(230, 12200, 1500, "Dewdrop Pixie 6, Pixie 5")]),
+"elunwyr-aelindor": ([], [(140, 12200, 1500, "Werestag 4, Fairy 4")]),
+"elunwyr-thornwood": ([("the Hidden Court", "grove", 340, 12200, 1.1, "Thistle Pixie 6, Ember Fairy 3, Fairy Duelist 2, Queen of the Hidden Court 1")], []),
+"elunwyr-khazrun": ([("the Broken Seam", "pit", 120, 12000, 1.3, "Delver 4, Young Delver 5, Tunnel Breaker 2, Iron Breaker 1")], []),
+"hrimgard-dragonspire": ([("the Winter Court", "grove", 300, 12200, 1.1, "Snowdrop Fairy 6, Fairy Knight 2, Winter Fairy Queen 1")], []),
+"hrimgard-skarnheim": ([("the White Pack", "den", 30, 12200, 1.2, "Werewolf 4, White Werewolf 1, Werewolf Berserker 2")], [(260, 12500, 1500, "Werebear 3")]),
+"hrimgard-frostgate": ([], [(60, 12500, 1300, "Two-Headed Frost Giant 1, Two-Headed Brute 1")]),
+"kaelthos-saltreach": ([("the Riot Pools", "den", 80, 11800, 1.1, "Riot Toad 4, Green Riot Toad 5, Riot Tadpole 6, Riot Toad Champion 1")], []),
+"kaelthos-verdant-ruins": ([], [(200, 12500, 1500, "Weretiger 3, Werecat 4, Wereboar 2")]),
+"kaelthos-corallis": ([], [(130, 12000, 1300, "Green Riot Toad 4, Riot Tadpole 6")]),
+"sahrun-qasira": ([("the Ram Gate", "ruin", 330, 12200, 1.2, "Ram Demon 3, Quill Demon 4, Pit Runt 6, Mantis Demon 1")], []),
+"mordessa-cinderhold": ([("the Furnace Yard", "stockade", 70, 11800, 1.3, "Pit Runt 7, Chain Demon 3, Boar Demon General 1, Furnace Demon 1")], [(210, 12200, 1500, "Quill Demon 5, Crow Demon 4")]),
+"mordessa-nyxmoor": ([("the Sleepless House", "ruin", 50, 11800, 1.2, "Dream Thief 4, Incubus 3, Succubus 3, Incubus Knight 2, Nightmare Countess 1")], [(280, 12200, 1300, "Crow Demon 5, Whisper Imp 5")]),
+"mordessa-azharoth": ([("the Legion's Ground", "stockade", 20, 12500, 1.4, "Chain Demon 4, Ram Demon 4, Pit Runt 8, Four-Armed Blademaster 1, Ash-Winged Tyrant 1")], []),
+"mordessa-marrowfen": ([("the Black Pools", "den", 160, 11800, 1.1, "Riot Toad 4, Red Riot Toad 3, Riot Toad Shaman 1, Black Riot Toad 1")], [(330, 12200, 1300, "Riot Tadpole 7, Green Riot Toad 4")]),
+"mordessa-vel-morrah": ([], [(90, 12500, 1300, "Webcursed Scout 3, Webcursed Hunter 2, Webcursed Exile 3")]),
+"mordessa-gorgrath": ([], [(200, 12500, 1300, "Werewolf Berserker 2, Red-Clawed Werewolf 4")]),
+}
+MAZES.update({
+"neverdeep-floor-3": (20, ["Riot Tadpole 2", "Green Riot Toad 1"], "croaking, and then laughing"),
+"neverdeep-floor-6": (16, ["Webcursed Exile 1", "Webcursed Scout 2"], "silver thread across the way at the height of a throat"),
+"neverdeep-floor-7": (18, ["Forgetful Thing 1", "Mind Thief 1"], "what were you looking for?"),
+"neverdeep-floor-9": (16, ["Webcursed Blade 2", "Webcursed Priestess 1, Webcursed Hunter 2"], "eight legs and one long shadow"),
+"neverdeep-floor-10": (18, ["Memory Collector 1", "Whispering Mask 1, Mind Thief 1"], "it knows your name already"),
+"neverdeep-floor-12": (18, ["Thought-Eater 1", "Thread-Puller 1, Whispering Mask 1"], "the room is full of people standing very still"),
+"neverdeep-floor-14": (22, ["Mind Lord 1", "Hollow Crown 1", "Webcursed Matriarch 1, Webcursed Champion 2"], "somebody is thinking, very loudly"),
+"rootdeep-floor-1": (18, ["Delver Grub 3", "Young Delver 2"], "the floor hums"),
+"rootdeep-floor-2": (16, ["Delver 1, Young Delver 1", "Tunnel Breaker 1"], "a tunnel that wasn't here yesterday"),
+"rootdeep-floor-3": (20, ["Crystal Breaker 1", "Glint-Eyed Breaker 1, Delver 2"], "four lights, very close together"),
+"undersky-floor-1": (20, ["Riot Toad 2", "Blue Riot Toad 1, Green Riot Toad 2"], "the rules in this room are not the usual ones"),
+"undersky-floor-2": (22, ["Gray Riot Toad 1", "Riot Toad Executioner 1"], "a court with no judge and a great many verdicts"),
+"cinder-maw-floor-1": (18, ["Pit Runt 3", "Quill Demon 1, Pit Runt 2"], "small hot footprints"),
+})
+for k, (l, w) in TALES.items():
+    a = LAND.get(k, ([], []))
+    LAND[k] = (a[0] + l, a[1] + w)
+
 def mazes():
     n = 0
     for name, (every, whos, what) in MAZES.items():
@@ -133,7 +181,7 @@ def main():
             d["wilds"].append({"at": at, "radius": wide, "folk": folk(who), "legend": True})
             n += sum(c for _, c in folk(who))
         p.write_text(written(d))
-    print(f"{sum(len(v[0]) for v in LAND.values())} lairs and {sum(len(v[1]) for v in LAND.values())} herds, {n} of the old legends in {len(LAND)} regions")
+    print(f"{sum(len(v[0]) for v in LAND.values())} lairs and {sum(len(v[1]) for v in LAND.values())} herds, {n} of the old legends and tales in {len(LAND)} regions")
     mazes()
 
 if __name__ == "__main__":

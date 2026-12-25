@@ -158,7 +158,8 @@
   {"at": [10900, -6300], "radius": 1400, "folk": [["Beetle", 4], ["Locust", 7]]},
   {"at": [6900, 13600], "radius": 1400, "folk": [["Bee", 6], ["Sprout", 3], ["Honey Bee", 5]]},
   {"at": [-13500, -14300], "radius": 1300, "folk": [["Young Wolf", 3], ["Grey Wolf", 5]]},
-  {"at": [12546, 5475], "radius": 1600, "folk": [["Centaur Runner", 5], ["Centaur Lancer", 2]], "legend": true}
+  {"at": [12546, 5475], "radius": 1600, "folk": [["Centaur Runner", 5], ["Centaur Lancer", 2]], "legend": true},
+  {"at": [5900, -10219], "radius": 1300, "folk": [["Skin-Changer", 2], ["Newly Bitten", 3], ["Werewolf", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the House That Followed the Harvest", "kind": "egg:walking-house", "at": [-9500, -13100], "size": 0.179, "facing": -20, "seed": 3, "folk": []},

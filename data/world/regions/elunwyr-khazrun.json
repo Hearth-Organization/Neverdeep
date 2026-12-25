@@ -91,7 +91,8 @@
   {"name": "known-7", "lair": "Petra Hollow", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-8", "lair": "Wisp Aldane", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-9", "lair": "Coral Finch", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-10", "lair": "Odo Sting", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-10", "lair": "Odo Sting", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Broken Seam", "eye": [-45, -155, 39], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Hold Road", "points": [[0, 8400], [200, 6400], [400, 4500], [1000, 1600], [800, -1800], [1600, -6000], [900, -10400], [1400, -13800], [1000, -17500]], "width": 22, "kind": "paved"},
@@ -112,7 +113,8 @@
   {"name": "the Ironback Pit", "kind": "hive", "at": [8600, 5200], "size": 1.1, "facing": -30, "folk": [["Rhino Beetle", 4], ["Stag Beetle", 4], ["Iron Beetle", 5], ["Goliath Beetle", 1]]},
   {"name": "Grumblestone", "kind": "warcamp", "at": [-9800, -9600], "size": 1.1, "facing": 45, "folk": [["Orc Brawler", 6], ["Ogre", 4], ["Ogre Brute", 2], ["Troll", 3], ["Stone Troll", 1]]},
   {"name": "the Quarrymen", "kind": "ruin", "at": [9400, -8200], "size": 1.0, "facing": 0, "folk": [["Pebble", 6], ["Rock Sprite", 4], ["Boulder", 2], ["Stone Golem", 2], ["Granite Golem", 1]]},
-  {"name": "the Coalbat Den", "kind": "den", "at": [-3800, -13200], "size": 1.0, "facing": 20, "folk": [["Cave Bat", 7], ["Fang Bat", 4], ["Giant Bat", 3], ["Storm Bat", 1]]}
+  {"name": "the Coalbat Den", "kind": "den", "at": [-3800, -13200], "size": 1.0, "facing": 20, "folk": [["Cave Bat", 7], ["Fang Bat", 4], ["Giant Bat", 3], ["Storm Bat", 1]]},
+  {"name": "the Broken Seam", "kind": "pit", "at": [-6000, 10392], "size": 1.3, "facing": -150, "folk": [["Young Delver", 5], ["Delver", 4], ["Tunnel Breaker", 2], ["Iron Breaker", 1]]}
  ],
  "wilds": [
   {"at": [5200, -3800], "radius": 1500, "folk": [["Rock Lizard", 6], ["Monitor Lizard", 3]]},

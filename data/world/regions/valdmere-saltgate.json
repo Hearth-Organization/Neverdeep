@@ -232,7 +232,8 @@
   {"at": [-3600, 8200], "radius": 1400, "folk": [["Rock Lizard", 4], ["Spined Lizard", 5]]},
   {"at": [12900, -12200], "radius": 1400, "folk": [["Horned Rabbit", 5], ["Jackalope", 6]]},
   {"at": [-14100, -8900], "radius": 1200, "folk": [["Shore Crab", 7]]},
-  {"at": [-900, 13300], "radius": 1500, "folk": [["Sand Scorpion", 3], ["Dust Moth", 5]]}
+  {"at": [-900, 13300], "radius": 1500, "folk": [["Sand Scorpion", 3], ["Dust Moth", 5]]},
+  {"at": [-4400, -11592], "radius": 1300, "folk": [["Wererat", 5], ["Werecat", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the Brine Baths", "kind": "egg:bath-house", "at": [-13100, 5900], "size": 0.532, "facing": 150, "seed": 3, "folk": [["Bubble Slime", 3], ["Frogman", 1]]},

@@ -130,7 +130,8 @@
   {"name": "known-2", "lair": "Tolli Underbreath", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-3", "lair": "Bram Featherhammer", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Skadi Tally", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "lair-6", "lair": "the Shaggy Pass", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
+  {"name": "lair-6", "lair": "the Shaggy Pass", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-7", "lair": "the Winter Court", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [],
  "tints": {"PaleStone": [0.21, 0.24, 0.32], "Slate": [3.1, 5.2, 5.6]},
@@ -140,7 +141,8 @@
   {"name": "the Loud Men's Rest", "kind": "graves", "at": [-12600, -5000], "size": 1.0, "facing": 20, "folk": [["Shrieker", 4], ["Wailing Spirit", 3], ["Banshee", 2], ["Skeleton Soldier", 5], ["Grave Banshee", 1]]},
   {"name": "the Blue Chapel", "kind": "ruin", "at": [-9100, 7400], "size": 1.0, "facing": 0, "folk": [["Frost Mote", 5], ["Snowflake Spirit", 5], ["Glacier Spirit", 1], ["Snow Maiden", 2], ["Ice Witch", 1]]},
   {"name": "Big Hrod's Quiet Camp", "kind": "warcamp", "at": [13200, -13200], "size": 1.1, "facing": -45, "folk": [["Orc Raider", 5], ["Orc Warrior", 5], ["Troll", 2], ["Stone Troll", 1], ["Frost Giant", 2]]},
-  {"name": "the Shaggy Pass", "kind": "den", "at": [-2084, 11818], "size": 1.4, "facing": -170, "folk": [["Yeti", 3], ["Yeti Hunter", 4], ["Avalanche Yeti", 1], ["Yeti Shaman", 1]]}
+  {"name": "the Shaggy Pass", "kind": "den", "at": [-2084, 11818], "size": 1.4, "facing": -170, "folk": [["Yeti", 3], ["Yeti Hunter", 4], ["Avalanche Yeti", 1], ["Yeti Shaman", 1]]},
+  {"name": "the Winter Court", "kind": "grove", "at": [5900, -10766], "size": 1.1, "facing": 29, "folk": [["Snowdrop Fairy", 6], ["Fairy Knight", 2], ["Winter Fairy Queen", 1]]}
  ],
  "wilds": [
   {"at": [6900, -6100], "radius": 1300, "folk": [["Snow Hare", 8], ["Frost Hare", 4]]},

@@ -94,7 +94,8 @@
   {"name": "new-palace", "eye": [-329.0, 770.0, 10], "look": [-150, 1160, 95], "fov": 66},
   {"name": "new-basin", "eye": [-909.9999999999999, -1076.0, 30], "look": [325.0, 184.9999999999999, 100], "fov": 58},
   {"name": "known-1", "lair": "Captain Sable Finn", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-2", "lair": "Little Rook", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-2", "lair": "Little Rook", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "the Riot Pools", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46}
  ],
  "stacks": [
   {"name": "the Teeth", "at": [-1800, -9900], "radius": 160, "height": 190},
@@ -123,7 +124,8 @@
   {"name": "Deadman's Berth", "kind": "wreck", "at": [6800, -1400], "size": 1.0, "facing": 0, "folk": [["Rock Crab", 4], ["Skeleton", 6], ["Rattling Bones", 4], ["Skeleton Guard", 3], ["Phantom Lancer", 1]]},
   {"name": "the Tangle's Heart", "kind": "web", "at": [7600, 8600], "size": 1.1, "facing": -30, "folk": [["Jumping Spider", 4], ["Wolf Spider", 6], ["Trapdoor Spider", 2], ["Black Widow", 1]]},
   {"name": "Snapjaw Reeds", "kind": "reeds", "at": [-7200, 7800], "size": 1.0, "facing": 20, "folk": [["Lizardman Hunter", 7], ["Lizardman Warrior", 4], ["Lizardman Spearmaster", 2], ["Swamp Champion", 1]]},
-  {"name": "the Parrot-Feather Stockade", "kind": "stockade", "at": [2600, 11400], "size": 1.0, "facing": 0, "folk": [["Goblin", 7], ["Goblin Raider", 5], ["Goblin Hexer", 2], ["Goblin Lord", 1]]}
+  {"name": "the Parrot-Feather Stockade", "kind": "stockade", "at": [2600, 11400], "size": 1.0, "facing": 0, "folk": [["Goblin", 7], ["Goblin Raider", 5], ["Goblin Hexer", 2], ["Goblin Lord", 1]]},
+  {"name": "the Riot Pools", "kind": "den", "at": [449, 12221], "size": 1.1, "facing": 178, "folk": [["Riot Tadpole", 6], ["Green Riot Toad", 5], ["Riot Toad", 4], ["Riot Toad Champion", 1]]}
  ],
  "wilds": [
   {"at": [9800, 3600], "radius": 1300, "folk": [["Gecko", 6], ["Chameleon", 3], ["Poison Frog", 4]]},

@@ -301,7 +301,8 @@
   {"at": [-10800, 9000], "radius": 1300, "folk": [["Gecko", 6], ["Chameleon", 4]]},
   {"at": [9000, -12600], "radius": 1300, "folk": [["Dragonfly", 5], ["Poison Frog", 4]]},
   {"at": [-4300, -13400], "radius": 1000, "folk": [["Bee", 6], ["Beetle", 5]]},
-  {"at": [-10900, -8200], "radius": 1200, "folk": [["Grass Snake", 5], ["Needle Wing", 3]]}
+  {"at": [-10900, -8200], "radius": 1200, "folk": [["Grass Snake", 5], ["Needle Wing", 3]]},
+  {"at": [-11746, -4275], "radius": 1500, "folk": [["Werecat", 4], ["Wereboar", 2], ["Weretiger", 3]], "legend": true}
  ],
  "eggs": [
   {"name": "the Ball Court", "kind": "egg:arena", "at": [-3000, 13000], "size": 1.329, "facing": 0, "seed": 2, "folk": []},

@@ -125,7 +125,8 @@
   {"at": [3600, 4200], "radius": 1200, "folk": [["Gecko", 6], ["Chameleon", 4]]},
   {"at": [-12200, 200], "radius": 1000, "folk": [["Shore Crab", 7]]},
   {"at": [1200, 7000], "radius": 900, "folk": [["Bee", 6], ["Dragonfly", 5]]},
-  {"at": [9800, -4600], "radius": 700, "folk": [["Crab", 6]]}
+  {"at": [9800, -4600], "radius": 700, "folk": [["Crab", 6]]},
+  {"at": [-7713, 9193], "radius": 1300, "folk": [["Riot Tadpole", 6], ["Green Riot Toad", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the Lamplit Baths", "kind": "egg:bath-house", "at": [-3800, 5200], "size": 0.532, "facing": 0, "seed": 1, "folk": [["Lantern Spirit", 3], ["Frogman", 2]]},

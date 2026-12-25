@@ -115,7 +115,8 @@
   {"at": [4600, -5400], "radius": 1600, "folk": [["Snow Hare", 8], ["Frost Hare", 5]]},
   {"at": [-12600, -3200], "radius": 1600, "folk": [["Dire Wolf", 5]]},
   {"at": [12600, 5200], "radius": 1500, "folk": [["Horned Beast", 4], ["Crag Horn", 2]]},
-  {"at": [-2600, -13200], "radius": 1500, "folk": [["Young Wolf", 3], ["Snow Hare", 6]]}
+  {"at": [-2600, -13200], "radius": 1500, "folk": [["Young Wolf", 3], ["Snow Hare", 6]]},
+  {"at": [6250, 11825], "radius": 1300, "folk": [["Two-Headed Brute", 1], ["Two-Headed Frost Giant", 1]], "legend": true}
  ],
  "eggs": [
   {"name": "the Kicked Wall", "kind": "egg:kicked-wall", "at": [6200, 9800], "size": 1.329, "facing": 0, "seed": 1, "folk": []},

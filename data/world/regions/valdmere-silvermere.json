@@ -132,7 +132,8 @@
   {"at": [-6000, -12000], "radius": 1500, "folk": [["Swamp Frog", 6], ["Giant Frog", 2]]},
   {"at": [6800, 11200], "radius": 1500, "folk": [["Horned Rabbit", 8], ["Snow Hare", 4]]},
   {"at": [-12600, 200], "radius": 1500, "folk": [["Pack Wolf", 6]]},
-  {"at": [2600, -13000], "radius": 1300, "folk": [["Moth", 5], ["Firefly", 6]]}
+  {"at": [2600, -13000], "radius": 1300, "folk": [["Moth", 5], ["Firefly", 6]]},
+  {"at": [-4904, 10076], "radius": 1500, "folk": [["Pixie", 6], ["Thistle Pixie", 3], ["Fairy", 5], ["Fairy Knight", 1]], "legend": true}
  ],
  "eggs": [
   {"name": "the Silver Baths", "kind": "egg:hot-spring", "at": [6400, -5600], "size": 0.109, "facing": 0, "seed": 1, "folk": [["Slime", 3], ["Bubble Slime", 1]]},

@@ -152,7 +152,8 @@
   {"at": [-12200, 1200], "radius": 1600, "folk": [["Horned Rabbit", 6], ["Grey Wolf", 5]]},
   {"at": [1500, 9600], "radius": 1500, "folk": [["Bee", 5], ["Sprout", 4], ["Honey Bee", 5]]},
   {"at": [6000, 12000], "radius": 1500, "folk": [["Spike Hare", 6], ["Horned Charger", 4]]},
-  {"at": [11025, -6050], "radius": 1300, "folk": [["Unicorn Foal", 2], ["Unicorn", 3]], "legend": true}
+  {"at": [11025, -6050], "radius": 1300, "folk": [["Unicorn Foal", 2], ["Unicorn", 3]], "legend": true},
+  {"at": [-12028, -4378], "radius": 1300, "folk": [["Newly Bitten", 2], ["Moon-Touched", 2], ["Werewolf", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the Sleeping House", "kind": "egg:walking-house", "at": [9200, -6900], "size": 0.179, "facing": 20, "seed": 1, "folk": []},

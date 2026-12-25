@@ -95,7 +95,8 @@
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [2090.0, 2700.0, 10], "look": [2360, 3300, 95], "fov": 66},
   {"name": "known-1", "lair": "Alba of the First Floor", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "known-2", "lair": "Demiter Coil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-2", "lair": "Demiter Coil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-6", "lair": "the Sleepless House", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46}
  ],
  "roads_before": [
   {"name": "the Road of Chains", "points": [[-17000, 2400], [-12000, 1600], [-8600, 1900], [-6000, 1700], [-2600, 2300], [1200, 2600], [2600, 3100]], "width": 30, "kind": "paved"},
@@ -122,13 +123,15 @@
   {"name": "the Eyeless Pit", "kind": "pit", "at": [9400, 7200], "size": 1.1, "facing": -30, "folk": [["Peeper", 5], ["Imp", 4], ["Watcher Eye", 4], ["Evil Eye", 3], ["Gazer", 1]]},
   {"name": "the Widow's Parlor", "kind": "web", "at": [-10400, -6800], "size": 1.2, "facing": 60, "folk": [["Spider", 6], ["Dark Elf", 3], ["Dark Elf Scout", 2], ["Spider Knight", 1], ["Black Widow", 2], ["Widow Spider", 5], ["Widow Matriarch", 1]]},
   {"name": "the Crimson Court", "kind": "ruin", "at": [12000, -2600], "size": 1.2, "facing": 0, "folk": [["Fledgling Vampire", 3], ["Vampire Knight", 2], ["Vampire Duke", 1], ["Vampire Noble", 2], ["Vampire Baron", 1], ["Vampire", 3]]},
-  {"name": "Gnawbone", "kind": "warren", "at": [8800, -9400], "size": 1.1, "facing": -20, "folk": [["Plague Rat", 6], ["Ratkin", 6], ["Ratkin Thief", 4], ["Ratkin Plaguebearer", 2], ["Ratkin Lord", 1]]}
+  {"name": "Gnawbone", "kind": "warren", "at": [8800, -9400], "size": 1.1, "facing": -20, "folk": [["Plague Rat", 6], ["Ratkin", 6], ["Ratkin Thief", 4], ["Ratkin Plaguebearer", 2], ["Ratkin Lord", 1]]},
+  {"name": "the Sleepless House", "kind": "ruin", "at": [7585, 9039], "size": 1.2, "facing": 140, "folk": [["Dream Thief", 4], ["Incubus", 3], ["Succubus", 3], ["Incubus Knight", 2], ["Nightmare Countess", 1]]}
  ],
  "wilds": [
   {"at": [3400, 11200], "radius": 1500, "folk": [["Shadow Wolf", 5], ["Dusk Stalker", 1]]},
   {"at": [-3200, -11800], "radius": 1500, "folk": [["Night Moth", 5], ["Ghost Moth", 3]]},
   {"at": [12800, 400], "radius": 1500, "folk": [["Shadow", 5], ["Long Shadow", 3]]},
-  {"at": [-13000, 11400], "radius": 1300, "folk": [["Vampire Bat", 5], ["Giant Bat", 5]]}
+  {"at": [-13000, 11400], "radius": 1300, "folk": [["Vampire Bat", 5], ["Giant Bat", 5]]},
+  {"at": [2119, -12015], "radius": 1300, "folk": [["Whisper Imp", 5], ["Crow Demon", 5]], "legend": true}
  ],
  "eggs": [
   {"name": "the Black Mausoleum", "kind": "egg:mausoleum", "at": [5600, -5800], "size": 0.864, "facing": 0, "seed": 2, "folk": [["Bone Knight", 2], ["Death Knight", 1]]},

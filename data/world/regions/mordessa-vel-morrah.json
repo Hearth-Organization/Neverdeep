@@ -96,7 +96,8 @@
   {"at": [-7600, -11600], "radius": 1500, "folk": [["Bone Hound", 5], ["Bone Wolf", 2]]},
   {"at": [1800, -15900], "radius": 1200, "folk": [["Night Moth", 6], ["Ghost Moth", 3]]},
   {"at": [-12800, 1200], "radius": 1400, "folk": [["Frost Hare", 7], ["Shadow Wolf", 3]]},
-  {"at": [5200, -2600], "radius": 1300, "folk": [["Blood Bat", 7], ["Bat Familiar", 3]]}
+  {"at": [5200, -2600], "radius": 1300, "folk": [["Blood Bat", 7], ["Bat Familiar", 3]]},
+  {"at": [0, 12500], "radius": 1300, "folk": [["Webcursed Exile", 3], ["Webcursed Scout", 3], ["Webcursed Hunter", 2]], "legend": true}
  ],
  "eggs": [
   {"name": "the Blushing Spring", "kind": "egg:hot-spring", "at": [-4600, 5600], "size": 0.109, "facing": 0, "seed": 6, "folk": [["Bat Familiar", 2]]},

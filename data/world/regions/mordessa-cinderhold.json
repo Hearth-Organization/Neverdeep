@@ -77,7 +77,8 @@
   {"name": "new-market", "eye": [-3006, -772.5999999999999, 6.4], "look": [-2990, -688.5999999999999, 14], "fov": 62},
   {"name": "new-street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
   {"name": "new-palace", "eye": [-3221.0, 640.0, 10], "look": [-2990, 1150, 95], "fov": 66},
-  {"name": "known-1", "lair": "Great Lady Vermil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+  {"name": "known-1", "lair": "Great Lady Vermil", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "lair-5", "lair": "the Furnace Yard", "eye": [-45, -155, 39], "look": [0, 6, 5], "fov": 46}
  ],
  "falls": [
   {"name": "the Furnace Fall", "from": [6300, 6140], "to": [5990, 5840], "width": 200, "lava": true}
@@ -101,13 +102,15 @@
   {"name": "the Brimstone Stair", "kind": "pit", "at": [8200, 5600], "size": 1.2, "facing": -40, "folk": [["Imp", 7], ["Fire Imp", 5], ["Lesser Demon", 3], ["Hell Scout", 2], ["Brimstone Knight", 1], ["Demon", 3], ["Archdemon", 1], ["Demon Knight", 1]]},
   {"name": "the Slag Nest", "kind": "hoard", "at": [-10200, 8600], "size": 1.1, "facing": 30, "folk": [["Fire Newt", 4], ["Lava Newt", 5], ["Magma Salamander", 3], ["Magma Drake", 1]]},
   {"name": "Cinderjaw Warcamp", "kind": "warcamp", "at": [9800, -4200], "size": 1.2, "facing": -70, "folk": [["Blood Shaman", 2], ["Orc Warrior", 6], ["Orc Berserker", 5], ["Orc High Warlord", 1], ["Red Oni", 1]]},
-  {"name": "the Boiling Pools", "kind": "pool", "at": [-9600, -7200], "size": 1.0, "facing": 0, "folk": [["Ember", 6], ["Bile Slime", 6], ["Corrosive Slime", 4], ["Glutton Slime", 1], ["Flame Sprite", 3]]}
+  {"name": "the Boiling Pools", "kind": "pool", "at": [-9600, -7200], "size": 1.0, "facing": 0, "folk": [["Ember", 6], ["Bile Slime", 6], ["Corrosive Slime", 4], ["Glutton Slime", 1], ["Flame Sprite", 3]]},
+  {"name": "the Furnace Yard", "kind": "stockade", "at": [4036, 12488], "size": 1.3, "facing": 162, "folk": [["Pit Runt", 7], ["Chain Demon", 3], ["Boar Demon General", 1], ["Furnace Demon", 1]]}
  ],
  "wilds": [
   {"at": [3600, 9800], "radius": 1600, "folk": [["Ember Newt", 4], ["Fire Newt", 6]]},
   {"at": [-12400, 1800], "radius": 1500, "folk": [["Shadow Wolf", 5]]},
   {"at": [1400, -8600], "radius": 1500, "folk": [["Ember", 6], ["Spark", 5]]},
-  {"at": [12400, 10200], "radius": 1500, "folk": [["Fire Ant", 7], ["Bulldog Ant", 3]]}
+  {"at": [12400, 10200], "radius": 1500, "folk": [["Fire Ant", 7], ["Bulldog Ant", 3]]},
+  {"at": [-11166, -5500], "radius": 1500, "folk": [["Quill Demon", 5], ["Crow Demon", 4]], "legend": true}
  ],
  "eggs": [
   {"name": "the Ember Baths", "kind": "egg:hot-spring", "at": [-6200, 3800], "size": 0.109, "facing": 0, "seed": 5, "folk": [["Fire Newt", 3]]},

@@ -107,7 +107,8 @@
   {"name": "the Clinker Nest", "kind": "hoard", "at": [12800, -9200], "size": 1.2, "facing": -60, "folk": [["Fire Newt", 5], ["Lava Newt", 4], ["Ember Scale", 3], ["Ash Wyrm", 1]]},
   {"name": "the Cold Flue", "kind": "den", "at": [9200, 7200], "size": 1.0, "facing": 0, "folk": [["Bat", 6], ["Fang Bat", 5], ["Echo Bat", 3], ["Storm Bat", 1]]},
   {"name": "the Unpaid", "kind": "pit", "at": [-13200, -6900], "size": 1.1, "facing": 60, "folk": [["Imp", 8], ["Pit Imp", 5], ["Lesser Demon", 4], ["Hell Scout", 2], ["Pit Lord", 1]]},
-  {"name": "the Last Gate", "kind": "pit", "at": [-8000, 10392], "size": 1.4, "facing": -142, "folk": [["Hellhound", 5], ["Two-Headed Hound", 2], ["Gate Hound", 2], ["Cerberus", 1]]}
+  {"name": "the Last Gate", "kind": "pit", "at": [-8000, 10392], "size": 1.4, "facing": -142, "folk": [["Hellhound", 5], ["Two-Headed Hound", 2], ["Gate Hound", 2], ["Cerberus", 1]]},
+  {"name": "the Legion's Ground", "kind": "stockade", "at": [11746, 4275], "size": 1.4, "facing": 110, "folk": [["Pit Runt", 8], ["Ram Demon", 4], ["Chain Demon", 4], ["Four-Armed Blademaster", 1], ["Ash-Winged Tyrant", 1]]}
  ],
  "wilds": [
   {"at": [-12600, 13600], "radius": 1700, "folk": [["Night Moth", 6], ["Dust Moth", 7], ["Ghost Moth", 2]]},
@@ -162,6 +163,7 @@
   {"name": "known-3", "lair": "Hollin Doorward", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-4", "lair": "Pim Latchet", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
   {"name": "known-5", "lair": "Dorrit Cinderpan", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
-  {"name": "lair-6", "lair": "the Last Gate", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
+  {"name": "lair-6", "lair": "the Last Gate", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-7", "lair": "the Legion's Ground", "eye": [-46, -161, 41], "look": [0, 6, 5], "fov": 46}
  ]
 }
