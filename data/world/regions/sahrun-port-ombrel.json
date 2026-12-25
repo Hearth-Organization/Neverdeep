@@ -1,0 +1,150 @@
+{
+ "name": "Port Ombrel under the Red Mountains",
+ "continent": "Sahrun",
+ "look": "sahrun",
+ "place": [80.0, 6.0],
+ "half": 15840,
+ "base": 2340,
+ "rolling": 48,
+ "time": "day",
+ "wild_trees": 0.45,
+ "ground": [["rain meadow grass", "#6f9a4a", 0.5], ["orange sand", "#d07a44", 0.2], ["red rock", "#9a3420", 0.25], ["dry grass", "#c98a4c", 0.05]],
+ "ridges": [
+  {"name": "the Red Mountains", "points": [[-17800, 2600], [-12800, 4600], [-9300, 8600], [-4600, 11900], [1500, 13600], [5200, 17800]], "height": 2500, "width": 5200, "sharp": 1.0, "mesa": true, "label": [-9000, 10400]},
+  {"name": "the Red Mountains (far)", "points": [[-95000, 20000], [-52000, 34000], [-16000, 52000], [30000, 60000], [80000, 72000]], "height": 8200, "width": 30000, "sharp": 1.0},
+  {"name": "the Ombrel Gate (far)", "points": [[-90000, -42000], [-60000, -30000], [-52000, -12000]], "height": 5200, "width": 18000, "sharp": 0.9},
+  {"name": "the Folded Ones", "points": [[11600, -9800], [13800, -12600]], "height": 640, "width": 2100, "sharp": 0.9, "mesa": true}
+ ],
+ "hills": [
+  {"name": "Shipwreck Hill", "at": [8900, 1700], "height": 260, "radius": 1500},
+  {"name": "Drybrolly Rise", "at": [-5600, -8200], "height": 120, "radius": 1500},
+  {"name": "the Handle", "at": [5600, 9800], "height": 140, "radius": 1000}
+ ],
+ "rivers": [
+  {"name": "the Drip", "points": [[-4700, 7400], [-4500, 6967], [-4211, 6333], [-3900, 5600], [-3574, 4759], [-3226, 3819], [-2900, 2900], [-2663, 1998], [-2448, 1118], [-2100, 400], [-1544, -84], [-856, -405], [-100, -640], [681, -742], [1530, -758], [2500, -900], [3633, -1356], [4889, -1939], [6200, -2300], [7593, -2174], [9041, -1826], [10400, -1700], [11578, -2085], [12667, -2693], [13800, -3100], [15178, -3085], [16600, -2870], [17600, -2700]], "width": [60, 170], "level": -10, "depth": 9, "plain": 420, "lava": false, "rise": [24.0, 23.6, 23.0, 22.3, 21.5, 20.7, 19.9, 19.1, 18.3, 17.6, 17.0, 16.3, 15.7, 15.0, 14.3, 13.4, 12.4, 11.2, 10.0, 8.9, 7.6, 6.4, 5.4, 4.3, 3.3, 2.1, 0.9, 0.0]}
+ ],
+ "lakes": [
+  {"name": "the Saucer", "outline": [[5600, -6900], [6119, -6685], [6748, -6615], [7300, -6700], [7744, -6985], [8111, -7426], [8300, -7900], [8259, -8422], [8041, -8978], [7700, -9400], [7193, -9648], [6563, -9763], [6000, -9700], [5522, -9393], [5111, -8907], [4900, -8400], [4963, -7867], [5226, -7311]], "level": -12, "depth": 14}
+ ],
+ "dunes": [
+  {"name": "the Dry Side", "outline": [[-16800, -7600], [-10800, -7400], [-6600, -9600], [-4200, -12600], [-4400, -16800], [-16800, -16800]], "height": 85, "spacing": 1050, "angle": -38}
+ ],
+ "woods": [
+  {"name": "the Dripping Palms", "outline": [[-4600, -300], [-3000, -1700], [-1300, -1600], [-2700, -200], [-3500, 1600], [-4300, 3600], [-5400, 3400]], "kind": "palm", "density": 0.75},
+  {"name": "Handle Grove", "outline": [[9800, 8300], [13800, 8800], [13400, 11000], [11200, 10300]], "kind": "palm", "density": 0.6},
+  {"name": "Saucer Palms", "outline": [[8700, -6900], [10300, -7200], [9700, -9600], [7900, -10700], [8300, -9400]], "kind": "palm", "density": 0.7},
+  {"name": "Cliffshade", "outline": [[-7600, 2200], [-5900, 3800], [-6500, 6300], [-9200, 4900], [-10800, 2300]], "kind": "broadleaf", "density": 0.6},
+  {"name": "the Umbrella Trees", "outline": [[2700, 900], [4700, 900], [5900, 3400], [4300, 4000], [3000, 2800]], "kind": "broadleaf", "density": 0.45}
+ ],
+ "farmland": [
+  {"name": "the Pepper Terraces", "outline": [[3900, 9700], [1600, 9900], [-1700, 8300], [-2100, 5600], [800, 5000], [3100, 6300]], "kind": "green", "density": 300, "angle": 24},
+  {"name": "the Four O'Clock Fields", "outline": [[1900, -4600], [4900, -5200], [4100, -8300], [4300, -10900], [2900, -9200], [1700, -6900]], "kind": "green", "density": 330, "angle": -14},
+  {"name": "Riverside Rice", "outline": [[3200, -1500], [6300, -2900], [10500, -2400], [13800, -3800], [13600, -4900], [8400, -5100], [4400, -4100], [2100, -3300]], "kind": "green", "density": 280, "angle": -10},
+  {"name": "Ferrule Gardens", "outline": [[-12800, -3700], [-9400, -2800], [-5400, -2600], [-5700, -900], [-12800, -600]], "kind": "mixed", "density": 360, "angle": 8}
+ ],
+ "roads": [
+  {"name": "the Salt Track", "points": [[0, 482], [0, 250], [0, -246], [-20, -1500], [-159, -1926], [-395, -2530], [-900, -3100], [-1795, -3622], [-2959, -4111], [-4200, -4400], [-5474, -4285], [-6826, -3970], [-8200, -3900], [-9559, -4381], [-10941, -5107], [-12400, -5600], [-14163, -5607], [-16004, -5381], [-17300, -5200]], "width": 26, "kind": "paved"},
+  {"name": "the Ombrel Mile", "points": [[1038, 2611], [1221, 2754], [1527, 2993], [3300, 4000], [4063, 4796], [5148, 5915], [6200, 6900], [7074, 7504], [7915, 7974], [8800, 8600], [9678, 9519], [10600, 10593], [11800, 11700], [13652, 12937], [15781, 14207], [17300, 15100]], "width": 26, "kind": "paved"},
+  {"name": "Gusset Lane", "points": [[-20, -1500], [438, -2096], [1064, -2959], [1500, -3900], [1505, -4878], [1319, -5933], [1300, -7000], [1700, -8052], [2267, -9115], [2600, -10200], [2419, -11307], [2004, -12437], [1800, -13600], [2067, -14948], [2544, -16330], [2900, -17300]], "width": 14, "kind": "dirt"},
+  {"name": "the Cliff Path", "points": [[-619, 2963], [-728, 3169], [-910, 3511], [-1122, 3956], [-1421, 4588], [-1700, 5200], [-1910, 5736], [-2100, 6251], [-2300, 6700], [-2552, 7078], [-2815, 7389], [-3000, 7600]], "width": 14, "kind": "dirt"},
+  {"name": "Saucer Lane", "points": [[1500, -3900], [2211, -4070], [3244, -4319], [4400, -4600], [5696, -4963], [7115, -5359], [8400, -5600], [9300, -5493], [10067, -5230], [11200, -5200], [13215, -5674], [15596, -6381], [17300, -6900]], "width": 14, "kind": "dirt"},
+  {"name": "Ferrule Cross", "points": [[-8339, -4304], [-8247, -4103], [-8190, -3903], [-8142, -3689], [-8044, -3511]], "width": 12, "kind": "dirt"},
+  {"name": "Ferrule Back Lane", "points": [[-8453, -3598], [-8147, -3688], [-7841, -3766]], "width": 12, "kind": "dirt"},
+  {"name": "Ferrule Track", "points": [[-8583, -4005], [-8274, -4095], [-8004, -4174]], "width": 12, "kind": "dirt"},
+  {"name": "Handle Cross", "points": [[9042, 8266], [8935, 8452], [8807, 8607], [8656, 8753], [8557, 8919]], "width": 12, "kind": "dirt"},
+  {"name": "Handle Back Lane", "points": [[8441, 8536], [8649, 8746], [8891, 8947]], "width": 12, "kind": "dirt"},
+  {"name": "Handle Track", "points": [[8685, 8235], [8917, 8436], [9119, 8619]], "width": 12, "kind": "dirt"},
+  {"name": "Gusset Cross", "points": [[2207, -10225], [2408, -10211], [2601, -10210], [2801, -10187], [2984, -10183]], "width": 12, "kind": "dirt"},
+  {"name": "Gusset Back Lane", "points": [[2753, -9888], [2801, -10184], [2795, -10472]], "width": 12, "kind": "dirt"},
+  {"name": "Gusset Track", "points": [[2366, -9902], [2408, -10214], [2417, -10457]], "width": 12, "kind": "dirt"}
+ ],
+ "towns": [
+  {"name": "Port Ombrel", "at": [0, 1800], "kind": "city", "radius": 1550, "walls": true, "rings": 5, "seed": 1601, "crown": 440, "lean": [-190, 290], "order": "wind", "markets": [{"at": [0, 315], "size": [212, 100]}], "foot": 14},
+  {"name": "Ferrule", "at": [-8200, -3900], "kind": "village", "radius": 520, "walls": false, "seed": 1603},
+  {"name": "Handle", "at": [8800, 8600], "kind": "village", "radius": 500, "walls": false, "seed": 1605},
+  {"name": "Gusset", "at": [2600, -10200], "kind": "village", "radius": 480, "walls": false, "seed": 1607}
+ ],
+ "castles": [
+  {"name": "the Open House", "at": [-190, 2090], "size": 1.27, "facing": 0, "order": "wind", "made": "palace-port-ombrel", "seed": 1604}
+ ],
+ "things": [
+  {"name": "the Temple of the Four O'Clock Rain", "at": [-5000, -6500], "kind": "temple", "facing": 0, "seed": 1611},
+  {"name": "the High Water Shrine", "at": [8000, 3700], "kind": "temple", "facing": 220, "seed": 1612},
+  {"name": "the Wave Ruins", "at": [10600, 1000], "kind": "ruins", "facing": 60, "seed": 1613},
+  {"name": "the Old Quarter", "at": [-10800, -8800], "kind": "ruins", "facing": 10, "seed": 1614},
+  {"name": "the Half-Way Shade", "at": [-3400, -5000], "kind": "pavilion", "facing": 0, "seed": 1615},
+  {"name": "the Second Shade", "at": [-10600, -4000], "kind": "pavilion", "facing": 0, "seed": 1616},
+  {"name": "the Third Shade", "at": [7300, 8400], "kind": "pavilion", "facing": 0, "seed": 1617},
+  {"name": "the Folded Umbrella", "at": [4600, 4600], "kind": "inn", "facing": 220, "seed": 1618},
+  {"name": "the Salt Watch", "at": [-13800, -6500], "kind": "watchtower", "facing": 0, "seed": 1619},
+  {"name": "the Cliff Watch", "at": [-1500, 7300], "kind": "watchtower", "facing": 0, "seed": 1620},
+  {"name": "the Ink Mine", "at": [-5400, 4500], "kind": "mine", "facing": -40, "seed": 1621},
+  {"name": "rice farm", "at": [7400, -3600], "kind": "farm", "facing": 20, "seed": 1622},
+  {"name": "rice farm", "at": [12000, -3500], "kind": "farm", "facing": -20, "seed": 1623},
+  {"name": "pepper farm", "at": [400, 7600], "kind": "farm", "facing": 30, "seed": 1624},
+  {"name": "farm", "at": [-7600, -1500], "kind": "farm", "facing": 10, "seed": 1625},
+  {"name": "farm", "at": [2800, -7700], "kind": "farm", "facing": 70, "seed": 1626}
+ ],
+ "falls": [
+  {"name": "the Long Pour", "from": [-5085, 7960], "to": [-4730, 7310], "width": 130, "lava": false}
+ ],
+ "tints": {"PaleStone": [1.18, 1.05, 0.98], "Slate": [0.5, 5.1, 3.97]},
+ "lairs": [
+  {"name": "the Sixth of Never", "kind": "wreck", "at": [8900, 1700], "size": 1.3, "facing": 30, "folk": [["Hermit Crab", 5], ["Spider Crab", 3], ["Skeleton", 5], ["Phantom Knight", 1], ["Skeleton Guard", 3], ["Crab Knight", 1]]},
+  {"name": "the Toadstool Parish", "kind": "grove", "at": [-9300, 1300], "size": 1.2, "facing": 0, "folk": [["Glowcap", 6], ["Spore Walker", 4], ["Mushroom Folk", 9], ["Fungal Knight", 2], ["Spore King", 1]]},
+  {"name": "Inside-Out", "kind": "ruin", "at": [12600, 5600], "size": 1.1, "facing": -30, "folk": [["Gust", 6], ["Rain Spirit", 3], ["Tempest", 1], ["Storm Sprite", 3], ["Whirlwind", 3]]},
+  {"name": "the Hooded Court", "kind": "den", "at": [-13600, -900], "size": 1.1, "facing": 40, "folk": [["Viper", 4], ["Hooded Serpent", 3], ["Lamia", 1], ["Cobra", 5], ["King Cobra", 1]]},
+  {"name": "Brolly Nick's Camp", "kind": "stockade", "at": [-7200, -11200], "size": 1.1, "facing": 0, "folk": [["Goblin Sneak", 5], ["Hobgoblin", 7], ["Hob Soldier", 5], ["Bugbear", 2], ["Hob Captain", 1]]}
+ ],
+ "wilds": [
+  {"at": [-3600, -8800], "radius": 1500, "folk": [["Frill Lizard", 8], ["Fire Frill", 3]]},
+  {"at": [10600, -7600], "radius": 1200, "folk": [["Swamp Frog", 7], ["Giant Frog", 3]]},
+  {"at": [13200, 1200], "radius": 1500, "folk": [["Beetle", 6], ["Stag Beetle", 3]]},
+  {"at": [4600, -13600], "radius": 1500, "folk": [["Gecko", 6], ["Spined Lizard", 5]]}
+ ],
+ "eggs": [
+  {"name": "the Rain Stop", "kind": "egg:leaf-stop", "at": [3700, -5600], "size": 0.073, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Hat in the City of Umbrellas", "kind": "egg:sun-hat", "at": [4900, 7800], "size": 0.014, "facing": 0, "seed": 4, "folk": []},
+  {"name": "the Shrine of Dry Feet", "kind": "egg:cord-shrine", "at": [-12300, -11300], "size": 0.125, "facing": 0, "seed": 2, "folk": []},
+  {"name": "the Kettle Under the Cliff", "kind": "egg:hot-spring", "at": [-7600, 5300], "size": 0.109, "facing": 0, "seed": 7, "folk": [["Swamp Frog", 2]]}
+ ],
+ "known": [
+  {"name": "Ombra Vell", "trade": "umbrella maker", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Sun, rain, sand, swords, or a difficult aunt? Tell me what it's for and I'll tell you how many ribs.", "I made one that keeps off bad news. It leaks a little."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 1.03, "colors": {"cloth": "#c83a6a", "second": "#2c8a8a", "hair": "#2a1e24", "skin": "#a87048"}},
+  {"name": "Inspector Dappe", "trade": "umbrella inspector", "by": "market", "off": [8, -8], "turn": 0, "says": ["Left side up, right side tipped, nobody loses an eye. Simple. Nobody does it.", "Your hat is an umbrella under the act of the ninth year. That will be two coppers."], "people": "human", "man": true, "old": false, "role": "guard", "cloak": false, "tall": 0.0, "colors": {"cloth": "#2a4a7a", "second": "#e0c060", "hair": "#1e1a1c", "skin": "#8a5a3a"}},
+  {"name": "Old Casimir Drip", "trade": "minds the one that stays shut", "by": "market", "off": [28, -8], "turn": 0, "says": ["Eleven hundred umbrellas in the palace. One has never been opened. There is a note. It says \"Not yet.\"", "I dust it. Gently. From the other side of the room."], "people": "human", "man": true, "old": true, "role": "court", "cloak": false, "tall": 0.0, "colors": {"cloth": "#e8dcc4", "second": "#a83a5a", "hair": "#e8e4dc", "skin": "#9a6844"}},
+  {"name": "Zulei Marrat", "trade": "waits for four", "by": "the Rain Stop", "off": [0, -4], "turn": 0, "says": ["Ten to four. You'll want to stand in a bit.", "My grandmother says the rain is somebody watering us. She waves at it."], "people": "human", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#e0a03a", "second": "#7a3a5a", "hair": "#2a2024", "skin": "#a06a44"}}
+ ],
+ "views": [
+  {"name": "vista", "eye": [-1162, -2850, 90], "look": [-114, 1800, 330], "fov": 36},
+  {"name": "gate", "eye": [-70, -262, 9], "look": [10, 405, 60], "fov": 62},
+  {"name": "market", "eye": [-6, 271, 6.4], "look": [10, 355, 14], "fov": 62},
+  {"name": "street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "palace", "eye": [-392, 1625, 10], "look": [-180, 2090, 150], "fov": 82},
+  {"name": "track", "eye": [-5200, -4300, 40], "look": [-100, 1700, 190], "fov": 40},
+  {"name": "ship", "eye": [7300, -200, 40], "look": [8900, 1800, 290], "fov": 52},
+  {"name": "cliffs", "eye": [2900, -1700, 60], "look": [-3900, 8000, 900], "fov": 58},
+  {"name": "long-pour", "eye": [-2700, 4700, 20], "look": [-4650, 7600, 1100], "fov": 74},
+  {"name": "pour-foot", "eye": [-4250, 6500, 16], "look": [-4760, 7420, 260], "fov": 72},
+  {"name": "saucer", "eye": [4300, -10300, 90], "look": [6900, -7600, 0], "fov": 60},
+  {"name": "ferrule", "eye": [-7700, -4700, 18], "look": [-8250, -3700, 8], "fov": 60},
+  {"name": "over", "eye": [-6000, -7000, 2700], "look": [0, 2400, 200], "fov": 54},
+  {"name": "lair-1", "lair": "the Sixth of Never", "eye": [-45, -155, 39], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Sixth of Never", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "the Toadstool Parish", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "the Toadstool Parish", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "Inside-Out", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "Inside-Out", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Hooded Court", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Hooded Court", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "Brolly Nick's Camp", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "Brolly Nick's Camp", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the Rain Stop", "eye": [-20, -48, 14], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-2", "lair": "the Hat in the City of Umbrellas", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Shrine of Dry Feet", "eye": [-26, -63, 18], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Kettle Under the Cliff", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Ombra Vell", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Inspector Dappe", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Old Casimir Drip", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Zulei Marrat", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+ ]
+}

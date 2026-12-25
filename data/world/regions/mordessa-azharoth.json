@@ -1,0 +1,164 @@
+{
+ "name": "Azharoth above its own ashes",
+ "continent": "Mordessa",
+ "look": "mordessa",
+ "place": [-126.0, 28.0],
+ "half": 15840,
+ "base": 1970,
+ "rolling": 90,
+ "time": "day",
+ "wild_trees": 0.22,
+ "ground": [["ash grass", "#8f929e", 0.5], ["gray ash", "#787b87", 0.35], ["dry grass drift", "#a2a3ad", 0.1], ["basalt", "#4a4448", 0.05]],
+ "ridges": [
+  {"name": "the Chimneys", "points": [[8200, 15800], [11200, 12800], [14200, 11600], [17600, 12600]], "height": 3000, "width": 5200, "sharp": 1.0, "label": [12600, 12600]},
+  {"name": "the Grate Wall", "points": [[6400, -9600], [8900, -9800], [10900, -7600], [10600, -5400]], "height": 620, "width": 1500, "sharp": 0.9},
+  {"name": "the Bearers' Crags", "points": [[-17500, -9500], [-13800, -10800], [-12600, -14200], [-14500, -17500]], "height": 1300, "width": 3800, "sharp": 0.9},
+  {"name": "the Demon Spine (far)", "points": [[-90000, -30000], [-45000, -52000], [0, -60000], [60000, -48000]], "height": 8800, "width": 30000, "sharp": 1.0},
+  {"name": "the Smoking Kings (far)", "points": [[30000, 52000], [62000, 44000], [90000, 20000]], "height": 7200, "width": 22000, "sharp": 1.0}
+ ],
+ "hills": [
+  {"name": "the Landing", "at": [5000, 8900], "height": 150, "radius": 1700},
+  {"name": "Lookdown", "at": [-3400, -6600], "height": 110, "radius": 1500},
+  {"name": "the First Heap", "at": [-10450, 7650], "height": 70, "radius": 1700},
+  {"name": "Old Slag", "at": [7600, -300], "height": 240, "radius": 950},
+  {"name": "Young Slag", "at": [9300, 700], "height": 170, "radius": 700},
+  {"name": "the Fifth Heap", "at": [-2700, 1100], "height": 120, "radius": 700},
+  {"name": "Sweepings", "at": [4600, -9900], "height": 190, "radius": 1000}
+ ],
+ "rivers": [
+  {"name": "the Soot", "points": [[17500, 4600], [16196, 4819], [14348, 5104], [12600, 5200], [11163, 5007], [9826, 4626], [8600, 4100], [7485, 3381], [6481, 2519], [5600, 1700], [4907, 948], [4337, 241], [3700, -300], [2911, -593], [2056, -719], [1200, -800], [385, -904], [-430, -963], [-1300, -900], [-2252, -670], [-3259, -319], [-4300, 100], [-5344, 678], [-6422, 1322], [-7600, 1700], [-8878, 1519], [-10256, 1070], [-11800, 900], [-13800, 1344], [-15967, 2067], [-17500, 2600]], "width": [130, 220], "level": -12, "depth": 12, "plain": 300, "lava": false, "rise": [26.0, 25.1, 23.8, 22.6, 21.6, 20.7, 19.7, 18.8, 17.9, 17.1, 16.4, 15.8, 15.2, 14.6, 14.0, 13.5, 12.9, 12.3, 11.7, 11.1, 10.3, 9.6, 8.7, 7.9, 7.0, 6.1, 5.1, 4.1, 2.7, 1.1, 0.0]},
+  {"name": "the Clinker", "points": [[8300, -7600], [8604, -8515], [9052, -9796], [9600, -10900], [10259, -11659], [11019, -12241], [11800, -12600], [12552, -12589], [13326, -12356], [14200, -12300], [15356, -12663], [16611, -13204], [17500, -13600]], "width": [90, 170], "level": -16, "depth": 26, "plain": 300, "lava": true}
+ ],
+ "lakes": [
+  {"name": "the Grate", "outline": [[6900, -6300], [7244, -6041], [7678, -5804], [8100, -5700], [8507, -5793], [8904, -6019], [9200, -6300], [9374, -6637], [9448, -7030], [9400, -7400], [9200, -7759], [8878, -8096], [8500, -8300], [8041, -8311], [7526, -8189], [7100, -8000], [6804, -7741], [6596, -7415], [6500, -7100], [6530, -6819], [6670, -6548]], "level": -20, "depth": 40, "lava": true}
+ ],
+ "dunes": [
+  {"name": "the Drift", "outline": [[-16800, 5600], [-9000, 4900], [-4600, 5900], [-1800, 8200], [-1600, 12200], [-3600, 16800], [-16800, 16800]], "height": 105, "spacing": 1150, "angle": 208},
+  {"name": "the Lesser Drift", "outline": [[-16800, -300], [-9000, -500], [-4600, -1500], [-2800, -2500], [-5200, -2900], [-10000, -2700], [-16800, -3000]], "height": 75, "spacing": 760, "angle": 208},
+  {"name": "Cinderfall", "outline": [[3600, 3700], [6600, 4100], [9400, 6000], [7000, 7600], [5400, 6400], [3900, 5200]], "height": 70, "spacing": 800, "angle": 208}
+ ],
+ "woods": [
+  {"name": "the Queen's Orchard", "outline": [[-2300, -3100], [-300, -3400], [800, -2900], [900, -2200], [-700, -2300], [-2200, -2500]], "kind": "dead", "density": 0.45},
+  {"name": "the Buried Wood", "outline": [[3300, -10200], [6200, -11400], [7800, -13600], [8200, -16500], [-2600, -16500], [-1200, -12800], [600, -12000]], "kind": "dead", "density": 0.6},
+  {"name": "the Kindling", "outline": [[10400, -900], [16500, -900], [16500, 3200], [12400, 3800], [9800, 2300]], "kind": "blood", "density": 0.75},
+  {"name": "Chimneyfoot", "outline": [[7200, 8800], [11800, 8200], [16500, 7600], [16500, 10200], [11200, 10800], [7600, 12600]], "kind": "dead", "density": 0.5}
+ ],
+ "farmland": [
+  {"name": "the Bankside Plots", "outline": [[2300, -1900], [5200, -2000], [5600, -3700], [3900, -3900], [2700, -3000]], "kind": "mixed", "density": 300, "angle": 30},
+  {"name": "the Sifted Fields", "outline": [[-15400, -5800], [-8600, -5000], [-4600, -4600], [-900, -4600], [600, -6800], [-1200, -9600], [-4600, -12400], [-11200, -13400], [-12400, -9400]], "kind": "mixed", "density": 470, "angle": 12},
+  {"name": "the Black Rye", "outline": [[1700, 6400], [6600, 6200], [7000, 8600], [6200, 12800], [2600, 12600], [300, 9400]], "kind": "wheat", "density": 520, "angle": -20}
+ ],
+ "roads": [
+  {"name": "the Ash Ascent", "points": [[1200, 228], [1200, -50], [1200, -642], [1200, -1500], [1107, -1822], [937, -2278], [500, -2700], [-326, -3059], [-1419, -3385], [-2600, -3600], [-3837, -3593], [-5163, -3474], [-6500, -3500], [-7844, -3870], [-9200, -4385], [-10500, -4700], [-11711, -4600], [-12867, -4300], [-14000, -4100], [-15237, -4144], [-16452, -4289], [-17300, -4400]], "width": 26, "kind": "paved"},
+  {"name": "the Upstair Road", "points": [[1938, 3188], [2069, 3433], [2286, 3842], [2590, 4507], [3029, 5457], [3500, 6400], [4049, 7230], [4630, 8054], [5000, 8900], [5081, 9804], [4952, 10730], [4600, 11600], [3874, 12326], [2926, 12996], [2200, 13800], [1904, 14970], [1830, 16274], [1800, 17200]], "width": 16, "kind": "dirt"},
+  {"name": "Sounding Way", "points": [[-357, 2019], [-632, 2057], [-1090, 2122], [-1574, 2301], [-2271, 2566], [-3000, 2900], [-3730, 3295], [-4493, 3758], [-5200, 4300], [-5874, 4922], [-6493, 5622], [-6900, 6400], [-6911, 7304], [-6711, 8285], [-6700, 9200], [-7130, 10059], [-7748, 10852], [-8200, 11400]], "width": 14, "kind": "dirt"},
+  {"name": "Siftwell Lane", "points": [[-6500, -3500], [-6626, -3822], [-6807, -4289], [-7000, -4800], [-7267, -5307], [-7544, -5859], [-7600, -6500], [-7333, -7296], [-6844, -8181], [-6200, -9000], [-5367, -9759], [-4378, -10452], [-3400, -10900], [-2474, -11041], [-1559, -10937], [-700, -10600], [152, -9867], [948, -8900], [1500, -8200]], "width": 14, "kind": "dirt"},
+  {"name": "Lintel Lane", "points": [[1200, -1500], [1533, -1856], [1989, -2378], [2300, -3000], [2344, -3719], [2244, -4537], [2100, -5400], [1878, -6296], [1611, -7237], [1500, -8200], [1722, -9193], [2100, -10207], [2300, -11200], [2100, -12133], [1722, -13044], [1500, -14000], [1619, -15156], [1893, -16356], [2100, -17200]], "width": 14, "kind": "dirt"},
+  {"name": "Grateside", "points": [[2100, -5400], [2544, -5156], [3189, -4811], [3900, -4500], [4644, -4304], [5456, -4141], [6300, -3900], [7152, -3456], [8037, -2933], [9000, -2600], [10030, -2652], [11137, -2893], [12400, -3000], [14074, -2793], [15904, -2452], [17200, -2200]], "width": 14, "kind": "dirt"},
+  {"name": "Siftwell Cross", "points": [[-8042, -6628], [-7808, -6584], [-7596, -6511], [-7374, -6433], [-7160, -6399]], "width": 12, "kind": "dirt"},
+  {"name": "Siftwell Back Lane", "points": [[-7498, -6093], [-7370, -6445], [-7263, -6735]], "width": 12, "kind": "dirt"},
+  {"name": "Siftwell Track", "points": [[-7915, -6221], [-7803, -6596], [-7730, -6845]], "width": 12, "kind": "dirt"},
+  {"name": "Lintel Cross", "points": [[1091, -8233], [1299, -8202], [1501, -8210], [1710, -8194], [1901, -8197]], "width": 12, "kind": "dirt"},
+  {"name": "Lintel Back Lane", "points": [[1692, -7872], [1711, -8200], [1699, -8484]], "width": 12, "kind": "dirt"},
+  {"name": "Lintel Track", "points": [[1282, -7888], [1299, -8198], [1282, -8470]], "width": 12, "kind": "dirt"},
+  {"name": "Upstair Cross", "points": [[5416, 8806], [5204, 8858], [5002, 8910], [4786, 8942], [4597, 9009]], "width": 12, "kind": "dirt"},
+  {"name": "Upstair Back Lane", "points": [[4751, 8617], [4783, 8925], [4851, 9243]], "width": 12, "kind": "dirt"},
+  {"name": "Upstair Track", "points": [[5143, 8526], [5209, 8886], [5257, 9119]], "width": 12, "kind": "dirt"}
+ ],
+ "towns": [
+  {"name": "Azharoth", "at": [1200, 1800], "kind": "capital", "radius": 1850, "walls": true, "rings": 5, "seed": 1301, "crown": 700, "lean": [-220, 300], "order": "nyx", "markets": [{"at": [1200, 28], "size": [212, 100]}], "foot": 14},
+  {"name": "Siftwell", "at": [-7600, -6500], "kind": "village", "radius": 560, "walls": false, "seed": 1303},
+  {"name": "Lintel", "at": [1500, -8200], "kind": "village", "radius": 500, "walls": false, "seed": 1305},
+  {"name": "Upstair", "at": [5000, 8900], "kind": "village", "radius": 520, "walls": false, "seed": 1307}
+ ],
+ "castles": [
+  {"name": "the Topmost", "at": [980, 2100], "size": 1.52, "facing": 0, "order": "nyx", "made": "palace-azharoth", "seed": 1304}
+ ],
+ "things": [
+  {"name": "the First Topmost", "at": [-10450, 7650], "kind": "dark_spire", "facing": 0, "seed": 1311},
+  {"name": "the Second Topmost", "at": [-8400, 7350], "kind": "dark_spire", "facing": 0, "seed": 1331},
+  {"name": "the Third Topmost", "at": [-5800, 5500], "kind": "dark_spire", "facing": 0, "seed": 1332},
+  {"name": "the Fourth Topmost", "at": [-2700, 5000], "kind": "dark_spire", "facing": 0, "seed": 1333},
+  {"name": "the Roofs of the Second City", "at": [-5400, 8600], "kind": "ruins", "facing": 30, "seed": 1312},
+  {"name": "the Roofs of the Third City", "at": [-3300, 6900], "kind": "ruins", "facing": 110, "seed": 1313},
+  {"name": "the Roofs of the First City", "at": [-11800, 10600], "kind": "ruins", "facing": 200, "seed": 1314},
+  {"name": "the Roofs of the Fourth City", "at": [-1300, -2850], "kind": "ruins", "facing": 20, "seed": 1328},
+  {"name": "the Roofs of the Fifth City", "at": [3400, -3500], "kind": "ruins", "facing": 70, "seed": 1329},
+  {"name": "the Roofs of the Sixth City", "at": [-4600, 2900], "kind": "ruins", "facing": 140, "seed": 1330},
+  {"name": "the Nineteenth Floor", "at": [-6000, 10600], "kind": "mine", "facing": 90, "seed": 1315},
+  {"name": "the Great Bellows", "at": [-300, -1950], "kind": "windmill", "facing": 200, "seed": 1316},
+  {"name": "the West Bellows", "at": [-1900, -2050], "kind": "windmill", "facing": 190, "seed": 1317},
+  {"name": "the East Bellows", "at": [2700, -1700], "kind": "windmill", "facing": 160, "seed": 1318},
+  {"name": "the Little Bellows", "at": [4300, -1500], "kind": "windmill", "facing": 140, "seed": 1319},
+  {"name": "the Shrine of the Next Step", "at": [-10700, -3700], "kind": "temple", "facing": 0, "seed": 1320},
+  {"name": "the Sounding Tower", "at": [-7600, 3600], "kind": "watchtower", "facing": 90, "seed": 1321},
+  {"name": "the Deep Sounding", "at": [-9100, 12300], "kind": "watchtower", "facing": 90, "seed": 1322},
+  {"name": "the Sweeps' Inn", "at": [2500, -6300], "kind": "inn", "facing": 90, "seed": 1323},
+  {"name": "farm", "at": [-10400, -7600], "kind": "farm", "facing": 20, "seed": 1324},
+  {"name": "farm", "at": [-4200, -8300], "kind": "farm", "facing": 70, "seed": 1325},
+  {"name": "farm", "at": [-9200, -11600], "kind": "farm", "facing": -15, "seed": 1326},
+  {"name": "farm", "at": [2600, 8200], "kind": "farm", "facing": 40, "seed": 1327}
+ ],
+ "falls": [],
+ "tints": {"PaleStone": [0.3, 0.27, 0.3], "Slate": [6.0, 0.75, 0.22], "Banner": [1.2, 0.62, 0.2]},
+ "lairs": [
+  {"name": "the Nineteenth Floor Down", "kind": "graves", "at": [-7600, 8000], "size": 1.2, "facing": 20, "folk": [["Portrait Ghost", 3], ["Lost Soul", 5], ["Wandering Ghost", 4], ["Skeleton Guard", 4], ["Haunted Armor", 3], ["Haunt Lord", 1]]},
+  {"name": "Scrabbledown", "kind": "diggings", "at": [-2600, 10400], "size": 1.1, "facing": 30, "folk": [["Kobold", 7], ["Kobold Digger", 6], ["Kobold Miner", 4], ["Mine Warden", 1], ["Kobold Sapper", 2], ["Kobold Elder", 1]]},
+  {"name": "the Clinker Nest", "kind": "hoard", "at": [12800, -9200], "size": 1.2, "facing": -60, "folk": [["Fire Newt", 5], ["Lava Newt", 4], ["Ember Scale", 3], ["Ash Wyrm", 1]]},
+  {"name": "the Cold Flue", "kind": "den", "at": [9200, 7200], "size": 1.0, "facing": 0, "folk": [["Bat", 6], ["Fang Bat", 5], ["Echo Bat", 3], ["Storm Bat", 1]]},
+  {"name": "the Unpaid", "kind": "pit", "at": [-13200, -6900], "size": 1.1, "facing": 60, "folk": [["Imp", 8], ["Pit Imp", 5], ["Lesser Demon", 4], ["Hell Scout", 2], ["Pit Lord", 1]]}
+ ],
+ "wilds": [
+  {"at": [-12600, 13600], "radius": 1700, "folk": [["Night Moth", 6], ["Dust Moth", 7], ["Ghost Moth", 2]]},
+  {"at": [5600, -14300], "radius": 1500, "folk": [["Shadow Wolf", 5], ["Dusk Stalker", 1]]},
+  {"at": [12600, -6200], "radius": 1300, "folk": [["Ember", 7], ["Spark", 5]]},
+  {"at": [-14200, -800], "radius": 1500, "folk": [["Ember Newt", 6], ["Ash Wyrm", 1]]}
+ ],
+ "eggs": [
+  {"name": "the House That Moved Up", "kind": "egg:walking-house", "at": [-3600, 3900], "size": 0.179, "facing": -30, "seed": 3, "folk": []},
+  {"name": "the Eleventh-Floor Door", "kind": "egg:lone-door", "at": [-11000, 13800], "size": 0.023, "facing": 15, "seed": 5, "folk": []},
+  {"name": "the Soot Noodles", "kind": "egg:noodle-cart", "at": [3400, -7000], "size": 0.031, "facing": 0, "seed": 5, "folk": []},
+  {"name": "the Signs to Downstairs", "kind": "egg:lost-signs", "at": [-8300, 5300], "size": 0.035, "facing": 0, "seed": 4, "folk": []}
+ ],
+ "known": [
+  {"name": "Madam Tessaly Rung", "trade": "landlady", "by": "market", "off": [-9, -8], "turn": 0, "says": ["Lovely room, sixth floor. It was the ninth when you asked.", "The ghosts have the cellars. Best tenants I ever had. Quiet, and they never ask for more coal."], "people": "demon", "man": false, "old": true, "role": "court", "cloak": false, "tall": 1.02, "colors": {"cloth": "#5a4a58", "second": "#e08a30", "hair": "#d8d2ce"}},
+  {"name": "Wick Sootheran", "trade": "chimney sweep", "by": "market", "off": [9, -8], "turn": 0, "says": ["Every chimney here was somebody's tower. I sweep them down as far as the voices.", "I found a street last week. Lamps still lit. I came back up quite fast."], "people": "demon", "man": true, "old": false, "role": "folk", "cloak": false, "tall": 0.93, "colors": {"cloth": "#2a262a", "second": "#a39b98", "hair": "#e07a2c"}},
+  {"name": "Hollin Doorward", "trade": "doorman", "by": "the Eleventh-Floor Door", "off": [4, -4], "turn": 0, "says": ["The building's under you, madam. Sir. Eleven floors. I'm only the doorman.", "Nobody has gone in since spring. Somebody came out on Tuesday."], "people": "demon", "man": true, "old": true, "role": "guard", "cloak": false, "tall": 1.05, "colors": {"cloth": "#7a2a26", "second": "#d8b040", "hair": "#cfc8c4"}},
+  {"name": "Pim Latchet", "trade": "lives upstairs", "by": "the House That Moved Up", "off": [14, -20], "turn": 0, "says": ["We were on the ground floor. It got fed up before I did.", "It only walks on washday. You have to run along with the pegs."], "people": "demon", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#a86a3a", "second": "#efe4d4", "hair": "#4a2a3a"}},
+  {"name": "Dorrit Cinderpan", "trade": "noodle cook", "by": "the Soot Noodles", "off": [0, 5], "turn": 0, "says": ["That's pepper. Mostly it's pepper.", "The black ones are squid. The gray ones, eat with your eyes shut."], "people": "demon", "man": false, "old": false, "role": "folk", "cloak": false, "tall": 0.0, "colors": {"cloth": "#e0d6ca", "second": "#c8622a", "hair": "#2a2024"}}
+ ],
+ "views": [
+  {"name": "vista", "eye": [-188, -3750, 90], "look": [1068, 1800, 525], "fov": 36},
+  {"name": "gate", "eye": [1130, -660, 9], "look": [1210, 135, 60], "fov": 62},
+  {"name": "market", "eye": [1194, -16, 6.4], "look": [1210, 68, 14], "fov": 62},
+  {"name": "street", "ring": [3, -100], "eye": [0, 0, 7], "look": [1, 0, 12], "fov": 68},
+  {"name": "palace", "eye": [740, 1545, 10], "look": [990, 2100, 150], "fov": 82},
+  {"name": "ascent", "eye": [-6400, -3600, 40], "look": [900, 1800, 330], "fov": 40},
+  {"name": "drift", "eye": [-11250, 8150, 110], "look": [-1500, 3300, 160], "fov": 50},
+  {"name": "first-topmost", "eye": [-10700, 7280, 16], "look": [-10450, 7650, 100], "fov": 66},
+  {"name": "bellows", "eye": [-1300, -2900, 14], "look": [1000, 1500, 330], "fov": 62},
+  {"name": "grate", "eye": [5400, -6500, 160], "look": [8600, -7100, 0], "fov": 60},
+  {"name": "siftwell", "eye": [-7200, -7300, 22], "look": [-7700, -6300, 8], "fov": 60},
+  {"name": "lintel", "eye": [1750, -9000, 20], "look": [1450, -8000, 12], "fov": 60},
+  {"name": "over", "eye": [-3800, -6500, 2600], "look": [1200, 2200, 200], "fov": 52},
+  {"name": "lair-1", "lair": "the Nineteenth Floor Down", "eye": [-43, -149, 38], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-1-near", "lair": "the Nineteenth Floor Down", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-2", "lair": "Scrabbledown", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-2-near", "lair": "Scrabbledown", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-3", "lair": "the Clinker Nest", "eye": [-60, -207, 53], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-3-near", "lair": "the Clinker Nest", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-4", "lair": "the Cold Flue", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-4-near", "lair": "the Cold Flue", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "the Unpaid", "eye": [-41, -142, 36], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "the Unpaid", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "egg-1", "lair": "the House That Moved Up", "eye": [-32, -76, 14], "look": [0, 0, 18], "fov": 48},
+  {"name": "egg-2", "lair": "the Eleventh-Floor Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-3", "lair": "the Soot Noodles", "eye": [-13, -32, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "egg-4", "lair": "the Signs to Downstairs", "eye": [-14, -34, 9], "look": [0, 0, 4], "fov": 48},
+  {"name": "known-1", "lair": "Madam Tessaly Rung", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-2", "lair": "Wick Sootheran", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-3", "lair": "Hollin Doorward", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-4", "lair": "Pim Latchet", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40},
+  {"name": "known-5", "lair": "Dorrit Cinderpan", "eye": [-2.5, -11, 5.4], "look": [0, 0, 3.6], "fov": 40}
+ ]
+}

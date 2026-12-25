@@ -89,7 +89,7 @@
   {"name": "the Understudies", "kind": "graves", "at": [3700, 13900], "size": 1.2, "facing": 20, "folk": [["Vampire Spawn", 5], ["Vampire Knight", 2], ["Bat Familiar", 4], ["Night Walker", 4], ["Vampire Count", 1]]},
   {"name": "the Moon-Bitten", "kind": "den", "at": [-11800, 8800], "size": 1.2, "facing": 60, "folk": [["Shadow Pup", 4], ["Shadow Wolf", 6], ["Night Fang", 4], ["Wolf-Blooded", 2], ["Moon Devourer", 1]]},
   {"name": "the Black Snowfall", "kind": "ruin", "at": [-12600, 12800], "size": 1.0, "facing": 20, "folk": [["Frost Mote", 6], ["Cold Ghost", 4], ["Glacier Queen", 1], ["Blizzard Spirit", 2], ["Ice Witch", 1]]},
-  {"name": "the Rookery", "kind": "den", "at": [9800, -3000], "size": 1.0, "facing": -60, "folk": [["Vampire Bat", 7], ["Crimson Wing", 4], ["Batkin", 3], ["Night Courtier", 2], ["Vampire Bat Lord", 1]]}
+  {"name": "the Duchess's Rookery", "kind": "den", "at": [9800, -3000], "size": 1.0, "facing": -60, "folk": [["Vampire Bat", 7], ["Crimson Wing", 4], ["Batkin", 3], ["Night Courtier", 2], ["Vampire Bat Lord", 1]]}
  ],
  "wilds": [
   {"at": [-7600, -11600], "radius": 1500, "folk": [["Bone Hound", 5], ["Bone Wolf", 2]]},
@@ -131,8 +131,8 @@
   {"name": "lair-3-near", "lair": "the Moon-Bitten", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "lair-4", "lair": "the Black Snowfall", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
   {"name": "lair-4-near", "lair": "the Black Snowfall", "eye": [-5, -29, 7.5], "look": [3, 8, 3.5], "fov": 58},
-  {"name": "lair-5", "lair": "the Rookery", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
-  {"name": "lair-5-near", "lair": "the Rookery", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
+  {"name": "lair-5", "lair": "the Duchess's Rookery", "eye": [-39, -136, 34], "look": [0, 6, 5], "fov": 46},
+  {"name": "lair-5-near", "lair": "the Duchess's Rookery", "eye": [-13, -40, 8.5], "look": [3, 8, 3.5], "fov": 58},
   {"name": "egg-1", "lair": "the Blushing Spring", "eye": [-25, -59, 16], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-2", "lair": "the Only Sun Hat in Mordessa", "eye": [-9, -21, 6], "look": [0, 0, 4], "fov": 48},
   {"name": "egg-3", "lair": "the Little Moon Door", "eye": [-11, -27, 8], "look": [0, 0, 4], "fov": 48},
