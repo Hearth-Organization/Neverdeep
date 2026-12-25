@@ -578,6 +578,74 @@ track Giantkin|brute tank|
 names Ogre, Ogre Brute, Ogre Chief, Troll, Cave Troll, Stone Troll, Hill Giant, Giant, Frost Giant, Storm Giant, Elder Giant
 """
 
+# The old legends (the owner, Dec 24: "Do we have centaurs minitaurs ect"): the classics that were missing.
+FAMILIES['legends'] = """
+depth 12
+links Hoof>Horn Reed, Horn>Hoof Eye, Reed>Hoof Wrap, Eye>Horn Rime, Howl>Horn Hound, Wrap>Riddle Stone, Stone>Wrap Rime, Rime>Eye Howl, Griffin>Unicorn Chimera, Unicorn>Griffin Hoof, Chimera>Griffin Hound, Hound>Chimera Howl, Riddle>Wrap Chimera
+track Hoof|swift brute|S
+ Centaur|half-horse|8|gallop; bow; trample|H h
+ Centaur Captain|half-horse|8.5|charge; lance; war cry|H f
+ Centaur Khan|half-horse|9.5|lead the herd; charge; read the stars|H f !win the great race
+names Centaur Runner^, Centaur Scout^, Centaur Archer^, Centaur Lancer^, Centaur Stargazer^, Centaur Charger^, Centaur Warden^, Centaur Captain^, Centaur Sage^, Centaur Khan^, Centaur High Khan^, Lord of the Endless Plain^
+track Horn|brute tank|S
+ Minotaur|humanoid|7|horns; great axe; never lost|H f
+ Maze Warden|humanoid|8.5|charge; great axe; feel every step in the maze|H f
+ Minotaur King|humanoid|10|rule the maze; rage; quake|H f !walk a labyrinth without a light
+names Bull-Blooded^, Minotaur Brawler^, Minotaur^, Minotaur Axeman^, Minotaur Guard^, Maze Warden^, Minotaur Berserker^, Iron Horn^, Minotaur Chieftain^, Minotaur Lord^, Minotaur King^, Heart of the Maze^
+track Reed|caster swift|S
+ Satyr|humanoid|5.5|pipes; charm; leap|H h
+ Satyr Bard|humanoid|5.8|song of sleep; song of rage; wine|H h
+ Lord of Revels|humanoid|6.2|wild song; endless feast; call the wood|H h
+names Faun^, Reed Piper^, Satyr^, Satyr Dancer^, Satyr Reveler^, Satyr Ranger^, Grove Satyr^, Satyr Bard^, Wild Piper^, Satyr Prince^, Lord of Revels^, Piper at the World's Edge^
+track Eye|brute tank|
+ Cyclops|humanoid|11|one great eye; boulders; strength|H f
+ Cyclops Smith|humanoid|13|hammer; living forge; armor|H f
+ Cyclops King|humanoid|16|eye of thunder; quake; hammer|H f
+names Cyclops^, Cyclops Shepherd^, Cyclops Brute^, Cyclops Smith^, Storm-Eye^, Cyclops Forgemaster^, Cyclops Warlord^, Titan-Smith^, Cyclops King^, Thunder-Eye^, Maker of Thunderbolts^
+track Howl|swift brute|S
+ Gnoll|humanoid|6|bite; laugh; pack hunter|H f
+ Gnoll Packlord|humanoid|7|flail; frenzy; call the pack|H f
+names Gnoll Scavenger^, Gnoll Hunter^, Gnoll^, Gnoll Raider^, Gnoll Bonepicker^, Gnoll Flailer^, Gnoll Frenzied^, Gnoll Packlord^, Gnoll Witch^, Gnoll Warlord^, Gnoll King^, The Last Laugh^
+track Wrap|caster tank|S
+ Mummy|humanoid|5.8|wrappings; curse; tireless|H f
+ Tomb Priest|humanoid|6|sand magic; scarabs; curse|H f
+ Pharaoh of Dust|humanoid|6.5|rule the tombs; sun disc; plague of sand|H f !wear the buried crown
+names Wrapped One^, Mummy^, Mummy Guard^, Tomb Keeper^, Tomb Scribe^, Tomb Priest^, Scarab Priestess^, Tomb Prince^, Queen of the Sealed Tomb^, Pharaoh of Dust^, Undying Pharaoh^, The First Dynasty^
+track Stone|tank stealth|S
+ Gargoyle|winged-humanoid|5.5|stone skin; glide; still as stone|H f
+ Gargoyle Sentinel|winged-humanoid|6.5|dive; stone claws; watch all night|H f
+ Cathedral Lord|winged-humanoid|8|spire wings; bell voice; stone skin|H f
+names Rain Spout^, Gargoyle^, Roof Lurker^, Gargoyle Watcher^, Gargoyle Sentinel^, Moss Gargoyle^, Marble Gargoyle^, Bell Gargoyle^, Obsidian Gargoyle^, Spire Lord^, Cathedral Lord^, Keeper of the Last Tower^
+track Rime|brute tank|
+ Yeti|humanoid|8|snow fur; strength; hurl ice|H f
+ Yeti Chief|humanoid|10|blizzard roar; avalanche; strength|H f
+names Yeti^, Snow Strider^, Cave Yeti^, Yeti Hunter^, Yeti Shaman^, Ice-Mane Yeti^, Yeti Chief^, Avalanche Yeti^, Blizzard Yeti^, Yeti King^, The Mountain's Shadow^
+track Griffin|swift brute|S
+ Griffin Chick|beast|2|peck; pounce; flutter|
+ Griffin|beast|8|fly; talons; dive|a
+ Royal Griffin|beast|12|storm dive; roar; carry a rider|a
+names Griffin Chick, Griffin Fledgling, Young Griffin, Hippogriff, Griffin, Cliff Griffin, Snow Griffin, War Griffin, Golden Griffin, Royal Griffin, Storm Griffin, King of the Cliffs
+track Unicorn|swift caster|S
+ Unicorn Foal|beast|3|gallop; healing touch; shy|h
+ Unicorn|beast|7.5|healing horn; holy light; gallop|a
+ Winged Unicorn|beast|8.5|fly; starlight; heal a whole village|a !be forgiven
+names Unicorn Foal, Young Unicorn, Unicorn, Moon Unicorn, Black Unicorn, Pegasus Foal, Pegasus, Storm Pegasus, Night Pegasus, Winged Unicorn, Star Unicorn, Last Unicorn of the Dawn
+track Chimera|brute caster|S
+ Manticore Cub|beast|2.5|sting; pounce; spines|
+ Manticore|beast|9|tail of spines; venom; fly|f
+ Chimera|beast|13|three heads; fire breath; venom bite|f
+names Manticore Cub, Young Manticore, Manticore, Red Manticore, Desert Manticore, Lesser Chimera, Chimera, Ember Chimera, Frost Chimera, Plague Chimera, Elder Chimera, Mother of Chimeras
+track Hound|swift brute|S
+ Hell Pup|small-beast|1.5|bite; ember breath; bark twice|
+ Two-Headed Hound|beast|5|two bites; ember breath; never sleeps|f
+ Cerberus|beast|11|three heads; hellfire; guard the gate|f !guard a door for a year
+names Hell Pup, Ember Hound, Hellhound, Hellhound Alpha, Two-Headed Hound, Ash Hound, Iron Hound, Gate Hound, Three-Headed Hound, Cerberus, Elder Cerberus, Warden of the Last Gate
+track Riddle|caster tank|
+ Sphinx|half-lion|9|riddles; wings; claws|H f
+ Great Sphinx|half-lion|13|know all answers; sandstorm; stone gaze|H f
+names Lesser Sphinx^, Sphinx^, Sphinx of the Road^, Sphinx Guardian^, Golden Sphinx^, Sphinx Oracle^, Black Sphinx^, Great Sphinx^, Sphinx of the Seven Riddles^, Sphinx Queen^, The Unanswered^
+"""
+
 def slug(n):
     return re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 
