@@ -55,6 +55,7 @@ class Works:
         self.dist = None
         self.kinds = {}   # of a family, only these lines live on this floor: no fire sprites in the ice
         self.campers = [("trader", "human"), ("apothecary", "dwarf"), ("porter", "beastfolk")]   # who keeps a camp here
+        self.depth = 0   # how strong what lives here is, where that isn't what the floor's number says
         self.facing_in, self.came_from = 270, "the surface"   # the way in: which way you look as you come out of it
 
     def put(self, key, item):
@@ -395,7 +396,7 @@ class Works:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/monsters.json")) as f:
             forms = json.load(f)["forms"]
         by = {f["name"]: f for f in forms}
-        lo = floor if key.startswith("neverdeep") else 2 * floor   # stages that belong this far down
+        lo = self.depth or (floor if key.startswith("neverdeep") else 2 * floor)   # stages that belong this far down
         hi = lo + 2
         settled = {tuple(q[:3]): q[3:] for q in spots.get("settled", [])}
         def stand(p):   # the exact spot mend.py found for it
