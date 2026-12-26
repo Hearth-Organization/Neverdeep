@@ -305,7 +305,7 @@ G.lair(BT[0], BT[1] + 4, TZ, 10, "undead", "Lich Sovereign", "the last priest, s
 G.district("the Wind Pillars", "a forest of wind-cut stone", "ember", "the pillars", None, ("elementals", "reptiles"))
 G.lair(WP[0] - 40, WP[1] + 50, FL, 26, "reptiles", "Ancient Dragon", "young, next to the other one")
 G.district("the Sandfalls", "caves with sand pouring gold through their roofs", "gold", "the longest fall", None, ("crawlers", "ooze"))
-G.lair(*SFa[6][:3], 16, "ooze", "Glass Maiden", "where the lightning went into the sand")
+G.lair(*SFa[6][:3], 16, "ooze", "Prism Maiden", "where the lightning went into the sand")
 G.district("the Glass Canyons", "narrow canyons with walls of glass", "blue-green", "the walls", None, ("oddities", "constructs"))
 G.lair(*go(GC[50]), 6, "constructs", "The Endless Arsenal", "every blade the canyons ever broke")
 G.district("the Scorpion Dens", "low hot dens, their floors scattered with shells", "dim ember", "the shells", None, ("crawlers",))

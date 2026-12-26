@@ -27,14 +27,14 @@ def level_of(stage):
 FAMILIES = {}
 FAMILIES['ooze'] = """
 depth 20
-links Jelly>Sticky Swarm, Acid>Shadow Swarm, Metal>Sticky Acid, Shadow>Acid Sticky, Swarm>Jelly Acid, Sticky>Jelly Metal
+links Jelly>Swarm Sticky, Acid>Shadow Swarm, Metal>Sticky Acid, Shadow>Acid Sticky, Swarm>Jelly Acid, Sticky>Jelly Metal
 track Jelly|swift caster|S
  Slime|blob|1|absorb; squeeze through gaps; split|
  Bubble Slime|blob|2|float; burst; carry others|
  Prism Slime|blob|4|refract light; beams; split colors|
  Slime Maiden|humanoid|5.5|shape-shift; charm; copy a skill|H h
  Slime Sovereign|humanoid|6.5|any shape; rule slimes; copy any skill|H h !rule a slime kingdom
-names Slime, Soft Slime, Bubble Slime, Float Slime, Glow Slime, Prism Slime, Rainbow Jelly, Light Gel, Mirror Gel, Gel Sprite, Slime Maiden^, Slime Dancer^, Slime Sorceress^, Gel Enchantress^, Glass Maiden^, Slime Princess^, Slime Queen^, Slime Empress^, Prism Sovereign^, Slime Sovereign^
+names Slime, Soft Slime, Bubble Slime, Float Slime, Glow Slime, Prism Slime, Rainbow Jelly, Light Gel, Mirror Gel, Gel Sprite, Slime Maiden^, Slime Dancer^, Slime Sorceress^, Gel Enchantress^, Prism Maiden^, Slime Princess^, Slime Queen^, Slime Empress^, Prism Sovereign^, Slime Sovereign^
 track Acid|brute|S
  Acid Slime|blob|1|absorb; acid touch; melt armor|
  Great Slime|blob|4|engulf; absorb; bounce|
@@ -64,11 +64,11 @@ track Sticky|stealth tank|
  Sticky Slime|blob|3|web glue; trap; climb walls|
  Mimic Slime|blob|2|copy a shape; disguise; absorb|
  Gel Weaver|blob|6|glue webs; snare armies; climb|
-names Sticky Slime, Glue Slime, Tar Slime, Web Gel, Trap Ooze, Mimic Slime, Copy Gel, Shape Thief, Gel Weaver, Snare Ooze, Amber Slime, Amber Tomb, Fossil Ooze, Time Amber, Stasis Gel, Glue Tide, Binding Sea, Eternal Amber, The Still Ooze
+names Sticky Slime, Glue Slime, Tar Slime, Web Gel, Trap Ooze, Mimic Slime, Copy Gel, Shape Thief, Gel Weaver, Snare Ooze, Amber Slime, Amber Tomb, Fossil Ooze, Ancient Amber, Stasis Gel, Glue Tide, Binding Sea, Eternal Amber, The Still Ooze
 """
 FAMILIES['crawlers'] = """
 depth 16
-links Weaver>Hunter, Stinger>Coil Hunter, Coil>Stinger, Colony>Stinger, Hunter>Weaver Stinger
+links Weaver>Hunter, Hunter>Weaver
 track Weaver|stealth caster|S
  Spider|crawler|1|webs; poison bite; climb walls|
  Weaver Spider|crawler|4|threads that cut; webs; poison|
@@ -105,7 +105,7 @@ names Jumping Spider, Wolf Spider, Trapdoor Spider, Ambush Spider, Young Mantis,
 """
 FAMILIES['undead'] = """
 depth 18
-links Bone>Gravemage Vermin, Gravemage>Bone Blood, Rot>Hunger, Hunger>Rot Blood, Vermin>Bone, Blood>Hunger Gravemage
+links Bone>Gravemage, Gravemage>Bone, Rot>Hunger, Hunger>Blood Rot, Vermin>Bone, Blood>Gravemage
 track Bone|tank brute|S
  Skeleton|skeleton|6|wear any armor; rebuild from bones; no breath|
  Skeleton Knight|skeleton|6.5|armor; death charge; raise bones|
@@ -146,7 +146,7 @@ names Vampire Spawn^, Fledgling Vampire^, Night Walker^, Blood Drinker^, Vampire
 """
 FAMILIES['spirits'] = """
 depth 15
-links Light>Pack Fallen, Haunt>Noise Fallen, Noise>Haunt Pact, Fallen>Haunt Pact, Pact>Noise Fallen, Pack>Light
+links Light>Pack Fallen, Haunt>Noise Fallen, Noise>Haunt Pact, Fallen>Haunt Pact, Pact>Fallen, Pack>Light
 track Light|caster swift|S
  Wisp|spirit|1|light; float; lure|
  Lantern Spirit|spirit|2|bright light; guide; burn|
@@ -185,7 +185,7 @@ names Will-o-Pack, Spirit Lights, Fox Spirit, Ghost Fox, Moon Spirit, Spirit Pac
 """
 FAMILIES['goblin-kin'] = """
 depth 14
-links Tribe>Hob Knife Hex, Hob>Tribe, Tunnels>Tribe Hex, Hex>Tribe Infernal, Infernal>Hex, Knife>Tribe Hob
+links Tribe>Hob Knife Hex, Hob>Tribe, Hex>Tribe, Knife>Tribe Hob
 track Tribe|swarm stealth|S
  Goblin|small-humanoid|3|tribe; traps; scavenge|
  Goblin Rider|small-humanoid|3|ride a wolf; spear; raid|
@@ -285,7 +285,7 @@ names Rat Scout, Ratling, Ratkin^, Ratkin Thief^, Ratkin Alchemist^, Ratkin Plag
 """
 FAMILIES['reptiles'] = """
 depth 20
-links Scale>Flame Tide, Wyrm>Dragonblood Flame, Dragonblood>Wyrm, Serpent>Coil, Coil>Serpent, Flame>Wyrm Scale, Tide>Wyrm Scale
+links Scale>Dragonblood, Wyrm>Dragonblood Tide, Dragonblood>Wyrm, Serpent>Coil, Coil>Serpent, Flame>Wyrm Dragonblood, Tide>Wyrm Dragonblood
 track Scale|tank stealth|S
  Lizard|reptile|2|climb; tail drop; scales|
  Gecko Climber|reptile|3|stick to walls; camouflage; quick|
@@ -328,7 +328,7 @@ names River Drake, Sea Drake, Reef Drake, Wave Drake, Tide Drake, Storm Drake, T
 """
 FAMILIES['plants'] = """
 depth 14
-links Wood>Grove Maw, Bloom>Grove Spore, Spore>Bloom Maw, Thorn>Maw Wood, Grove>Wood Bloom, Maw>Thorn Spore
+links Wood>Grove, Bloom>Grove, Thorn>Bloom Maw, Grove>Wood Bloom, Maw>Thorn Bloom
 track Wood|tank caster|S
  Sapling|plant|2|root; photosynthesis; bark skin|
  Treant|plant|15|great strength; roots; forest talk|
@@ -364,7 +364,7 @@ names Snapper Plant, Venus Trap, Pitcher Maw, Cactus Guard, Spine Cactus, Desert
 """
 FAMILIES['constructs'] = """
 depth 15
-links Hoard>Strings, Steel>Golem Blade, Golem>Steel Gears, Strings>Hoard Gears, Gears>Golem Strings, Blade>Steel
+links Strings>Gears, Gears>Strings, Blade>Steel
 track Hoard|stealth brute|S
  Mimic|construct|2|disguise as a chest; ambush; eat loot|
  Greater Mimic|construct|6|disguise as anything; swallow; loot magic|
@@ -402,7 +402,7 @@ names Animated Dagger, Animated Sword, Dancing Blade, Twin Blades, Blade Swarm, 
 """
 FAMILIES['elementals'] = """
 depth 16
-links Fire>Earth Air, Water>Ice Air, Earth>Fire Ice, Air>Water Fire, Ice>Water Earth
+links Water>Ice, Ice>Water
 track Fire|caster brute|S
  Ember|elemental|1|fire body; fire bolt; merge with fire|
  Fire Elemental|elemental|8|fire storm; reform; burn|
@@ -437,7 +437,7 @@ names Frost Mote, Snowflake Spirit, Ice Spirit, Frost Elemental, Blizzard Spirit
 """
 FAMILIES['sea'] = """
 depth 18
-links Swamp>Song Reef, Shell>Reef, Current>Drift, Drift>Current Song, Song>Swamp Drift, Reef>Shell Swamp
+links Current>Song, Drift>Song, Reef>Song
 track Swamp|swift swarm|S
  Tadpole|aquatic|1|swim; grow fast; slime skin|
  Giant Frog|beast|5|swallow; leap; poison skin|
@@ -476,7 +476,7 @@ names Reef Fish, Reef Swarm, Barracuda School, Young Shark, Reef Shark, Hunter S
 """
 FAMILIES['insects'] = """
 depth 14
-links Silk>Dust, Dust>Silk Swarm, Horn>Blade, Hive>Swarm Blade, Swarm>Hive Dust, Blade>Horn Hive
+links Silk>Dust, Dust>Silk
 track Silk|tank caster|S
  Larva|insect|1|eat leaves; silk; cocoon|
  Silk Worm|insect|4|silk armor; bind; cocoon|
@@ -512,7 +512,7 @@ names Dragonfly, Darter, Needle Wing, Blade Bug, Dragonfly Knight^, Wing Lancer^
 """
 FAMILIES['oddities'] = """
 depth 12
-links Gaze>Dream Page, Page>Gaze Dream, Dark>Glass, Glass>Dark Dream, Dream>Gaze Page
+links Gaze>Dream, Dream>Gaze, Dark>Glass, Glass>Dark
 track Gaze|caster|S
  Floating Eyeball|oddity|1|gaze; float; see far|
  Evil Eye|oddity|4|curse gaze; float; many eyes|
@@ -544,7 +544,7 @@ names Puzzle Box, Riddle Cube, Scroll Swarm, Dream Bubble, Dream Eater, Sleep We
 """
 FAMILIES['monster-folk'] = """
 depth 12
-links Orc>Bloodrite Giantkin, Bloodrite>Orc Underdark, Lizard>Sky, Sky>Lizard, Underdark>Bloodrite, Giantkin>Orc
+links Orc>Bloodrite Giantkin, Bloodrite>Orc
 track Orc|brute tank|S
  Orc Whelp|small-humanoid|3.5|strength; rage; tough|f
  Orc Warrior|humanoid|6.5|great axe; rage; war cry|H f
@@ -581,7 +581,7 @@ names Ogre, Ogre Brute, Ogre Chief, Troll, Cave Troll, Stone Troll, Hill Giant, 
 # The old legends (the owner, Dec 24: "Do we have centaurs minitaurs ect"): the classics that were missing.
 FAMILIES['legends'] = """
 depth 12
-links Hoof>Horn Reed, Horn>Hoof Eye, Reed>Hoof Wrap, Eye>Horn Rime, Howl>Horn Hound, Wrap>Riddle Stone, Stone>Wrap Rime, Rime>Eye Howl, Griffin>Unicorn Chimera, Unicorn>Griffin Hoof, Chimera>Griffin Hound, Hound>Chimera Howl, Riddle>Wrap Chimera
+links Unicorn>Hoof, Griffin>Riddle, Chimera>Riddle, Hound>Howl
 track Hoof|swift brute|S
  Centaur|half-horse|8|gallop; bow; trample|H h
  Centaur Captain|half-horse|8.5|charge; lance; war cry|H f
@@ -649,7 +649,7 @@ names Lesser Sphinx^, Sphinx^, Sphinx of the Road^, Sphinx Guardian^, Golden Sph
 # More old tales (the owner, Dec 24, on what Neverwinter Nights had: "Yep let's do it"): what was still missing. All our own designs.
 FAMILIES['tales'] = """
 depth 12
-links Fang>Pelt Velvet, Pelt>Fang Croak, Glimmer>Velvet Pelt, Velvet>Glimmer Legion Thought, Legion>Velvet Twain, Twain>Legion Delve, Web>Velvet Thought, Thought>Web Croak, Croak>Thought Delve, Delve>Twain Croak
+links Fang>Pelt, Pelt>Fang, Velvet>Legion, Legion>Velvet
 track Fang|swift brute|S
  Werewolf|humanoid|6.5|change shape; claws; howl|H h
  Werewolf Packlord|humanoid|7.5|change shape; rend; call the pack|H f
@@ -728,6 +728,38 @@ def parse(text):
                                             human='H' in fl, towns=next((towns[c] for c in fl if c in towns), 'hunted'), needs=need))
     return depth, tracks, links
 
+# Forms that had another name: they keep their id, which their models and pictures go by.
+KEPT = {'Prism Maiden': 'glass-maiden', 'Ancient Amber': 'time-amber'}
+
+# A form only ever becomes the same kind of creature (the owner, Dec 19: a wolf never turns into a bat; Dec 25: "Why would slime turn to
+# glass or clockwork?"). Where a track holds two kinds, its names are parted here: each goes on only within its own.
+PARTED = {
+    ('crawlers', 'Hunter'): [['Young Mantis', 'Mantis', 'Mantis Blade', 'Blade Dancer Mantis']],
+    ('insects', 'Blade'): [['Mantis Duelist', 'Mantis Swordmaster', 'Hundred-Strike Mantis']],
+    ('spirits', 'Pack'): [['Fox Spirit', 'Ghost Fox']],
+    ('insects', 'Swarm'): [['Firefly', 'Firefly Swarm']],
+    ('sea', 'Reef'): [['Coral Polyp', 'Coral Guardian', 'Living Reef', 'Reef Colossus', 'Coral Titan', 'Coral Kingdom', 'Great Reef Spirit', 'Reef Mother', 'The Living Sea']],
+    ('oddities', 'Dream'): [['Puzzle Box', 'Riddle Cube'], ['Scroll Swarm']],
+    ('monster-folk', 'Bloodrite'): [['Underdark Priestess', 'Spider Priestess', 'Matriarch of the Dark', 'High Matriarch']],
+}
+# Where one of those kinds comes from and goes on to, and the few steps between families that are the same creature.
+ALSO = """
+Blade Bug > Young Mantis; Mantis > Mantis Duelist; Mantis Blade > Mantis Swordmaster; Blade Dancer Mantis > Hundred-Strike Mantis
+Shrine Fox > Fox Spirit; Ghost Fox > Spirit Fox, Kitsune
+Boulder Crab > Coral Polyp; Shark Pack > Ship Breaker
+Living Book > Puzzle Box; Riddle Cube > Grimoire, Scroll Swarm; Hungry Tome > Scroll Swarm; Scroll Swarm > Forbidden Grimoire, Scroll Lord
+Floating Eyeball > Forgetful Thing; Peeper > Mind Thief; Watcher Eye > Memory Collector; Gazer > Dream Surgeon; Dream Eater > Thread-Puller; Eye Sovereign > The Quiet Choir; Lord of Dreams > The Quiet Choir
+Dark Elf Changeling > Webcursed Exile; Dark Elf Blademaster > Underdark Priestess; Dark Elf Mage > Underdark Priestess; High Matriarch > Dark Elf Archmage, Webcursed Matriarch
+Shadow Dancer > Spider Priestess; Webcursed Mage > Webcursed Priestess, Underdark Priestess
+Orc Whelp > Two-Headed Ogre; Ogre > Two-Headed Brute, Cyclops Shepherd; Ogre Chief > Two-Headed Herder, Hill Giant
+Beetle > Delver Grub, Firefly; Firefly > Rhino Beetle; Firefly Swarm > Stag Beetle; Grub > Gnat Cloud; Larva > Dragonfly; Wyrmling > River Drake; Jellyfish > Sea Sprite
+"""
+# Kinds that nothing else turns into: they can be begun as.
+BEGUN = ['Cyclops', 'Yeti', 'Lesser Sphinx', 'Animated Dagger', 'Reef Fish', 'Hobgoblin', 'Ogre']
+# Those that go on two legs and have hands, whatever their body's called.
+HUMANOID = {('constructs', 'Golem'), ('constructs', 'Steel')}
+HUMANOID_NAMES = {'Mushroom Folk', 'Spore Walker', 'Fungal Knight', 'Fungal Lord', 'Spore King'}
+
 LINKS = {}
 forms, grid = [], {}  # grid[(family, track index, stage)] = form
 for fam, text in FAMILIES.items():
@@ -768,43 +800,71 @@ for fam, text in FAMILIES.items():
                      needs=r['needs'] if (tier == 0 and r['needs']) else '', evolves_to=[])
             forms.append(f)
             grid[(fam, ti, stage)] = f
-    # wiring: keep to your track, and cross to one or two other tracks of the family that share a role (the ones
-    # closest in the list first), so every evolution is a choice of 2 or 3
-    for ti, tr in enumerate(tracks):
-        for stage in range(1, depth):
-            f = grid.get((fam, ti, stage))
-            if not f:
-                continue
-            opts = []
-            if (fam, ti, stage + 1) in grid:
-                opts.append(grid[(fam, ti, stage + 1)])
-            allowed = [tid[n] for n in links.get(tr['name'], [])]
-            assert allowed, '%s %s crosses nowhere' % (fam, tr['name'])
-            others = [tj for tj in allowed if (fam, tj, stage + 1) in grid]
-            # vary which neighbours are offered by stage, so the same track crosses to different tracks as it grows
-            if others:
-                shift = stage % len(others)
-                others = others[shift:] + others[:shift]
-            want = 3 if stage % 2 else 2
-            for tj in others:
-                if len(opts) >= want:
-                    break
-                opts.append(grid[(fam, tj, stage + 1)])
-            f['evolves_to'] = [dict(to=g['id'], level=level_of(g['stage']), needs=g['needs']) for g in opts]
 
-# every form can be reached: one nobody evolves into is offered by the form of the stage before that shares the most
-# roles (as its third choice, or in place of its last crossing when it already has three)
+by_name = {f['name']: f for f in forms}
+for f in forms:
+    if f['name'] in KEPT:
+        f['id'] = KEPT[f['name']]
+    if f['name'] in BEGUN:
+        f['start'] = True
+by_id = {f['id']: f for f in forms}
+
+
+def part_of(f):
+    """Which kind within its track a form is (0 when the track is all one)."""
+    for k, names in enumerate(PARTED.get((f['family'], f['track']), [])):
+        if f['name'] in names:
+            return k + 1
+    return 0
+
+
+lines = {}
+for f in forms:
+    lines.setdefault((f['family'], f['track'], part_of(f)), []).append(f)
+for l in lines.values():
+    l.sort(key=lambda f: f['stage'])
+also = {}
+for part in re.split(r'[;\n]', ALSO):
+    if part.strip():
+        a, b = part.split(' > ')
+        also.setdefault(a.strip(), []).extend(n.strip() for n in b.split(','))
+for a, bs in also.items():
+    for n in [a] + bs:
+        assert n in by_name, 'ALSO names %s: no such form' % n
+# wiring: on along its own line; to its near kin (`links`); and what `ALSO` adds. With only one way on, there's the one after it too, for
+# whoever waits: every evolution is a choice of 2 or 3, till the end of the line.
+for (fam, track, part), l in lines.items():
+    for i, f in enumerate(l):
+        opts = l[i + 1:i + 2] + [by_name[n] for n in also.get(f['name'], [])]
+        near = []
+        for t in LINKS[fam].get(track, []):
+            near += [g for (a, b, p), m in lines.items() if a == fam and b == t and p == 0 for g in m if g['stage'] == f['stage'] + 1]
+        # (never back out of a person's shape by crossing)
+        near = [g for g in near if g['human_form'] or not f['human_form']]
+        if near:
+            k = f['stage'] % len(near)
+            near = near[k:] + near[:k]
+        for g in near + l[i + 2:i + 3]:
+            if len(opts) < (3 if g in near and f['stage'] % 2 else 2) and g not in opts:
+                opts.append(g)
+        f['evolves_to'] = [dict(to=g['id'], level=level_of(g['stage']), needs=g['needs']) for g in opts[:3]]
+
+# every form can be come to: one nobody evolves into is offered by its near kin of the stage before
 for f in forms:
     if f['start'] or any(e['to'] == f['id'] for g in forms for e in g['evolves_to']):
         continue
-    prev = [g for g in forms if g['family'] == f['family'] and g['stage'] == f['stage'] - 1
-            and (g['track'] == f['track'] or f['track'] in LINKS[f['family']].get(g['track'], []))]
-    for g in prev[:2]:
-        e = dict(to=f['id'], level=level_of(f['stage']), needs=f['needs'])
-        if len(g['evolves_to']) < 3:
-            g['evolves_to'].append(e)
-        else:
-            g['evolves_to'][-1] = e
+    prev = [g for g in forms if g['family'] == f['family'] and g['stage'] == f['stage'] - 1 and f['track'] in LINKS[f['family']].get(g['track'], []) and len(g['evolves_to']) < 4]
+    assert prev, 'nothing becomes %s' % f['name']
+    to = prev[0]['evolves_to']
+    if len(to) > 2:
+        # (in place of one that can be come to some other way, never its own line's next)
+        spare = [e for e in to[1:] if by_id[e['to']]['start'] or sum(e['to'] == q['to'] for g in forms for q in g['evolves_to']) > 1]
+        to.remove(spare[-1])
+    to.append(dict(to=f['id'], level=level_of(f['stage']), needs=f['needs']))
+
+# a humanoid: a person's face, or a body on two legs with hands (goblins, skeletons, giants)
+for f in forms:
+    f['humanoid'] = f['human_form'] or 'humanoid' in f['body'] or f['body'].startswith('half') or f['body'] in ('skeleton', 'giant') or (f['family'], f['track']) in HUMANOID or f['name'] in HUMANOID_NAMES
 
 ids = [f['id'] for f in forms]
 dupes = sorted({i for i in ids if ids.count(i) > 1})

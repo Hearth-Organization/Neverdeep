@@ -177,6 +177,10 @@ mod tests {
         for f in &m.forms {
             assert!(seen.insert(f.name.as_str()), "{} is used twice", f.name);
         }
+        // a slime stays a slime (the owner, Dec 25 2026: "Why would slime turn to glass or clockwork?"), a skeleton one of the undead
+        for f in m.forms.iter().filter(|f| f.family == "ooze" || f.family == "undead") {
+            assert!(f.evolves_to.iter().all(|e| m.get(&e.to).unwrap().family == f.family), "{}", f.name);
+        }
         // a wolf never turns into a bat (the owner, Dec 19 2026)
         for f in m.forms.iter().filter(|f| f.family == "beasts" && (f.track == "Pack" || f.track == "Kin")) {
             for e in &f.evolves_to {
