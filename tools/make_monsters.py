@@ -752,8 +752,20 @@ Floating Eyeball > Forgetful Thing; Peeper > Mind Thief; Watcher Eye > Memory Co
 Dark Elf Changeling > Webcursed Exile; Dark Elf Blademaster > Underdark Priestess; Dark Elf Mage > Underdark Priestess; High Matriarch > Dark Elf Archmage, Webcursed Matriarch
 Shadow Dancer > Spider Priestess; Webcursed Mage > Webcursed Priestess, Underdark Priestess
 Orc Whelp > Two-Headed Ogre; Ogre > Two-Headed Brute, Cyclops Shepherd; Ogre Chief > Two-Headed Herder, Hill Giant
+Cave Crawler > Hundred-Step Maiden; Bone Centipede > Venom Dancer; Ossuary Crawler > Iron Coil Lancer; Deep Crawler > Venom Sorceress; Stone Eater > Coil Warlord; Earth Wyrm Centipede > Empress of a Hundred Legs; Continent Coil > World Root Goddess
 Beetle > Delver Grub, Firefly; Firefly > Rhino Beetle; Firefly Swarm > Stag Beetle; Grub > Gnat Cloud; Larva > Dragonfly; Wyrmling > River Drake; Jellyfish > Sea Sprite
 """
+# Lines that begin partway up, where one kind of creature takes a person's shape (every beast's line should lead to a humanoid; the owner, Dec 25).
+# name: stage | body | feet long | skills
+BRANCHES = {('crawlers', 'Hundred', ('swift', 'caster'), 'feared'): """
+Hundred-Step Maiden|8|half-centipede|14|paralyze bite; coil; a hundred steps
+Venom Dancer|9|half-centipede|15|poison dance; coil; paralyze
+Iron Coil Lancer|10|half-centipede|16.5|lance charge; plate armor; coil
+Venom Sorceress|11|half-centipede|17|venom magic; curse; crystal spit
+Coil Warlord|12|half-centipede|19|command crawlers; crush coil; war cry
+Empress of a Hundred Legs|13|half-centipede|20|rule the crawlers; venom rain; silk binding
+World Root Goddess|16|half-centipede|22|wake the forest; root the ground; bloom
+"""}
 # Kinds that nothing else turns into: they can be begun as.
 BEGUN = ['Cyclops', 'Yeti', 'Lesser Sphinx', 'Animated Dagger', 'Reef Fish', 'Hobgoblin', 'Ogre']
 # Those that go on two legs and have hands, whatever their body's called.
@@ -800,6 +812,11 @@ for fam, text in FAMILIES.items():
                      needs=r['needs'] if (tier == 0 and r['needs']) else '', evolves_to=[])
             forms.append(f)
             grid[(fam, ti, stage)] = f
+
+for (fam, track, roles, towns), text in BRANCHES.items():
+    for name, stage, body, size, skills in (l.split('|') for l in text.strip().splitlines()):
+        forms.append(dict(id=slug(name), name=name, family=fam, track=track, stage=int(stage), start=False, human_form=True, body=body, size_ft=float(size), roles=list(roles),
+                          skills=[s.strip() for s in skills.split(';')], towns=towns, needs='', evolves_to=[]))
 
 by_name = {f['name']: f for f in forms}
 for f in forms:
